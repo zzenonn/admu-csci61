@@ -1,0 +1,90 @@
+# Fill every placeholder before freezing. These are data, not executable settings.
+# Replace whole-value placeholders with the stated YAML type; keep numbers numeric.
+profile_version: 1
+status: proposed # change to approved only with a recorded author decision
+series:
+  id: "{{series.id}}" # short stable slug
+  name: "{{series.name}}"
+  audience: "{{series.audience}}" # role, prior knowledge, presentation setting
+  prerequisites: "{{series.prerequisites}}" # distinguish formal from recommended
+  locale: "{{series.locale}}"
+  spelling: "{{series.spelling}}"
+  outline_path: content-pack/outline.md
+  decisions: "{{series.decisions}}" # list: date, decision, authority record
+theme:
+  repository: "{{theme.repository}}" # public URL or documented local checkout
+  commit: "{{theme.commit}}" # full immutable commit, not a branch
+  contract_path: content-pack/theme-contract.md
+  canvas: "{{theme.canvas}}" # map: width_px, height_px
+  layouts: "{{theme.layouts}}" # map: cover, section, content, recap, end; actual names
+  palette: "{{theme.palette}}" # map of colour roles to hex/RGBA
+  title_bar: "{{theme.title_bar}}" # map: foreground, background, ratio
+  contrast_pairs: "{{theme.contrast_pairs}}" # list: role, foreground, background, ratio, minimum
+  logo_rule: "{{theme.logo_rule}}" # once; or explicit repeated theme-footer exception
+  footer: "{{theme.footer}}" # text, numbering, placement, clearance boundary
+  diagram_components: "{{theme.diagram_components}}" # list of real editable primitives
+  adaptations: "{{theme.adaptations}}" # list: feature, deck-side change, verifier, evidence
+typography:
+  unit: "{{typography.unit}}" # slide pixels, points, or documented theme unit
+  scale_basis: "{{typography.scale_basis}}" # conversion to pt at evaluation scale
+  minimum_pt: "{{typography.minimum_pt}}" # number >= 16 for required teaching text
+  families: "{{typography.families}}" # map: heading, body, code; include available weights
+  size_table: "{{typography.size_table}}" # map: role -> {preferred, minimum}; include all layouts
+  exceptions: "{{typography.exceptions}}" # list: role, size/range, reason, scope; or []
+closing:
+  kicker: "{{closing.kicker}}"
+  takeaway_count: "{{closing.takeaway_count}}" # integer or bounded range
+  bridge_label: "{{closing.bridge_label}}"
+  revisit_label: "{{closing.revisit_label}}"
+sources:
+  reuse_policy: "{{sources.reuse_policy}}" # permissions by source class and deck
+  provenance_rule: "{{sources.provenance_rule}}" # metadata/source records only; preserve credits
+  inventory_path: orchestration/source-asset-inventory.csv
+roles:
+  # Each value is a map: actor/model, interface, permission boundary.
+  # Model choices are project defaults, not quality guarantees.
+  supervisor: "{{roles.supervisor}}"
+  orchestrator: "{{roles.orchestrator}}"
+  content_writer: "{{roles.content_writer}}"
+  builder: "{{roles.builder}}"
+  visual_judge: "{{roles.visual_judge}}"
+  academic_judge: "{{roles.academic_judge}}"
+  adjudicator: "{{roles.adjudicator}}"
+  goldfish: "{{roles.goldfish}}"
+budgets:
+  # Proposed local defaults. Author selects them before a production run.
+  invocations: 32
+  repair_rounds: 3
+  wall_minutes: 60
+  action_minutes: 10
+  no_progress_cycles: 2
+  repairs_per_defect: 2
+  evidence_retries_per_scope: 1
+  adjudication_passes: 1
+  goldfish_invocations: 1
+  handoff_minutes: 5 # goldfish plus report time held inside wall_minutes; confirm feasibility
+  cost_basis: invocation_and_wall_time_proxy
+  provider_spend_cap: null # no dollar ceiling is claimed
+review:
+  cadence: "{{review.cadence}}" # pilot, each candidate, author checkpoints, series changes
+  human_evidence: "{{review.human_evidence}}" # list of required scopes and author role
+  max_p2_per_deck: 3
+  max_p2_per_slide: 1
+  rubric_version: deck-rubric-v1
+  calibration_record: "{{review.calibration_record}}" # approved anchors or explicit pending status
+runtime:
+  environment: "{{runtime.environment}}" # OS/arch, renderer/browser versions, viewport, fonts
+  checks: "{{runtime.checks}}" # actual tool findings plus assigned supplemental checks
+  harness: "{{runtime.harness}}" # implementation location or supervised manual contract
+  theme_check_record: "{{runtime.theme_check_record}}" # inspected pin, date, contract path
+labs:
+  required: "{{labs.required}}" # boolean; deck addendum selects applicability
+  software_stack: "{{labs.software_stack}}" # list: product, version, official docs, verification status
+  host_spec: "{{labs.host_spec}}" # OS/arch/CPU features, vCPU, RAM, disk, user, network needs
+  isolation: one_exclusive_environment_per_active_deck
+  version_policy: "{{labs.version_policy}}" # how to resolve stale links or incompatible versions
+  evidence_rule: execute_literal_student_steps_before_claiming_observed_results
+delivery:
+  rule: "{{delivery.rule}}" # artifacts, integration branch, push/PR/publication/archival authority
+  evidence_location: "{{delivery.evidence_location}}" # outside repository; no secrets
+  retention: until_author_authorizes_cleanup

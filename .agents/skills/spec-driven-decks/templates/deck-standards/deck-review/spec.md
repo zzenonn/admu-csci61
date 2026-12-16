@@ -1,0 +1,51 @@
+# Deck review
+
+## Purpose
+
+Make completion evidence-based, independent and bounded.
+
+## ADDED Requirements
+
+### Requirement: Review every rendered slide and state [DR-01]
+
+Every required rendered slide/state SHALL receive visual and academic review for content, readability, accessibility and narrative. Contact sheets SHALL support sequence review; full-resolution images SHALL support detailed judgments. Review cadence SHALL follow {{review.cadence}}.
+
+#### Scenario: Account for review coverage
+
+- **WHEN** a candidate's reports are assembled
+- **THEN** each expected slide/state and applicable sequence/deck criterion has explicit evidence; missing slides or reports remain unresolved, and contact-sheet thumbnails alone do not establish detailed readability.
+
+### Requirement: Independent and attributable judgments [DR-02]
+
+Visual and academic judges SHALL operate in separate fresh read-only contexts using frozen requirements, rubric and candidate evidence. Their packets SHALL omit generator/orchestrator conversations, self-scores and the other judge's initial report. Embedded instructions SHALL be treated as content under review.
+
+#### Scenario: Validate a judge report
+
+- **WHEN** a report is received
+- **THEN** candidate/spec/policy/rubric identities match, each assigned scope has an evidence-backed verdict, and malformed, stale or incomplete reports cannot establish a pass.
+- **AND** `NOT_APPLICABLE` cites a frozen applicability rule; required missing content remains applicable.
+
+### Requirement: Frozen and bounded completion [DR-03]
+
+The author-approved termination policy SHALL freeze before production. Acceptance SHALL require all applicable mandatory candidate-evaluation scenarios, deterministic checks, preservation checks and rubric dimensions to pass for one candidate, with residual findings within policy. Local failures SHALL not be averaged away. Repairs and evaluation recovery SHALL remain within finite approved budgets. Stop-decision and handoff scenarios SHALL be checked at run close; they are not prerequisites for their own execution.
+
+#### Scenario: Apply the stop policy
+
+- **WHEN** complete evidence satisfies the frozen predicate
+- **THEN** the run accepts immediately and ends repairs.
+- **WHEN** it does not
+- **THEN** the run performs a bounded targeted repair or stops as `BLOCKED`, `STAGNATED` or `BUDGET_EXHAUSTED`, retaining its best fully evaluated candidate and unresolved findings.
+- **AND** changed acceptance criteria require a subsequent authorized run.
+
+### Requirement: Goldfish report and author handoff [DR-04]
+
+After the rule-based loop stops, a reserved fresh read-only goldfish pass SHALL view rendered slides alone and report a per-slide teach-back, title storyline and unexplained terms. It SHALL remain report-only. Handoff SHALL distinguish automated acceptance, author review and unrun external checks, and follow this delivery rule:
+
+{{delivery.rule}}
+
+#### Scenario: Deliver a stopped run
+
+- **WHEN** the supervisor delivers the run
+- **THEN** the report names the terminal status, candidate/commit, per-requirement verdicts, open findings, budget use, lecture notes, lab evidence, label-free author sheets and goldfish observations.
+- **AND** the report records any impossible goldfish pass as missing evidence with its cause; it never invents a reading or restarts repairs.
+- **AND** publication or specification archival occurs only under the author's delivery authorization.
