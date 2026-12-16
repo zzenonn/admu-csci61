@@ -1,0 +1,148 @@
+profile_version: 1
+status: proposed_production_profile_with_approved_content_scope
+series:
+  id: csci61-computer-security
+  name: CSCI 61 — Computer Security
+  audience: Undergraduate computer security students
+  prerequisites: No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking. Deck 06 uses concepts from 03, 04 and 05.
+  locale: en-PH
+  spelling: Consistent English; preserve official source titles and product names
+  outline_path: content-pack/outline.md
+  decisions:
+    - {id: A01, date: "2026-12-16", decision: "Insert 06 AI Security after Secure Software Implementation; shift old 06–10 to 07–11. Teach LLM applications, OWASP LLM Top 10, direct/indirect injection, RAG and tools, poisoning, model supply chain and defences.", authority: Approved planning brief}
+    - {id: A02, date: "2026-12-16", decision: "Add an attack-then-harden prompt-injection lab as the first lab tied to 05/06. Lab number and model remain open.", authority: Approved planning brief}
+    - {id: A03, date: "2026-12-16", decision: "01 adds CIA examples: training-data leakage, data poisoning, model denial of service and runaway cost.", authority: Approved planning brief}
+    - {id: A04, date: "2026-12-16", decision: "02 adds NIST AI RMF, ISO/IEC 42001, EU AI Act and AI acceptable-use policy beside existing frameworks and document types.", authority: Approved planning brief}
+    - {id: A05, date: "2026-12-16", decision: "03 adds MITRE ATLAS, prompts/documents/tools/model files as attack surfaces, and AI phishing, voice/video deepfakes and impersonation within existing threat-agent and attack-vector content. No new social engineering section.", authority: Approved planning brief}
+    - {id: A06, date: "2026-12-16", decision: "04 adds agent least privilege, zero trust for model output, human approval for risky actions and untrusted context as a trust zone.", authority: Approved planning brief}
+    - {id: A07, date: "2026-12-16", decision: "05 adds prompt injection beside input validation/XSS, unchecked output beside output sanitation, OWASP LLM Top 10 and nonexistent package suggestions from AI coding tools.", authority: Approved planning brief}
+    - {id: A08, date: "2026-12-16", decision: "New 07/08 briefly connect model signing and provenance to existing digital signatures.", authority: Approved planning brief}
+    - {id: A09, date: "2026-12-16", decision: "New 09 Network Security gains no AI content.", authority: Approved planning brief}
+    - {id: A10, date: "2026-12-16", decision: "New 10 Security Operations adds AI-assisted triage and incident handling only; no prompt or tool-call logging.", authority: Approved planning brief}
+    - {id: A11, date: "2026-12-16", decision: "New 11 Digital Forensics adds deepfakes, C2PA content provenance and agent logs as evidence.", authority: Approved planning brief}
+paths:
+  decks: slides/NN_<slug>.bento.html
+  screenshots: slides/screenshots/NN_<slug>/sNN.jpg
+  notes: notes/NN_<slug>.md
+  labs: labs/labNN_*.md
+  notebooks: notebooks/
+  plans: content-pack/decks/
+  run_inputs: content-pack/runs/ai-security-planning/run-inputs.yaml
+  mapping: content-pack/restructure-map.md
+  baseline: content-pack/baseline-inventory.csv
+  note_scaffold: content-pack/runs/ai-security-planning/lecture-notes-scaffold.md
+theme:
+  repository: https://github.com/zzenonn/discs-bento-template
+  commit: 273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39
+  contract_path: content-pack/theme-contract.md
+  canvas: {width_px: 1280, height_px: 720}
+  layouts:
+    cover: discs-cover / slide_cover
+    section: discs-section / slide_section
+    content: discs-default / slide_default plus authored kicker
+    recap: discs-default / slide_default plus authored recap
+    end: discs-end / slide_end with sign-off only
+  palette: {background: "#FFFFFF", ink: "#404040", muted: "#666666", accent: "#0077A3", decorative_accent: "#00B0F0", panel: "#F5F5F5"}
+  title_bar: {foreground: "#FFFFFF", background: "#0077A3", ratio: 5.039, minimum: 4.5}
+  contrast_pairs:
+    - {role: body, foreground: "#404040", background: "#FFFFFF", ratio: 10.368, minimum: 4.5}
+    - {role: muted_and_footer, foreground: "#666666", background: "#FFFFFF", ratio: 5.742, minimum: 4.5}
+    - {role: cover_subject_and_diagram_labels, foreground: "#0077A3", background: "#FFFFFF", ratio: 5.039, minimum: 4.5}
+    - {role: title_bars_and_table_headers, foreground: "#FFFFFF", background: "#0077A3", ratio: 5.039, minimum: 4.5}
+  logo_rule: "Proposed Q12: retain repeated DISCS logo only in the native footer as the explicit theme-footer exception; no additional repeated branding. Permission confirmation remains open."
+  footer: "Native ft-rule at y=652; teaching content ends above y=652. Preserve page/total tokens, ft-page at (64,666), DISCS logo at (980,660), and department identity at (1016,662). Identity-only text uses the listed 16px/12px exceptions."
+  diagram_components: [rect, ellipse, line, text, table, code]
+  adaptations:
+    - {feature: title bars and table headers, change: Use "#FFFFFF" on "#0077A3" at 5.039:1, verifier: builder and visual judge, evidence: actual composited pairs and renders}
+    - {feature: cover subject, change: Use "#0077A3" on "#FFFFFF" at 5.039:1, verifier: builder and visual judge, evidence: cover style and render}
+    - {feature: content kicker, change: Add 24px topic kicker and reposition title/body above footer, verifier: both judges, evidence: ordered titles and full images}
+    - {feature: cover type hierarchy, change: Normalize supplementary text to 32px and 24px, verifier: builder and visual judge, evidence: role/size audit and cover image}
+    - {feature: diagram strokes and syntax, change: Check every actual pair; use labels and line styles for meaning, verifier: builder and visual judge, evidence: contrast worksheet and monochrome reading}
+typography:
+  unit: slide pixels
+  scale_basis: At 1280×720 and 96 CSS pixels per inch, points = pixels × 0.75. This is an evaluation convention; classroom projection needs human review.
+  minimum_pt: 16
+  families: {heading: "Roboto 500/700; sans-serif fallback", body: "Roboto Condensed 400/700; sans-serif fallback", code: "Fira Code 400; monospace fallback; verify literal glyphs"}
+  size_table:
+    content_title: {preferred: 50, minimum: 50}
+    body: {preferred: 32, minimum: 32}
+    kicker_caption_label: {preferred: 24, minimum: 24}
+    table: {preferred: 28, minimum: 28}
+    code: {preferred: 24, minimum: 24}
+    cover_title: {preferred: 60, minimum: 60}
+    cover_subtitle_subject: {preferred: 32, minimum: 32}
+    cover_author_date_institution: {preferred: 24, minimum: 24}
+    section_title: {preferred: 58, minimum: 58}
+    section_subtitle: {preferred: 32, minimum: 32}
+    end_title: {preferred: 64, minimum: 64}
+    footer_page: {preferred: 16, minimum: 16}
+    footer_identity: {preferred: 12, minimum: 12}
+  exceptions:
+    - {role: table, size: 28, reason: Native tabular text; still 21pt at evaluation scale, scope: tables only}
+    - {role: code, size: 24, reason: Literal code; still 18pt at evaluation scale, scope: code panels only}
+    - {role: footer_page, size: 16, reason: Page identity only; carries no teaching content, scope: native footer}
+    - {role: footer_identity, size: 12, reason: Department identity only; carries no teaching content, scope: native footer}
+closing:
+  kicker: Closing
+  takeaway_count: 3
+  bridge_label: "Next:"
+  revisit_label: "Revisited later:"
+sources:
+  reuse_policy: "Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for revision. Third-party images and embedded assets need separate permission and subject records before reuse; see Q18. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes."
+  provenance_rule: "Keep lineage, baseline hashes and reuse permissions in planning/source records. Teaching prose explains the subject. Preserve useful factual citations and legally required credits."
+  inventory_path: orchestration/source-asset-inventory.csv
+  verification_path: content-pack/source-verification.md
+roles:
+  supervisor: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: shared planning and authorized integration}
+  orchestrator: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: assigned run and evidence ledger}
+  content_writer: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: assigned content and companion sources}
+  builder: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: assigned editable deck and runtime repairs}
+  visual_judge: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: fresh read-only visual packet}
+  academic_judge: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: separate fresh read-only academic packet}
+  adjudicator: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: read-only conflicting evidence}
+  goldfish: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: rendered slides alone in fresh read-only context}
+budgets:
+  status: proposed_defaults_for_author_selection_Q14
+  invocations: 32
+  repair_rounds: 3
+  wall_minutes: 60
+  action_minutes: 10
+  no_progress_cycles: 2
+  repairs_per_defect: 2
+  evidence_retries_per_scope: 1
+  adjudication_passes: 1
+  goldfish_invocations: 1
+  handoff_minutes: 5
+  cost_basis: invocation_and_wall_time_proxy
+  provider_spend_cap: null
+review:
+  cadence: Proposed deck 06 pilot; content review before construction; every candidate and required state; author review per deck and after shared look changes
+  human_evidence: [author approval of profile and calibration, author review of classroom readability and teaching scope, author final deck acceptance]
+  max_p2_per_deck: 3
+  max_p2_per_slide: 1
+  rubric_version: csci61-deck-rubric-v1
+  calibration_record: Proposed textual anchors in orchestration/judge-rubric.md; author selects rendered examples under Q12 before production review
+runtime:
+  environment: "Proposed Bento Slides 1.3.2 shell, 1280×720 presentation canvas, Chromium via Playwright. Host, browser and Playwright versions remain unbound under Q13; no runtime executed."
+  checks: "Parse check.py validation findings, slide/screenshot counts, loaded fonts and browser errors. Add all-element and footer geometry, actual contrast, glyph review, presenter navigation and state coverage. Record PASS/FAIL/UNKNOWN; a zero raw checker exit is insufficient."
+  harness: Supervised contract proposed; no harness installed. Select tools and a structured check adapter under Q13.
+  theme_check_record: "2026-12-16 static inspection of pinned helpers, generated Bento JSON and checker; content-pack/theme-contract.md. No rendering or checker execution in this planning task."
+labs:
+  required: true
+  software_stack:
+    - {product: prompt-injection teaching application, version: null, docs: content-pack/decks/06-ai-security.md, verification: design only; implementation and environment await Q2}
+    - {product: selected local model or hosted API or mock, version: null, docs: content-pack/questions.md, verification: unselected_Q2; no cost or execution claim}
+  host_spec:
+    os_architecture: author_to_choose_Q2
+    cpu_features_vcpu_ram_disk: benchmark_selected_stack_before_commitment_Q2
+    user: ordinary learner account with isolated lab permissions
+    network: approved dependency/model downloads; runtime network only if selected under Q2
+    data: synthetic records and harmless mock actions only
+    cost: unknown until Q2 selects provider/model and per-student plus class cap
+  isolation: one_exclusive_environment_per_active_deck
+  version_policy: Pin exact supported model/runtime/dependencies and public downloads; verify compatibility and integrity before learner instructions
+  evidence_rule: execute_literal_student_steps_before_claiming_observed_results
+delivery:
+  rule: "This authorization covers new planning files and local commits only. No deck, screenshot, notes, lab or notebook edits; no builds, renders, judges or servers. Supervisor handles push and draft PR. Future production, publication and archival require their own authority."
+  evidence_location: Production evidence directory outside this repository remains unbound; planning records live in content-pack and orchestration
+  retention: until_author_authorizes_cleanup
