@@ -2,6 +2,14 @@
 
 Choose the mode from the effect on teaching scope and frozen inputs. The author's request supplies authority within its stated scope; do not ask again for an already authorized edit.
 
+## What reaches the author
+
+During a run, repair every clear finding that needs no spec or scope change, including P2 factual corrections, wording hedges, slide/notes mismatches and layout or wrapping defects. Include P2s with P0/P1s in each round and follow the termination policy's `final_p2_pass` after acceptance. Clear repairs belong to the loop; the modes below apply to later review requests or changed baselines.
+
+Use the numbered question register for scope or spec changes, version or tool choices, image licensing, contradictions between author rules, and fixes needing evidence the run cannot produce. Have the assigned verifier attempt available evidence within the frozen budget first. State the decision needed and retain its answer and date.
+
+The final report still includes all unresolved findings, required human/external evidence and report-only goldfish observations. Record unfinished clear repairs with their owner and stopping bound; they remain loop work. Final author sign-off follows the delivery policy.
+
 | Mode | Typical trigger | Work and evidence |
 |---|---|---|
 | Small review fix | Typo, clearer caption, local spacing, correction within approved scope | Supervisor edits synchronized sources, rebuilds and checks the deck, inspects affected full-resolution renders, records the correction |
@@ -12,7 +20,7 @@ Choose the mode from the effect on teaching scope and frozen inputs. The author'
 
 Open the affected full-resolution slide before diagnosing a contact-sheet complaint. A diagnostic caption under a thumbnail can look like slide content. Send author sheets without those captions.
 
-Edit the canonical content plan, readable export, builder text/captions, notes and source records together wherever the change is represented. Update affected requirement wording when the author has changed a decision. Rebuild from the repository's documented working directory and exact theme pin.
+Edit the canonical content plan, readable export, builder text/captions, speaker and lecture notes and source records together wherever the change is represented. Correct both sides of a slide/notes disagreement and check neighbouring slides for the same claim. Update affected requirement wording when the author has changed a decision. Rebuild from the repository's documented working directory and exact theme pin.
 
 Use a new correction-evidence directory, preserving the completed run's snapshots. Run deterministic checks across the full deck, then review changed slides and dependent sequences. A longer title or table cell can wrap after a small wording change; measure and inspect it rather than assuming similar length means similar fit.
 

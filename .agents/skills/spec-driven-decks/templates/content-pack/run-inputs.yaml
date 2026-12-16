@@ -8,7 +8,7 @@ run:
   branch: "{{run.branch}}"
   base_commit: "{{run.base_commit}}"
   evidence_dir: "{{run.evidence_dir}}"
-  questions_path: "{{run.questions_path}}"
+  questions_path: "{{run.questions_path}}" # QUESTIONS-mNN.md or mapped repository equivalent; author decisions only
   owned_paths: "{{run.owned_paths}}" # list; verification rows need separate ownership
   read_only_paths: "{{run.read_only_paths}}"
   verification_ownership: "{{run.verification_ownership}}" # IDs/rows or supervisor-owned fragments

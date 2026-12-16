@@ -1,6 +1,6 @@
 # Spec-driven decks
 
-Build slide decks from an approved content specification, review the rendered result, and repair it within a fixed budget. Each deck ships with editable sources, a lecture companion, and evidence showing what passed and what still needs review.
+Build slide decks from an approved content specification, review the rendered result, and repair every clear finding within scope and a fixed budget, including P2s with P0/P1s. Each deck ships with editable sources, a lecture companion, and evidence showing what passed and what still needs review. Author questions cover decisions the loop cannot make.
 
 Use this package for a course, a conference series, a workshop, or a single talk. It also supports rebuilding an existing deck: first identify what must be preserved and which source assets may be reused. A small wording correction can follow the author-review procedure without starting a full production run.
 
@@ -22,10 +22,14 @@ Freeze inputs → Write content + notes → Review content
                  /                  \
        Targeted repair          Accept or stop
         within budget                 |
-             |               Report-only goldfish
+             |             Final P2 pass if accepted
              +──→ build               |
+                              Report-only goldfish
+                                      |
                               Author review + handoff
 ```
+
+The [termination policy](templates/content-pack/termination-policy.yaml) defines the final P2 pass, its frozen allowance and deliverable selection. Residual P2 limits cover only author decisions or unavailable evidence. Mandatory failures block acceptance at every severity.
 
 The goldfish pass is a fresh reader's account of the slides alone: a teach-back for each slide, the story told by the titles, and terms used before explanation. Its observations inform author review; they do not restart repairs or alter the frozen acceptance rules.
 
@@ -47,7 +51,7 @@ People or agents can fill these roles. Model and tool choices are profile values
 1. Read the target repository's instructions and inspect its existing slide, notes, and build conventions.
 2. Copy this entire directory into the target's documented local skill location, preserving relative paths. If it has no skill convention, use a project documentation directory and link its `SKILL.md` from the existing agent instructions. Preserve unrelated instructions.
 3. Follow [the content-pack guide](templates/content-pack/README.md). Fill the series profile, outline, and run inputs; instantiate the shared specs and one per-deck change. Map existing paths explicitly instead of relocating an established project.
-4. Inventory sources and reuse permissions. Resolve the theme commit, type sizes, actual contrast pairs, lab needs, role routes, and bounded completion policy. Complete the [theme contract](references/theme-contract.md): map each theme-dependent requirement to a real feature, a deck-side adaptation, or an explicit gap.
+4. Inventory sources and reuse permissions. Resolve the theme commit, type sizes, actual contrast pairs, lab needs, role routes, and bounded completion policy. Bind `budgets.final_p2_invocations` and `budgets.final_p2_minutes` in the policy and run brief; check that final-pass and handoff reserves fit within the totals. Complete the [theme contract](references/theme-contract.md): map each theme-dependent requirement to a real feature, a deck-side adaptation, or an explicit gap.
 5. Give the author the concrete pilot scope and numbered unresolved questions. Existing explicit authorization counts; a bootstrap or planning request alone does not authorize deck production, judge runs, or servers.
 6. After the author says go, follow [SKILL.md](SKILL.md). Start with one representative deck before expanding the series.
 

@@ -1,6 +1,6 @@
 # Descriptive contract: implement through a project harness or supervised decisions.
 # Resolve profile tokens and record approval before freezing.
-policy_version: deck-policy-v1
+policy_version: deck-policy-v2
 approval: "{{run.authorization}}"
 freeze:
   - specs_and_expanded_applicability
@@ -18,15 +18,57 @@ acceptance:
   unresolved_blocking_disagreements: 0
   max_p0: 0
   max_p1: 0
+  residual_p2_eligibility: author_decision_or_unavailable_evidence_only
   max_p2_per_deck: "{{review.max_p2_per_deck}}"
   max_p2_per_slide: "{{review.max_p2_per_slide}}"
+  clear_fix_p2: pending_final_p2_pass_work_outside_residual_tolerances
   p3_blocks: false
   mandatory_failure_blocks_regardless_of_severity: true
   regression: full_deterministic_plus_changed_and_dependent_scope_review
-  after_acceptance: stop_repairs_immediately
+  after_acceptance: final_p2_pass
+repairs:
+  eligibility: every_clear_fix_without_spec_or_scope_change_at_any_severity
+  each_round: repair_clear_P2s_together_with_P0_and_P1
+  paired_content: update_slide_and_speaker_and_lecture_notes_together
+  neighbours: check_for_the_same_claim_and_include_affected_slides
+  missing_evidence: assigned_verifier_attempts_within_frozen_limits
+  author_questions_only:
+    - scope_or_spec_changes
+    - version_or_tool_choices
+    - image_licensing
+    - contradictions_between_author_rules
+    - fixes_requiring_evidence_the_run_cannot_produce
+  unfinished_clear_fixes: retain_as_loop_work_with_stop_reason_not_author_questions
+final_p2_pass:
+  trigger: after_ACCEPTED_before_goldfish_if_clear_fix_P2s_remain
+  max_passes: 1
+  repair_allowance: one_pass_separate_from_main_loop_repair_rounds
+  invocations_within_total: "{{budgets.final_p2_invocations}}"
+  wall_minutes_within_total: "{{budgets.final_p2_minutes}}"
+  other_limits: retain_action_time_per_defect_and_all_other_frozen_bounds
+  budget: >
+    Reserve this allowance inside the total invocation and wall-time limits at freeze.
+    Main-loop actions preserve it and the goldfish/reporting reserve. The final pass
+    uses only its allowance and remaining totals, preserving the handoff reserve.
+    Release an unused final-pass reserve to handoff.
+  deliverable_until_all_keep_conditions_pass: accepted_candidate
+  steps:
+    - apply_all_remaining_clear_fix_P2s_as_one_candidate
+    - rebuild_and_render
+    - run_all_deterministic_checks
+    - fresh_visual_and_academic_rejudge_only_affected_slides_with_neighbour_and_sequence_context
+    - bind_unchanged_evidence_after_identity_and_dependency_checks
+  keep_only_if:
+    - all_deterministic_checks_PASS
+    - targeted_rejudge_complete_and_PASS_with_no_new_P0_or_P1
+    - frozen_acceptance_and_preservation_requirements_still_hold
+  otherwise: discard_as_deliverable_retain_evidence_and_deliver_accepted_candidate
+  cannot_complete_within_limits: retain_accepted_candidate_and_record_unfinished_fixes_and_bound
+  terminal_status: retain_ACCEPTED_and_record_final_pass_disposition_separately
+  after_pass: close_repairs_without_retry_then_report_only_goldfish
 limits:
   model_harness_invocations_all_roles: "{{budgets.invocations}}"
-  repair_rounds: "{{budgets.repair_rounds}}"
+  repair_rounds: "{{budgets.repair_rounds}}" # main loop; final_p2_pass has its own single pass
   wall_minutes_including_handoff: "{{budgets.wall_minutes}}"
   single_action_minutes: "{{budgets.action_minutes}}"
   no_progress_completed_cycles: "{{budgets.no_progress_cycles}}"
@@ -37,9 +79,9 @@ reserve_within_totals:
   goldfish_invocations: "{{budgets.goldfish_invocations}}"
   goldfish_and_reporting_minutes: "{{budgets.handoff_minutes}}"
 accounting:
-  before_action: reserve_invocation_and_time_without_spending_handoff_reserve
+  before_action: reserve_from_phase_allowance_and_total_preserving_other_reserves
   action_timeout: clamp_to_remaining_usable_time
-  count: all_model_roles_retries_adjudication_and_goldfish
+  count: all_model_roles_retries_adjudication_final_p2_pass_and_goldfish
   tool_time: included_in_wall_time
   cost_basis: "{{budgets.cost_basis}}"
   provider_spend_cap: "{{budgets.provider_spend_cap}}"
@@ -51,21 +93,23 @@ recovery:
   timeout: stop_owned_action_group_retain_partial_work_as_unverified
   repeated_judging_until_pass: forbidden
 progress:
-  material: resolve_a_blocker_or_reduce_excess_p2_without_mandatory_regression
+  material: resolve_a_blocker_or_clear_fix_P2_without_mandatory_regression
   not_material: [average_score_increase, renamed_finding, optional_polish]
-  identity: requirement_scenario_scope_defect_kind
+  identity: one_underlying_defect_across_judges_with_all_requirement_scenario_and_slide_IDs
+  counting: once_per_defect_per_deck_and_once_on_each_affected_slide
   exact_candidate_or_defect_state_recurrence_without_progress: STAGNATED
 decision_order:
   - ACCEPTED_if_all_acceptance_terms_hold_for_one_candidate
   - BLOCKED_if_missing_evidence_prevents_progress_or_only_external_signoff_remains
   - STAGNATED_if_repetition_no_progress_or_per_defect_limit_reached
   - BUDGET_EXHAUSTED_if_next_required_action_exceeds_any_remaining_bound
-  - RETRY_if_targeted_repair_or_evidence_recovery_fits
+  - RETRY_if_clear_fixes_at_any_severity_or_evidence_recovery_fit_preserving_reserves
 decision_record:
   - primary_decision_and_all_simultaneous_stop_reasons
   - candidate_spec_contract_evidence_identities
   - per_requirement_verdicts_and_normalized_findings
   - usage_counters_remaining_budget_and_next_required_action
+  - final_p2_pass_outcome_selected_deliverable_and_unfinished_loop_work
 retention:
   preserve: all_candidates_reports_evidence_and_unverified_partial_work
   best_fully_evaluated_order:
@@ -75,12 +119,12 @@ retention:
     - earliest_candidate_on_tie
   no_fully_evaluated_candidate: report_none
 goldfish:
-  timing: after_rule_based_loop_stops
+  timing: after_rule_based_loop_and_any_final_p2_pass_close
   input: rendered_slides_only_in_order
   output: teach_back_title_story_unexplained_terms
   effect_on_acceptance: report_only_no_repair_restart
 handoff:
-  run_close_scenarios: check_stop_decision_and_goldfish_report_after_candidate_loop
+  run_close_scenarios: check_stop_decision_final_p2_disposition_and_goldfish_report_after_candidate_loop
   incomplete_run_close: report_incomplete_handoff_without_reopening_repairs
   human_evidence: "{{review.human_evidence}}"
   rule: "{{delivery.rule}}"

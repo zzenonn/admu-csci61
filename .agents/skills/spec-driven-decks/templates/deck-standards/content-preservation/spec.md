@@ -26,7 +26,7 @@ Supplied material SHALL be classified as reusable source, depth reference or bac
 
 - **WHEN** material is selected for a content plan
 - **THEN** its classification permits the planned use, its subject is verified, and planned reuse remains distinct from confirmed inclusion.
-- **AND** an unknown subject or ambiguous reuse permission remains a numbered question.
+- **AND** the assigned verifier investigates an unknown subject; evidence the run cannot produce or an unresolved licensing/reuse decision becomes a numbered author question.
 
 ### Requirement: Preserve sequence and earlier passes [CP-03]
 
@@ -36,3 +36,4 @@ Ordered beats SHALL retain their identity and relative order when split into sli
 
 - **WHEN** a candidate changes
 - **THEN** all deterministic checks run again and fresh review covers changed slides, affected sequences and deck-level coherence; any reused evidence names its unchanged scope and dependencies.
+- **AND** slide/notes disagreements are corrected together, and neighbouring slides are checked for the same claim and included in the affected scope where needed.

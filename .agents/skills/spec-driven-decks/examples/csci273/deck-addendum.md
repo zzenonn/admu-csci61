@@ -52,4 +52,6 @@ Current later numbering is Module 9 stream processing, 10 lakehouses, 11 cloud a
 
 Own this module's change, slides, notes, labs and M06 verification rows. Use a supervisor-owned row fragment if the shared verification map is being edited concurrently. Shared outline, theme, harness and other modules remain read-only.
 
-Deliver the bounded terminal report, exact candidate, all remaining evidence requests, label-free author sheets and report-only goldfish observations. This addendum specifies intended work; it does not claim completed lab or review evidence.
+Repair clear factual, wording, slide/notes and layout findings in the loop, including P2s with P0/P1s. Correct slides and notes together and check neighbouring slides for the same Hive or format claim. Record only scope or spec changes, version or tool choices, image licensing, contradictions between author rules, or fixes needing evidence the run cannot produce in `QUESTIONS-m06.md`.
+
+Follow the shared termination policy's `final_p2_pass` after acceptance. Deliver the bounded terminal report, exact selected candidate, final-pass disposition, all unresolved findings and evidence requests, label-free author sheets and report-only goldfish observations. This addendum specifies intended work; it does not claim completed lab or review evidence.

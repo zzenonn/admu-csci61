@@ -8,7 +8,7 @@ These are local workflow lessons, not universal claims about every renderer or p
 |---|---|
 | Classify an upload before using it. | A depth reference does not authorize copying its slides, sequence, wording or pictures. |
 | Inspect the originating attachment/message before concluding an input is missing. | Large uploads may be attached to the triggering message rather than a local document cache. Retrieve only through authorized channels. |
-| Verify inherited claims and actual photo subjects. | A caption in an old deck is not independent historical evidence. Unidentified equipment stays a question. |
+| Verify inherited claims and actual photo subjects. | A caption in an old deck is not independent historical evidence. Investigate unidentified equipment; escalate when the needed evidence cannot be produced. |
 | Keep film/book artwork subordinate to verified subject matter. | A familiar cultural anchor can otherwise turn into an unrelated slide or masquerade as a real photograph. |
 | Keep production provenance in source records. | Wording about the “original deck” distracts from learning and can incorrectly confer authority on an inherited claim. |
 | Reconcile the latest decision across specs, briefs, notes and content. | A corrected slide can still be rebuilt from stale builder text, or an older brief can reintroduce a removed topic. |
@@ -46,7 +46,10 @@ These are local workflow lessons, not universal claims about every renderer or p
 | Give the author sheets without diagnostic captions. | Slide-ID labels under thumbnails can be mistaken for unwanted slide chrome. |
 | Name the selected candidate explicitly. | The newest candidate may be unevaluated; the best retained candidate may be an earlier one. |
 | Keep raw judge/goldfish reports and mapped corrections. | A reader can misread a correct number; deleting the observation hides the distinction between evidence and interpretation. |
-| Stop when the frozen policy says stop and name the exhausted bound. | More polishing can regress correct work or consume the handoff reserve. Remaining invocations do not permit a fourth repair when only three were approved. |
+| Repair clear P2s with P0/P1s and follow the policy's final P2 pass after acceptance. | Clear factual, wording and layout defects were handed to the author as review homework. The loop owns these fixes; questions contain only author decisions or evidence it cannot produce. |
+| Correct slides and notes together, then check neighbouring claims. | A local correction can leave the same claim wrong in notes or on the next slide. |
+| Calibrate severity and count each underlying defect once across judges. | An accepted introductory simplification can be inflated to P1, and duplicate reports can exaggerate the defect count. Mandatory failures still block at every severity. |
+| Stop when the frozen policy says stop and name the exhausted bound. | More polishing can regress correct work or consume the handoff reserve. Remaining invocations do not extend the main-loop repair limit; the final P2 pass follows its own frozen allowance. |
 
 ## Attribution
 

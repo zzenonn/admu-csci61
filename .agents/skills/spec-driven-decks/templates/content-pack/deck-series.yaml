@@ -54,13 +54,15 @@ roles:
 budgets:
   # Proposed local defaults. Author selects them before a production run.
   invocations: 32
-  repair_rounds: 3
+  repair_rounds: 3 # main loop; termination policy defines one separate final P2 pass
   wall_minutes: 60
   action_minutes: 10
   no_progress_cycles: 2
   repairs_per_defect: 2
   evidence_retries_per_scope: 1
   adjudication_passes: 1
+  final_p2_invocations: 6 # final-pass ceiling and reserve inside invocations
+  final_p2_minutes: 10 # final-pass ceiling and reserve inside wall_minutes
   goldfish_invocations: 1
   handoff_minutes: 5 # goldfish plus report time held inside wall_minutes; confirm feasibility
   cost_basis: invocation_and_wall_time_proxy
@@ -68,9 +70,11 @@ budgets:
 review:
   cadence: "{{review.cadence}}" # pilot, each candidate, author checkpoints, series changes
   human_evidence: "{{review.human_evidence}}" # list of required scopes and author role
+  # Residual P2s requiring author decisions or unavailable evidence only.
+  # Clear fixes remain loop work; mandatory failures always block.
   max_p2_per_deck: 3
   max_p2_per_slide: 1
-  rubric_version: deck-rubric-v1
+  rubric_version: deck-rubric-v2
   calibration_record: "{{review.calibration_record}}" # approved anchors or explicit pending status
 runtime:
   environment: "{{runtime.environment}}" # OS/arch, renderer/browser versions, viewport, fonts

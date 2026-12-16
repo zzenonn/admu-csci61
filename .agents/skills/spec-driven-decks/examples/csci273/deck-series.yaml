@@ -18,6 +18,13 @@ series:
     - date: "2026-12-15"
       decision: White title text on dark blue bars; recap then End; no teaching provenance wording
       authority: Generic module brief and supervisor's recorded author decisions
+    - date: "2026-12-16"
+      decision: >
+        Repair clear findings in the loop at every severity, including P2s with P0/P1s;
+        apply the final P2 pass after acceptance. Calibrate P1/P2, count each defect once
+        across judges, synchronize slide/notes corrections and check neighbouring claims.
+        Escalate only author decisions or evidence the run cannot produce.
+      authority: Revised module run brief rules 6a–6c
 theme:
   repository: https://github.com/zzenonn/discs-bento-template
   commit: 273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39
@@ -130,13 +137,15 @@ roles:
   goldfish: {model: GPT-6 Astra, interface: Fresh image-capable session, permissions: Rendered slides only}
 budgets:
   invocations: 32
-  repair_rounds: 3
+  repair_rounds: 3 # main loop; the termination policy defines one separate final P2 pass
   wall_minutes: 60
   action_minutes: 10
   no_progress_cycles: 2
   repairs_per_defect: 2
   evidence_retries_per_scope: 1
   adjudication_passes: 1
+  final_p2_invocations: 6 # package planning reserve inside invocations; confirm before launch
+  final_p2_minutes: 10 # package planning reserve inside wall_minutes; confirm before launch
   goldfish_invocations: 1
   handoff_minutes: 5 # package planning allowance; confirm with author before a live run
   cost_basis: invocation_and_wall_time_proxy
@@ -144,9 +153,11 @@ budgets:
 review:
   cadence: Content before build; every candidate independently reviewed; author review per deck and series-wide look changes
   human_evidence: [Final author deck acceptance, Required authenticated cloud checks when selected]
+  # Only residual author decisions or unavailable evidence; clear fixes stay in the loop.
+  # Mandatory failures block regardless of severity.
   max_p2_per_deck: 3
   max_p2_per_slide: 1
-  rubric_version: deck-rubric-v1
+  rubric_version: deck-rubric-v2
   calibration_record: Module 2 pilot defaults approved; reconfirm broader calibration and this package's adaptations before production
 runtime:
   environment: >
@@ -155,7 +166,7 @@ runtime:
   checks: >
     Parse template check.py findings and counts, not its zero exit; compare required fonts/assets.
     Add presenter/navigation/state coverage, all-element/footer geometry, contrast, glyph and full-image review.
-  harness: Course tools/loop; see its README for freeze/render/sheets/judge/decide/goldfish contracts
+  harness: Course tools/loop; verify repair and final P2 pass behaviour against the frozen package policy before launch
   theme_check_record: "2026-12-16 source inspection of 273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39; package theme contract"
 labs:
   required: true

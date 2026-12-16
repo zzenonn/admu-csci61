@@ -46,4 +46,4 @@ Follow with a separate End slide containing only the short sign-off.
 
 Owned paths: {{run.owned_paths}}. Verification rows: {{run.verification_ownership}}.
 
-Ask unresolved decisions in {{run.questions_path}}. List stale references in paths owned by others for the supervisor; do not edit those paths.
+Record author decisions in {{run.questions_path}} under the generic brief's escalation rules. Repair clear factual, wording, slide/notes and layout findings in the loop. List stale references in paths owned by others for the supervisor; do not edit those paths.
