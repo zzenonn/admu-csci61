@@ -1,0 +1,179 @@
+profile_version: 1
+status: documented_example_requires_run_specific_authorization
+series:
+  id: csci173-273-big-data
+  name: "CSCI 173/273 — Big Data Processing"
+  audience: Undergraduate and graduate computing students in classroom lectures and practicals
+  prerequisites: No formal syllabus prerequisites; recommended Linux shell and basic Python readiness
+  locale: en-PH
+  spelling: Consistent English; preserve official product names and source titles
+  outline_path: docs/source/CSCI_273_Self_Contained_Course_Outline.md
+  decisions:
+    - date: "2026-12-15"
+      decision: 18 modules; primitives 1–9, architecture 10–15, modern/agentic systems 16–18
+      authority: Current course outline and streaming restructure decision
+    - date: "2026-12-15"
+      decision: Module 5 programs MapReduce through Python Hadoop Streaming; no raw Java API
+      authority: Module 5 run-3 revision addendum and current outline
+    - date: "2026-12-15"
+      decision: White title text on dark blue bars; recap then End; no teaching provenance wording
+      authority: Generic module brief and supervisor's recorded author decisions
+theme:
+  repository: https://github.com/zzenonn/discs-bento-template
+  commit: 273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39
+  contract_path: content-pack/theme-contract.md
+  canvas: {width_px: 1280, height_px: 720}
+  layouts:
+    cover: "discs-cover / slide_cover"
+    section: "discs-section / slide_section"
+    content: "discs-default / slide_default with added text kicker"
+    recap: "discs-default / slide_default with authored recap"
+    end: "discs-end / slide_end with sign-off only"
+  palette:
+    background: "#FFFFFF"
+    ink: "#262626"
+    muted: "#595959"
+    navy: "#0B2A4A"
+    blue: "#005F8A"
+    orange: "#B84A00"
+    green: "#1B6E3C"
+    red: "#B3261E"
+    purple: "#5B3A8C"
+    decorative_accent: "#00B0F0"
+    panel: "#F5F5F5"
+  title_bar: {foreground: "#FFFFFF", background: "#0077A3", ratio: 5.039}
+  contrast_pairs:
+    - {role: body, foreground: "#262626", background: "#FFFFFF", ratio: 15.134, minimum: 4.5}
+    - {role: muted, foreground: "#595959", background: "#FFFFFF", ratio: 7.005, minimum: 4.5}
+    - {role: table_header, foreground: "#FFFFFF", background: "#0B2A4A", ratio: 14.540, minimum: 4.5}
+    - {role: blue_label, foreground: "#005F8A", background: "#FFFFFF", ratio: 6.991, minimum: 4.5}
+    - {role: orange_label, foreground: "#B84A00", background: "#FFFFFF", ratio: 5.227, minimum: 4.5}
+    - {role: green_label, foreground: "#1B6E3C", background: "#FFFFFF", ratio: 6.283, minimum: 4.5}
+    - {role: red_label, foreground: "#B3261E", background: "#FFFFFF", ratio: 6.536, minimum: 4.5}
+    - {role: purple_label, foreground: "#5B3A8C", background: "#FFFFFF", ratio: 8.646, minimum: 4.5}
+    - {role: title_bar, foreground: "#FFFFFF", background: "#0077A3", ratio: 5.039, minimum: 3}
+  logo_rule: Repeated DISCS logo only in the theme footer; any additional institutional logo appears once
+  footer: >
+    Default content slides retain ft-rule at y=652 and lower-left page/total numbering.
+    Use 22px page and identity text, widened/repositioned in deck-owned sources;
+    keep teaching content above y=652. Retain the DISCS logo and department name.
+  diagram_components: [rect, ellipse, line, text, table, code]
+  adaptations:
+    - feature: cv-bar/sec-bar/end-bar and paired titles
+      change: Override bars to "#0077A3" and title text to white
+      verifier: Builder measurement and visual judge
+      evidence: Element styles, numeric pairs and all affected renders
+    - feature: table style and cv-subject
+      change: Use navy table headers with white text and dark blue cover subject text
+      verifier: Builder and visual judge
+      evidence: Actual rendered pair inventory; template defaults fail contrast
+    - feature: df-title and text helper
+      change: Add topic kicker and reposition title/body without reducing approved sizes
+      verifier: Builder and both judges
+      evidence: Full-resolution content slides and title sequence
+    - feature: footer and typography
+      change: Widen 22px footer text; normalize cover supplementary text to the size table
+      verifier: Builder and visual judge
+      evidence: Geometry and three-size audit; these are adaptations, not template defaults
+    - feature: THEME and per-element style fields
+      change: Apply the expanded palette; label categories; check additional actual adjacencies
+      verifier: Builder and visual judge
+      evidence: Composited contrast calculations, code glyph review and diagram renders
+typography:
+  unit: slide pixels
+  scale_basis: At 1280×720 and 96 CSS px/in, pt = px × 0.75; recheck classroom projection
+  minimum_pt: 16
+  families:
+    heading: Roboto 500/700 with sans-serif fallback
+    body: Roboto Condensed 400/700 with sans-serif fallback
+    code: Fira Code 400 with monospace fallback; verify literal code glyphs
+  size_table:
+    content_title: {preferred: 50, minimum: 50}
+    body: {preferred: 32, minimum: 32}
+    kicker_caption_label: {preferred: 24, minimum: 22}
+    table: {preferred: 28, minimum: 28}
+    code: {preferred: 24, minimum: 22}
+    cover_title: {preferred: 60, minimum: 60}
+    cover_subtitle_subject: {preferred: 32, minimum: 32}
+    cover_author_date_institution: {preferred: 24, minimum: 24}
+    section_title: {preferred: 58, minimum: 58}
+    section_subtitle: {preferred: 32, minimum: 32}
+    end_title: {preferred: 64, minimum: 64}
+    footer: {preferred: 22, minimum: 22}
+  exceptions:
+    - {role: table, size: "28–30", reason: Tabular density; required text floor still applies, scope: Native tables}
+    - {role: code, size: "22–28", reason: Literal code; intersection with 16pt floor, scope: Code panels}
+    - {role: footer, size: 22, reason: Stable identity and page numbering, scope: Default footer only}
+closing:
+  kicker: Closing
+  takeaway_count: "3–4"
+  bridge_label: "Next:"
+  revisit_label: "Revisited later:"
+sources:
+  reuse_policy: >
+    Only Modules 1–2 may reuse supplied old-deck assets, with inventory IDs and permission.
+    Prefer suitable authorized photos there. Modules 3–18 use supplied decks only for depth;
+    write fresh teaching content, native diagrams and licensed external visuals.
+  provenance_rule: >
+    Keep old-deck lineage and reuse authorization in sources.md and content metadata.
+    Titles, bodies, captions, speaker notes and lecture notes contain no production-history wording.
+    Preserve factual citations and legally required credits.
+  inventory_path: orchestration/source-asset-inventory.csv
+roles:
+  supervisor: {actor: Author-facing coordinator, interface: Project host, permissions: Assign and integrate authorized runs}
+  orchestrator: {model: GPT-6 Astra, interface: Project-configured Codex route, permissions: Own run evidence and owned commits}
+  content_writer: {model: Claude Opus 5.5, interface: Project-configured content route, permissions: Assigned content/notes/source paths}
+  builder: {model: Claude Sonnet 5.5, interface: Project-configured build route, permissions: Assigned deck sources and renders}
+  visual_judge: {model: GPT-6 Astra, interface: Fresh image-capable session, permissions: Read-only visual packet}
+  academic_judge: {model: GPT-6 Astra, interface: Separate fresh image-capable session, permissions: Read-only academic packet}
+  adjudicator: {model: GPT-6 Astra, interface: Fresh session, permissions: Read-only conflicting evidence}
+  goldfish: {model: GPT-6 Astra, interface: Fresh image-capable session, permissions: Rendered slides only}
+budgets:
+  invocations: 32
+  repair_rounds: 3
+  wall_minutes: 60
+  action_minutes: 10
+  no_progress_cycles: 2
+  repairs_per_defect: 2
+  evidence_retries_per_scope: 1
+  adjudication_passes: 1
+  goldfish_invocations: 1
+  handoff_minutes: 5 # package planning allowance; confirm with author before a live run
+  cost_basis: invocation_and_wall_time_proxy
+  provider_spend_cap: null
+review:
+  cadence: Content before build; every candidate independently reviewed; author review per deck and series-wide look changes
+  human_evidence: [Final author deck acceptance, Required authenticated cloud checks when selected]
+  max_p2_per_deck: 3
+  max_p2_per_slide: 1
+  rubric_version: deck-rubric-v1
+  calibration_record: Module 2 pilot defaults approved; reconfirm broader calibration and this package's adaptations before production
+runtime:
+  environment: >
+    Bento Slides 1.3.2; Chromium/Playwright versions pinned in each run.
+    Render at 1280×720; record actual host architecture and required embedded fonts.
+  checks: >
+    Parse template check.py findings and counts, not its zero exit; compare required fonts/assets.
+    Add presenter/navigation/state coverage, all-element/footer geometry, contrast, glyph and full-image review.
+  harness: Course tools/loop; see its README for freeze/render/sheets/judge/decide/goldfish contracts
+  theme_check_record: "2026-12-16 source inspection of 273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39; package theme contract"
+labs:
+  required: true
+  software_stack:
+    - {product: Rocky Linux Minimal, version: "10.3", docs: "https://docs.rockylinux.org/", verification: Author-selected baseline; recheck downloads before use}
+    - {product: Amazon Corretto, version: "17", docs: "https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/", verification: Runtime baseline from the recorded Hadoop verification}
+    - {product: Apache Hadoop, version: "3.5.0", docs: "https://hadoop.apache.org/docs/r3.5.0/hadoop-project-dist/hadoop-common/SingleCluster.html", verification: Prior course run verified; new runs verify their own procedure}
+  host_spec:
+    learner_host: Modern CPU with x86-64-v3/AVX2; 8 GB RAM minimum and 16 GB recommended; about 100 GB free storage
+    guest: Rocky 10.3 x86_64; 2 vCPU; 4 GB RAM; 10 GB disk; sudo-capable learner user
+    verification_host: One exclusive environment per active module; public documentation and downloads reachable
+  isolation: one_exclusive_environment_per_active_deck
+  version_policy: Check current official compatibility and download links; resolve substitutions with the author before freezing
+  evidence_rule: execute_literal_student_steps_before_claiming_observed_results
+delivery:
+  rule: >
+    Deck orchestrator commits owned paths without pushing. Supervisor integrates and pushes
+    under course authorization. Deliver deck, notes, lab evidence, label-free sheets and FINAL.md.
+    Archive the deck change only after author acceptance; retain unrun external checks explicitly.
+  evidence_location: External per-module run directory recorded in run-inputs; no operational IDs in this example
+  retention: until_author_authorizes_cleanup

@@ -1,0 +1,2 @@
+requirement_id,capability,spec_path,scenario_id,scenario,scope,applicability,verifier,evidence,blocking
+DD-02,deck-design,openspec/changes/establish-deck-standards/specs/deck-design/spec.md,DD-02/S01,Read the titles alone,each content slide and title sequence,candidate evaluation; all required content slides including missing planned slides,visual judge;academic judge,full-resolution images and ordered title/kicker list with stable slide IDs,yes

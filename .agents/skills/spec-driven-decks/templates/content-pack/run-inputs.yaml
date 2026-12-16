@@ -1,0 +1,64 @@
+# One file per run; profile values remain in deck-series.yaml.
+# Multiline fields are Markdown prose or tables, not shell interpolation.
+run:
+  id: "{{run.id}}"
+  mode: "{{run.mode}}" # initial, revision, or restructure
+  authorization: "{{run.authorization}}" # dated instruction, scope, execution permissions
+  worktree: "{{run.worktree}}"
+  branch: "{{run.branch}}"
+  base_commit: "{{run.base_commit}}"
+  evidence_dir: "{{run.evidence_dir}}"
+  questions_path: "{{run.questions_path}}"
+  owned_paths: "{{run.owned_paths}}" # list; verification rows need separate ownership
+  read_only_paths: "{{run.read_only_paths}}"
+  verification_ownership: "{{run.verification_ownership}}" # IDs/rows or supervisor-owned fragments
+  build_command: "{{run.build_command}}" # exact reviewed command, working directory, environment
+  render_command: "{{run.render_command}}" # exact reviewed command or manual procedure
+  validation_command: "{{run.validation_command}}" # OpenSpec validation if used; otherwise review
+  lab_binding: "{{run.lab_binding}}" # private operational inventory alias, never credentials
+  status_path: "{{run.status_path}}"
+deck:
+  number: "{{deck.number}}" # quoted two digits
+  slug: "{{deck.slug}}"
+  title: "{{deck.title}}"
+  capability: "{{deck.capability}}" # e.g. deck-01-topic
+  change_path: "{{deck.change_path}}"
+  slide_path: "{{deck.slide_path}}"
+  notes_path: "{{deck.notes_path}}"
+  lab_path: "{{deck.lab_path}}" # "not applicable" when no practical
+  artifact_path: "{{deck.artifact_path}}"
+  purpose: "{{deck.purpose}}" # observable audience outcome
+  sequence: "{{deck.sequence}}" # ordered beats or flexible topic groups with stable IDs
+  sources: "{{deck.sources}}" # source IDs, locations, classes, permission/disposition
+  visuals: "{{deck.visuals}}" # required subjects/relationships, editable formats, evidence
+  practical: "{{deck.practical}}" # inputs, steps, outcomes, measurements, optional unrun branches
+  scope: "{{deck.scope}}" # included and excluded content; duration guidance
+  bridge: "{{deck.bridge}}"
+  revisit: "{{deck.revisit}}"
+  decisions: "{{deck.decisions}}" # latest applicable author decisions and superseded wording
+  acceptance_example: "{{deck.acceptance_example}}" # observable result; the scenario supplies its trigger
+  implementation: "{{deck.implementation}}" # build composition, adapters and dependency choices
+outline:
+  narrative: "{{outline.narrative}}"
+  deck_table: "{{outline.deck_table}}" # Markdown rows: ID | title | purpose | inputs | next
+  continuity: "{{outline.continuity}}" # shared examples, prerequisites, handoffs, pacing constraints
+revision:
+  prior_run: "{{revision.prior_run}}"
+  baseline: "{{revision.baseline}}" # integrated commit and selected evaluated candidate
+  decision: "{{revision.decision}}" # dated author decision and new production authorization
+  keep: "{{revision.keep}}"
+  remove: "{{revision.remove}}"
+  add: "{{revision.add}}"
+  renames: "{{revision.renames}}" # exact old/new paths and references, or "none"
+  reusable_evidence: "{{revision.reusable_evidence}}" # scope and identity checks, or "none"
+restructure:
+  decision: "{{restructure.decision}}"
+  mapping: "{{restructure.mapping}}" # old ID/title/path -> new ID/title/path or removal
+  ownership: "{{restructure.ownership}}" # planning writer, active deck owners, supervisor
+  handoffs: "{{restructure.handoffs}}" # prerequisites, forward refs, examples, pacing/assessment
+  validation: "{{restructure.validation}}" # uniqueness, references, coverage, counts, commands
+notes:
+  explanations: "{{notes.explanations}}" # slide-ID headings in presentation order
+  practical_steps: "{{notes.practical_steps}}" # numbered literal commands plus observed output refs
+  verification: "{{notes.verification}}" # exact tested environment/date; NOT RUN limits
+  references: "{{notes.references}}" # factual/credit URLs and slide-ID mapping

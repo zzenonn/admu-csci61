@@ -1,0 +1,64 @@
+# Judge rubric — csci61-deck-rubric-v1
+
+Audience: Undergraduate computer security students. Prerequisites: No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking. Deck 06 uses concepts from 03, 04 and 05..
+
+Calibration record: Proposed textual anchors in orchestration/judge-rubric.md; author selects rendered examples under Q12 before production review.
+
+The following anchors are proposed local conventions. Before the pilot, have the author resolve an acceptable example, an unusual acceptable example, a borderline case and a clear failure. Freeze those examples and the rubric. Judge the stated outcome, allowing alternative compositions that meet it.
+
+## Rating and verdict
+
+Use 1 for unusable/false, 2 for a material gap needing repair, 3 for acceptable and 4 for unusually effective. Three ends repair for that dimension. A mandatory dimension below 3 produces `FAIL` with a blocking finding; missing evidence produces `UNKNOWN`. `NOT_APPLICABLE` needs the frozen rule and a scope-specific reason. Requirement verdicts do not need a numeric score.
+
+P0 is a critical falsehood or unusable artifact. P1 is a mandatory failure or material teaching impairment. P2 is a local imperfection without a mandatory failure. P3 is an optional enhancement. Severity never overrides a mandatory failure. Consolidate duplicate findings by requirement, scenario, scope and defect kind while retaining every affected slide.
+
+## Visual judge
+
+| Dimension | Scope | Acceptable anchor (3) | Concrete failure |
+|---|---|---|---|
+| Readability | Every required slide/state, including code/tables/credits | Required information is legible at approved sizes and clear of clipping | A code line or label is obscured or below its floor |
+| Hierarchy | Each slide in its narrative role | Main message and support are distinguishable | Several unrelated messages compete for attention |
+| Composition | Every slide and relevant neighbours | Grouping, spacing and alignment clarify relationships | Arrangement hides a relationship or impedes reading |
+| Figure communication | Included/required figures and reveals | Data, labels and encodings explain the intended comparison | Missing labels, misleading scale or unexplained reveal |
+| Theme/accessibility | Each slide and deck comparison | Resolved theme values, contrast and redundant encodings hold | A required distinction depends on colour alone |
+| Teaching sequence | Teaching sequences and whole deck | Pacing, transitions and visual explanations support the purpose | A reveal or cumulative density prevents comprehension |
+
+Inspect full-resolution images, sequence frames and interaction evidence; use contact sheets additionally for coherence. A cover or divider needs no arbitrary diagram or worked example.
+
+## Academic judge
+
+| Dimension | Scope | Acceptable anchor (3) | Concrete failure |
+|---|---|---|---|
+| Correctness | Claims, examples, diagrams, practicals and notes | Terms, mechanisms and caveats are accurate | A central explanation is false or misleading |
+| Depth | Each required topic against the outline | Enough explanation and examples support the audience task | A topic is named but its required mechanism is absent |
+| Evidence integrity | Dated/historical/empirical claims and assets | Exact claims trace to dated sources or actual runs | Invented output, unverified identification or unsupported absolute |
+| Sequence | Concepts, prerequisites, handoffs and notes | Prerequisites precede dependent ideas and examples support objectives | An unexplained term prevents following the reasoning |
+| Preservation | Every baseline item and repair diff | Required meanings, selected assets and ordering are accounted for | A repair removes a required caveat or silently substitutes an asset |
+| Practical and companion | Every deck's notes; labs where required | Notes follow the slides; literal steps match observed evidence | Notes disagree with a slide or claim an unrun command succeeded |
+
+Both judges receive rendered slides. The academic packet additionally includes outline, content plan, speaker/lecture notes, sources, source mapping and lab transcripts.
+
+## Report contract
+
+Each report identifies run, candidate, role/session, fresh read-only status, artifact hash, spec/coverage hash, policy/routes/rubric hash and evidence-manifest hash. Each assigned scenario and dimension receives its scope IDs, verdict, rating where applicable, evidence references and rationale.
+
+A finding names the requirement/scenario, slide/state/element, defect, severity, blocking status, observed evidence and repair intent. `UNKNOWN` requests specific missing evidence. An empty findings list is not proof of complete evaluation. The orchestrator validates exact assignment coverage and identities before using the report.
+
+The two initial passes do not see one another's reports. A bounded adjudicator may receive conflicting reports and the same frozen evidence; retain both originals. Report unresolved disagreement instead of repeatedly rerunning a judge. Judges evaluate candidate scopes; the orchestrator records run-close evidence after the terminal decision.
+
+## CSCI 61 proposed calibration anchors
+
+These textual examples are proposals for Q12. No rendered anchor or judge run is claimed.
+
+| Anchor | Concrete example | Expected interpretation |
+|---|---|---|
+| Acceptable | A labelled application diagram separates untrusted retrieval, model output, application authorization and a limited tool. Its actual text pairs meet 4.5:1 and meaningful strokes 3:1. | Readability and boundary explanation meet 3 when the full render and sources support the diagram. |
+| Unusual acceptable | The same direct/indirect comparison uses two sequential full-screen diagrams with matching labels instead of side-by-side panels. | Accept if the prior state introduces the comparison and the sequence preserves all relationships. Layout preference alone is not a defect. |
+| Borderline | All ten OWASP names are visible but their required meanings/examples are missing. | D06-04 and academic depth fail; coverage of names alone is insufficient. |
+| Clear failure | A slide says a valid C2PA signature proves that a depicted event happened, or a hardened lab is declared safe without retesting. | Correctness/evidence integrity fail; a mandatory failure cannot become an allowed P2. |
+
+Preservation includes every baseline slide and lab, including old images and incomplete notes. An unreadable asset, missing companion or missing required slide is not optional. Required missing content remains in the expected assignment. New 09 must contain no AI teaching; new 10 must contain no new prompt/tool-call logging; 03 must retain its existing threat-agent/vector structure.
+
+The academic judge must check edition consistency between 05/06, ISO/EU evidence under Q11, the bounded signature/C2PA claims, and whether the lab uses an actual selected model or a labelled mock. No source’s extra recommendations expand the approved curriculum.
+
+Planning has no candidate, report hash, rating or acceptance verdict. This rubric describes future evaluation only.
