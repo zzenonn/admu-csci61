@@ -104,13 +104,15 @@ roles:
 budgets:
   status: proposed_defaults_for_author_selection_Q14
   invocations: 32
-  repair_rounds: 3
+  repair_rounds: 3 # main loop; one separate final P2 pass
   wall_minutes: 60
   action_minutes: 10
   no_progress_cycles: 2
   repairs_per_defect: 2
   evidence_retries_per_scope: 1
   adjudication_passes: 1
+  final_p2_invocations: 6 # reserved inside the 32-invocation total; proposed under Q14
+  final_p2_minutes: 10 # reserved inside the 60-minute total; proposed under Q14
   goldfish_invocations: 1
   handoff_minutes: 5
   cost_basis: invocation_and_wall_time_proxy
@@ -118,14 +120,16 @@ budgets:
 review:
   cadence: Proposed deck 06 pilot; content review before construction; every candidate and required state; author review per deck and after shared look changes
   human_evidence: [author approval of profile and calibration, author review of classroom readability and teaching scope, author final deck acceptance]
+  residual_p2_eligibility: author_decision_or_unavailable_evidence_only
+  clear_fix_policy: repair_in_loop_at_every_severity; mandatory_failures_always_block
   max_p2_per_deck: 3
   max_p2_per_slide: 1
-  rubric_version: csci61-deck-rubric-v1
+  rubric_version: csci61-deck-rubric-v2
   calibration_record: Proposed textual anchors in orchestration/judge-rubric.md; author selects rendered examples under Q12 before production review
 runtime:
   environment: "Proposed Bento Slides 1.3.2 shell, 1280×720 presentation canvas, Chromium via Playwright. Host, browser and Playwright versions remain unbound under Q13; no runtime executed."
   checks: "Parse check.py validation findings, slide/screenshot counts, loaded fonts and browser errors. Add all-element and footer geometry, actual contrast, glyph review, presenter navigation and state coverage. Record PASS/FAIL/UNKNOWN; a zero raw checker exit is insufficient."
-  harness: Supervised contract proposed; no harness installed. Select tools and a structured check adapter under Q13.
+  harness: Supervised contract proposed; no harness installed. Select tools and a structured check adapter under Q13; verify clear-fix repair, residual finding and final P2 pass behavior against the frozen policy.
   theme_check_record: "2026-12-16 static inspection of pinned helpers, generated Bento JSON and checker; content-pack/theme-contract.md. No rendering or checker execution in this planning task."
 labs:
   required: true

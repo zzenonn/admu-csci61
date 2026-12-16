@@ -201,7 +201,7 @@ Answer date / authority:
 
 Decision: Approve or replace the proposed limits and any spending caps?
 
-Why it matters: The proposed 32 invocations, three repairs, 60 minutes and five-minute handoff reserve are local defaults. Invocation counts do not establish a dollar cap.
+Why it matters: The proposed 32 invocations, three main-loop repairs and 60 minutes include a final P2 reserve of six invocations/ten minutes and a goldfish/reporting reserve of one invocation/five minutes. These are local defaults; the remaining main-loop capacity is 25 invocations and 45 minutes. Invocation counts do not establish a dollar cap.
 
 Options: Trial these defaults for the pilot after a separately bounded preflight; set different limits with enough time for lab evidence, both judges and handoff.
 

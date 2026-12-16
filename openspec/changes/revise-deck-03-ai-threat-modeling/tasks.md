@@ -19,11 +19,11 @@ These future implementation tasks are intentionally unchecked. This authorizatio
 
 - [ ] 3.1 Build approved content with the pinned theme and render every required slide/state; verify assets, fonts, sizes, actual contrast, geometry, footer and presenter behavior with structured outcomes (DD-01–DD-08, VE-01–VE-03, RT-01–RT-03).
 - [ ] 3.2 Obtain separate fresh visual/academic reviews; verify candidate identities, complete assignment coverage and baseline preservation (CP-01, DR-01, DR-02).
-- [ ] 3.3 Apply the frozen bounded policy; verify new candidate identities and full deterministic plus changed/dependent scope evidence after repairs (CP-03, DR-03).
+- [ ] 3.3 Apply the frozen bounded policy; verify new candidate identities and full deterministic plus changed/dependent scope evidence after repairs (CP-03, DR-03). Repair clear P2s with P0/P1s, synchronize slides/notes and check neighbours; verify reserved final P2 capacity and record the policy’s final-pass checks, targeted reviews and selected deliverable after acceptance.
 
 ## 4. Hand off
 
-- [ ] 4.1 Perform reserved report-only goldfish and deliver FINAL.md with exact candidate, findings, budget, companion/practical evidence and author sheets; verify unrun results are not called accepted (DR-04).
+- [ ] 4.1 Perform reserved report-only goldfish and deliver FINAL.md with exact candidate, findings, budget, companion/practical evidence and author sheets; verify unrun results are not called accepted (DR-04). Run goldfish after any final P2 pass; distinguish author decisions from unfinished clear fixes and record each stopping bound.
 - [ ] 4.2 Record required author/external evidence and open questions; verify publication/archival remain under separate authority (DR-03, DR-04).
 
 ## Workflow follow-up

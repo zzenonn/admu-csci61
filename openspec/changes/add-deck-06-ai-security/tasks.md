@@ -22,11 +22,11 @@ These are future implementation tasks, all intentionally unchecked. The current 
 
 - [ ] 3.1 Build the editable 06 deck using the reviewed content and pinned theme; render every expected slide/state and verify contrast, typography, assets, geometry, footer and navigation with structured evidence (DD-01–DD-08, RT-01–RT-03).
 - [ ] 3.2 Obtain separate fresh visual and academic reviews including lab transcripts and companion; validate all identities and assignments before deciding (DR-01, DR-02).
-- [ ] 3.3 Apply the frozen policy; verify each repair has new identity, complete deterministic checks and changed/dependent scope review without exceeding bounds (CP-03, DR-03).
+- [ ] 3.3 Apply the frozen policy; verify each repair has new identity, complete deterministic checks and changed/dependent scope review without exceeding bounds (CP-03, DR-03). Repair clear P2s with P0/P1s, synchronize slides/notes and check neighbours; verify reserved final P2 capacity and record the policy’s final-pass checks, targeted reviews and selected deliverable after acceptance.
 
 ## 4. Deliver the stopped run
 
-- [ ] 4.1 Perform the reserved report-only goldfish pass and write FINAL.md with exact candidate, findings, budgets, notes/lab paths and label-free author sheets; verify handoff completeness (DR-04).
+- [ ] 4.1 Perform the reserved report-only goldfish pass and write FINAL.md with exact candidate, findings, budgets, notes/lab paths and label-free author sheets; verify handoff completeness (DR-04). Run goldfish after any final P2 pass; distinguish author decisions from unfinished clear fixes and record each stopping bound.
 - [ ] 4.2 Record required author/external acceptance separately; verify any missing evidence remains UNKNOWN and no publication or archival is implied (DR-03, DR-04).
 
 ## Workflow follow-up

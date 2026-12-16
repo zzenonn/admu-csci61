@@ -29,9 +29,11 @@ Every future accepted deck needs a companion in `notes/NN_<slug>.md`. LAB-AI nee
 
 ## Future production contract
 
-After separate production authorization and required answers, use the package sequence: freeze approved inputs; write sourced content and verified practical notes; review content; build/render/check; run independent judges; apply the frozen stop rule; then perform report-only goldfish and handoff. This paragraph defines future work and does not launch it.
+After separate production authorization and required answers, use the package sequence: freeze approved inputs; write sourced content and verified practical notes; review content; build/render/check; run independent judges; apply the frozen stop rule and final P2 pass; then perform report-only goldfish and handoff. This paragraph defines future work and does not launch it.
 
-Proposed per-run defaults: 32 total invocations, three repair rounds, 60 wall minutes and ten minutes per action, reserving one invocation and five minutes for goldfish/reporting inside those totals. Q14 approves or replaces these values. All roles, retries and tool time count; no dollar ceiling follows from invocation counts.
+Repair every clear finding requiring no spec or scope change, including P2s with P0/P1s in each round. Route facts, meaning, coverage and notes to the content writer; layout and runtime to the builder; mixed findings to content first. Correct slides, speaker notes and lecture notes together and check neighbouring slides for the same claim. Count each underlying defect once across judges while retaining every affected slide and evidence reference. The assigned verifier attempts available missing evidence within budget. Register only scope/spec changes, version/tool choices, licensing, contradictory author rules or evidence the run cannot produce. Unfinished clear fixes stay in the findings ledger with their owner and stopping bound.
+
+Follow `final_p2_pass` in `orchestration/termination-policy.yaml` after acceptance. Reserve six invocations and ten minutes for that single pass, plus one invocation and five minutes for goldfish/reporting, inside the proposed totals of 32 invocations and 60 minutes. This leaves at most 25 invocations and 45 minutes for the main loop. Q14 selects the final values before freeze. Retain the accepted candidate unless all final-pass checks and targeted fresh reviews pass; record the selected deliverable and disposition. Goldfish reads that deliverable after the main loop and any final pass close and remains report-only. All roles, retries and tool time count; invocation counts do not establish a dollar ceiling.
 
 ## Finish
 

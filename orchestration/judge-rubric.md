@@ -1,4 +1,4 @@
-# Judge rubric — csci61-deck-rubric-v1
+# Judge rubric — csci61-deck-rubric-v2
 
 Audience: Undergraduate computer security students. Prerequisites: No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking. Deck 06 uses concepts from 03, 04 and 05..
 
@@ -8,9 +8,11 @@ The following anchors are proposed local conventions. Before the pilot, have the
 
 ## Rating and verdict
 
-Use 1 for unusable/false, 2 for a material gap needing repair, 3 for acceptable and 4 for unusually effective. Three ends repair for that dimension. A mandatory dimension below 3 produces `FAIL` with a blocking finding; missing evidence produces `UNKNOWN`. `NOT_APPLICABLE` needs the frozen rule and a scope-specific reason. Requirement verdicts do not need a numeric score.
+Use 1 for unusable/false, 2 for a material gap needing repair, 3 for acceptable and 4 for unusually effective. Three satisfies that dimension; any clear findings still enter the repair loop. A mandatory dimension below 3 produces `FAIL` with a blocking finding; missing evidence produces `UNKNOWN`. `NOT_APPLICABLE` needs the frozen rule and a scope-specific reason. Requirement verdicts do not need a numeric score.
 
-P0 is a critical falsehood or unusable artifact. P1 is a mandatory failure or material teaching impairment. P2 is a local imperfection without a mandatory failure. P3 is an optional enhancement. Severity never overrides a mandatory failure. Consolidate duplicate findings by requirement, scenario, scope and defect kind while retaining every affected slide.
+P0 is a critical falsehood or unusable artifact. P1 means a learner would learn a wrong concept or the slide is visibly broken through overlap, unreadable text or missing content. P2 covers accepted introductory simplifications, rare edge cases and missing hedges. P3 is an optional enhancement. Apply these anchors to the approved audience and scope. Record mandatory failures separately: they block acceptance regardless of severity.
+
+Count one underlying defect once even when several judges report it or cite different criteria. Retain every report reference, affected requirement/scenario and slide ID. A defect affecting several slides counts once for the deck and once on each affected slide. The loop repairs every clear fix within scope, including factual corrections, wording hedges, slide/notes mismatches and layout or wrapping defects; use the termination policy for remaining P2s after acceptance.
 
 ## Visual judge
 

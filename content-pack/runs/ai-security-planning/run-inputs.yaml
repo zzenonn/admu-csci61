@@ -6,7 +6,7 @@ run:
   branch: spec/ai-security-curriculum
   base_commit: d96678ff68f68f2f0f8da30b7c260df6c5407fd3
   evidence_dir: content-pack/runs/ai-security-planning
-  questions_path: content-pack/questions.md
+  questions_path: content-pack/questions.md # author decisions only; clear fixes stay in the findings ledger
   owned_paths: [AGENTS.md, .agents/skills/spec-driven-decks/, content-pack/, openspec/, orchestration/]
   read_only_paths: [slides/, notes/, labs/, notebooks/, images/, problem_sets/, README.md, /home/hermes/references/personal-ai-workflow/slides/spec-driven-decks/, /home/hermes/projects/discs-bento-template]
   verification_ownership: Planning writer owns all initial rows; future shared-row owner and per-deck fragments are assigned in verification-scopes.yaml

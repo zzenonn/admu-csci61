@@ -12,7 +12,7 @@ rules:
     baseline assets must be classified first
   static_presentations: No custom interaction required. Presenter forward/back navigation
     and any required progressive states still require RT-03 evidence
-  run_close: DR-03 stop decision and DR-04 goldfish/handoff follow candidate evaluation;
+  run_close: DR-03 stop decision and final P2 disposition, then DR-04 goldfish/handoff follow candidate evaluation;
     never prerequisites for their own decision
   ownership: Planning writer owns initial CSV. Future supervisor owns shared scenario
     fragments and CS rows; deck owners supply DNN fragments. Merge by exact requirement/scenario/scope
