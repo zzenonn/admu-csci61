@@ -1,19 +1,27 @@
 # Series restructure — ai-security-planning
 
-Decision A01 dated 2026-12-16 inserts 06 AI Security after 05. A02 adds LAB-AI. A03–A11 bound the existing-deck additions. The baseline is `d96678ff68f68f2f0f8da30b7c260df6c5407fd3` on `spec/ai-security-curriculum`.
+## Decision and baseline
 
-The complete old/new identity, file, lab and internal-reference map is `content-pack/restructure-map.md`. It is the canonical map, included by reference here to prevent drift. It covers old/new numbers, titles, capabilities, prefixes, screenshots, companions, notebook and lab alternatives. No existing teaching item is removed.
+A01 and R01–R05, dated 2026-12-16 with authority course author, define eleven decks: eight rebuilds, two retained-deck revisions with execution testing, and new lecture-only 06. Pilot 03 first, then 06; schedule the remaining decks after author review of the pilot. Q15b retains class-time pacing.
 
-One planning writer owns AGENTS, the copied package, content-pack, OpenSpec and orchestration. Existing course paths and the reference/theme checkouts remain read-only. All initial verification rows are owned here; future deck runs receive their own requirement rows and the supervisor owns shared integration rows.
+Integrated source baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Worktree/branch: `/home/hermes/projects/admu-csci61-ai-spec` / `spec/ai-security-curriculum`. PRs #4/#5/#7 are merged; source hashes were verified.
 
-The supervisor later selects the integrated baseline under Q3 and applies exact upward renames from old 10 down to old 06 once. The relevant deck owner makes content/companion corrections. Index and cross-reference follow-ups are listed in the map. If a future active run has already frozen stale numbering, record its supersession and start a new authorized revision rather than altering frozen criteria.
+## Old-to-new map
 
-Teaching handoffs are 03 threat modeling → 04 trust boundaries → 05 validation/output → 06 LLM applications/lab → 07/08 signatures. New 09 retains its network curriculum with no AI content. New 10 adds only assisted decisions; new 11 adds provenance and evidence. Existing labs and assessments remain intact; Q1 governs lab display numbers and Q15 pacing.
+`content-pack/restructure-map.md` is the canonical exact map for titles, paths, capabilities, prefixes and dispositions. Old 06–10 become 07–11; the notebook follows 07→08. Labs 01–08 retain their existing identities and paths. No teaching-file rename happens during planning.
 
-Verify eleven unique deck IDs, nine lab identities, preserved source coverage, exact references and unique scenario ownership. Run `openspec validate --all --strict`. Record the result in `content-pack/PLANNING-SUMMARY.md`. This plan does not claim that physical renames or built-deck corrections have occurred.
+## Ownership
 
-## Repair and completion contract
+One writer owns content-pack, OpenSpec changes and orchestration in this pass. The intact package refresh is a separate completed exception. Existing teaching files and reference checkouts remain read-only. The future supervisor applies exact renames/shared indexes once; deck owners supply their content/companion and evidence fragments. 08 owns notebook/demo execution; 11 owns demo/Lab 08 execution. Merge verification rows by requirement/scenario/scope.
 
-Repair every clear finding requiring no spec or scope change, including P2s with P0/P1s in each round. Route facts, meaning, coverage and notes to the content writer; layout and runtime to the builder; mixed findings to content first. Correct slides, speaker notes and lecture notes together and check neighbouring slides for the same claim. Count each underlying defect once across judges while retaining every affected slide and evidence reference. The assigned verifier attempts available missing evidence within budget. Register only scope/spec changes, version/tool choices, licensing, contradictory author rules or evidence the run cannot produce. Unfinished clear fixes stay in the findings ledger with their owner and stopping bound.
+## Teaching connections
 
-Follow `final_p2_pass` in `orchestration/termination-policy.yaml` after acceptance. Reserve six invocations and ten minutes for that single pass, plus one invocation and five minutes for goldfish/reporting, inside the proposed totals of 32 invocations and 60 minutes. This leaves at most 25 invocations and 45 minutes for the main loop. Q14 selects the final values before freeze. Retain the accepted candidate unless all final-pass checks and targeted fresh reviews pass; record the selected deliverable and disposition. Goldfish reads that deliverable after the main loop and any final pass close and remains report-only.
+03 threat models → 04 trust boundaries → 05 input/output → 06 application lecture → 07 crypto concepts → 08 practice → 09 networks → 10 operations → 11 evidence. Preserve 09’s network-only scope and 10’s assisted-triage/handling-only AI additions. The 07 design records per-topic keep/move decisions and every rebuild supplies its slide-order companion.
+
+Apply upward renumbering from old 10 down to 06 before new 06. Review metadata, visible and speaker text, notes, notebook markdown, indexes and handoffs through exact references. Keep historical source/evidence identities and account for every source concept or approved disposition.
+
+## Verification and report
+
+Check eleven unique deck identities, eight lab identities, all source dispositions, correct production modes, source hashes, handoffs and evidence owners. Run `openspec validate --all --strict` and record actual results in `content-pack/PLANNING-SUMMARY.md`. Planning checks do not certify future decks or practicals.
+
+Future runs repair every clear finding within scope, including P2s with P0/P1s, synchronize slides/notes and check neighbours. Reserve the profile’s six invocations/ten minutes for final_p2_pass plus one invocation/five minutes for handoff inside 32/60 totals, subject to Q14. Follow the policy’s final-pass checks and deliverable selection before report-only goldfish. Register only author decisions; retain unfinished fixes with owner and stopping bound.

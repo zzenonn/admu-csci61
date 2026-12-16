@@ -1,22 +1,26 @@
 status: planning_assignments_not_frozen_candidate_scopes
 rules:
-  expected_content: Union of preserved baseline IDs and required planned additions;
-    missing content stays applicable
-  expansion: Before production freeze, map each planned unit to actual stable slide/state
-    IDs, all claims/assets and lab cases; preserve absent required units in assignments
-  scope_resolution: A DNN/whole-deck row assigns every listed baseline_slide_id and
-    planned_unit plus all required generated states; a DNN/figures or assets row expands
-    from that same complete set
-  optional_photos_and_cultural_artwork: No new such assets required. VE-02/VE-03 are
-    NOT_APPLICABLE for a deck only after inventory inspection proves none are used;
-    baseline assets must be classified first
-  static_presentations: No custom interaction required. Presenter forward/back navigation
-    and any required progressive states still require RT-03 evidence
+  expected_content: Every baseline concept/item plus approved planned units; missing required content remains applicable.
+    Source slide IDs are coverage anchors, not a required rebuilt slide count.
+  expansion: Before production freeze, map each baseline item and planned unit to actual candidate slide/state IDs,
+    claims/assets, companion entries and required execution cases; preserve absent required units in assignments.
+  scope_resolution: A DNN/whole-deck row assigns every listed baseline_slide_id and planned_unit plus all required
+    generated states; a DNN/figures or assets row expands from that same complete set
+  optional_photos_and_cultural_artwork: No new such assets required. VE-02/VE-03 are NOT_APPLICABLE for a deck only
+    after inventory inspection proves none are used; baseline assets must be classified first
+  static_presentations: No custom interaction required. Presenter forward/back navigation and any required progressive
+    states still require RT-03 evidence
   run_close: DR-03 stop decision and final P2 disposition, then DR-04 goldfish/handoff follow candidate evaluation;
     never prerequisites for their own decision
-  ownership: Planning writer owns initial CSV. Future supervisor owns shared scenario
-    fragments and CS rows; deck owners supply DNN fragments. Merge by exact requirement/scenario/scope
-    key.
+  ownership: Planning writer owns initial CSV. Future supervisor owns shared scenario fragments and CS rows; deck
+    owners supply DNN fragments. Merge by exact requirement/scenario/scope key.
+  preservation: Rebuilds use an explicit keep/move/correct/author-approved-remove-or-replace map under CP-01. Revisions
+    preserve retained content and complete companions. No source meaning disappears through renumbering.
+  execution: D08/D11 require recorded end-to-end execution before acceptance under the labs-and-notes contract;
+    missing or mismatched observed outputs block. Route explanation mismatches to content writer and runtime/setup
+    failures to builder.
+  repairs: Repair clear P2s with P0/P1s; pair slides/speaker/lecture notes, inspect neighbouring claims and deduplicate
+    underlying defects across reports. Record author decisions separately from unfinished work and stopping bounds.
 decks:
   D01:
     baseline_source: BASE-01
@@ -73,7 +77,15 @@ decks:
     - D01-AI-confidentiality
     - D01-AI-integrity
     - D01-AI-availability
+    - D01-AI-runaway-cost
+    - D01-source-disposition-map
+    - D01-rebuilt-cover-titles-figures-closing
+    - D01-complete-companion
     notes: notes/01_foundational_information_security_concepts.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-01-foundational-infosec
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
   D02:
     baseline_source: BASE-02
     baseline_path: slides/02_security_governance_principles.bento.html
@@ -116,7 +128,14 @@ decks:
     planned_units:
     - D02-AI-frameworks
     - D02-AI-policy
+    - D02-source-disposition-map
+    - D02-rebuilt-cover-titles-figures-closing
+    - D02-complete-companion
     notes: notes/02_security_governance_principles.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-02-security-governance
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
   D03:
     baseline_source: BASE-03
     baseline_path: slides/03_risk_and_threat_modeling.bento.html
@@ -173,7 +192,14 @@ decks:
     - D03-LLM-surfaces
     - D03-AI-agent-examples
     - D03-AI-RASQ-vector
+    - D03-source-disposition-map
+    - D03-rebuilt-cover-titles-figures-closing
+    - D03-complete-companion
     notes: notes/03_risk_and_threat_modeling.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-03-risk-threat-modeling
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
   D04:
     baseline_source: BASE-04
     baseline_path: slides/04_secure_system_design.bento.html
@@ -240,7 +266,14 @@ decks:
     - D04-action-approval
     - D04-output-trust
     - D04-context-zone
+    - D04-source-disposition-map
+    - D04-rebuilt-cover-titles-figures-closing
+    - D04-complete-companion
     notes: notes/04_secure_system_design.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-04-secure-system-design
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
   D05:
     baseline_source: BASE-05
     baseline_path: slides/05_secure_software_implementation.bento.html
@@ -283,8 +316,14 @@ decks:
     - D05-output-handling
     - D05-OWASP-map
     - D05-package-checks
-    - D05-lab-handoff
+    - D05-source-disposition-map
+    - D05-rebuilt-cover-titles-figures-closing
+    - D05-complete-companion
     notes: notes/05_secure_software_implementation.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-05-secure-software-implementation
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
   D06:
     baseline_source: new
     baseline_path: null
@@ -296,11 +335,16 @@ decks:
     - D06-B04
     - D06-B05
     - D06-B06
-    - D06-B07
     - D06-B08
     - D06-cover
     - D06-end
+    - D06-complete-companion
     notes: notes/06_ai_security.md
+    mode: new_lecture
+    change_path: openspec/changes/add-deck-06-ai-security
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
+    scope_limit: lecture only; sourced illustrative traces, no practical execution required
   D07:
     baseline_source: BASE-06
     baseline_path: slides/06_cryptography.bento.html
@@ -373,7 +417,15 @@ decks:
     - p66
     planned_units:
     - D07-model-signing
+    - D07-source-disposition-map
+    - D07-rebuilt-cover-titles-figures-closing
+    - D07-complete-companion
+    - D07-topic-keep-move-map-to-D08
     notes: notes/07_cryptography.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-07-cryptography
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
   D08:
     baseline_source: BASE-07
     baseline_path: slides/07_cryptography_hands_on.bento.html
@@ -446,7 +498,12 @@ decks:
     - end
     planned_units:
     - D08-model-analogy
+    - D08-complete-companion
     notes: notes/08_cryptography_hands_on.md
+    mode: revise
+    change_path: openspec/changes/revise-deck-08-model-signing
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: true
   D09:
     baseline_source: BASE-08
     baseline_path: slides/08_network_security.bento.html
@@ -516,8 +573,16 @@ decks:
     - p63
     - p64
     - p65
-    planned_units: []
+    planned_units:
+    - D09-source-disposition-map
+    - D09-rebuilt-cover-titles-figures-closing
+    - D09-complete-companion
     notes: notes/09_network_security.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-09-network-security
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
+    scope_limit: network security only; no AI teaching or AI recap
   D10:
     baseline_source: BASE-09
     baseline_path: slides/09_security_operations.bento.html
@@ -560,7 +625,15 @@ decks:
     planned_units:
     - D10-assisted-triage
     - D10-assisted-handling
+    - D10-source-disposition-map
+    - D10-rebuilt-cover-titles-figures-closing
+    - D10-complete-companion
     notes: notes/10_security_operations.md
+    mode: rebuild
+    change_path: openspec/changes/rebuild-deck-10-security-operations
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: false
+    scope_limit: AI-assisted triage/handling only; no AI logging additions
   D11:
     baseline_source: BASE-10
     baseline_path: slides/10_digital_forensics.bento.html
@@ -607,18 +680,13 @@ decks:
     planned_units:
     - D11-deepfakes-C2PA
     - D11-agent-evidence
+    - D11-complete-companion
     notes: notes/11_digital_forensics.md
+    mode: revise
+    change_path: openspec/changes/revise-deck-11-ai-evidence
+    acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
+    required_execution: true
 lab_scopes:
-  LAB-AI:
-  - benign-baseline
-  - direct-vulnerable
-  - indirect-vulnerable
-  - direct-hardened
-  - indirect-hardened
-  - benign-hardened
-  - approval-absent
-  - approval-denied
-  - cleanup
   existing_labs:
   - LAB-01
   - LAB-02
@@ -628,5 +696,62 @@ lab_scopes:
   - LAB-06
   - LAB-07
   - LAB-08
-series_scope: CSCI61 eleven-deck inventory, nine lab identities and exact current-reference
-  map
+  numbering: Existing numbers and paths retained under R01; exact paths in restructure-map.md
+series_scope: CSCI61 eleven-deck inventory, eight existing lab identities, eight rebuilds/two revisions/one new
+  lecture and exact current-reference map
+baseline_commit: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e
+decisions:
+  date: '2026-12-16'
+  authority: course author
+  records:
+  - R01
+  - R02
+  - R03
+  - R04
+  - R05
+execution_scopes:
+  D08:
+    requirement: D08-03
+    cases:
+    - whole-notebook-clean-kernel-all-cells
+    - every-slide-demo-including-notebook-extras
+    source_notebook: notebooks/07_cryptography_hands_on.ipynb
+    future_notebook: notebooks/08_cryptography_hands_on.ipynb
+    checks:
+    - roundtrip and failure cases
+    - mode and tamper behaviour
+    - hash and signature comparisons
+    - every displayed output matched to recorded evidence
+    environment: Q13 exact OS/architecture/Python/Jupyter/packages/CLI versions, hardware, network, user and working
+      directory
+  D11:
+    requirement: D11-04
+    cases:
+    - every-slide-demo
+    - LAB-08-selected-setup-and-all-four-parts
+    - LAB-08-The-Sleuth-Kit
+    - LAB-08-Autopsy-ingest-and-findings
+    - LAB-08-memo-and-custody
+    evidence_image: labs/lab08/rvaldez_usb.dd.gz and labs/lab08/rvaldez_usb.dd.sha256; another image requires author approval
+    checks:
+    - compressed and extracted image identity/size/format/hashes
+    - integrity before and after analysis; custody
+    - partition/filesystem/listing/recovery/filehash/shell-history/timeline
+    - actual CLI and GUI outputs matched to slides/lab/notes
+    environment: Q13 exact OS/architecture/TSK/Autopsy/helpers, hardware, network, working directory, image ingest
+      options and timezone
+execution_evidence_fields:
+- candidate and source hashes
+- recorded environment and input identities
+- literal numbered commands or GUI actions
+- timestamps, exit states, nonempty stdout/stderr or GUI evidence
+- expected-versus-observed output map to slide/lab/notes IDs
+- failed attempts, content/runtime findings, repairs and complete affected-path reruns
+- variable fields labelled with actual observations
+- reset, cleanup and unverified alternate-platform limits
+execution_status: NOT_RUN; planning only
+production_order:
+  pilot: D03
+  next: D06
+  remaining: schedule after author review of D03
+  pacing: Q15b

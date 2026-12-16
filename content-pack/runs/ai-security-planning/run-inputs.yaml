@@ -1,62 +1,140 @@
 run:
   id: ai-security-planning
-  mode: restructure
-  authorization: "Approved brief, 2026-12-16: one writer; new planning files and local commits only. No subagents, deck builds, rendering, judges, servers or existing teaching-file edits."
+  mode: curriculum_restructure_planning_with_rebuild_and_revision_scopes
+  authorization: 'Revised brief, 2026-12-16, course author: sole writer; planning edits and local commits. The intact
+    upstream package refresh is the sole allowed package edit. No subagents, deck construction, rendering, judges,
+    labs, servers or existing teaching-file edits.'
   worktree: /home/hermes/projects/admu-csci61-ai-spec
   branch: spec/ai-security-curriculum
-  base_commit: d96678ff68f68f2f0f8da30b7c260df6c5407fd3
+  base_commit: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e
   evidence_dir: content-pack/runs/ai-security-planning
-  questions_path: content-pack/questions.md # author decisions only; clear fixes stay in the findings ledger
-  owned_paths: [AGENTS.md, .agents/skills/spec-driven-decks/, content-pack/, openspec/, orchestration/]
-  read_only_paths: [slides/, notes/, labs/, notebooks/, images/, problem_sets/, README.md, /home/hermes/references/personal-ai-workflow/slides/spec-driven-decks/, /home/hermes/projects/discs-bento-template]
-  verification_ownership: Planning writer owns all initial rows; future shared-row owner and per-deck fragments are assigned in verification-scopes.yaml
+  questions_path: content-pack/questions.md
+  owned_paths:
+  - content-pack/
+  - openspec/changes/
+  - orchestration/
+  read_only_paths:
+  - AGENTS.md
+  - .agents/skills/spec-driven-decks/
+  - slides/
+  - notes/
+  - labs/
+  - notebooks/
+  - images/
+  - problem_sets/
+  - README.md
+  - /home/hermes/references/personal-ai-workflow/
+  - /home/hermes/projects/discs-bento-template/
+  verification_ownership: Planning writer owns all initial rows; future shared-row owner and per-deck fragments
+    are assigned in verification-scopes.yaml
   build_command: not applicable to this planning run; no build command authorized
   render_command: not applicable to this planning run; no render or checker invocation authorized
   validation_command: openspec validate --all --strict
-  lab_binding: unassigned_Q2; no environment provisioned or executed
+  lab_binding: not_applicable_to_03_pilot; 08/11 production environments must be recorded under Q13
   status_path: content-pack/PLANNING-SUMMARY.md
+  package_refresh:
+    source_commit: 5e51a4d1e88c5a6c1cc6a1411873ca08e4194837
+    local_commit: 2c7c8ff
+    verification: all 35 files byte-identical; no subsequent package modifications permitted
 deck:
-  number: "06"
-  slug: ai_security
-  title: AI Security
-  capability: deck-06-ai-security
-  change_path: openspec/changes/add-deck-06-ai-security
-  slide_path: slides/06_ai_security.bento.html
-  notes_path: notes/06_ai_security.md
-  lab_path: unassigned_Q1; logical identity LAB-AI
-  artifact_path: slides/06_ai_security.bento.html
-  purpose: Trace LLM application boundaries, classify risks and justify controls with observed attack/retest evidence
-  sequence: [D06-B01 application anatomy, D06-B02 OWASP map, D06-B03 injection, D06-B04 retrieval and tools, D06-B05 poisoning and supply chain, D06-B06 defences, D06-B07 lab, D06-B08 closing]
-  sources: [OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, NIST-AML, ATLAS]
-  visuals: [editable application boundary diagram, paired direct/indirect injection traces, before/after control map]
-  practical: LAB-AI attack then harden; literal execution evidence required later; see content-pack/decks/06-ai-security.md
-  scope: Approved A01/A02 only; no fixed slide count; lecture/lab duration awaits Q15
-  bridge: "Next: Cryptography (07)"
-  revisit: "Revisited later: provenance and agent evidence in Digital Forensics (11)"
-  decisions: [A01, A02]
-  acceptance_example: A learner identifies attacker control and demonstrates the documented protected effects before and after hardening while preserving the benign task
-  implementation: Proposed minimal Python application wrapper and native Bento diagrams; model/runtime/hardware/cost await Q2 and execution tooling awaits Q13
+  number: '03'
+  mode: rebuild
+  slug: risk_and_threat_modeling
+  title: Risk and Threat Modeling
+  capability: deck-03-risk-and-threat-modeling
+  change_path: openspec/changes/rebuild-deck-03-risk-threat-modeling
+  slide_path: slides/03_risk_and_threat_modeling.bento.html
+  notes_path: notes/03_risk_and_threat_modeling.md
+  lab_path: null
+  artifact_path: slides/03_risk_and_threat_modeling.bento.html
+  addendum: content-pack/decks/03-risk-threat-modeling.md
+  purpose: Rebuild the complete risk/threat-modeling sequence with integrated ATLAS, LLM attack surfaces and approved
+    social-engineering examples
+  sources:
+  - BASE-03
+  - ATLAS
+  - OWASP-INJECTION
+  - NIST-AML
+  - FBI-SOCIAL
+  visuals:
+  - editable risk-process relationships
+  - four-surface application sketch
+  - actor and attack-vector examples
+  practical: No new practical; preserve existing risk-analysis examples and Lab 07 reference
+  scope: All 47 baseline source slide identities and concepts under CP-01; A05/R03/R05; complete companion; class-time
+    Q15b
+  bridge: 'Next: Secure System Design (04)'
+  revisit: 'Revisited later: AI Security (06) applies these threat boundaries'
+  decisions:
+  - A05
+  - R03
+  - R05
+  acceptance_example: Every source concept is mapped or explicitly disposed; AI examples belong in the existing
+    methodology, surface and actor/vector flow; a learner can follow the risk process and the slide-order companion
+  implementation: Fresh content plan and editable deck using shared standards; no construction in this pass
 outline:
-  narrative: Security goals and governance lead to threat modeling, design, software and AI applications; cryptography, networks, operations and forensics complete the course
+  narrative: Security goals and governance lead to threat modeling, design, software and AI applications; cryptography,
+    networks, operations and forensics complete the course
   deck_table: content-pack/outline.md#ordered-inventory
-  continuity: content-pack/outline.md and content-pack/restructure-map.md define all eleven deck handoffs and nine lab identities
+  continuity: content-pack/outline.md and restructure-map.md define eleven deck handoffs and eight existing lab
+    identities
 revision:
   prior_run: not applicable; no prior evaluated production run supplied
-  baseline: d96678ff68f68f2f0f8da30b7c260df6c5407fd3; existing artifacts are preservation sources, not accepted candidates under these new standards
-  decision: A01–A11 approved 2026-12-16; future production needs its own authority
-  keep: Every existing topic, example, caveat, diagram, lab and notebook outcome
-  remove: []
-  add: Only the approved AI additions in the outline
+  baseline: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e; source artifacts only, no prior evaluated candidate
+  decision: R01–R05, 2026-12-16, course author; planning approval only
+  keep: Every baseline concept/example/caveat/visual meaning/practical outcome or explicit author-visible disposition
+    under CP-01
+  remove: No blanket removal authority; topic-level keep/move/correct decisions in the 07 design; removals/replacements
+    need a dated author disposition
+  add: Integrated approved AI additions; complete companions; full standards adoption in rebuilds; mandatory recorded
+    execution in 08/11
   renames: content-pack/restructure-map.md; future action only
-  reusable_evidence: Source identities and baseline hashes only; no inherited runtime, judge or lab pass is claimed
+  reusable_evidence: Confirmed source identities and hashes only; no inherited execution, rendering or judge pass
+  brief: content-pack/runs/ai-security-planning/revision-brief.md
 restructure:
-  decision: Insert AI Security as 06 after 05; renumber old 06–10 upward once
+  decision: Insert lecture-only 06 after 05; shift old 06–10 upward once; eight rebuilds and two revise-only decks
   mapping: content-pack/restructure-map.md
-  ownership: Sole planning writer now; supervisor later owns exact renames/indexes; deck runs own their content and row fragments
-  handoffs: 03 threat modeling → 04 boundaries → 05 input/output → 06 AI; 06 → 07/08 signatures; 10/11 reuse only their approved AI scope
-  validation: Eleven unique deck numbers, nine lab identities, preserved baseline hashes, exact path map, requirement/scenario coverage, strict OpenSpec validation
+  ownership: Sole planning writer now; supervisor later owns exact renames/indexes; deck runs own their content
+    and row fragments
+  handoffs: 03 threat modeling → 04 boundaries → 05 input/output → 06 lecture; 07 concepts → 08 practice; 09 no
+    AI; 10 assisted triage/handling; 11 evidence
+  validation: Eleven unique deck numbers; eight existing lab identities; eight rebuilds/two revisions/one new lecture;
+    preserved hashes and complete disposition maps; strict validation
+  production_order:
+    pilot: '03'
+    next: '06'
+    remaining: schedule after author reviews pilot
+    pacing: open Q15b
 notes:
-  explanations: Planning scaffold only at content-pack/runs/ai-security-planning/lecture-notes-scaffold.md; actual slide-order companions remain future work
-  practical_steps: No commands or observed results authored here; the future lab must execute the literal documented procedure before reporting outcomes
-  verification: NOT RUN; no lab, renderer, judge or production environment was used
+  explanations: Every rebuild produces its companion; each revise-only deck completes its companion in the revision;
+    scaffold is planning only
+  practical_steps: 08 notebook/demos and 11 demos/Lab 08 execute literally before acceptance using recorded environments,
+    input hashes, outputs and mismatch repair evidence
+  verification: NOT RUN; no practical, renderer, judge or production environment executed
   references: content-pack/source-verification.md and orchestration/source-asset-inventory.csv
+future_practicals:
+  D06:
+    required: false
+    software_stack: []
+    host_spec:
+      applicability: not applicable
+      reason: lecture-only deck
+    lab_path: null
+  D08:
+    required: true
+    environment: unbound_Q13
+    contract: D08-03; notebook and all demos end to end; observed outputs match slides
+  D11:
+    required: true
+    environment: unbound_Q13
+    contract: D11-04; all demos and Lab 08 on a recorded evidence image; observed outputs match slides and lab
+production_budget_binding:
+  profile: content-pack/deck-series.yaml
+  policy: orchestration/termination-policy.yaml
+  status: proposed_under_Q14
+  invocations: 32
+  wall_minutes: 60
+  final_p2_invocations: 6
+  final_p2_minutes: 10
+  goldfish_invocations: 1
+  handoff_minutes: 5

@@ -1,6 +1,6 @@
 # Judge rubric — csci61-deck-rubric-v2
 
-Audience: Undergraduate computer security students. Prerequisites: No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking. Deck 06 uses concepts from 03, 04 and 05..
+Audience: Undergraduate computer security students. Prerequisites: No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking. Deck 06 uses concepts from 03, 04 and 05.
 
 Calibration record: Proposed textual anchors in orchestration/judge-rubric.md; author selects rendered examples under Q12 before production review.
 
@@ -57,10 +57,12 @@ These textual examples are proposals for Q12. No rendered anchor or judge run is
 | Acceptable | A labelled application diagram separates untrusted retrieval, model output, application authorization and a limited tool. Its actual text pairs meet 4.5:1 and meaningful strokes 3:1. | Readability and boundary explanation meet 3 when the full render and sources support the diagram. |
 | Unusual acceptable | The same direct/indirect comparison uses two sequential full-screen diagrams with matching labels instead of side-by-side panels. | Accept if the prior state introduces the comparison and the sequence preserves all relationships. Layout preference alone is not a defect. |
 | Borderline | All ten OWASP names are visible but their required meanings/examples are missing. | D06-04 and academic depth fail; coverage of names alone is insufficient. |
-| Clear failure | A slide says a valid C2PA signature proves that a depicted event happened, or a hardened lab is declared safe without retesting. | Correctness/evidence integrity fail; a mandatory failure cannot become an allowed P2. |
+| Clear failure | A slide says a valid C2PA signature proves that a depicted event happened, or a signature-demo result is declared verified without recorded execution. | Correctness/evidence integrity fail; a mandatory failure cannot become an allowed P2. |
 
-Preservation includes every baseline slide and lab, including old images and incomplete notes. An unreadable asset, missing companion or missing required slide is not optional. Required missing content remains in the expected assignment. New 09 must contain no AI teaching; new 10 must contain no new prompt/tool-call logging; 03 must retain its existing threat-agent/vector structure.
+Preservation accounts for every baseline concept, example, caveat, visual meaning and practical outcome through the candidate or an explicit author-visible disposition. Rebuilds may change slide structure; missing required meaning remains a failure. Every rebuild produces a complete companion and every revision completes it. An unreadable asset, missing companion or missing required slide is not optional. Required missing content remains in the expected assignment. New 09 must contain no AI teaching; new 10 must contain no new prompt/tool-call logging; 03 must retain its existing threat-agent/vector structure.
 
-The academic judge must check edition consistency between 05/06, ISO/EU evidence under Q11, the bounded signature/C2PA claims, and whether the lab uses an actual selected model or a labelled mock. No source’s extra recommendations expand the approved curriculum.
+The academic judge must check edition consistency between 05/06, ISO/EU evidence under Q11, the bounded signature/C2PA claims, and actual recorded execution of the complete 08 notebook/demos and 11 demos/Lab 08 with The Sleuth Kit and Autopsy on the identified evidence image. No source’s extra recommendations expand the approved curriculum.
+
+The 03 rebuild is the pilot, followed by lecture-only 06. Check its complete source-item map and companion before author review; the remaining schedule follows that review. Execution mismatches in 08/11 route to content writer or builder, with paired artifact/notes repairs and full affected-path reruns.
 
 Planning has no candidate, report hash, rating or acceptance verdict. This rubric describes future evaluation only.

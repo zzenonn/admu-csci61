@@ -2,7 +2,7 @@
 
 This is a planning scaffold in content-pack. It does not replace or edit any existing notes file. Future companions use `notes/NN_<slug>.md`, including the pilot and Network Security.
 
-Every teaching slide needs its stable ID, assertion, explanation, diagram relationships, example/caveat, transition and sources. Cover and divider entries explain their narrative role. Preserve slide order and source meaning when an insertion shifts display numbers. The baseline inventory supplies old stable IDs; future content plans allocate stable IDs to additions before freeze.
+Every teaching slide needs its stable ID, assertion, explanation, diagram relationships, example/caveat, transition and sources. Cover and divider entries explain their narrative role. Preserve slide order and source meaning when an insertion shifts display numbers. Rebuilt decks allocate new stable IDs and map every baseline item to its destination or explicit disposition before freeze. Retained decks preserve their source IDs where possible.
 
 | Deck | Companion explanation scope | Practical / application scope |
 |---|---|---|
@@ -10,20 +10,24 @@ Every teaching slide needs its stable ID, assertion, explanation, diagram relati
 | 02 | Governance, roles, frameworks and documents; distinguish the three AI instruments and acceptable-use policy | Compare a policy statement and implementation procedure |
 | 03 | Full risk sequence; explain ATLAS, four LLM surfaces and embedded social-engineering examples | Apply the existing risk analysis to the labelled app diagram |
 | 04 | Full principles/control-model sequence; explain agent privileges, approval, output trust and context zone | Trace one allowed and one blocked action |
-| 05 | Full coding/authentication/JWT sequence; explain injection versus XSS, output consumers and package checks | Preserve JWT practicals and link to LAB-AI first in the 05/06 block |
-| 06 | D06-B01–B08; explain all diagrams, dated risk categories, attack mechanisms, controls and limits | Literal selected-stack LAB-AI steps, observed attack/retest evidence and cleanup |
-| 07 | All crypto theory; explain brief model signing/provenance example and signature limits | Preserve existing crypto lab references |
-| 08 | All code examples, outputs, seatwork and crypto caveats; label model analogy conceptual | Preserve notebook; transcript references for claims of execution |
+| 05 | Full coding/authentication/JWT sequence; explain injection versus XSS, output consumers and package checks | Preserve JWT Labs 03/04 and connect the application concepts to lecture 06 |
+| 06 | D06-B01–B06 and B08; explain all diagrams, dated risk categories, attack mechanisms, controls and limits | Sourced illustrative request and control traces; no execution claims |
+| 07 | All crypto theory; explain brief model signing/provenance example and signature limits | Follow the per-topic keep/move map to existing 08 practice |
+| 08 | All code examples, outputs, seatwork and crypto caveats; label model analogy conceptual | Execute the complete notebook and every demo; bind displayed outputs to actual transcripts |
 | 09 | All existing network content; no AI additions | Preserve SSH and penetration-testing connections |
 | 10 | Existing operations material plus short assisted triage/handling explanation | Preserve RAID lab; illustrative AI example has no claimed performance results |
-| 11 | Full evidence/acquisition/disks/timeline/reporting sequence plus deepfakes, C2PA and agent records | Preserve Lab 08 or its Q1-selected number, image integrity and custody outcomes |
+| 11 | Full evidence/acquisition/disks/timeline/reporting sequence plus deepfakes, C2PA and agent records | Execute all demos and Lab 08 using The Sleuth Kit and Autopsy; record image integrity, outputs and custody |
 
 ## Pilot explanation outline
 
-For B01, explain which component assembles context and which enforces permissions. For B02, distinguish risk categories using one short application example each. For B03, trace direct and indirect entry paths without equating them with browser execution. For B04, explain why retrieval relevance and model confidence are not authorization. For B05, distinguish poisoned data and replaced model artifacts. For B06, tie controls to boundaries and residual limits. For B07, explain actual before/after outcomes after execution. For B08, connect tested boundaries to cryptographic origin/integrity and later forensic interpretation.
+The 03 rebuild is the pilot. Explain the complete risk process and the preserved analysis examples; place ATLAS within threat-modeling methods, trace four LLM application surfaces, and integrate phishing/deepfake examples into the existing actor/vector structure. Each source concept receives a destination or explicit author-visible disposition. The companion explains the new diagrams and why each example supports its surrounding topic. End with the 04 design bridge and later 06 application.
+
+The following 06 companion explains context assembly and permission enforcement, all ten pinned risk categories, direct/indirect entry, retrieval trust, tool permissions, poisoned data, model artifacts, layered controls and residual limits. Label its request/control traces illustrative and connect origin/integrity to 07 and later evidence interpretation to 11.
 
 ## Practical evidence fields
 
-The selected model/runtime, exact versions, operating system/architecture, minimum hardware, network needs, download integrity, ordinary learner user and working directory remain pending Q2. Future instructions must contain numbered literal commands, actual output excerpts with transcript references, known failures/fixes, reset and cleanup. Preserve all attempts and label variable model behavior.
+08 and 11 require recorded execution under the installed labs-and-notes contract. Bind exact software versions, OS/architecture, hardware, network needs, input hashes, ordinary learner user and working directory under Q13. Instructions contain numbered literal commands/actions, actual output excerpts with transcript references, known failures/fixes, reset and cleanup. 11 additionally records the evidence image, checksum verification and custody. Preserve all attempts; identify variable output fields without inventing results.
 
-Verification status: NOT RUN. No model, lab, notebook, renderer or judge was executed. No illustrative value may be promoted to a measurement. Source records are in `content-pack/source-verification.md`; Q8 determines how existing incomplete companions are completed. Do not claim a deck meets CA-03 until its complete companion exists and agrees with the slides.
+Verification status: NOT RUN. No practical, notebook, renderer or judge was executed. No illustrative value may be promoted to a measurement. Source records are in `content-pack/source-verification.md`. Q8 is answered: notes for rebuilt decks are produced in the rebuild; notes for revise-only decks are completed in their revision. Missing companions or required execution remain acceptance failures.
+
+Future repairs update the plan, slide, speaker notes and companion together, including clear P2s with P0/P1s, and check neighbours for repeated claims. Deduplicate defects across judges. Apply the final-P2 reserve and acceptance-preserving candidate selection in the termination policy before report-only goldfish; unresolved author decisions belong in questions, while unfinished clear fixes retain their owner and stopping bound.
