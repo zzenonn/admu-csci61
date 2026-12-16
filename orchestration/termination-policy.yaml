@@ -1,0 +1,109 @@
+policy_version: csci61-deck-policy-v1
+approval:
+  status: proposed_not_authorized_for_production
+  planning_authority: Approved brief 2026-12-16
+  required_decisions:
+  - Q12
+  - Q13
+  - Q14
+  production_authorization: null
+freeze:
+- specs_and_expanded_applicability
+- outline_profile_briefs_author_decisions
+- source_inventory_and_baseline
+- theme_commit_environment_tool_versions
+- routes_rubric_policy_and_report_contract
+acceptance:
+  scope: candidate_evaluation_scenarios_and_required_external_evidence
+  mandatory_scenarios: all_applicable_pass
+  every_assigned_verifier: complete_matching_evidence
+  rubric: every_applicable_dimension_at_least_3
+  unknown_or_missing_required_evidence: 0
+  mandatory_failures: 0
+  unresolved_blocking_disagreements: 0
+  max_p0: 0
+  max_p1: 0
+  max_p2_per_deck: 3
+  max_p2_per_slide: 1
+  p3_blocks: false
+  mandatory_failure_blocks_regardless_of_severity: true
+  regression: full_deterministic_plus_changed_and_dependent_scope_review
+  after_acceptance: stop_repairs_immediately
+limits:
+  model_harness_invocations_all_roles: 32
+  repair_rounds: 3
+  wall_minutes_including_handoff: 60
+  single_action_minutes: 10
+  no_progress_completed_cycles: 2
+  targeted_repairs_per_defect: 2
+  evidence_retries_per_scope: 1
+  adjudication_passes: 1
+reserve_within_totals:
+  goldfish_invocations: 1
+  goldfish_and_reporting_minutes: 5
+accounting:
+  before_action: reserve_invocation_and_time_without_spending_handoff_reserve
+  action_timeout: clamp_to_remaining_usable_time
+  count: all_model_roles_retries_adjudication_and_goldfish
+  tool_time: included_in_wall_time
+  cost_basis: invocation_and_wall_time_proxy
+  provider_spend_cap: null
+  cost_note: A CLI invocation may contain many provider calls; no dollar cap follows
+    from invocation counts.
+recovery:
+  invalid_report: evaluation_failure_with_unknown_artifact_verdict
+  exhausted_evidence_recovery: BLOCKED
+  unresolved_adjudication: BLOCKED
+  timeout: stop_owned_action_group_retain_partial_work_as_unverified
+  repeated_judging_until_pass: forbidden
+progress:
+  material: resolve_a_blocker_or_reduce_excess_p2_without_mandatory_regression
+  not_material:
+  - average_score_increase
+  - renamed_finding
+  - optional_polish
+  identity: requirement_scenario_scope_defect_kind
+  exact_candidate_or_defect_state_recurrence_without_progress: STAGNATED
+decision_order:
+- ACCEPTED_if_all_acceptance_terms_hold_for_one_candidate
+- BLOCKED_if_missing_evidence_prevents_progress_or_only_external_signoff_remains
+- STAGNATED_if_repetition_no_progress_or_per_defect_limit_reached
+- BUDGET_EXHAUSTED_if_next_required_action_exceeds_any_remaining_bound
+- RETRY_if_targeted_repair_or_evidence_recovery_fits
+decision_record:
+- primary_decision_and_all_simultaneous_stop_reasons
+- candidate_spec_contract_evidence_identities
+- per_requirement_verdicts_and_normalized_findings
+- usage_counters_remaining_budget_and_next_required_action
+retention:
+  preserve: all_candidates_reports_evidence_and_unverified_partial_work
+  best_fully_evaluated_order:
+  - fewest_P0_then_P1
+  - most_mandatory_passes
+  - lower_remaining_severity_then_fewer_findings
+  - earliest_candidate_on_tie
+  no_fully_evaluated_candidate: report_none
+goldfish:
+  timing: after_rule_based_loop_stops
+  input: rendered_slides_only_in_order
+  output: teach_back_title_story_unexplained_terms
+  effect_on_acceptance: report_only_no_repair_restart
+handoff:
+  run_close_scenarios: check_stop_decision_and_goldfish_report_after_candidate_loop
+  incomplete_run_close: report_incomplete_handoff_without_reopening_repairs
+  human_evidence:
+  - author approval of profile and calibration
+  - author review of classroom readability and teaching scope
+  - author final deck acceptance
+  rule: This authorization covers new planning files and local commits only. No deck,
+    screenshot, notes, lab or notebook edits; no builds, renders, judges or servers.
+    Supervisor handles push and draft PR. Future production, publication and archival
+    require their own authority.
+  automatic_publish_or_archive: false
+planning_status: No production candidate or run has been evaluated
+preflight:
+  status: unapproved
+  proposed_invocations: 3
+  proposed_wall_minutes: 10
+  budget_separate_from_production: true
+  requires: Q2/Q13/Q14 and explicit production-preparation authority
