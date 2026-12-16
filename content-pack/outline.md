@@ -2,9 +2,15 @@
 
 Audience: undergraduate computer security students. Basic Python, HTTP, operating systems and networking are recommended; formal prerequisites were not supplied.
 
-The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. AI additions stay within decisions A01–A11, recorded on 2026-12-16 in `deck-series.yaml`.
+The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. AI additions follow A01 and A03–A11 with revisions R01–R05, all recorded on 2026-12-16 in `deck-series.yaml`.
 
-Baseline: `d96678ff68f68f2f0f8da30b7c260df6c5407fd3`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every existing concept, example, caveat, diagram and practical remains required. Ranges describe preservation scope, not a fixed future slide count.
+Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every baseline concept, example, caveat, visual meaning and practical is kept or has an explicit author-visible disposition under CP-01; removals and replacements require recorded author approval. The existing files are source material for the eight rebuilds. Ranges identify source coverage and permit a new slide structure. All 43 hashes were confirmed; see `baseline-verification.md`.
+
+## Production modes and order
+
+Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch to the shared standards, integrating approved additions into the teaching flow. Resolve covers, placeholder titles, inherited claims, visual clarity and recap–End closings in each rebuild. Each rebuild produces its companion in slide order. Preserve source IDs in the coverage map while assigning stable new slide/state IDs.
+
+Keep and revise 08 and 11, completing their companions and executing the required practical material before acceptance. Build new 06 as a lecture deck with a companion. The production pilot is the 03 rebuild; 06 follows. Schedule the rest after the author reviews the pilot. Production itself remains outside this planning authorization. Class-time pacing is Q15b.
 
 ## Ordered inventory
 
@@ -15,12 +21,12 @@ Baseline: `d96678ff68f68f2f0f8da30b7c260df6c5407fd3`. Baseline slide numbers bel
 | 03 | Risk and Threat Modeling | Identify actors, assets, attack surfaces and risk responses | 01–02 | 04: select controls at trust boundaries |
 | 04 | Secure System Design | Apply privilege, trust zones and control models | 03 | 05: implement boundaries in software |
 | 05 | Secure Software Implementation | Validate inputs, handle outputs and review dependencies | 04; basic HTTP/Python | 06: extend injection reasoning to LLM applications |
-| 06 | AI Security | Trace an LLM application's risks and harden a small example | Threat modeling in 03, least privilege in 04, injection/input/output handling in 05 | 07: integrity and provenance need cryptographic foundations |
+| 06 | AI Security | Trace an LLM application's risks and justify boundary controls | Threat modeling in 03, least privilege in 04, injection/input/output handling in 05 | 07: integrity and provenance need cryptographic foundations |
 | 07 | Cryptography | Explain encryption, authentication, signatures and key management | 01 and 04 | 08: apply the primitives in code |
 | 08 | Cryptography Hands-On | Execute and explain crypto examples and their limits | 07; basic Python | 09: connect cryptographic controls with network protocols |
 | 09 | Network Security | Analyze layered communication and network controls | 04 and 07/08 | 10: operate and respond within these systems |
 | 10 | Security Operations | Triage, respond, recover and maintain resilient systems | 03, 09; AI context from 06 for the short assisted-triage example | 11: preserve and examine evidence |
-| 11 | Digital Forensics | Acquire, examine, corroborate and report digital evidence | 07 integrity, 10 incident handling | Apply the evidence workflow in Lab 08, subject to Q1 numbering |
+| 11 | Digital Forensics | Acquire, examine, corroborate and report digital evidence | 07 integrity, 10 incident handling | Apply the evidence workflow in Lab 08 |
 
 ## 01 — Foundational Information Security Concepts
 
@@ -34,7 +40,7 @@ Visual: a small CIA-to-example mapping integrated with the existing triad. No ne
 
 Sources: BASE-01; NIST-AML; OWASP-2025. Baseline material is preserved source; external documents supply cited explanations.
 
-Practical: no new lab. Lab 02 later reinforces hashes/passwords; preserve that assignment. Next 02 assigns governance responsibility; revisit the AI examples in 06. Decision A03. Scope: short additions, timing under Q15.
+Practical: no new lab. Lab 02 later reinforces hashes/passwords; preserve that assignment. Next 02 assigns governance responsibility; revisit the AI examples in 06. Decision A03. Integrate the examples into the rebuilt CIA sequence; timing remains Q15b.
 
 ## 02 — Security Governance Principles
 
@@ -46,7 +52,7 @@ Add beside slides 22–25: NIST AI RMF, ISO/IEC 42001 and the EU AI Act. Identif
 
 Visual: a comparison of document type, purpose and organizational use. ISO and EU details require Q11 evidence before teaching.
 
-Sources: BASE-02; NIST-RMF; ISO-AIMS; EU-ACT. No new lab. Next 03 applies governance priorities to threats; revisit policy constraints in 06. Decision A04. Existing cover wording is Q4.
+Sources: BASE-02; NIST-RMF; ISO-AIMS; EU-ACT. No new lab. Next 03 applies governance priorities to threats; revisit policy constraints in 06. Decision A04/R03. The rebuild resolves the cover wording under answered Q4.
 
 ## 03 — Risk and Threat Modeling
 
@@ -60,7 +66,7 @@ Integrate AI-written phishing, voice/video deepfakes and impersonation into the 
 
 Visual: a labelled four-surface LLM application sketch and short actor/vector examples in the existing sequence.
 
-Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL. No new lab. Next 04 places controls on these boundaries; revisit the application map in 06. Decision A05.
+Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL. No new lab. Next 04 places controls on these boundaries; revisit the application map in 06. Decision A05/R03/R05. This is the first rebuild pilot; its full companion and preservation map are part of author review.
 
 ## 04 — Secure System Design
 
@@ -84,19 +90,19 @@ Add prompt injection beside slides 6–9, with a clear distinction between model
 
 Visual: input → model → output consumer with the validation/encoding boundary labelled. Reuse the XSS example's teaching purpose.
 
-Sources: BASE-05; OWASP-INJECTION; OWASP-OUTPUT; OWASP-2025; PACKAGE-STUDY. Practical: hand off to LAB-AI, the first lab tied to 05/06; keep JWT Labs 03/04 and clarify their schedule under Q1. Next 06 extends the threat model; revisit output handling in the hardening exercise. Decision A07.
+Sources: BASE-05; OWASP-INJECTION; OWASP-OUTPUT; OWASP-2025; PACKAGE-STUDY. Practical: keep JWT Labs 03/04 and their current numbers. Next 06 extends the threat model through lecture examples; revisit output handling in its control map. Decision A07/R03.
 
 ## 06 — AI Security
 
-Purpose: explain an LLM application's trust boundaries, classify representative risks and justify tested controls.
+Purpose: explain an LLM application’s trust boundaries, classify representative risks and justify controls with sourced lecture examples.
 
-Sequence: D06-B01 application anatomy; B02 OWASP risk map; B03 direct/indirect prompt injection; B04 retrieval and tool boundaries; B05 data/model poisoning and supply chain; B06 layered defences; B07 attack-then-harden lab; B08 recap and cryptography bridge. Detailed outcomes and visuals are in `decks/06-ai-security.md`.
+Sequence: D06-B01 application anatomy; B02 OWASP risk map; B03 direct/indirect prompt injection; B04 retrieval and tool boundaries; B05 data/model poisoning and supply chain; B06 layered defences; B08 recap and cryptography bridge. Detailed outcomes and visuals are in `decks/06-ai-security.md`.
 
 Sources: OWASP-2025; OWASP-INJECTION; OWASP-SUPPLY; OWASP-OUTPUT; NIST-AML; ATLAS. Explain all ten OWASP 2025 categories at survey depth, with deeper examples only for the approved scope. No additional AI topic or assessment is inferred.
 
-Practical: LAB-AI uses synthetic records, a small LLM application, an untrusted retrieval document and harmless simulated actions. Learners observe a baseline, attempt direct/indirect injection, harden application boundaries, rerun attacks and benign controls, and explain remaining limits. Model, number, runtime and cost await Q1/Q2; nothing has been executed.
+Practical applicability: lecture-only, with no software stack or execution requirement. Direct and indirect injection remain sourced conceptual examples. Illustrative effects are labelled; no attack result is claimed as measured.
 
-Next 07 introduces the signature foundations for provenance. Revisit tool boundaries in 10's assisted decisions and provenance/evidence in 11. Decisions A01/A02. Proposed first production pilot; timing under Q15.
+Next 07 introduces the signature foundations for provenance. Revisit tool boundaries in 10’s assisted decisions and provenance/evidence in 11. Decisions A01/R01/R05. Produce after the 03 pilot; class-time pacing remains Q15b.
 
 ## 07 — Cryptography (old 06)
 
@@ -104,11 +110,11 @@ Purpose: explain cryptographic primitives, their guarantees and their limits.
 
 Preserve: old slides 1–8 terminology/XOR/IV; 9–14 symmetric algorithms; 15–23 asymmetric/hybrid systems; 24–32 integrity, MAC/HMAC and signatures; 33–48 implementations, PKI and key management; 49–66 cryptanalysis and attacks.
 
-Add only a brief model-file signing/provenance application beside old slides 30–31. A valid signature supports integrity and origin relative to a trusted key; it does not prove safe model behavior. Keep the existing digital-signature explanation and diagram's teaching purpose; any factual correction needs Q16.
+Add only a brief model-file signing/provenance application beside old slides 30–31. A valid signature supports integrity and origin relative to a trusted key; it does not prove safe model behavior. Keep the existing digital-signature explanation and diagram's teaching purpose; source-backed factual corrections are included in the rebuild under answered Q16.
 
 Visual: reuse signature relationships with “model artifact” as a short example. No model deployment demonstration or new signing lab.
 
-Sources: BASE-06; OWASP-SUPPLY. Existing crypto labs remain: Lab 02 hashes/passwords, Lab 04 JWT ECDSA and Lab 05 RC4. Next 08 exercises signatures; revisit model provenance in 11. Decision A08. Placeholder and overlap issues are Q6/Q9.
+Sources: BASE-06; OWASP-SUPPLY. Existing crypto labs remain: Lab 02 hashes/passwords, Lab 04 JWT ECDSA and Lab 05 RC4. Next 08 exercises signatures; revisit model provenance in 11. Decision A08/R03. The rebuild resolves the placeholder/title issue and keeps crypto concepts in 07 while directing practice to 08. Its design records keep/move decisions per topic for author review.
 
 ## 08 — Cryptography Hands-On (old 07)
 
@@ -116,9 +122,9 @@ Purpose: connect executable examples to the guarantees taught in 07.
 
 Preserve: old slides 1–14 setup/classical ciphers/XOR/one-time pad; 15–32 block ciphers and modes; 33–44 hashing/HMAC/passwords; 45–52 public keys/signatures/hybrid encryption; 53–56 key exchange; 57–64 PKI/key management; 65–66 seatwork/closing.
 
-Add a brief model-artifact interpretation beside signature slides 49–50 (`sign-v`, `sign`). A changed byte must fail verification in the existing signature example; the model analogy is conceptual unless separately executed. Keep the original code, outputs, seatwork and notebook content. No new model download, training or model-specific code exercise.
+Add a brief model-artifact interpretation beside signature slides 49–50 (`sign-v`, `sign`). A changed byte must fail verification in the existing signature example; the model analogy is conceptual unless separately executed. Preserve the meaning of the existing code examples, outputs, seatwork and notebook. Execute the notebook and all demos end to end in a recorded environment before acceptance; compare observed outputs and expected invariants with the slides, repair mismatches, and retain the evidence. No new model download, training or model-specific code exercise.
 
-Sources: BASE-07; NOTEBOOK-07; OWASP-SUPPLY. Practical: preserve the notebook and existing crypto labs. Next 09 applies controls to communication; revisit the signature caveat in 11. Decision A08; overlap decision Q9.
+Sources: BASE-07; NOTEBOOK-07; OWASP-SUPPLY. Practical: preserve the notebook and existing crypto labs. Next 09 applies controls to communication; revisit the signature caveat in 11. Decision A08/R04; the 07 keep/move map identifies the existing 08 practice destinations. Complete the companion in this revision.
 
 ## 09 — Network Security (old 08)
 
@@ -126,9 +132,9 @@ Purpose: explain communication layers, protocol controls and network attack surf
 
 Preserve all 65 slides: 1–34 OSI/TCP-IP, encryption, attacks and botnets; 35–46 networking evolution and multilayer protocols; 47–53 access and remote connectivity; 54–65 breach example and summary.
 
-No AI content. Changes in this plan are numbering, paths, indexes and references only. Do not insert an AI recap pointer into this deck.
+Rebuild the network deck from scratch using all 65 source slides under CP-01 and the shared standards. Preserve the network subject scope, explain inherited diagrams in editable form and produce its complete companion. No AI content or AI recap pointer is added.
 
-Sources: BASE-08. Practical: Lab 01 Python SSH provides remote-access preparation; Lab 07 penetration testing supports network assessment. These are conceptual links, not a newly imposed chronological syllabus. Next 10 operates these systems; revisit network artifacts in 11. Decision A09. Shared standards and missing notes need a separately selected disposition under Q8/Q17.
+Sources: BASE-08. Practical: Lab 01 Python SSH provides remote-access preparation; Lab 07 penetration testing supports network assessment. These are conceptual links, not a newly imposed chronological syllabus. Next 10 operates these systems; revisit network artifacts in 11. Decision A09/R03. Standards adoption and the companion are included in the rebuild under answered Q8/Q17.
 
 ## 10 — Security Operations (old 09)
 
@@ -140,7 +146,7 @@ Add AI-assisted triage beside old slide 14 and assisted incident handling beside
 
 No new prompt logging, tool-call logging, AI telemetry, model monitoring or new logging infrastructure. Existing general Log Management slide 3 remains unchanged in subject.
 
-Sources: BASE-09; OWASP-2025 for limits of model information; NIST-RMF for accountable use. Practical: preserve Lab 06 RAID. No new AI operations lab. Next 11 preserves incident evidence; revisit judgment limits when evaluating evidence. Decision A10. Existing image-slide titles and NIST edition issue are Q7/Q16.
+Sources: BASE-09; OWASP-2025 for limits of model information; NIST-RMF for accountable use. Practical: preserve Lab 06 RAID. No new AI operations lab. Next 11 preserves incident evidence; revisit judgment limits when evaluating evidence. Decision A10/R03. Resolve the image-slide titles and verify/date the inherited NIST incident-response model within the rebuild under answered Q7/Q16; preserve the RAID concepts and diagrams.
 
 ## 11 — Digital Forensics (old 10)
 
@@ -152,20 +158,19 @@ Add deepfake limits and C2PA provenance beside evidence/authenticity and limits 
 
 Visual: content → signed provenance → validation → bounded inference; a short illustrative agent-record timeline with source/time caveats. No required AI detector, new collection service or logging curriculum.
 
-Sources: BASE-10; C2PA; FBI-SOCIAL; NIST-FORENSICS. Preserve Lab 08 Sleuth Kit/Autopsy, image and checksum; no AI lab extension. Final action: complete the evidence memo and custody record. Further resource: NIST SP 800-86 and the pinned C2PA specification. Decision A11.
+Sources: BASE-10; C2PA; FBI-SOCIAL; NIST-FORENSICS. Preserve Lab 08 The Sleuth Kit and Autopsy, its image/checksum bytes and reporting outcomes. Execute all 11 demos and the complete lab on a recorded evidence image before acceptance. Compare observed outputs with slides, lab and companion, and route semantic mismatches to the content writer and runtime/setup failures to the builder. Final action: complete the evidence memo and custody record. Further resource: NIST SP 800-86 and the pinned C2PA specification. Decision A11/R04. Keep this deck and complete its companion within the revision.
 
 ## Lab continuity and pacing
 
 | Stable identity | Existing assignment | Related new decks | Planned disposition |
 |---|---|---|---|
-| LAB-01 | Python SSH | 09 remote access; preparatory Python use | Preserve; number awaits Q1 only if a global scheme changes |
+| LAB-01 | Python SSH | 09 remote access; preparatory Python use | Preserve number and path |
 | LAB-02 | Hashes and Passwords | 01 integrity, 07/08 crypto | Preserve |
-| LAB-03 | Introduction to JWT | 05, with crypto follow-through in 07/08 | Preserve; LAB-AI precedes it within the 05/06 block |
+| LAB-03 | Introduction to JWT | 05, with crypto follow-through in 07/08 | Preserve number and path |
 | LAB-04 | JWT with ECDSA | 05 and 07/08 signatures | Preserve |
 | LAB-05 | FindIt for RC4 | 07/08 cryptography | Preserve |
 | LAB-06 | RAID 1/5 on Linux | 10 resilience | Preserve |
 | LAB-07 | Penetration Testing | 09 networks and 03 risk | Preserve |
 | LAB-08 | Sleuth Kit and Autopsy | 11 forensics | Preserve |
-| LAB-AI | Prompt injection: attack then harden | 05/06 | New; first lab tied to 05/06; number/model/cost pending |
 
-There will be nine distinct lab identities. Existing numbers and paths are not changed by planning. `restructure-map.md` records both numbering choices and the exact rename consequences. No weekly schedule, contact-hour total or assessment weight is asserted. Preserve current crypto repetition until Q9 is answered.
+There are eight existing lab identities with unchanged numbers and paths. The 08 notebook/demos and 11 demos/Lab 08 require recorded execution before their respective deck acceptances. The evidence contract is `.agents/skills/spec-driven-decks/references/labs-and-notes.md`. No practical is executed during planning. No weekly schedule, contact-hour total or assessment weight is asserted; Q15b retains that decision.

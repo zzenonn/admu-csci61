@@ -8,7 +8,7 @@ Make completion evidence-based, independent and bounded.
 
 ### Requirement: Review every rendered slide and state [DR-01]
 
-Every required rendered slide/state SHALL receive visual and academic review for content, readability, accessibility and narrative. Contact sheets SHALL support sequence review; full-resolution images SHALL support detailed judgments. Review cadence SHALL follow Proposed deck 06 pilot; content review before construction; every candidate and required state; author review per deck and after shared look changes.
+Every required rendered slide/state SHALL receive visual and academic review for content, readability, accessibility and narrative. Contact sheets SHALL support sequence review; full-resolution images SHALL support detailed judgments. Review cadence SHALL follow Rebuild 03 pilot first, then 06; schedule the remaining decks after author review of the pilot; content review before construction; every candidate and required state; author review per deck and after shared look changes.
 
 #### Scenario: Account for review coverage
 
@@ -55,4 +55,4 @@ After the rule-based loop and any final P2 pass close, a reserved fresh read-onl
 
 The following requirements also apply to every applicable instance of this scenario:
 
-This authorization covers new planning files and local commits only. No deck, screenshot, notes, lab or notebook edits; no builds, renders, judges or servers. Supervisor handles push and draft PR. Future production, publication and archival require their own authority.
+This authorization covers planning revisions and local commits only; the intact workflow refresh is the sole allowed package edit. No deck, screenshot, notes, lab or notebook edits; no builds, renders, judges or servers. Supervisor handles push and draft PR. Future production, publication and archival require their own authority.

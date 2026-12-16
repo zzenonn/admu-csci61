@@ -1,49 +1,45 @@
-# Design: 08 model signing practice
+# Design: Revise 08 Cryptography Hands-On
 
 ## Context
 
-Old BASE-07 has 66 slides and becomes 08. Signature slides are sign-v and sign at 49–50; its notebook is present.
-
-Baseline: `d96678ff68f68f2f0f8da30b7c260df6c5407fd3`. No prior evaluated candidate or production run was supplied. Source identities are preservation evidence only. Planning follows the approved 2026-12-16 brief.
+BASE-07 has 66 slides at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e` and becomes 08 through the exact restructure map. R04 (2026-12-16, course author) selects revision of the retained deck with execution testing. Prior evaluated candidate and production run: none supplied; existing files are preservation sources.
 
 ## Goals / Non-Goals
 
-Goal: Keep the executable crypto example intact and label the model analogy accurately.
-
-Non-goals: no existing teaching-file edits in this task, no implementation, renders, labs, judges or servers. Additional teaching topics and unrelated corrections require a recorded decision.
+Keep the deck’s teaching structure and practical outcomes, add the approved AI examples and complete the companion. Acceptance requires observed practical evidence. This pass is planning only: no notebook, demonstration, lab, renderer, judge or server is run.
 
 ## Decisions
 
-Add a short interpretation adjacent to sign-v/sign: changing a signed artifact invalidates verification; trusted origin is not safe behavior. Preserve code cells, outputs, seatwork and practical sequence.
+Keep the existing signature code and briefly connect it to model-file integrity/provenance beside sign-v/sign. Label the model analogy conceptual and distinguish trusted origin/integrity from safe behavior. Preserve all classical ciphers, XOR/OTP, block modes, hashes/HMAC/passwords, public-key/hybrid examples, key exchange, PKI, key management and seatwork.
 
-Running model downloads or adapting every crypto snippet to AI would exceed scope. The model-specific illustration stays conceptual unless separately authorized and executed.
+Keep notebook, code, seatwork and practical learning outcomes; execution may require source-backed corrections, which remain visible in the preservation diff. No model download, training or model-specific code exercise is added.
 
-Keep the baseline meaning, order and all practical outcomes. The remove list is empty. Each future added slide/state gets a stable ID and source/requirement mapping; inherited slides keep lineage even if split. Sources and permissions follow the inventory, not assumptions about an embedded asset.
+Apply the whole-deck shared standards through scoped revisions to the retained deck. Keep source slide IDs where possible and map all changed content. The full companion is completed during this revision under answered Q8. Use the pinned DISCS theme and course numeric contrast profile; proposed title-bar contrast is 5.039:1. Inherited claims receive the same source checks as new claims.
 
-Use DISCS at `273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39` and the course theme contract. Proposed `#FFFFFF` on `#0077A3` measures 5.039:1; actual pairs need candidate evidence. No role route or execution environment is selected.
+## Execution evidence contract
+
+Follow `.agents/skills/spec-driven-decks/references/labs-and-notes.md`. Bind an exclusive environment and record OS/release, architecture/CPU features, vCPU/RAM/disk, exact software versions, privileges, working directories, network needs, input hashes and inherited state. Check official stack compatibility and download availability/integrity. Run documented learner steps in order as the documented user; draft observed notes from retained transcripts. Record failures and only the fixes actually verified. A remote guest does not establish a local installer or hypervisor test.
+
+Run `notebooks/08_cryptography_hands_on.ipynb` (source identity NOTEBOOK-07) from a clean kernel in cell order, including its imports/setup and all teaching cells, then execute every demo presented on the slides or in notes that the notebook does not cover. Record Python/Jupyter, cryptographic library and command-line tool versions and the exact dependencies used. Bind each cell/demo to its slide IDs and claim.
+
+Retain code/input hashes, all commands and cell outputs, stdout/stderr, exit status and timestamps. Check expected nonempty outputs and cryptographic invariants: round trips, mode/tamper effects, hash/HMAC comparisons and signature changed-byte rejection. Record random values and generated keys/IVs as variable; specific displayed excerpts must come from retained observations, and the claimed relationship must match the slides. Timings remain observations of the recorded environment. Repair stale or incorrect outputs with their code, slide and companion explanations, then rerun affected steps and the full notebook from a clean kernel before acceptance.
+
+Compare actual observations with the slide/lab/companion claims. Route factual, semantic and output-interpretation mismatches to the content writer; runtime/setup/tool failures to the builder; mixed findings to content first. Update slides, speaker notes, companion and practical instructions together, check neighbouring claims and rerun affected execution. Missing required execution is UNKNOWN; demonstrated mismatches are findings. Both prevent acceptance until resolved under the frozen policy. No execution evidence exists from this planning pass.
 
 ## Risks / Trade-offs
 
-Conceptual analogy mistaken for execution → label it and keep CA-02 evidence distinctions. Notebook links drift → apply the exact 07→08 path map once.
-
-Incomplete notes or demonstrated legacy defects → record FAIL; missing evaluation or permission evidence → record UNKNOWN. Resolve Q8/Q17/Q18 before acceptance. Preserving source content does not establish correctness. A changed source/model/environment invalidates dependent evidence; all deterministic checks and affected reviews must recur.
+Stale outputs or assumed environments → execute the entire required procedure and map every result. Nondeterministic values → label variable fields and verify claimed invariants against retained observations. Unsupported tools or unavailable evidence → the assigned verifier investigates within budget and escalates version/tool or unavailable-evidence decisions under Q13. Required evidence remains mandatory at every severity.
 
 ## Migration Plan
 
-Supervisor renames deck/notes/screenshots and notebooks/07_cryptography_hands_on.ipynb to 08. Notebook markdown identities may change; code/data/results remain. Deck owner adds the brief interpretation afterward.
+Schedule after author review of the 03 rebuild pilot; 06 follows that pilot. The supervisor applies the exact old/new path map once before this revision. The deck run owns `slides/08_cryptography_hands_on.bento.html`, `notes/08_cryptography_hands_on.md`, its plan/assets/screenshots, practical repairs and D08 rows. The notebook becomes notebooks/08_cryptography_hands_on.ipynb. Bind a fresh production branch/worktree, evidence directory and budget before launch; retain prior source and execution records. Only source hashes are reusable now; any later transcript reuse needs identical commands, inputs, versions, environment and claims.
 
-## Execution and verification
+## Review and completion
 
-Requirements: D08-01, D08-02. Scenario assignments are in `orchestration/verification-map.csv`; scope sets are in `orchestration/verification-scopes.yaml`.
+Freeze expanded scopes, editions, environment, rubric and policy. Run all deterministic checks and fresh visual/academic review of the exact candidate and complete companion, including execution transcripts. Repair every clear finding within scope, including P2s with P0/P1s; deduplicate underlying defects across judges while keeping every affected ID and source reference.
 
-Planning validation: `openspec validate --all --strict`. Future build/render commands remain unbound until Q13 and production authorization. Future evaluation requires all required rendered slides/states, source and preservation checks, full companion coverage, structured runtime outcomes and separate fresh visual/academic reports under the frozen policy. The raw checker’s zero exit cannot establish a pass. Goldfish is report-only after the main loop and any final P2 pass close.
-
-The supervisor owns integration and shared renames; each deck run owns only its content/companion/lab and assigned rows. Keep prior artifacts and evidence; if a migration fails, retain the baseline and stop integration for an explicit correction rather than discarding work. This plan authorizes no rollback command.
-
-Repair every clear finding requiring no spec or scope change, including P2s with P0/P1s in each round. Route facts, meaning, coverage and notes to the content writer; layout and runtime to the builder; mixed findings to content first. Correct slides, speaker notes and lecture notes together and check neighbouring slides for the same claim. Count each underlying defect once across judges while retaining every affected slide and evidence reference. The assigned verifier attempts available missing evidence within budget. Register only scope/spec changes, version/tool choices, licensing, contradictory author rules or evidence the run cannot produce. Unfinished clear fixes stay in the findings ledger with their owner and stopping bound.
-
-Follow `final_p2_pass` in `orchestration/termination-policy.yaml` after acceptance. Reserve six invocations and ten minutes for that single pass, plus one invocation and five minutes for goldfish/reporting, inside the proposed totals of 32 invocations and 60 minutes. This leaves at most 25 invocations and 45 minutes for the main loop. Q14 selects the final values before freeze. Retain the accepted candidate unless all final-pass checks and targeted fresh reviews pass; record the selected deliverable and disposition. Goldfish reads that deliverable after the main loop and any final pass close and remains report-only.
+Follow `orchestration/termination-policy.yaml` and its one `final_p2_pass` after acceptance. The proposed 32-invocation/60-minute budget includes six invocations/ten minutes for that pass and one invocation/five minutes for goldfish/reporting. Freeze Q14-approved values; execution preparation may require a separately authorized bounded allowance. Keep the accepted candidate unless all final-pass checks, targeted fresh reviews and preservation conditions pass. Record the selected deliverable, unfinished clear fixes and stopping bounds. Goldfish follows repairs and remains report-only. Only author decisions enter `content-pack/questions.md`.
 
 ## Open Questions
 
-Q3, Q8, Q9, Q11–Q18 in `content-pack/questions.md`. These are explicit production gates or existing-issue choices requested by the approved planning brief. They remain unanswered; this plan does not select a lab number, provider, budget or expanded correction scope. The future run cannot freeze dependent work until the needed decisions are recorded.
+Q11 source editions, Q12 theme/calibration, Q13 execution tools/environments, Q14 budgets, Q15b pacing and Q18 rights remain open where applicable. Q10 remains a separate lab-index decision. Revision mode, completed notes and mandatory execution are already decided; production authority is still separate. Planning validation: `openspec validate --all --strict`.

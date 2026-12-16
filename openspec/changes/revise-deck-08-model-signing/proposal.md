@@ -1,4 +1,4 @@
-# Proposal: 08 Model artifact signature interpretation
+# Proposal: Revise 08 Cryptography Hands-On with execution evidence
 
 ## Why
 
@@ -7,7 +7,9 @@ The existing signature code provides a concrete analogy for verifying model arti
 ## What Changes
 
 - Briefly relate existing signature slides 49–50 to model-file integrity and provenance.
-- Preserve all code, outputs, notebook, seatwork and practical coverage; add no model download or training exercise.
+- Retain the deck, notebook, code, seatwork and practical outcomes; complete the companion and correct verified mismatches with recorded evidence. Add no model download or training exercise.
+
+- Keep and revise the existing deck; execute the full notebook and every demonstration end to end and verify observed outputs against the slides and companion before acceptance.
 
 ## Capabilities
 
@@ -21,6 +23,6 @@ None. The repository has no accepted OpenSpec capabilities. Existing-deck revisi
 
 ## Impact
 
-Future new 08 after renaming old 07 and its notebook. The conceptual addition creates no new lab requirement.
+Future new 08 after renaming old 07 and its notebook. R04 requires execution of the notebook and every demo before acceptance.
 
-Authority: approved planning brief dated 2026-12-16. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
+Authority: A08/R04, 2026-12-16, course author. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.

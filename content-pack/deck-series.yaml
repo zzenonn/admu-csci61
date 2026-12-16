@@ -1,4 +1,4 @@
-profile_version: 1
+profile_version: 2
 status: proposed_production_profile_with_approved_content_scope
 series:
   id: csci61-computer-security
@@ -10,7 +10,6 @@ series:
   outline_path: content-pack/outline.md
   decisions:
     - {id: A01, date: "2026-12-16", decision: "Insert 06 AI Security after Secure Software Implementation; shift old 06–10 to 07–11. Teach LLM applications, OWASP LLM Top 10, direct/indirect injection, RAG and tools, poisoning, model supply chain and defences.", authority: Approved planning brief}
-    - {id: A02, date: "2026-12-16", decision: "Add an attack-then-harden prompt-injection lab as the first lab tied to 05/06. Lab number and model remain open.", authority: Approved planning brief}
     - {id: A03, date: "2026-12-16", decision: "01 adds CIA examples: training-data leakage, data poisoning, model denial of service and runaway cost.", authority: Approved planning brief}
     - {id: A04, date: "2026-12-16", decision: "02 adds NIST AI RMF, ISO/IEC 42001, EU AI Act and AI acceptable-use policy beside existing frameworks and document types.", authority: Approved planning brief}
     - {id: A05, date: "2026-12-16", decision: "03 adds MITRE ATLAS, prompts/documents/tools/model files as attack surfaces, and AI phishing, voice/video deepfakes and impersonation within existing threat-agent and attack-vector content. No new social engineering section.", authority: Approved planning brief}
@@ -20,6 +19,24 @@ series:
     - {id: A09, date: "2026-12-16", decision: "New 09 Network Security gains no AI content.", authority: Approved planning brief}
     - {id: A10, date: "2026-12-16", decision: "New 10 Security Operations adds AI-assisted triage and incident handling only; no prompt or tool-call logging.", authority: Approved planning brief}
     - {id: A11, date: "2026-12-16", decision: "New 11 Digital Forensics adds deepfakes, C2PA content provenance and agent logs as evidence.", authority: Approved planning brief}
+  revision_decisions:
+    - {id: R01, date: "2026-12-16", authority: course author, decision: "06 is lecture-only. Existing Labs 01–08 retain their numbers and paths; Q1/Q2 are answered and deferred work is recorded in content-pack/deferrals.md."}
+    - {id: R02, date: "2026-12-16", authority: course author, decision: "Use integrated main at a747b8a after merged PRs 4, 5 and 7 for renumbering. The deck bytes and baseline hashes are confirmed unchanged from d96678f."}
+    - {id: R03, date: "2026-12-16", authority: course author, decision: "Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch to shared standards. Preserve every baseline concept or record an explicit author-visible disposition. Integrate approved additions into the flow; resolve covers, placeholders, inherited claims and standards within each rebuild; produce its slide-order companion. 07 keeps crypto concepts and directs practice to 08 with per-topic dispositions. 09 has no AI content; 10 adds assisted triage/handling only."}
+    - {id: R04, date: "2026-12-16", authority: course author, decision: "Keep and revise 08 and 11 with the approved AI additions and completed companions. Before acceptance, execute 08 notebook/demos end to end and 11 demos plus Lab 08 on a recorded evidence image; observed outputs must match slides and lab. Route mismatches to content writer or builder."}
+    - {id: R05, date: "2026-12-16", authority: course author, decision: "Pilot the rebuild of 03 first; 06 follows. Schedule the rest after author review of the pilot. Class-time pacing remains Q15b."}
+production_plan:
+  integrated_baseline: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e
+  baseline_check: content-pack/baseline-verification.md
+  package_commit: 5e51a4d1e88c5a6c1cc6a1411873ca08e4194837
+  rebuild: ["01", "02", "03", "04", "05", "07", "09", "10"]
+  revise_only: ["08", "11"]
+  new_lecture: ["06"]
+  pilot: "03"
+  next: "06"
+  remaining_schedule: after_author_reviews_pilot
+  pacing: open_Q15b
+  notes: Rebuild companions ship with their rebuilds; revise-only companions are completed in their revisions
 paths:
   decks: slides/NN_<slug>.bento.html
   screenshots: slides/screenshots/NN_<slug>/sNN.jpg
@@ -88,7 +105,7 @@ closing:
   bridge_label: "Next:"
   revisit_label: "Revisited later:"
 sources:
-  reuse_policy: "Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for revision. Third-party images and embedded assets need separate permission and subject records before reuse; see Q18. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes."
+  reuse_policy: "Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for rebuild or revision. Each baseline concept is kept or receives an explicit author-visible disposition; removals and replacements require recorded author approval. Third-party images and embedded assets need separate permission and subject records before reuse; see Q18. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes."
   provenance_rule: "Keep lineage, baseline hashes and reuse permissions in planning/source records. Teaching prose explains the subject. Preserve useful factual citations and legally required credits."
   inventory_path: orchestration/source-asset-inventory.csv
   verification_path: content-pack/source-verification.md
@@ -118,7 +135,7 @@ budgets:
   cost_basis: invocation_and_wall_time_proxy
   provider_spend_cap: null
 review:
-  cadence: Proposed deck 06 pilot; content review before construction; every candidate and required state; author review per deck and after shared look changes
+  cadence: Rebuild 03 pilot first, then 06; schedule remaining decks after author review of the pilot; content review before construction; every candidate and required state; author review per deck and after shared look changes
   human_evidence: [author approval of profile and calibration, author review of classroom readability and teaching scope, author final deck acceptance]
   residual_p2_eligibility: author_decision_or_unavailable_evidence_only
   clear_fix_policy: repair_in_loop_at_every_severity; mandatory_failures_always_block
@@ -132,21 +149,25 @@ runtime:
   harness: Supervised contract proposed; no harness installed. Select tools and a structured check adapter under Q13; verify clear-fix repair, residual finding and final P2 pass behavior against the frozen policy.
   theme_check_record: "2026-12-16 static inspection of pinned helpers, generated Bento JSON and checker; content-pack/theme-contract.md. No rendering or checker execution in this planning task."
 labs:
-  required: true
+  required: true # existing practicals; deck-specific applicability is explicit below
+  existing_identities: [LAB-01, LAB-02, LAB-03, LAB-04, LAB-05, LAB-06, LAB-07, LAB-08]
+  lecture_only_decks: ["06"]
+  execution_required_before_acceptance:
+    D08: Notebook and all demos end to end in a recorded environment; observed outputs agree with slides and companion
+    D11: All demos and Lab 08 The Sleuth Kit and Autopsy on a recorded evidence image; observed outputs agree with slides, lab and companion
   software_stack:
-    - {product: prompt-injection teaching application, version: null, docs: content-pack/decks/06-ai-security.md, verification: design only; implementation and environment await Q2}
-    - {product: selected local model or hosted API or mock, version: null, docs: content-pack/questions.md, verification: unselected_Q2; no cost or execution claim}
+    - {deck: D08, product: Python/Jupyter and dependencies used by the existing cryptography notebook and demos, version: null, selection: Q13, verification: future literal execution required}
+    - {deck: D11, product: The Sleuth Kit and Autopsy plus documented demo utilities, version: null, selection: Q13, verification: future literal execution required}
   host_spec:
-    os_architecture: author_to_choose_Q2
-    cpu_features_vcpu_ram_disk: benchmark_selected_stack_before_commitment_Q2
-    user: ordinary learner account with isolated lab permissions
-    network: approved dependency/model downloads; runtime network only if selected under Q2
-    data: synthetic records and harmless mock actions only
-    cost: unknown until Q2 selects provider/model and per-student plus class cap
+    selection: Record and pin supported environments under Q13 before production
+    required_fields: [OS/release, architecture, CPU_features, vCPU, RAM, disk, exact_versions, user_privileges, working_directory, network, input_hashes, inherited_state]
+    evidence_image: labs/lab08/rvaldez_usb.dd.gz and labs/lab08/rvaldez_usb.dd.sha256
   isolation: one_exclusive_environment_per_active_deck
-  version_policy: Pin exact supported model/runtime/dependencies and public downloads; verify compatibility and integrity before learner instructions
-  evidence_rule: execute_literal_student_steps_before_claiming_observed_results
+  version_policy: Verify stack compatibility, official downloads and required integrity checks before learner instructions
+  evidence_rule: .agents/skills/spec-driven-decks/references/labs-and-notes.md
+  mismatch_routing: Content/claim/output interpretation to content writer; runtime/setup/tool failures to builder; mixed findings to content first
+  execution_status: NOT_RUN_planning_only
 delivery:
-  rule: "This authorization covers new planning files and local commits only. No deck, screenshot, notes, lab or notebook edits; no builds, renders, judges or servers. Supervisor handles push and draft PR. Future production, publication and archival require their own authority."
+  rule: "This authorization covers planning revisions and local commits only; the intact workflow refresh is the sole allowed package edit. No deck, screenshot, notes, lab or notebook edits; no builds, renders, judges or servers. Supervisor handles push and draft PR. Future production, publication and archival require their own authority."
   evidence_location: Production evidence directory outside this repository remains unbound; planning records live in content-pack and orchestration
   retention: until_author_authorizes_cleanup

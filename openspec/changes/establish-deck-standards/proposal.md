@@ -9,6 +9,7 @@ The course has no shared specification or evidence contract. The AI curriculum c
 - Specify design, accuracy, preservation, visual evidence, runtime and bounded review using the installed package.
 - Bind the standards to the CSCI 61 audience, existing paths and pinned DISCS theme.
 - Record production gaps and unresolved author choices without claiming current deck compliance.
+- Apply the refreshed `5e51a4d` clear-fix workflow, paired slide/notes repairs, defect deduplication and reserved final P2 pass to the eight rebuilds, two revisions and new lecture deck.
 
 ## Capabilities
 
@@ -23,10 +24,10 @@ The course has no shared specification or evidence contract. The AI curriculum c
 
 ### Modified Capabilities
 
-None. The repository has no accepted OpenSpec capabilities. Existing-deck revisions introduce specifications for preserved baseline content plus the approved additions; ADDED requirements do not imply that the old decks are new.
+None. The repository has no accepted OpenSpec capabilities. Rebuilds and revisions introduce specifications for preserved source meaning plus approved additions; ADDED requirements do not imply that the source concepts are new.
 
 ## Impact
 
 All later deck changes; content-pack profile, theme mapping and orchestration contracts. No existing deck changes in this planning task.
 
-Authority: approved planning brief dated 2026-12-16. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
+Authority: revised planning brief, 2026-12-16, course author. R03/R04 assign complete companions and applicable standards to the rebuilds and revisions; R05 selects the 03 pilot. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.

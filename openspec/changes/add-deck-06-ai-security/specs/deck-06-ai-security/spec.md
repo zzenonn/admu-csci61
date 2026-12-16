@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Teach undergraduate students to analyze LLM application trust boundaries and test controls through a bounded prompt-injection practical.
+Teach undergraduate students to analyze LLM application trust boundaries and justify controls through sourced lecture examples and editable diagrams.
 
-Authority: A01/A02. Sources: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, NIST-AML and ATLAS. The detailed sequence and lab contract are in content-pack/decks/06-ai-security.md.
+Authority: A01/R01, 2026-12-16, course author. Sources: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, NIST-AML and ATLAS. The detailed lecture sequence is in content-pack/decks/06-ai-security.md.
 
 ## ADDED Requirements
 
@@ -24,16 +24,7 @@ The deck SHALL include an editable application trust-boundary diagram, paired di
 #### Scenario: Inspect the three required visuals
 
 - **WHEN** the reviewer compares each diagram source with the rendered sequence
-- **THEN** all required components and trust boundaries are legible, attack origin and consequence are distinguished, controls map to boundaries and observed cases, and a preceding explanation states what to inspect.
-
-### Requirement: Attack then harden practical [D06-03]
-
-LAB-AI SHALL demonstrate direct and indirect prompt injection in an isolated small application, apply boundary controls, and retest the same attacks plus a benign task. Claimed outcomes SHALL trace to literal learner-step execution on the selected stack. No finite test set SHALL be presented as proof of immunity.
-
-#### Scenario: Compare vulnerable and hardened cases
-
-- **WHEN** a learner follows the delivered LAB-AI procedure
-- **THEN** retained evidence shows the benign baseline, actual direct and indirect attempts and their protected effects, the hardening changes, and repeated attacks plus benign controls; unauthorized data/tool effects are blocked in the documented hardened cases while the legitimate task still works. Unobserved attacks or failed reproduction remain findings.
+- **THEN** all required components and trust boundaries are legible, attack origin and consequence are distinguished, controls map to boundaries and clearly labelled illustrative cases, and a preceding explanation states what to inspect.
 
 ### Requirement: Dated OWASP risk map [D06-04]
 
@@ -60,7 +51,7 @@ The deck SHALL explain untrusted retrieval content, data access boundaries and e
 #### Scenario: Evaluate a retrieved instruction and tool request
 
 - **WHEN** a relevant retrieved document asks for an action beyond the user task
-- **THEN** the example separates retrieval from access authorization and tool execution; a control outside the model limits data and tools to permitted scope and requests approval before the simulated risky action.
+- **THEN** the example separates retrieval from access authorization and tool execution; a control outside the model limits data and tools to permitted scope and requests approval before the illustrative risky action.
 
 ### Requirement: Poisoning and model supply chain [D06-07]
 
@@ -71,14 +62,14 @@ The deck SHALL distinguish poisoning of training/fine-tuning or retrieval data f
 - **WHEN** the learner compares a changed dataset/document and a replaced model file
 - **THEN** the learner identifies the affected lifecycle stage, asset and integrity boundary, and selects an appropriate data or artifact check with its limitations; claim sources distinguish taxonomy from a measured exploit.
 
-### Requirement: Defences tied to observed boundaries [D06-08]
+### Requirement: Defences tied to application boundaries [D06-08]
 
 The deck SHALL connect context separation, access checks, constrained tools/arguments, safe output handling, human approval, resource limits and verified artifacts to their relevant risks. It SHALL explain that prompt instructions alone are not an enforceable authorization boundary.
 
 #### Scenario: Assess control effects and limits
 
 - **WHEN** the before/after control map is reviewed
-- **THEN** each chosen control names its boundary and expected effect, test evidence supports any observed outcome, approval absent or denied prevents the protected action, and residual model behavior is reported separately from application enforcement.
+- **THEN** each chosen control names its boundary and expected effect, the lecture traces how application policy handles approval absent or denied before a protected action, and distinguishes expected control effects from observed results. Illustrative outputs remain labelled; no execution result is asserted.
 
 ### Requirement: Prerequisite and closing continuity [D06-09]
 
@@ -87,13 +78,4 @@ The deck and companion SHALL use 03 threat modeling, 04 least privilege and 05 i
 #### Scenario: Follow entry and exit
 
 - **WHEN** the introduction and last two core slides are inspected
-- **THEN** the three prerequisite connections are explained before use; the recap consolidates boundaries, untrusted context and tested controls; cryptographic integrity/provenance is the next step, and End adds no new lesson.
-
-### Requirement: Selected lab environment and honest cost [D06-10]
-
-LAB-AI SHALL declare its Q1-selected number and Q2-selected model or mock, exact runtime versions, resource limits, data fixture and cost assumptions before execution. A mock SHALL be labelled and SHALL not establish a real-model result. The environment SHALL use synthetic data and harmless simulated actions.
-
-#### Scenario: Inspect reproducibility and cost records
-
-- **WHEN** LAB-AI is prepared for learner release
-- **THEN** the approved model/provider or mock, versions, hardware, access needs, per-student/class cost cap and cleanup are documented; all observed outputs have transcripts; unknown spending is stated as unknown and unanswered Q1/Q2 prevents release.
+- **THEN** the three prerequisite connections are explained before use; the recap consolidates boundaries, untrusted context and layered controls; cryptographic integrity/provenance is the next step, and End adds no new lesson.

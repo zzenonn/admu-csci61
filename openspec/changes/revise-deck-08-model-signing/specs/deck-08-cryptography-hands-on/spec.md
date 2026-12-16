@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Relate the existing signature code to model-file integrity without changing the notebook, code examples or practical outcomes.
+Relate the existing signature code to model-file integrity while preserving and executing the notebook, code examples and practical outcomes.
 
 A08; sources BASE-07, NOTEBOOK-07 and OWASP-SUPPLY; new number 08 follows the restructure map.
 
-Baseline preservation uses content-pack/baseline-inventory.csv at d96678ff68f68f2f0f8da30b7c260df6c5407fd3. Shared standards apply; pending legacy remediation cannot be treated as a pass. This specification plans a future revision and authorizes no source edits now.
+Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e. Shared standards apply to the retained deck; R04 requires completed notes and recorded practical execution before acceptance. This specification plans a future revision and authorizes no source edits now.
 
 ## ADDED Requirements
 
@@ -19,11 +19,23 @@ The existing signature slides 49–50 SHALL briefly relate signature verificatio
 - **WHEN** the learner compares sign-v and sign with the added interpretation
 - **THEN** the original signing/verification and changed-byte behavior remain, the model analogy is labelled conceptual unless separately evidenced, and no model download, training or new code exercise is required.
 
-### Requirement: Preserved baseline and limited scope [D08-02]
+### Requirement: Preserved deck and complete companion [D08-02]
 
-The revision SHALL preserve every concept, example, qualification, visual and practical in BASE-07, including all 66 ordered source slides, and synchronize additions with its companion. Unrelated corrections SHALL remain pending their numbered decisions. Existing code, outputs, notebook, seatwork and labs SHALL retain their meaning; only approved identity references change.
+The revision SHALL retain BASE-07 and account for every concept, example, qualification, visual and practical in its 66 source slides under CP-01. It SHALL complete the lecture companion in slide order and integrate the approved AI additions. Verified corrections SHALL preserve learning outcomes and be recorded with source support and author-visible dispositions.
 
 #### Scenario: Compare the revised deck with its source
 
 - **WHEN** the revised deck is compared with BASE-07 and the approved outline
-- **THEN** every original slide ID has a preserved destination, all approved additions are identified, no original topic or practical disappears, and any semantic replacement has a dated author disposition; the original code, outputs, notebook, seatwork and labs retain their meaning, with identity references changed only through the approved map.
+- **THEN** every source item has a retained destination or recorded author-approved disposition, and the complete companion agrees with the slides and practical evidence.
+- **AND** Keep notebook, code, seatwork and practical learning outcomes; execution may require source-backed corrections, which remain visible in the preservation diff. No model download, training or model-specific code exercise is added.
+
+### Requirement: Recorded execution before acceptance [D08-03]
+
+Before acceptance, the revision SHALL execute the full notebook and every demonstration end to end. The environment, inputs, procedure and actual outputs SHALL be retained under the package’s labs-and-notes evidence contract. Observed outputs SHALL agree with the slides, companion and applicable lab; missing required execution SHALL block acceptance.
+
+#### Scenario: Verify the notebook and demonstrations
+
+- **WHEN** the revised deck is evaluated for acceptance
+- **THEN** a retained clean-kernel run covers the entire notebook and every slide/demo claim, including valid-signature and changed-byte cases; observed outputs or explicitly labelled variable fields match the slides and companion, and no failed or unrun required step is treated as passed.
+- **AND** the evidence identifies exact versions, OS/architecture/resources, learner user and working directory, input hashes, literal steps, stdout/stderr or GUI observations, exit outcomes, timestamps and cleanup; a successful exit alone is insufficient.
+- **AND** semantic or claim mismatches go to the content writer, runtime/setup failures go to the builder, and mixed findings go to content first; paired slide/notes repairs and affected execution are verified before acceptance.

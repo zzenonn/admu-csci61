@@ -27,7 +27,7 @@ Theoretical, illustrative and measured results SHALL be labelled distinctly. Mea
 
 ### Requirement: Correct explanations and companion notes [CA-03]
 
-Teaching material SHALL use correct terminology and enough depth for Undergraduate computer security students with prerequisites No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking.
+Teaching material SHALL use correct terminology and enough depth for undergraduate computer security students. No formal prerequisites were supplied; basic Python, HTTP, operating systems and networking are recommended.
 
 #### Scenario: Review the learning sequence
 
@@ -36,7 +36,7 @@ Teaching material SHALL use correct terminology and enough depth for Undergradua
 
 The following requirements also apply to every applicable instance of this scenario:
 
-Deck 06 uses concepts from 03, 04 and 05.. Each deck SHALL have a lecture companion in slide order, including explanations, sources, limitations and verified practical steps where applicable. Plain, positive, role-neutral prose SHALL follow en-PH and Consistent English; preserve official source titles and product names.
+Deck 06 uses concepts from 03, 04 and 05. Each deck SHALL have a lecture companion in slide order, including explanations, sources, limitations and verified practical steps where applicable. Rebuilds SHALL produce their companions; retained-deck revisions SHALL complete theirs. Plain, positive, role-neutral prose SHALL use en-PH and consistent English; preserve official source titles and product names.
 
 ### Requirement: Keep production provenance out of teaching prose [CA-04]
 

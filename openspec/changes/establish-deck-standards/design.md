@@ -4,7 +4,7 @@
 
 The ten source decks have no accepted OpenSpec standards. The template helpers and embedded document use the pinned DISCS layouts, with the gaps recorded in content-pack/theme-contract.md.
 
-Baseline: `d96678ff68f68f2f0f8da30b7c260df6c5407fd3`. No prior evaluated candidate or production run was supplied. Source identities are preservation evidence only. Planning follows the approved 2026-12-16 brief.
+Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. No prior evaluated candidate or production run was supplied. Source identities are preservation evidence only. Planning follows the approved 2026-12-16 brief.
 
 ## Goals / Non-Goals
 
@@ -16,21 +16,21 @@ Non-goals: no existing teaching-file edits in this task, no implementation, rend
 
 Use all six package capabilities with their stable IDs and scenario names. Resolve profile tokens from deck-series.yaml. Keep every mandatory rule; long resolved bindings live with their scenario to meet the installed CLI description limit without weakening the requirement. A copy of the CSCI 273 example is background only, not a course configuration.
 
-A full redesign now would exceed the approved additions. Q17 selects a separate legacy remediation path; absent acceptance evidence remains UNKNOWN. Q12 selects the proposed typography, footer exception and calibration.
+R03 selects eight full rebuilds using the baseline as source material; R04 retains 08/11 for revisions with mandatory execution. Standards adoption and complete companions are included in those deck changes; absent acceptance evidence remains UNKNOWN. Q12 selects the proposed typography, footer exception and calibration.
 
-Keep the baseline meaning, order and all practical outcomes. The remove list is empty. Each future added slide/state gets a stable ID and source/requirement mapping; inherited slides keep lineage even if split. Sources and permissions follow the inventory, not assumptions about an embedded asset.
+Keep every baseline concept and practical outcome or record an explicit author-visible disposition under CP-01. Removals and replacements require recorded author approval; rebuilds may use a fresh slide structure with preserved prerequisites. Each future added slide/state gets a stable ID and source/requirement mapping; inherited slides keep lineage even if split. Sources and permissions follow the inventory, not assumptions about an embedded asset.
 
 Use DISCS at `273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39` and the course theme contract. Proposed `#FFFFFF` on `#0077A3` measures 5.039:1; actual pairs need candidate evidence. No role route or execution environment is selected.
 
 ## Risks / Trade-offs
 
-Theme defaults fail some contrast pairs → require deck-side overrides and actual-pair evidence. Raw checker exit is not a verdict → require the Q13 adapter and supplemental checks. Legacy notes/titles/closings may fail → Q8/Q17 allocate remediation before whole-deck acceptance.
+Theme defaults fail some contrast pairs → require deck-side overrides and actual-pair evidence. Raw checker exit is not a verdict → require the Q13 adapter and supplemental checks. Legacy notes/titles/closings may fail → rebuild/revision owners complete the already assigned standards and companion work before acceptance.
 
-Incomplete notes or demonstrated legacy defects → record FAIL; missing evaluation or permission evidence → record UNKNOWN. Resolve Q8/Q17/Q18 before acceptance. Preserving source content does not establish correctness. A changed source/model/environment invalidates dependent evidence; all deterministic checks and affected reviews must recur.
+Incomplete notes or demonstrated legacy defects → record FAIL; missing evaluation or permission evidence → record UNKNOWN. Resolve relevant Q18 rights before acceptance; Q8/Q17 already assign notes and standards work. Preserving source content does not establish correctness. A changed source/model/environment invalidates dependent evidence; all deterministic checks and affected reviews must recur.
 
 ## Migration Plan
 
-First select Q12–Q14/Q17/Q18 and an execution baseline. Instantiate scenario assignments, source permissions and fixed policy before future runs. Keep openspec/specs empty until authorized archival after implementation. No build or runtime adapter is installed by this change.
+Use integrated source baseline a747b8a and resolve Q11–Q14/Q18 where applicable. Pilot the 03 rebuild, then 06, with the rest scheduled after author review. Instantiate scenario assignments, source permissions and fixed policy before future runs. Keep openspec/specs empty until authorized archival after implementation. No build or runtime adapter is installed by this change.
 
 ## Execution and verification
 
@@ -46,4 +46,4 @@ Follow `final_p2_pass` in `orchestration/termination-policy.yaml` after acceptan
 
 ## Open Questions
 
-Q8, Q12, Q13, Q14, Q17, Q18 in `content-pack/questions.md`. These are explicit production gates or existing-issue choices requested by the approved planning brief. They remain unanswered; this plan does not select a lab number, provider, budget or expanded correction scope. The future run cannot freeze dependent work until the needed decisions are recorded.
+Q11–Q14, Q15b and Q18 remain open where applicable. Q10 remains a separate lab-index decision. Rebuild/revision modes and companion ownership are already answered; the future production run needs its own authority and resolved dependent inputs.

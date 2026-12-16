@@ -8,7 +8,9 @@ AI application risks build directly on Secure Software Implementation. Adding a 
 
 - **BREAKING**: insert 06 AI Security; shift current 06–10 to 07–11 in a later authorized implementation.
 - Preserve every existing deck and lab; record exact paths, capability identities, handoffs and ownership.
-- Add LAB-AI as the first lab tied to 05/06; leave its number and any existing lab renumbering pending Q1.
+- Preserve Labs 01–08 with their existing numbers and paths.
+- Plan eight rebuilds, two retained-deck revisions with mandatory execution, and the new lecture-only 06.
+- Rebuild 03 first as the pilot; 06 follows; schedule the rest after author review of the pilot.
 
 ## Capabilities
 
@@ -22,6 +24,6 @@ None. The repository has no accepted OpenSpec capabilities. Existing-deck revisi
 
 ## Impact
 
-Future slide/notes/screenshot/notebook paths and shared indexes; depends on Q3 baseline timing. No physical rename now.
+Future slide/notes/screenshot/notebook paths and shared indexes; use integrated baseline a747b8a after merged PRs #4/#5/#7. No physical rename now.
 
-Authority: approved planning brief dated 2026-12-16. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
+Authority: A01 and R01–R05, 2026-12-16, course author. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.

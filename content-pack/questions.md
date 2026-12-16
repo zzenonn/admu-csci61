@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16. The content decisions A01–A11 are approved. The questions below concern delivery choices or existing issues. Each is open; recommendations are proposals. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16. The original content decisions apply with the dated rebuild decisions in the revised brief. Answered entries below record the course author’s 2026-12-16 decisions. Recommendations and original options are historical where an answer supersedes them. Open entries concern production choices. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -14,8 +14,8 @@ Recommendation: Keep existing numbers, add Lab 09, and state the teaching sequen
 
 Affected requirements: CS-02, CS-03, D06-03, D06-10, D05-04, D11-03.
 
-[Answer]:
-Answer date / authority:
+[Answer]: No prompt-injection lab for now. It is deferred, not rejected; deck 06 stays a lecture deck. Preserve the existing Lab 01–08 numbers and paths. See content-pack/deferrals.md.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q2 — Lab model, environment and cost
 
@@ -29,10 +29,10 @@ Recommendation: Try a small local model on the actual student hardware first. Us
 
 Affected requirements: D06-03, D06-10, CA-02, RT-01, DR-03.
 
-[Answer]:
-Answer date / authority:
+[Answer]: not applicable while the lab is deferred.
+Answer date / authority: 2026-12-16 / course author
 
-## Q3 — Timing relative to PRs #4 and #5
+## Q3 — Integrated renumbering baseline
 
 Decision: Should physical renumbering wait until both stacked PRs merge?
 
@@ -44,8 +44,8 @@ Recommendation: Plan now and wait for the integrated baseline before renaming. R
 
 Affected requirements: CS-01, CS-03, CS-05, CP-03.
 
-[Answer]:
-Answer date / authority:
+[Answer]: PRs #4, #5 and #7 are merged into main at a747b8a. Renumbering uses that integrated baseline. The deck files are unchanged from d96678f; all ten deck byte comparisons and all 43 baseline inventory hashes were confirmed in this pass.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q4 — Duplicate cover titles in 01–03
 
@@ -59,8 +59,8 @@ Recommendation: Make a separate small correction so AI additions stay easy to re
 
 Affected requirements: D01-02, D02-03, D03-04, DD-02, CP-01.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Rebuild decks 01, 02 and 03 from scratch to the shared standards, using each existing deck as source material under content-preservation. Resolve their cover titles inside each rebuild; every baseline concept is kept or has an explicit, author-visible disposition.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q5 — Deck 05 cover title
 
@@ -74,8 +74,8 @@ Recommendation: Correct separately with Q4.
 
 Affected requirements: D05-04, DD-02, CP-01.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Rebuild deck 05 from scratch to the shared standards and resolve its cover title as Secure Software Implementation inside that rebuild, preserving baseline concepts or recording explicit, author-visible dispositions.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q6 — Old 06 slide 54 title and question marks
 
@@ -89,8 +89,8 @@ Recommendation: Inspect it in a separate correction, preserving the cryptanalysi
 
 Affected requirements: D07-02, CP-01, DD-02, CA-03.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Resolve the old 06 placeholder-title and diagram-label issue inside the rebuild of 07 Cryptography. Preserve the cryptanalysis concepts and check the inherited claim and visual meaning against sources.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q7 — Old 09 slides 27–29
 
@@ -104,8 +104,8 @@ Recommendation: Inspect and correct separately. Do not discard their RAID visual
 
 Affected requirements: D10-02, CP-01, DD-02, VE-01.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Resolve old 09 slides 27–29 and their inherited title/visual issues inside the rebuild of 10 Security Operations. Preserve the RAID concepts and visual relationships with an explicit source-to-content disposition.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q8 — Empty and incomplete lecture notes
 
@@ -119,8 +119,8 @@ Recommendation: Complete companions alongside affected deck runs, with a separat
 
 Affected requirements: CA-03, DR-03, CS-05 and all per-deck preservation requirements.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Notes for rebuilt decks are produced in the rebuild; notes for revise-only decks are completed in their revision.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q9 — Theory and hands-on crypto overlap
 
@@ -134,8 +134,8 @@ Recommendation: Preserve both now. Review overlap separately with explicit keep/
 
 Affected requirements: D07-02, D08-02, CP-01, CS-04.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Rebuilt 07 Cryptography keeps the concepts and points to 08 Hands-On for practice. Record keep/move decisions per topic in the 07 design for author review; every baseline concept is kept or has an explicit, author-visible disposition.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q10 — Broken Lab 01 index link
 
@@ -184,15 +184,15 @@ Answer date / authority:
 
 ## Q13 — Role routes and execution tools
 
-Decision: Who or which model fills each route, and which environment and check adapter will run production?
+Decision: Who or which model fills each route, and which environments and check adapter will run production and the required 08/11 practicals?
 
-Why it matters: No route, browser version, evidence directory or harness is selected. The copied package is instructions only.
+Why it matters: No route, browser version, evidence directory or harness is selected. The 08 notebook/demos need exact Python/Jupyter/package/CLI versions; 11 needs The Sleuth Kit, Autopsy and demo utilities on a recorded evidence image. The copied package is instructions only.
 
 Options: Use named people with a supervised evidence process; select model/tool routes with separate fresh read-only judges.
 
 Recommendation: Choose routes after a small authorized preflight. Maintain independent visual and academic contexts whichever actors are selected.
 
-Affected requirements: RT-01–RT-03, DR-01–DR-04, CS-05.
+Affected requirements: RT-01–RT-03, DR-01–DR-04, CS-05, D08-03, D11-04.
 
 [Answer]:
 Answer date / authority:
@@ -203,26 +203,41 @@ Decision: Approve or replace the proposed limits and any spending caps?
 
 Why it matters: The proposed 32 invocations, three main-loop repairs and 60 minutes include a final P2 reserve of six invocations/ten minutes and a goldfish/reporting reserve of one invocation/five minutes. These are local defaults; the remaining main-loop capacity is 25 invocations and 45 minutes. Invocation counts do not establish a dollar cap.
 
-Options: Trial these defaults for the pilot after a separately bounded preflight; set different limits with enough time for lab evidence, both judges and handoff.
+Options: Trial these defaults for the pilot after a separately bounded preflight; set different limits with enough time for the 08/11 execution evidence, both judges and handoff.
 
 Recommendation: Use preflight measurements to select a realistic budget. Lab setup may need its own bounded preparation allowance.
 
-Affected requirements: DR-03, DR-04, D06-03.
+Affected requirements: DR-03, DR-04, D08-03, D11-04.
 
 [Answer]:
 Answer date / authority:
 
-## Q15 — Pilot and course pacing
+## Q15 — Pilot order
 
-Decision: Use deck 06 and its lab as the first production pilot, and how much class time should the addition receive?
+Decision: Which deck is produced first, and when is the rest scheduled?
 
-Why it matters: The course grows from ten to eleven decks while preserving existing teaching content. No syllabus hours or assessment weights were supplied.
+Why it matters: The pilot establishes the rebuild approach before the remaining decks are scheduled.
 
-Options: Pilot 06 with an explicitly allocated lecture/lab block; pilot one short revision first and then 06. Select time allocations without silently cutting existing content.
+Options: Rebuild 03 first; produce 06 first.
 
-Recommendation: Pilot 06 because it exercises diagrams, sources and a practical; allocate other additions as short examples. Any removals need a new decision.
+Recommendation: Follow the course author’s selected 03 pilot and 06 follow-up.
 
-Affected requirements: CS-04, D06-01–D06-10, CP-01.
+Affected requirements: CS-04, CS-08, D03-04, D03-05, CP-01.
+
+[Answer]: Rebuild 03 Risk and Threat Modeling first as the pilot. Deck 06 AI Security follows. Schedule the remaining decks after the author reviews the pilot. Class-time pacing remains open separately as Q15b.
+Answer date / authority: 2026-12-16 / course author
+
+### Q15b — Class-time pacing
+
+Decision: How much class time should the eleven-deck course and its integrated AI additions receive?
+
+Why it matters: The rebuilds preserve existing concepts. No contact-hour total or assessment weights have been supplied.
+
+Options: Allocate time after reviewing the 03 pilot; specify per-deck time now and reconcile it against the preserved scope.
+
+Recommendation: Use the pilot to estimate pacing, then allocate time without silently removing baseline concepts.
+
+Affected requirements: CS-04, CS-07, CP-01.
 
 [Answer]:
 Answer date / authority:
@@ -239,8 +254,8 @@ Recommendation: Use separate corrections, coordinated before final acceptance. D
 
 Affected requirements: CA-01, CA-03, D07-02, D10-02, CP-01.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Resolve inherited-claim issues inside each rebuild, including the digital-signature explanation in 07 and the dated incident-response model in 10. Verify inherited and new claims; preserve the teaching concept or record an explicit, author-visible disposition.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q17 — Shared standards and legacy deck remediation
 
@@ -254,8 +269,8 @@ Recommendation: Schedule separate adoption work, retaining all baseline concepts
 
 Affected requirements: DD-01–DD-08, CA-03, DR-03, CP-01.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch to the shared standards. Integrate each approved AI addition into its content flow; 09 gains no AI content and 10 gains assisted triage and handling only. Each rebuild includes its lecture companion. Keep 08 and 11 for revision with completed companions and execution testing before acceptance.
+Answer date / authority: 2026-12-16 / course author
 
 ## Q18 — Existing assets and institutional branding
 

@@ -2,33 +2,33 @@
 
 ## Purpose
 
-Keep eleven decks, nine lab identities and all teaching references consistent while inserting AI Security after Secure Software Implementation.
+Keep eleven decks, eight existing lab identities and all teaching references consistent while inserting AI Security after Secure Software Implementation.
 
-Decisions A01–A11 dated 2026-12-16; exact map: content-pack/restructure-map.md.
+Decisions A01 and A03–A11 with R01–R05, dated 2026-12-16, authority course author; exact map: content-pack/restructure-map.md.
 
 ## ADDED Requirements
 
 ### Requirement: Eleven unique ordered decks [CS-01]
 
-The series SHALL insert 06 AI Security after 05, retain 01–05, and map old 06/07/08/09/10 to new 07/08/09/10/11 without removing teaching content. Historical source identities SHALL remain traceable.
+The series SHALL insert 06 AI Security after 05, retain 01–05, and map old 06/07/08/09/10 to new 07/08/09/10/11 with every baseline concept kept or explicitly disposed under CP-01. Historical source identities SHALL remain traceable.
 
 #### Scenario: Inspect the series inventory
 
 - **WHEN** the restructured course inventory is reviewed
 - **THEN** it has exactly eleven unique numbers 01–11; AI Security follows 05; Cryptography, Cryptography Hands-On, Network Security, Security Operations and Digital Forensics appear as 07–11; every old deck maps to exactly one descendant.
 
-### Requirement: Lab identity and approved numbering [CS-02]
+### Requirement: Existing lab identities and paths [CS-02]
 
-The series SHALL preserve Labs 01–08 by identity and add LAB-AI as the first lab tied to 05/06. Its display number and any existing lab renumbering SHALL follow a dated Q1 answer before files or references change.
+The series SHALL retain Labs 01–08, their current numbers, paths and learning outcomes. Deck 06 SHALL be lecture-only. The 08 notebook/demos and 11 demos/Lab 08 SHALL receive the execution evidence required by their revision specifications before acceptance.
 
 #### Scenario: Review the lab schedule and paths
 
-- **WHEN** the lab inventory is prepared for implementation
-- **THEN** nine distinct lab identities are present; LAB-AI is first in the 05/06 block before its JWT practicals; the chosen exact number/path map matches Q1. With Q1 unanswered, LAB-AI has no assigned filename and all existing lab paths remain unchanged.
+- **WHEN** the inventory is prepared for implementation
+- **THEN** it contains exactly eight existing lab identities at their original paths; the 06 content plan has no practical dependency, and the 08/11 acceptance plans include their mandatory recorded execution.
 
 ### Requirement: One exact reference migration [CS-03]
 
-Deck, notes, screenshot and notebook paths and internal module references SHALL follow content-pack/restructure-map.md exactly once. Lab references SHALL use the selected Q1 map. Historical evidence SHALL retain its original identity.
+Deck, notes, screenshot and notebook paths and internal module references SHALL follow content-pack/restructure-map.md exactly once. Lab references SHALL retain Lab 01–08 identities and paths. Historical evidence SHALL retain its original identity.
 
 #### Scenario: Inspect renamed content and indexes
 
@@ -42,22 +42,40 @@ The outline SHALL preserve 03 threat modeling, 04 least privilege and 05 injecti
 #### Scenario: Follow the course progression
 
 - **WHEN** a reviewer follows the deck purposes and recaps in order
-- **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names an application task/resource; crypto overlap and timing stay under Q9/Q15.
+- **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names an application task/resource; 07 keeps the concepts and points to the mapped 08 practice; class-time pacing remains Q15b.
 
 ### Requirement: Owned planning and later migration [CS-05]
 
-Planning SHALL change only new planning artifacts. Future physical renames SHALL have a selected integration baseline and one owner, preserve source/data bytes except approved edits, and precede affected deck runs. Q3 SHALL govern timing relative to PRs #4/#5.
+This revision SHALL change only authorized planning artifacts and the intact package refresh. Future physical renames SHALL have a selected integration baseline and one owner, preserve source/data bytes except approved edits, and precede affected deck runs. The selected source baseline SHALL be integrated main at a747b8a after PRs #4/#5/#7.
 
 #### Scenario: Review the planning handoff
 
 - **WHEN** this planning change is delivered
-- **THEN** decks, notes, labs, notebooks and screenshots are unchanged; the map identifies owners, descending rename order, stale references and pending baseline timing; no production, render, judge or lab result is claimed.
+- **THEN** decks, notes, labs, notebooks and screenshots are unchanged; the map identifies owners, descending rename order, stale references and the selected integrated baseline and verified hashes; no production, render, judge or lab result is claimed.
 
 ### Requirement: Approved AI boundaries [CS-06]
 
-AI additions SHALL remain confined to A01–A11. New 09 SHALL gain no AI content. New 10 SHALL add only assisted triage and incident handling, with no prompt or tool-call logging. Social engineering examples SHALL stay within existing 03 threat-agent/vector content.
+AI additions SHALL follow A01 and A03–A11 with R01–R05. New 09 SHALL gain no AI content. New 10 SHALL add only assisted triage and incident handling, with no prompt or tool-call logging. Social engineering examples SHALL stay within existing 03 threat-agent/vector content.
 
 #### Scenario: Audit additions by deck
 
 - **WHEN** the proposed or implemented additions are compared with the dated decisions
-- **THEN** 09 has identity/reference changes only; 10 contains no new AI logging or other AI operations topic; 03 has no new social engineering section; every AI addition has an A01–A11 authority and any proposed extra topic remains a question.
+- **THEN** 09 is rebuilt with its preserved network concepts and no AI content; 10 contains no new AI logging or other AI operations topic; 03 has no new social engineering section; every AI addition has an active dated authority and any proposed extra topic remains a question.
+
+### Requirement: Explicit deck modes and companions [CS-07]
+
+Decks 01, 02, 03, 04, 05, 07, 09 and 10 SHALL be rebuilt from scratch to shared standards using the baseline as source material under CP-01. Decks 08 and 11 SHALL be kept and revised with recorded execution before acceptance. Every rebuild SHALL produce its slide-order companion, and each revise-only deck SHALL complete its companion in its revision.
+
+#### Scenario: Inspect production scope by deck
+
+- **WHEN** the per-deck changes and ownership map are reviewed
+- **THEN** eight rebuild changes, two revision changes and one new lecture-deck change cover all eleven identities; covers, placeholder titles, inherited claims and standards adoption belong to their rebuild owners; all companions are assigned to their deck changes.
+
+### Requirement: Pilot before the remaining schedule [CS-08]
+
+The production sequence SHALL rebuild 03 Risk and Threat Modeling first and produce 06 AI Security next. The remaining decks SHALL be scheduled after the course author reviews the pilot. Class-time allocations SHALL remain explicit open decisions under Q15b until supplied.
+
+#### Scenario: Review the pilot handoff and schedule
+
+- **WHEN** production is scheduled
+- **THEN** the first deliverable is the complete 03 rebuild and companion with preservation/review evidence, 06 follows, and the remaining schedule records the pilot-review decision; no invented class hours or silent content cuts fill the pacing gap.

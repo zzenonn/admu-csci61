@@ -1,25 +1,26 @@
-# Tasks: Eleven-deck curriculum structure
+# Tasks: Curriculum restructure and deck modes
 
-These future implementation tasks are intentionally unchecked. This authorization ends after planning and commits. Resolve the applicable production gates from design.md before dependent work; preserve unrelated pending issues without assuming approval.
+Future implementation tasks remain unchecked. This pass updates planning only.
 
-## 1. Select the migration baseline
+## 1. Bind the migration and pilot
 
-- [ ] 1.1 Record Q1/Q3 and the exact integrated base; verify the chosen lab map and PR-stack timing before renames (CS-02, CS-05).
-- [ ] 1.2 Assign one rename/index owner and deck content owners; verify baseline manifest and no conflicting active ownership (CS-05).
+- [ ] 1.1 Confirm production authority, integrated source base a747b8a and required production choices; verify all baseline hashes and record a fresh run identity (CS-05, CP-01).
+- [ ] 1.2 Assign the 03 rebuild pilot, rename/index owner and future deck owners; verify eight rebuilds, two revisions, the new lecture 06 and all companions/execution obligations are assigned (CS-07, CS-08).
 
-## 2. Apply identities and references
+## 2. Apply the exact identity map
 
-- [ ] 2.1 Apply descending deck/notes/screenshot renames and the crypto notebook map; verify eleven unique deck identities and source lineage (CS-01, CS-03).
-- [ ] 2.2 Apply only the Q1-approved lab path map with LAB-AI first in the 05/06 block; verify nine identities and unchanged existing assignment/data/checksum meaning (CS-02).
-- [ ] 2.3 Update exact covers/module numbers, metadata, internal references, notes, notebook markdown and indexes; verify all current links and preserve unrelated code/data numbers (CS-03).
-- [ ] 2.4 Update handoffs and active addenda once; verify prerequisite order, recap bridges and assessment references without unapproved pacing or removals (CS-04).
+- [ ] 2.1 Apply old 10→11 down through 06→07 for deck/notes/screenshot paths and notebook 07→08 before new 06; verify unique destinations, source lineage and no unintended remnants (CS-01, CS-03).
+- [ ] 2.2 Preserve existing Lab 01–08 numbers/paths and the Lab 08 dataset/checksum bytes; verify eight identities and the 08/11 execution requirements (CS-02).
+- [ ] 2.3 Update exact internal numbers, metadata, speaker/lecture notes, notebook markdown and shared indexes once; verify current links and preserve unrelated code/data numbers (CS-03).
+- [ ] 2.4 Reconcile handoffs, active addenda and the 07/08 keep/move map; verify prerequisites, closing bridges and unchanged assessment weights, leaving class-time pacing under Q15b (CS-04).
 
-## 3. Review the integrated mapping
+## 3. Verify integrated scope and handoff
 
-- [ ] 3.1 Audit additions against A01–A11; verify 09 has no AI teaching, 10 adds only assisted triage/handling and 03 has no separate social engineering section (CS-06).
-- [ ] 3.2 Compare hashes/slide mappings and inspect tracked/untracked remnants; verify only approved edits and preserved historical evidence identities (CS-03, CS-05).
-- [ ] 3.3 Run openspec validate --all --strict and review the link/identity manifest; deliver the selected base, owners and pending corrections without claiming deck acceptance (CS-01–CS-06).
+- [ ] 3.1 Review the complete 03 pilot and companion with the author, follow with 06 and then schedule the rest; verify the review decision and exact order are recorded (CS-08).
+- [ ] 3.2 Audit the integrated scope against dated decisions; verify every concept’s disposition, network’s no-AI content, operations’ triage/handling-only additions and 03’s existing actor/vector placement (CS-06, CS-07, CP-01).
+- [ ] 3.3 Reconcile each deck’s evidence fragment, including recorded 08/11 execution, normalized defects and final P2 disposition; verify mandatory evidence and run-close records use the selected candidate identities (DR-03, DR-04).
+- [ ] 3.4 Run openspec validate --all --strict and review the exact identity/link/ownership manifest; verify the final report distinguishes planning checks, executed evidence and required author review (CS-01–CS-08).
 
 ## Workflow follow-up
 
-- The supervisor handles integration, push and draft PR under the applicable authorization. Archive only after implementation and required author acceptance; archival is outside this planning task.
+- Supervisor owns integration and push. Publication and archival require their own authority.

@@ -15,6 +15,7 @@ Every required concept, example, qualification, visual and practical SHALL map f
 - **WHEN** an initial or repaired candidate is reviewed
 - **THEN** the coverage map accounts for every baseline item at its required destination and a preservation diff identifies additions, semantic changes, removals and replacements.
 - **AND** missing mandatory material blocks acceptance even when it has no rendered slide.
+- **AND** a rebuild accounts for every baseline concept through an explicit author-visible keep, move, correction or approved removal/replacement record; source slide counts do not require the converted layout or a fixed new slide count.
 
 ### Requirement: Classify sources before reuse [CP-02]
 
@@ -28,7 +29,7 @@ Supplied material SHALL be classified as reusable source, depth reference or bac
 
 The following requirements also apply to every applicable instance of this scenario:
 
-Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for revision. Third-party images and embedded assets need separate permission and subject records before reuse; see Q18. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes.
+Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for rebuild or revision. Third-party images and embedded assets need separate permission and subject records before reuse; see Q18. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes.
 
 ### Requirement: Preserve sequence and earlier passes [CP-03]
 

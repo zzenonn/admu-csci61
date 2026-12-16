@@ -1,44 +1,32 @@
-# Design: 06 AI Security
+# Design: 06 AI Security lecture
 
 ## Context
 
-03 provides threat models, 04 least privilege and 05 injection/input/output handling. No AI deck or prompt-injection lab exists at the baseline.
-
-Baseline: `d96678ff68f68f2f0f8da30b7c260df6c5407fd3`. No prior evaluated candidate or production run was supplied. Source identities are preservation evidence only. Planning follows the approved 2026-12-16 brief.
+The integrated baseline is `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. No prior evaluated AI candidate exists. Decks 03, 04 and 05 supply threat modeling, least privilege and input/output boundaries. See proposal.md and the lecture addendum for the approved scope.
 
 ## Goals / Non-Goals
 
-Goal: Use one small application and consistent boundary diagrams so learners can connect risks to concrete controls.
-
-Non-goals: no existing teaching-file edits in this task, no implementation, renders, labs, judges or servers. Additional teaching topics and unrelated corrections require a recorded decision.
+Explain one LLM application through consistent boundary diagrams, sourced mechanisms and a full lecture companion. This is a new lecture deck; runtime demonstrations, software setup and learner execution are outside its content plan. This pass is planning only.
 
 ## Decisions
 
-Use D06-B01–B08 in content-pack/decks/06-ai-security.md as the ordered content beats. Native diagrams keep trust boundaries editable. Propose a minimal Python wrapper with synthetic records, one retrieval document and harmless simulated tools; Q2 selects the model/runtime. Retain all attempts, compare actual protected effects and rerun benign controls after hardening.
+Use ordered beats D06-B01–B06 and B08 from `content-pack/decks/06-ai-security.md`. Introduce application anatomy before the dated OWASP map, then direct/indirect injection, retrieval/tools, poisoning/supply chain, layered controls and the recap. Retain the existing beat IDs for source continuity.
 
-A hosted API has access/cost and variability trade-offs; a local model has hardware/setup costs; a mock can demonstrate policy boundaries but cannot prove real-model behavior. Leave the provider decision open under the approved question-register workflow. No selected route or benchmark is implied.
+Use three editable visuals: application boundaries, paired injection traces and a control map with expected effects. Label all illustrative outputs and do not imply measurement. This lets the lecture explain application-enforced authorization without a selected model or execution environment.
 
-Keep the baseline meaning, order and all practical outcomes. The remove list is empty. Each future added slide/state gets a stable ID and source/requirement mapping; inherited slides keep lineage even if split. Sources and permissions follow the inventory, not assumptions about an embedded asset.
-
-Use DISCS at `273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39` and the course theme contract. Proposed `#FFFFFF` on `#0077A3` measures 5.039:1; actual pairs need candidate evidence. No role route or execution environment is selected.
+Create a canonical content plan with stable slide/state IDs, source/requirement mappings and speaker notes, plus the complete slide-order lecture companion. Use the pinned DISCS theme and numeric contrast choices in the shared profile; the proposed title-bar pair is 5.039:1.
 
 ## Risks / Trade-offs
 
-Non-reproducible vulnerable fixture → preflight it under the chosen model and record failures before teaching. Hardened model text may still be manipulated → measure application-enforced data/tool effects separately. Missing source version → Q11 resolves before freeze. Unfunded calls → Q2 sets per-student/class caps and stopping limits.
-
-Incomplete notes or demonstrated legacy defects → record FAIL; missing evaluation or permission evidence → record UNKNOWN. Resolve Q8/Q17/Q18 before acceptance. Preserving source content does not establish correctness. A changed source/model/environment invalidates dependent evidence; all deterministic checks and affected reviews must recur.
+Examples mistaken for observed attacks → label their evidence type and cite mechanisms. Outdated editions → resolve Q11 and keep 05/06 OWASP editions aligned. Dense risk lists → explain all ten categories with brief examples and split slides while preserving the ordered beats.
 
 ## Migration Plan
 
-After Q1/Q2/Q11–Q15 and production authority, select an integrated baseline, create the new 06 paths after the rename transaction, write the content plan and complete companion, execute literal lab steps, then build and review. Preserve the original lab evidence; a changed model/fixture needs a new evidence binding.
+R05 (2026-12-16, course author) selects 03 as the first rebuild pilot and 06 as the follow-up. After production authorization and pilot review, the supervisor applies the exact old 06–10 to new 07–11 mapping before creating new 06. The deck run owns its deck, companion, content/visual sources, screenshots and D06 rows. No prior judged evidence can establish acceptance.
 
 ## Execution and verification
 
-Requirements: D06-01, D06-02, D06-03, D06-04, D06-05, D06-06, D06-07, D06-08, D06-09, D06-10. Scenario assignments are in `orchestration/verification-map.csv`; scope sets are in `orchestration/verification-scopes.yaml`.
-
-Planning validation: `openspec validate --all --strict`. Future build/render commands remain unbound until Q13 and production authorization. Future evaluation requires all required rendered slides/states, source and preservation checks, full companion coverage, structured runtime outcomes and separate fresh visual/academic reports under the frozen policy. The raw checker’s zero exit cannot establish a pass. Goldfish is report-only after the main loop and any final P2 pass close.
-
-The supervisor owns integration and shared renames; each deck run owns only its content/companion/lab and assigned rows. Keep prior artifacts and evidence; if a migration fails, retain the baseline and stop integration for an explicit correction rather than discarding work. This plan authorizes no rollback command.
+Active requirements: D06-01, D06-02, D06-04, D06-05, D06-06, D06-07, D06-08 and D06-09, plus all applicable shared standards. Expand every planned beat to actual candidate slides/states. Lecture-only applicability means no lab path, software stack or lab host; CA-03 still requires the companion. Freeze tool routes under Q13 and validate planning with `openspec validate --all --strict`.
 
 Repair every clear finding requiring no spec or scope change, including P2s with P0/P1s in each round. Route facts, meaning, coverage and notes to the content writer; layout and runtime to the builder; mixed findings to content first. Correct slides, speaker notes and lecture notes together and check neighbouring slides for the same claim. Count each underlying defect once across judges while retaining every affected slide and evidence reference. The assigned verifier attempts available missing evidence within budget. Register only scope/spec changes, version/tool choices, licensing, contradictory author rules or evidence the run cannot produce. Unfinished clear fixes stay in the findings ledger with their owner and stopping bound.
 
@@ -46,4 +34,4 @@ Follow `final_p2_pass` in `orchestration/termination-policy.yaml` after acceptan
 
 ## Open Questions
 
-Q1, Q2, Q3, Q11–Q15, Q17, Q18 in `content-pack/questions.md`. These are explicit production gates or existing-issue choices requested by the approved planning brief. They remain unanswered; this plan does not select a lab number, provider, budget or expanded correction scope. The future run cannot freeze dependent work until the needed decisions are recorded.
+Q11–Q14, Q15b and Q18 remain open where applicable. Required answers and separate production authority precede dependent work; no unanswered author decision is inferred from planning approval.

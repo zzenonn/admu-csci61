@@ -1,28 +1,28 @@
 # Curriculum restructure map
 
-Decision A01, 2026-12-16. Baseline: `d96678ff68f68f2f0f8da30b7c260df6c5407fd3`. This is a future implementation map. No source, screenshot, lab, notebook or notes file is renamed in planning. There are no pre-existing accepted OpenSpec deck capabilities or requirement prefixes; all capabilities below are newly specified. Source identities BASE-01 through BASE-10 remain historical and never shift.
+Decisions A01 and R01–R05, 2026-12-16, authority: course author. Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. This is a future implementation map. No source, screenshot, lab, notebook or notes file is renamed in planning. There are no pre-existing accepted OpenSpec deck capabilities or requirement prefixes; all capabilities below are newly specified. Source identities BASE-01 through BASE-10 remain historical and never shift.
 
 ## Deck identities
 
 | Old number / title | New number / title | Source identity | New capability / prefix | Disposition |
 |---|---|---|---|---|
-| 01 Foundational Information Security Concepts | 01 Foundational Information Security Concepts | BASE-01 | `deck-01-foundational-information-security-concepts` / D01- | Preserve all content |
-| 02 Security Governance Principles | 02 Security Governance Principles | BASE-02 | `deck-02-security-governance-principles` / D02- | Preserve all content |
-| 03 Risk and Threat Modeling | 03 Risk and Threat Modeling | BASE-03 | `deck-03-risk-and-threat-modeling` / D03- | Preserve all content |
-| 04 Secure System Design | 04 Secure System Design | BASE-04 | `deck-04-secure-system-design` / D04- | Preserve all content |
-| 05 Secure Software Implementation | 05 Secure Software Implementation | BASE-05 | `deck-05-secure-software-implementation` / D05- | Preserve all content |
-| 06 Cryptography | 07 Cryptography | BASE-06 | `deck-07-cryptography` / D07- | Preserve all content |
-| 07 Cryptography Hands-On | 08 Cryptography Hands-On | BASE-07 | `deck-08-cryptography-hands-on` / D08- | Preserve all content |
-| 08 Network Security | 09 Network Security | BASE-08 | `deck-09-network-security` / D09- | Preserve all content; no AI additions |
-| 09 Security Operations | 10 Security Operations | BASE-09 | `deck-10-security-operations` / D10- | Preserve all content |
-| 10 Digital Forensics | 11 Digital Forensics | BASE-10 | `deck-11-digital-forensics` / D11- | Preserve all content |
-| None | 06 AI Security | New D06-B01–B08 beats | `deck-06-ai-security` / D06- | Add; remove nothing from existing decks |
+| 01 Foundational Information Security Concepts | 01 Foundational Information Security Concepts | BASE-01 | `deck-01-foundational-information-security-concepts` / D01- | Rebuild from source; keep every concept or explicit author-visible disposition |
+| 02 Security Governance Principles | 02 Security Governance Principles | BASE-02 | `deck-02-security-governance-principles` / D02- | Rebuild from source; keep every concept or explicit author-visible disposition |
+| 03 Risk and Threat Modeling | 03 Risk and Threat Modeling | BASE-03 | `deck-03-risk-and-threat-modeling` / D03- | Rebuild from source; keep every concept or explicit author-visible disposition |
+| 04 Secure System Design | 04 Secure System Design | BASE-04 | `deck-04-secure-system-design` / D04- | Rebuild from source; keep every concept or explicit author-visible disposition |
+| 05 Secure Software Implementation | 05 Secure Software Implementation | BASE-05 | `deck-05-secure-software-implementation` / D05- | Rebuild from source; keep every concept or explicit author-visible disposition |
+| 06 Cryptography | 07 Cryptography | BASE-06 | `deck-07-cryptography` / D07- | Rebuild from source; keep every concept or explicit author-visible disposition |
+| 07 Cryptography Hands-On | 08 Cryptography Hands-On | BASE-07 | `deck-08-cryptography-hands-on` / D08- | Keep and revise; execute notebook/demos before acceptance |
+| 08 Network Security | 09 Network Security | BASE-08 | `deck-09-network-security` / D09- | Rebuild from source to shared standards; no AI additions |
+| 09 Security Operations | 10 Security Operations | BASE-09 | `deck-10-security-operations` / D10- | Rebuild from source; keep every concept or explicit author-visible disposition |
+| 10 Digital Forensics | 11 Digital Forensics | BASE-10 | `deck-11-digital-forensics` / D11- | Keep and revise; execute demos and Lab 08 before acceptance |
+| None | 06 AI Security | New D06-B01–B06 and B08 beats | `deck-06-ai-security` / D06- | Add lecture deck and companion |
 
-The Network Security identity is reserved by CS-01/CS-06; it has no AI revision change and no D09 requirements in this planning set. Existing slide IDs such as `p54`, `sign` and `custody` remain stable inside their source lineage; qualify them with deck identity in cross-deck evidence. Old 06 is BASE-06 / new D07, never the new D06 AI deck.
+Network Security has its own `rebuild-deck-09-network-security` change and D09 requirements. Source slide IDs remain stable in historical lineage; rebuilt slides receive stable candidate IDs mapped to every baseline concept and approved disposition. Old 06 is BASE-06 / new D07, distinct from new D06 AI Security. The integrated base includes PRs #4/#5/#7; all hashes were checked in `baseline-verification.md`.
 
 ## Exact path map
 
-For screenshot directory rows, every existing `sNN.jpg` retains its basename during a directory rename. New or revised decks later require fresh screenshots; preserve earlier evidence outside the delivery tree.
+For screenshot directory rows, every existing `sNN.jpg` retains its basename during a directory rename. Rebuilt, revised and new decks later require fresh screenshots; preserve earlier evidence outside the delivery tree.
 
 | Existing path | Future path |
 |---|---|
@@ -63,52 +63,50 @@ For screenshot directory rows, every existing `sNN.jpg` retains its basename dur
 
 The generated source plan and any editable diagram sources for new 06 will use `content-pack/decks/06-ai-security/` in a future production change. The planning addendum is `content-pack/decks/06-ai-security.md`; it is not a built slide plan.
 
-## Lab map and unresolved numbering
+## Existing lab identities
 
-Lab identity and lab display number are distinct. A02 places LAB-AI first in the 05/06 lab block; current JWT Labs 03/04 follow within that block. Q1 chooses display numbers. The recommended column is a proposal, not an approved rename.
+Labs 01–08 retain their numbers, assignments and paths under R01.
 
-| Identity / existing path | Recommended Q1 choice: keep existing numbers | Alternative Q1 choice: insert at 03 |
-|---|---|---|
-| LAB-01 / `labs/lab01_python_ssh_assignment.md` | `labs/lab01_python_ssh_assignment.md` | `labs/lab01_python_ssh_assignment.md` |
-| LAB-02 / `labs/lab02_hashes_and_passwords.md` | `labs/lab02_hashes_and_passwords.md` | `labs/lab02_hashes_and_passwords.md` |
-| LAB-03 / `labs/lab03_introduction_to_jwt.md` | `labs/lab03_introduction_to_jwt.md` | `labs/lab04_introduction_to_jwt.md` |
-| LAB-04 / `labs/lab04_jwt_ecdsa.md` | `labs/lab04_jwt_ecdsa.md` | `labs/lab05_jwt_ecdsa.md` |
-| LAB-05 / `labs/lab05_findit_for_rc4.md` | `labs/lab05_findit_for_rc4.md` | `labs/lab06_findit_for_rc4.md` |
-| LAB-06 / `labs/lab06_configuring_raid_1_and_raid_5_on_linux_machine.md` | `labs/lab06_configuring_raid_1_and_raid_5_on_linux_machine.md` | `labs/lab07_configuring_raid_1_and_raid_5_on_linux_machine.md` |
-| LAB-07 / `labs/lab07_penetration_testing.md` | `labs/lab07_penetration_testing.md` | `labs/lab08_penetration_testing.md` |
-| LAB-08 / `labs/lab08_sleuthkit_and_autopsy.md` | `labs/lab08_sleuthkit_and_autopsy.md` | `labs/lab09_sleuthkit_and_autopsy.md` |
-| LAB-AI / no existing path | `labs/lab09_prompt_injection.md` | `labs/lab03_prompt_injection.md` |
-| LAB-08 evidence bundle `labs/lab08/` | `labs/lab08/` | `labs/lab09/` with identical dataset/checksum bytes |
+| Identity | Preserved path |
+|---|---|
+| LAB-01 | `labs/lab01_python_ssh_assignment.md` |
+| LAB-02 | `labs/lab02_hashes_and_passwords.md` |
+| LAB-03 | `labs/lab03_introduction_to_jwt.md` |
+| LAB-04 | `labs/lab04_jwt_ecdsa.md` |
+| LAB-05 | `labs/lab05_findit_for_rc4.md` |
+| LAB-06 | `labs/lab06_configuring_raid_1_and_raid_5_on_linux_machine.md` |
+| LAB-07 | `labs/lab07_penetration_testing.md` |
+| LAB-08 | `labs/lab08_sleuthkit_and_autopsy.md` |
 
-Until Q1 is answered, LAB-AI has no assigned production filename and no lab renames are authorized. Both choices retain nine distinct lab identities and all existing assignments. The alternative shifts old 03→04, 04→05, 05→06, 06→07, 07→08, 08→09. Update lab headings, index links, assessment references, forensics `sec-lab` / `lab` slide text, notes links and dataset paths once through the selected map. Do not change scenario data or integrity values merely because the folder number changes.
+The `labs/lab08/` evidence bundle retains its dataset/checksum bytes. The 11 revision executes its complete lab and demos before acceptance; the 08 revision executes its notebook and demos end to end. Literal execution records, environment and output comparisons follow the package’s labs-and-notes evidence contract.
 
 ## Changes inside renamed artifacts
 
 | Location | Exact responsibility |
 |---|---|
-| Each renamed deck | Update document title/metadata if it contains a module number, cover module number, course-topic list, section labels, recap bridges, forward/back deck references and lab references. Check both visible text and speaker notes. Keep slide/element IDs unless an explicit collision requires a recorded ID map. |
+| Each renamed deck | Update document title/metadata if it contains a module number, cover module number, course-topic list, section labels, recap bridges, forward/back deck references and lab references. Check both visible text and speaker notes. Keep source IDs in lineage; map rebuilt candidate IDs and preserve revise-only IDs where possible. |
 | Bento wrapper and duplicate captions | Synchronize HTML title, editable JSON text, accessible captions and any content-plan exports. Never blindly replace the number 06 inside code, protocol values, dates or data. |
-| Notes 06–10 → 07–11 | Update leading number, relative deck links, notebook/lab links and references to other modules. Completion beyond these identity edits awaits Q8. |
+| Notes 06–10 → 07–11 | Update leading number, relative deck links, notebook/lab links and references to other modules. Produce rebuild companions with their decks and complete revise-only companions within their revisions under answered Q8. |
 | Crypto notebook 07 → 08 | Update title markdown, module references and any path links. Keep code cells, expected data and execution evidence; do not rerun or invent outputs during a rename. |
 | `slides/README.md` | Replace exact deck/path map; insert new AI deck; update hands-on notebook reference; revise counts only from built candidates. |
 | `notes/README.md` | Replace exact notes/path map and add AI notes when they exist. |
-| `labs/README.md` | Add selected LAB-AI filename and display number, apply only Q1-approved renames; Q10 governs the existing Lab 01 broken link. |
+| `labs/README.md` | Preserve Lab 01–08 links and numbers; Q10 remains open for the existing Lab 01 broken link. |
 | Root README and `problem_sets/` references | Search exact old titles/paths and apply necessary current references. Do not rewrite assignments or assessment weights. |
 | Screenshot indexes | Bind new paths and counts to actual new render manifests; never certify old JPGs as new renders. |
 | OpenSpec/content pack | Use the new IDs once; update active addenda, verification ownership and source-to-slide maps. Historical baseline records and archived evidence retain old names. |
 
-A named module number may be absent from a cover; do not invent a second numbering system. Check actual text before replacing. The cover wording issues in Q4/Q5 are distinct from necessary identity changes.
+A named module number may be absent from a cover; do not invent a second numbering system. Check actual text before replacing. The rebuild owners resolve the cover wording under answered Q4/Q5 while applying the shared standards.
 
 ## Ownership and order
 
-Planning owns AGENTS, the copied skill, content-pack, OpenSpec changes and orchestration contracts. The supervisor owns the future repository rename transaction and shared indexes. Each subsequent deck run owns its deck content, companion, source map and requirement rows. The new AI run owns LAB-AI; existing lab owners retain their assignments. No concurrent writer is active in this task.
+This revision owns content-pack, OpenSpec changes and orchestration contracts; the intact package refresh is already a separate commit. The supervisor owns the future repository rename transaction and shared indexes. Each subsequent deck run owns its deck content, companion, source map and requirement rows. The 08 run owns its notebook/demos and the 11 run owns its demos and Lab 08 verification; other existing assignments retain their scope. No concurrent writer is active in this task.
 
-After Q3 resolves the integration baseline, rename old 10→11, 09→10, 08→09, 07→08, then 06→07 before adding new 06. The slugs differ, but descending order keeps index/identity reasoning clear. If Q1 selects lab insertion, process old Lab 08 down to 03 and then create the new Lab 03. Use collision-free temporary names for any later swap. Inspect tracked and untracked remnants; keep historical caches separate from source and do not delete them casually.
+Use integrated baseline `a747b8a`. After production authorization, rebuild 03 first and obtain author review. The supervisor applies old 10→11, 09→10, 08→09, 07→08, then 06→07 exactly once before 06 occupies its path; the new 06 follows the pilot. Schedule all other deck runs after pilot review. Renumbering is a distinct integration transaction; old teaching sources remain available through the baseline manifest and history. Use collision-free temporary names for any later swap and inspect tracked/untracked remnants without deleting historical caches.
 
-Stale references already observed: `slides/README.md` and `notes/README.md` list 01–10; old crypto hands-on notes link the 07 notebook; old forensics notes and `sec-lab` name Lab 08; eight note headings need numeric shifts where applicable; `labs/README.md` has the Q10 Lab 01 mismatch. The notebook is present despite its absence from the initial non-notebook file listing. These are follow-ups for future owners, not edits made now.
+Existing references to inspect: `slides/README.md` and `notes/README.md` list 01–10; old crypto hands-on notes link the 07 notebook; old forensics notes and `sec-lab` correctly name Lab 08 and must keep that lab identity; eight note headings need numeric shifts where applicable; `labs/README.md` has the Q10 Lab 01 mismatch. The notebook is present despite its absence from the initial non-notebook file listing. These are follow-ups for future owners, not edits made now.
 
 ## Teaching continuity and checks
 
-03 threat model → 04 boundary controls → 05 input/output handling → 06 application/lab → 07 signature foundations → 08 signature practice → 09 network controls → 10 assisted incident decisions → 11 provenance/evidence. Keep 09 free of AI teaching. Shared examples may recur with a new purpose; no repeated topic is removed without approval.
+03 threat model → 04 boundary controls → 05 input/output handling → 06 application lecture → 07 signature foundations → 08 signature practice → 09 network controls → 10 assisted incident decisions → 11 provenance/evidence. Keep 09 free of AI teaching. Shared examples may recur with a new purpose; no repeated topic is removed without approval.
 
-Verify eleven unique deck numbers, nine lab identities, exact destinations and no old current links. Compare every old deck's ordered slide IDs/content against its mapped descendant and record each approved addition or identity edit. Preserve baseline counts as evidence, not as a fixed future slide limit. Every slide remains covered even if split. Q15 governs pacing and Q9 governs crypto overlap. No assignment weights are changed.
+Verify eleven unique deck numbers, eight lab identities, exact destinations and no old current links. Compare every baseline concept and source slide ID with its mapped descendant and record each keep, move, correction, addition or approved removal/replacement. Preserve baseline counts as evidence, not as a fixed future slide limit. Every slide remains covered even if split. Q15b governs pacing; the 07 design records the approved concept/practice allocation under answered Q9. No assignment weights are changed.
