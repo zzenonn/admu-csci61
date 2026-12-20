@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R16 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements. R13–R16 (same date, course author) answer Q12–Q14, Q18 and Q20, supersede Q15 and close the 07 case reference (Q27). Q26 (End-slide wording), Q28 (08 demonstration images under Q18) and Q29 (routes and practical environments the Q13 answer leaves unnamed) are open. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R16 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements. R13–R16 (same date, course author) answer Q12–Q14, Q18 and Q20, supersede Q15 and close the 07 case reference (Q27). R17 (same date, course author) restructures 07/08 into two integrated decks and is recorded as Q30. Q26 (End-slide wording), Q28 (ECB/CBC demonstration images under Q18, now in 07), Q29 (routes and practical environments the Q13 answer leaves unnamed), Q31 (demonstration notebooks), Q32 (retiring the superseded crypto files) and Q33 (the fault-injection neural-network bullet) are open. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -92,6 +92,8 @@ Affected requirements: D07-02, CP-01, DD-02, CA-03.
 [Answer]: Resolve the old 06 placeholder-title and diagram-label issue inside the rebuild of 07 Cryptography. Preserve the cryptanalysis concepts and check the inherited claim and visual meaning against sources.
 Answer date / authority: 2026-12-16 / course author
 
+Under R17 (2026-12-20, course author) the cryptanalysis concepts are taught in 07's attack-model part. `p54` keeps its title “Linear and Differential Analysis”; its “?” labels mark unknown quantities in the diagram. The rebuild teaches linear cryptanalysis as a known-plaintext attack and differential cryptanalysis as primarily a chosen-plaintext attack (HAC-7, Note 7.91), which resolves the placeholder question.
+
 ## Q7 — Old 09 slides 27–29
 
 Decision: Should the footer-only extracted titles be investigated and repaired here or separately?
@@ -136,6 +138,8 @@ Affected requirements: D07-02, D08-02, CP-01, CS-04.
 
 [Answer]: Rebuilt 07 Cryptography keeps the concepts and points to 08 Hands-On for practice. Record keep/move decisions per topic in the 07 design for author review; every baseline concept is kept or has an explicit, author-visible disposition.
 Answer date / authority: 2026-12-16 / course author
+
+Superseded 2026-12-20 / course author (R17, Q30): the theory/hands-on split ends. 07 and 08 each integrate theory and code, duplicate topics are merged into one treatment, and `content-pack/decks/07-08-coverage-map.md` gives every source slide and notebook cell a disposition. The per-topic keep/move table and D07-04 are retired.
 
 ## Q10 — Broken Lab 01 index link
 
@@ -258,6 +262,8 @@ Affected requirements: CA-01, CA-03, D07-02, D10-02, CP-01.
 
 [Answer]: Resolve inherited-claim issues inside each rebuild, including the digital-signature explanation in 07 and the dated incident-response model in 10. Verify inherited and new claims; preserve the teaching concept or record an explicit, author-visible disposition.
 Answer date / authority: 2026-12-16 / course author
+
+Under R17 the digital-signature correction (`p31`, with `p18`/`p21`) belongs to rebuilt 08 (D08-06). 07 corrects `p26` (parity and CRC are error-detection codes, not MACs) and `p12` (dated algorithm list); 08 also corrects `p42` (DES listed under key generation).
 
 ## Q17 — Shared standards and legacy deck remediation
 
@@ -451,6 +457,8 @@ Answer date / authority:
 
 Until answered, the inventory marks these images as not reused and pending Q28.
 
+R17 (2026-12-20) moves `ecb-image` into rebuilt 07 (D07-08). The R17 brief calls these “existing pre-rendered images”; Q18 forbids reusing old-deck images. The 07 plan regenerates the three images from the recorded build-time run of the 07 notebook (the recommended option) and treats them as new captured output. Q28 stays open until the author confirms; affected requirements now include D07-08 and D07-10.
+
 ## Q29 — Routes and environments not named in the Q13 answer
 
 Decision: Who fills the supervisor and adjudicator roles, and which pinned environments run the 08 notebook/demos and the 11 Sleuth Kit/Autopsy material?
@@ -461,7 +469,75 @@ Options: Name an adjudicator route (for example, another separate fresh read-onl
 
 Recommendation: Use a separate fresh read-only Astra context for adjudication and the course author's supervising session as supervisor. Pin the 08/11 environments when those decks are scheduled; 01–03 need no practical environment.
 
-Affected requirements: DR-01–DR-03, D08-03, D11-04.
+R17 (2026-12-20) adds a recorded execution requirement for 07 (D07-10) and extends 08's (D08-03). The 07 environment needs Python 3, Jupyter, pyca/cryptography and Pillow. The 08 environment also needs an OpenSSL 3.5 or later CLI (or another verified ML-KEM/ML-DSA/SLH-DSA implementation) and network access for the certificate-chain capture. The planning host's OpenSSL 3.0.13 lacks these algorithms; the exact commands must be verified at preflight.
+
+Affected requirements: DR-01–DR-03, D07-10, D08-03, D08-11, D11-04.
 
 [Answer]:
 Answer date / authority:
+
+## Q30 — Restructure 07/08 into two integrated cryptography decks
+
+Decision: Keep the theory deck (07) and the hands-on deck (08) as separate decks, or integrate theory and code in both?
+
+Why it matters: The old split taught each topic twice, once in theory and again in code. Q9 kept the split and directed code to 08.
+
+Options: Keep the theory/hands-on split (Q9); integrate theory and hands-on in two decks divided by subject.
+
+Recommendation: Not applicable; answered directly by the author.
+
+Affected requirements: D07-02, D07-03, D07-05–D07-10 (D07-01 and D07-04 retired), D08-01–D08-12, CS-01, CS-02, CS-04, CS-07, CP-01, DD-09.
+
+[Answer]: “Instead of talking about it theoretically and then hands-on, we integrate the theory and hands-on together.” 07 Classical and Symmetric Cryptography; 08 Asymmetric Cryptography and Cryptographic Implementation. Eleven decks; 09–11 keep their numbers; both decks are rebuilt from scratch, so 08 is no longer a revision. Each topic follows concept → diagram → code with real captured output → the attack that breaks the naive version → takeaway. Pass-the-hash, Kerberos attacks and ransomware (old 06 `p57`, `p64`, `p65`) are removed, not moved. 07 stands alone and does not refer to the Apple Pay/Visa case. Content only: no seatwork, exercises, quizzes, checks, discussion prompts or other student asks in slides or notes; the author plans labs and activities later. Existing labs and their links stay (Lab 02 hashes/passwords, Lab 04 JWT ECDSA, Lab 05 RC4). PQC learning goals: students understand what post-quantum cryptography is, why it is important and what makes it difficult, from both a technical and a business perspective. Mechanics go on hidden slides linked from and back to the visible slides; because PDF export drops hidden slides, the notes carry the same explanation. Model signing and provenance stays a brief application (A08), now in 08. Examples are general illustrations; no instructor war stories on slides.
+Answer date / authority: 2026-12-20 / course author (R17). Supersedes Q9 and the 07/08 parts of R03/R04; A08's placement moves from 07 to 08. Implemented in `rebuild-deck-07-cryptography`, `rebuild-deck-08-asymmetric-cryptography` (renamed from `revise-deck-08-model-signing`) and `content-pack/decks/07-08-coverage-map.md`.
+
+## Q31 — One demonstration notebook per deck
+
+Decision: Should each rebuilt crypto deck have its own demonstration notebook in slide order, replacing the single old notebook?
+
+Why it matters: R17 integrates code into both decks. The old notebook (`notebooks/07_cryptography_hands_on.ipynb`, NOTEBOOK-07) is written for learners: its first cell says “Run the cells in order” and lists `pip install` steps. Under DD-09 the notebooks are instructor demonstration material whose outputs are captured at build. Some 08 demonstrations are not Python: the OpenSSL post-quantum size comparison and the live certificate-chain capture run as shell commands and need OpenSSL 3.5 or later and network access.
+
+Options: (a) Two notebooks, `notebooks/07_classical_symmetric_cryptography.ipynb` and `notebooks/08_asymmetric_cryptography.ipynb`, in slide order, with the shell demonstrations as recorded cells that call the CLI; (b) one combined notebook in two parts; (c) two notebooks for Python plus separate recorded shell transcripts for the CLI demonstrations.
+
+Recommendation: (a), the planned default. Each slide's code maps to one notebook cell, and a clean-kernel run per deck yields the captured outputs. Publishing a notebook to students as reference does not ask them to do anything; the author decides whether to publish it when planning activities.
+
+Affected requirements: D07-10, D08-03, CS-02, CS-03, DD-09.
+
+[Answer]:
+Answer date / authority:
+
+Until answered, the plans use (a). The old notebook stays a preserved source (NOTEBOOK-07); its cells are mapped in the coverage map.
+
+## Q32 — Retiring the superseded crypto files
+
+Decision: What happens to the old crypto decks, notes, screenshots and notebook once rebuilt 07 and 08 are integrated?
+
+Why it matters: R17 retires the old one-to-one mapping (old 06 → 07, old 07 → 08). Both old decks now feed both new decks, and the new files take new slugs. The series renumbering (old 10→11 down to 06→07) still runs before new 06 occupies its number, so until rebuilt 07/08 arrive the old decks remain the teachable crypto material at interim paths. Leaving them in place afterwards would give the current tree two sets of 07/08 files.
+
+Options: (a) The renumbering moves the old files to interim paths `slides/07_cryptography.bento.html`, `slides/08_cryptography_hands_on.bento.html`, matching notes/screenshots and `notebooks/08_cryptography_hands_on.ipynb`; the supervisor removes them from the current tree in the same integration that adds rebuilt 07/08, with history and the baseline manifest as the record; (b) move them to an `archive/` folder instead of removing them; (c) leave them in place and only update the indexes.
+
+Recommendation: (a). Git history, `baseline-inventory.csv` and the coverage map keep the source identities; indexes then list exactly eleven current decks.
+
+Affected requirements: CS-01, CS-03, CS-05, CP-01.
+
+[Answer]:
+Answer date / authority:
+
+Until answered, the restructure map records the interim paths and marks their retirement pending Q32. Planning deletes nothing.
+
+## Q33 — Fault injection against neural networks (old 06 `p62`)
+
+Decision: Keep or drop the first bullet of old `p62`, “Attacks against Deep Neural Networks (DNN)”?
+
+Why it matters: R17 asks for fault injection at concept level in 08's implementation part. The slide's other bullets (inserting faults with physical access, laser or voltage; recovering secret keys; compromising PINs) are cryptographic. The neural-network bullet is not, it has no source in the baseline, and R17 does not list it among the removals.
+
+Options: Drop the bullet with a dated disposition; keep one sourced sentence noting that fault techniques also target machine-learning hardware; move the idea to 06 AI Security (a separate change).
+
+Recommendation: Drop it. 08 teaches fault injection against cryptographic implementations (Boneh, DeMillo and Lipton), and 06 already covers model attacks from its own sources.
+
+Affected requirements: D08-02, D08-10, CP-01.
+
+[Answer]:
+Answer date / authority:
+
+Until answered, the coverage map marks this bullet “pending Q33”; it is neither silently removed nor planned onto a slide.
