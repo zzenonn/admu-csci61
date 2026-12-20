@@ -589,6 +589,7 @@ Sources: E. Barker, NIST SP 800-57 Part 1 Rev. 5, *Recommendation for Key Manage
 | KM-05 | FIPS 140-3 sets security requirements for cryptographic modules, the basis for validating HSMs. | Record abstract only. |
 | KM-06 | HKDF follows extract-then-expand: it extracts a fixed-length pseudorandom key from input keying material, then expands it into further keys. | RFC 5869 §1–§2. Supports the X25519 → AES key step and the HKDF demonstration. |
 | KM-07 | DES is a block cipher, not a key-generation method; Diffie-Hellman is key agreement. | TRANS-01 and DH-01. Corrects old `p42` (“Diffie-Hellman / DES” under generation). |
+| KM-08 | Comparable security strengths: 128-bit security corresponds to AES-128, RSA with a 3072-bit modulus and elliptic-curve groups of 256–383 bits; 192-bit to AES-192, RSA-7680, ECC 384–511; 256-bit to AES-256, RSA-15360, ECC 512+. The estimates will change once quantum computing is practical. | SP 800-57 Pt 1 §5.6.1.1, Table 2, pp. 54–55. Supports the D08-U51 classical sizes and D08-H4. |
 
 #### PY-DOCS — Python randomness and comparison
 
@@ -620,6 +621,7 @@ Sources: NIST FIPS 203, *Module-Lattice-Based Key-Encapsulation Mechanism Standa
 | PQC-01 | FIPS 203 specifies ML-KEM, a key-encapsulation mechanism whose security is related to the Module Learning with Errors problem and which “is believed to be secure, even against adversaries who possess a quantum computer”. Parameter sets ML-KEM-512, -768 and -1024. | FIPS 203 Abstract. |
 | PQC-02 | ML-KEM sizes in bytes (encapsulation key / decapsulation key / ciphertext / shared secret): 512: 800 / 1632 / 768 / 32; 768: 1184 / 2400 / 1088 / 32; 1024: 1568 / 3168 / 1568 / 32. | FIPS 203 §8, Table 3. The D08-11 size demonstration must reproduce the ML-KEM-768 values. |
 | PQC-03 | ML-DSA sizes in bytes (private key / public key / signature): 44: 2560 / 1312 / 2420; 65: 4032 / 1952 / 3309; 87: 4896 / 2592 / 4627. | FIPS 204 §4, Table 2. The demonstration must reproduce the ML-DSA-65 public-key and signature values. |
+| PQC-05 | ML-DSA's security is based on the Module Learning With Errors problem and a nonstandard variant of Module Short Integer Solution (SelfTargetMSIS); ML-DSA “is believed to be secure, even against adversaries in possession of a large-scale quantum computer”. | FIPS 204 Abstract and §3.2. |
 | PQC-04 | SLH-DSA's security relies on the presumed difficulty of finding preimages for hash functions and related properties. Public keys and signatures are 32 and 7,856 bytes for the SHA2/SHAKE-128s parameter sets and 32 and 17,088 bytes for 128f. | FIPS 205 §1 and §11, Table 2. |
 
 #### NIST-IR8547 — Transition to post-quantum cryptography (final)
@@ -643,7 +645,7 @@ Sources: NIST IR 8545, *Status Report on the Fourth Round of the NIST Post-Quant
 
 | Claim ID | Permitted teaching claim | Evidence and qualification |
 |---|---|---|
-| HQC-01 | NIST selected HQC on 11 March 2025 as a backup to ML-KEM, based on different mathematics, with a draft standard planned about a year later and a final standard expected in 2027. | News item. Whether the HQC draft has appeared is unverified on 2026-12-20; teach the selection and IR-08's “under development”. |
+| HQC-01 | NIST selected HQC on 11 March 2025 as a backup to ML-KEM, built on error-correcting codes rather than structured lattices, with a draft standard planned about a year later and a final standard expected in 2027. | News item. Whether the HQC draft has appeared is unverified on 2026-12-20; teach the selection and IR-08's “under development”. |
 | HQC-02 | Falcon (FN-DSA) and HQC were selected for ongoing standardization; that process is under way. | Project page. No published FN-DSA draft was located; say “in development” (IR-08), not “FIPS 206 draft”. |
 
 #### TLS-HYBRID and OPENSSL-35 — Hybrid key exchange in practice
@@ -673,7 +675,7 @@ Verification: `verified_selected_claims` from the abstracts, and from the full t
 | Claim ID | Permitted teaching claim | Evidence and qualification |
 |---|---|---|
 | Q-01 | Shor gives polynomial-time quantum algorithms for factoring and discrete logarithms, problems believed hard classically and underlying RSA and Diffie-Hellman. | Shor, Abstract. |
-| Q-02 | Factoring reduces to finding the order r of a random x mod n (Miller 1976): if r is even and x^(r/2) ≢ −1 (mod n), gcd(x^(r/2) − 1, n) is a non-trivial factor. The quantum part uses reversible modular exponentiation and a quantum Fourier transform; a continued-fraction expansion of the measured value c/q recovers r. | Shor §§3–5, pp. 13–19 of the arXiv version. Worked example N = 15, a = 7: powers 7, 4, 13, 1, so r = 4; gcd(48, 15) = 3 and gcd(50, 15) = 5 (arithmetic checked 2026-12-20). |
+| Q-02 | Factoring reduces to finding the order r of a random x mod n (Miller 1976): if r is even and x^(r/2) ≢ −1 (mod n), gcd(x^(r/2) − 1, n) is a non-trivial factor. The quantum part uses reversible modular exponentiation and a quantum Fourier transform; a continued-fraction expansion of the measured value c/q recovers r. | Shor §§3–5, pp. 13–19 of the arXiv version. Worked example N = 15, a = 7: powers 7, 4, 13, 1, so r = 4; gcd(48, 15) = 3 and gcd(50, 15) = 5 (arithmetic checked 2026-12-20). For a random x the reduction yields a factor with probability at least 1 − 1/2^(k−1), k the number of distinct odd prime factors (p. 16). |
 | Q-03 | Grover searches N unstructured items in O(√N) steps; about (π/4)√N oracle queries for near-certain success, and this is optimal. | Grover, Abstract; Zalka, Abstract. |
 | Q-04 | Quantum search cannot be parallelized better than by splitting the search space among independent quantum computers. | Zalka, Abstract. With IR-07 this explains why AES-128 is not treated as broken: a √N attack needs about 2^64 sequential Grover iterations, and splitting the work over many machines saves only the square root of the machine count. The 2^64 figure is lecture arithmetic. |
 | Q-05 | Gidney and Ekerå (2019) estimated that 2048-bit RSA could be factored in about 8 hours with 20 million noisy qubits, under stated assumptions (planar grid, 10^-3 gate error, 1 µs surface-code cycle, 10 µs reaction time); their abstract circuit uses about 3n + 0.002 n lg n logical qubits for n-bit RSA. | GE2019 title and Abstract. |
