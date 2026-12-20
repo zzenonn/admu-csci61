@@ -9,7 +9,7 @@ Injection, threat modeling and least privilege from 03–05 apply directly to LL
 - Plan application anatomy, the dated OWASP LLM Top 10, direct/indirect injection, retrieval/tool risks, poisoning, model supply chain and defences.
 - Specify editable diagrams, a complete lecture companion and clearly labelled conceptual examples, presented without student asks (DD-09).
 - Integrate the four former 04 AI applications into retrieval/tool boundaries and layered defences: agent least privilege, zero trust for model output, human approval before risky actions and untrusted context as a trust zone.
-- Preserve the 03/04/05 prerequisites and hand off to new 07 cryptography.
+- Preserve the 03/04/05 prerequisites and hand off to new 07 Classical and Symmetric Cryptography (R17).
 
 ## Capabilities
 

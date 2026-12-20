@@ -18,7 +18,7 @@ The lecture traces an LLM request through application boundaries, shows where un
 | D06-B04 | Explain why retrieval relevance does not establish trust or access rights. Place prompts/retrieved context in an untrusted zone and apply least privilege to agent tools and data. Separate the model, application authorization and tool effects; refer backward to 04. | OWASP-2025, OWASP-INJECTION, OWASP-AGENCY; D06-06; former D04-01/D04-02 |
 | D06-B05 | Distinguish poisoning training/fine-tuning or retrieval data from tampering with a supplied model/dependency. Identify the artifact and affected integrity boundary. | NIST-AML, OWASP-SUPPLY; D06-07 |
 | D06-B06 | Apply 04's general principles to the B04 boundaries: least privilege, zero trust for model output, context separation and human approval before risky actions. Map access checks, constrained tools/arguments, safe output handling, resource limits and verified artifacts to their risks. Model text grants no authority; show granted/absent/denied approval and remaining limits. | OWASP-INJECTION, OWASP-OUTPUT, OWASP-AGENCY, OWASP-SUPPLY; D06-08; former D04-01/D04-02 |
-| D06-B08 | Recap three takeaways, bridge to 07 Cryptography and point to later evidence/provenance in 11. Follow with a separate sign-off End. | D06-09, DD-07 |
+| D06-B08 | Recap three takeaways, bridge to 07 Classical and Symmetric Cryptography (integrity foundations; signatures and provenance follow in 08, R17) and point to later evidence/provenance in 11. Follow with a separate sign-off End. | D06-09, DD-07 |
 
 B01 precedes the risk map. B03/B04 precede control selection. B01–B06 and B08 retain their stable beat identities. These are beats, not a fixed slide count. Added explanation can split a beat without removing its meaning. Preserve 03 threat modeling, 04 least privilege and 05 validation/output handling as explicit prerequisites.
 
@@ -61,7 +61,7 @@ Sources are depth references: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-O
 
 The companion follows the eventual slide IDs. Explain the diagrams, each risk category, the direct/indirect comparison, control limits and the distinction between expected effects and observations. Planning does not supply observed outputs.
 
-Recap: three takeaways on application boundaries, attacker-controlled context and layered controls. “Next: Cryptography (07)” introduces integrity/authenticity foundations. “Revisited later: Digital Forensics (11)” points to provenance and corroborated agent evidence. End contains only a short sign-off.
+Recap: three takeaways on application boundaries, attacker-controlled context and layered controls. “Next: Classical and Symmetric Cryptography (07)” introduces integrity foundations (hashes and MACs); signatures and model-artifact provenance follow in 08 (R17). “Revisited later: Digital Forensics (11)” points to provenance and corroborated agent evidence. End contains only a short sign-off.
 
 Future ownership: one deck run owns the new deck, companion and D06 rows. The supervisor owns shared renames and indexes. Read `questions.md` before freeze; do not resolve blank answers by assumption.
 

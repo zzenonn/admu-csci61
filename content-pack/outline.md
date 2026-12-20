@@ -2,15 +2,15 @@
 
 Audience: undergraduate computer security students. Basic Python, HTTP, operating systems and networking are recommended; formal prerequisites were not supplied.
 
-The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R16 (2026-12-20) in `deck-series.yaml`. The 2026-12-20 passes cover 01–06 and shared planning; of 07–11, the 08 seatwork and image-exercise removals (R11, b4159d3/16f73e2) and the series-wide presentation-only rule (R12, DD-09) are reflected, and the other changes await their separate redesign. Under R12, slides, speaker notes and companions present material and ask nothing of students; the learning purposes below describe what each deck explains, not tasks.
+The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R17 (2026-12-20) in `deck-series.yaml`. The 2026-12-20 passes cover 01–06 and shared planning; of 07–11, the 08 seatwork and image-exercise removals (R11, b4159d3/16f73e2), the series-wide presentation-only rule (R12, DD-09) and the R17 restructure of 07/08 into two integrated rebuilds are reflected; 09–11 await their separate redesign. Under R12, slides, speaker notes and companions present material and ask nothing of students; the learning purposes below describe what each deck explains, not tasks.
 
-Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every baseline concept, example, caveat, visual meaning and practical is kept or has an explicit author-visible disposition under CP-01; removals and replacements require recorded author approval. The existing files are source material for the eight rebuilds. Ranges identify source coverage and permit a new slide structure. All 43 hashes were confirmed; see `baseline-verification.md`.
+Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every baseline concept, example, caveat, visual meaning and practical is kept or has an explicit author-visible disposition under CP-01; removals and replacements require recorded author approval. The existing files are source material for the nine rebuilds (R17 adds 08). Ranges identify source coverage and permit a new slide structure. All 43 hashes were confirmed; see `baseline-verification.md`.
 
 ## Production modes and order
 
-Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch to the shared standards, integrating approved additions into the teaching flow. Resolve covers, placeholder titles, inherited claims, visual clarity and recap–End closings in each rebuild. Each rebuild produces its companion in slide order. Preserve source IDs in the coverage map while assigning stable new slide/state IDs.
+Rebuild 01, 02, 03, 04, 05, 07, 08, 09 and 10 from scratch to the shared standards, integrating approved additions into the teaching flow; R17 (2026-12-20) makes 08 a rebuild and rebuilds 07/08 together from both old crypto decks. Resolve covers, placeholder titles, inherited claims, visual clarity and recap–End closings in each rebuild. Each rebuild produces its companion in slide order. Preserve source IDs in the coverage map while assigning stable new slide/state IDs.
 
-Keep and revise 08 and 11, completing their companions and executing the required practical material before acceptance. Build new 06 as a lecture deck with a companion. R16 releases 01–03 for production together, superseding the 03-first pilot (R05); runs execute one deck at a time, and 06 follows. Schedule the rest after the author reviews 01–03. Each run still needs its own go; production itself remains outside this planning authorization. Class-time pacing is Q15b.
+Keep and revise 11, completing its companion and executing the required practical material before acceptance; 07 and 08 also execute their demonstration notebooks before acceptance. Build new 06 as a lecture deck with a companion. R16 releases 01–03 for production together, superseding the 03-first pilot (R05); runs execute one deck at a time, and 06 follows. Schedule the rest after the author reviews 01–03. Each run still needs its own go; production itself remains outside this planning authorization. Class-time pacing is Q15b.
 
 ## Ordered inventory
 
@@ -21,12 +21,12 @@ Keep and revise 08 and 11, completing their companions and executing the require
 | 03 | Risk and Threat Modeling | Identify actors, assets, attack surfaces and risk responses | 01–02 | 04: select controls at trust boundaries |
 | 04 | Secure System Design | Apply design principles, access models and operational IAM | 03 | 05: implement boundaries and examine JWT |
 | 05 | Secure Software Implementation | Validate inputs, handle outputs and review dependencies | 04; basic HTTP/Python | 06: extend injection reasoning to LLM applications |
-| 06 | AI Security | Trace an LLM application's risks and justify boundary controls | Threat modeling in 03, least privilege in 04, injection/input/output handling in 05 | 07: integrity and provenance need cryptographic foundations |
-| 07 | Cryptography | Explain encryption, authentication, signatures and key management | 01 and 04 | 08: apply the primitives in code |
-| 08 | Cryptography Hands-On | Execute and explain crypto examples and their limits | 07; basic Python | 09: connect cryptographic controls with network protocols |
-| 09 | Network Security | Analyze layered communication and network controls | 04 and 07/08 | 10: operate and respond within these systems |
+| 06 | AI Security | Trace an LLM application's risks and justify boundary controls | Threat modeling in 03, least privilege in 04, injection/input/output handling in 05 | 07: integrity needs cryptographic foundations; 08 adds signatures and provenance |
+| 07 | Classical and Symmetric Cryptography | Explain classical and symmetric ciphers, hashes and MACs, each with the attack on its naive form | 01 and 04; basic Python | 08: sharing secret keys does not scale |
+| 08 | Asymmetric Cryptography and Cryptographic Implementation | Explain public keys, signatures, key exchange, PKI, key management, implementation and post-quantum cryptography | 07; basic Python | 09: apply TLS, certificates and key exchange to network protocols |
+| 09 | Network Security | Analyze layered communication and network controls | 04, 07 and 08 | 10: operate and respond within these systems |
 | 10 | Security Operations | Triage, respond, recover and maintain resilient systems | 03, 09; AI context from 06 for the short assisted-triage example | 11: preserve and examine evidence |
-| 11 | Digital Forensics | Acquire, examine, corroborate and report digital evidence | 07 integrity, 10 incident handling | Lab 08 applies the evidence workflow (named, not assigned on the slides) |
+| 11 | Digital Forensics | Acquire, examine, corroborate and report digital evidence | 07 hashes, 08 signatures, 10 incident handling | Lab 08 applies the evidence workflow (named, not assigned on the slides) |
 
 ## 01 — Foundational Information Security Concepts
 
@@ -110,29 +110,39 @@ Sources: OWASP-2025; OWASP-INJECTION; OWASP-SUPPLY; OWASP-OUTPUT; OWASP-AGENCY; 
 
 Practical applicability: lecture-only, with no software stack or execution requirement. Direct and indirect injection remain sourced conceptual examples. Illustrative effects are labelled; no attack result is claimed as measured.
 
-Next 07 introduces the signature foundations for provenance. Revisit tool boundaries in 10’s assisted decisions and provenance/evidence in 11. Decisions A01/R01/R05/R08. Produce after 01–03 (R16); class-time pacing remains Q15b.
+Next 07 introduces the integrity foundations (hashes and MACs); 08 adds the signatures behind provenance. Revisit tool boundaries in 10’s assisted decisions and provenance/evidence in 11. Decisions A01/R01/R05/R08. Produce after 01–03 (R16); class-time pacing remains Q15b.
 
-## 07 — Cryptography (old 06)
+## 07 — Classical and Symmetric Cryptography (R17)
 
-Purpose: explain cryptographic primitives, their guarantees and their limits. 07 stands on its own and does not refer back to the 03 Apple Pay/Visa case (R14).
+Purpose: explain how classical and symmetric cryptography provide confidentiality and integrity, and show for each technique the attack that breaks its naive form. R17 (2026-12-20, course author; Q30) integrates theory and code: “Instead of talking about it theoretically and then hands-on, we integrate the theory and hands-on together.” 07 stands on its own and does not refer to the 03 Apple Pay/Visa case (R14).
 
-Preserve: old slides 1–8 terminology/XOR/IV; 9–14 symmetric algorithms; 15–23 asymmetric/hybrid systems; 24–32 integrity, MAC/HMAC and signatures; 33–48 implementations, PKI and key management; 49–66 cryptanalysis and attacks.
+Sources: BASE-06, BASE-07 and NOTEBOOK-07, through `decks/07-08-coverage-map.md`, which gives every source slide and notebook cell one disposition shared with 08. Duplicate topics (terminology/XOR/IV, symmetric ciphers, hashes/MACs/HMAC, cryptanalysis) are taught once.
 
-Add only a brief model-file signing/provenance application beside old slides 30–31. A valid signature supports integrity and origin relative to a trusted key; it does not prove safe model behavior. Keep the existing digital-signature explanation and diagram's teaching purpose; source-backed factual corrections are included in the rebuild under answered Q16.
+Sequence (`decks/07-classical-symmetric-cryptography.md`): foundations (security goals, terminology, Kerckhoffs and Shannon, XOR, IVs and nonces); classical ciphers and their breaks (Caesar and brute force, frequency analysis, the one-time pad and key reuse), then the four attack models tied to those breaks, with linear and differential cryptanalysis (resolving Q6); stream ciphers (keystream reuse, RC4's retirement under RFC 7465, ChaCha20-Poly1305, CTR as a stream cipher); block ciphers (AES at concept level, current guidance with a short history in place of the dated algorithm list, padding, ECB/CBC/CTR/GCM with the ECB image, CBC bit-flipping and CTR/GCM nonce reuse, the which-mode table); hashes and MACs (properties, avalanche, download checks, MAC versus hash with the p26 correction, HMAC against length extension, salted slow password hashing and guess rates); recap and handoff to 08.
 
-Visual: reuse signature relationships with “model artifact” as a short example. No model deployment demonstration or new signing lab.
+Pattern: concept → diagram → code with real captured output → the attack that breaks the naive version → takeaway. Every attack demonstration has a stated invariant (D07-06–D07-09). Corrections: p05, p12, p26, p40, p52 and the scrypt cost, with verified claims in `source-verification.md`.
 
-Sources: BASE-06; OWASP-SUPPLY. Existing crypto labs remain: Lab 02 hashes/passwords, Lab 04 JWT ECDSA and Lab 05 RC4. Next 08 demonstrates signatures in code; revisit model provenance in 11. Decision A08/R03. The rebuild resolves the placeholder/title issue and keeps crypto concepts in 07 while directing code demonstrations to 08. Its design records keep/move decisions per topic for author review.
+Visual: native editable diagrams only (Q18); the ECB/CBC images are regenerated from the build-time notebook run (Q28). Notebook: `notebooks/07_classical_symmetric_cryptography.ipynb`, in slide order, executed from a clean kernel before acceptance (D07-10; Q31 default).
 
-## 08 — Cryptography Hands-On (old 07)
+Practical: Lab 05 (RC4) is named in the stream-cipher part and Lab 02 (hashes and passwords) in the password part, with paths and coverage only. Content only: no seatwork, exercises, quizzes, checks or discussion prompts (R17, DD-09). Removed: pass-the-hash, Kerberos attacks and ransomware (R17).
 
-Purpose: connect executable examples to the guarantees taught in 07.
+Budget: about 67 slides (62–70), roughly two 50–60 minute sessions or one 90-minute block; pacing remains Q15b. Next 08: key distribution and scalability motivate public keys. Revisited later: 09 (TLS 1.3's AEAD suites), 11 (hash-based evidence integrity). Decisions R03/R14/R17.
 
-Preserve: old slides 1–14 setup/classical ciphers/XOR/one-time pad; 15–32 block ciphers and modes; 33–44 hashing/HMAC/passwords; 45–52 public keys/signatures/hybrid encryption; 53–56 key exchange; 57–64 PKI/key management; 65 closing. Old slide 65 seatwork and its notebook cells were removed by the author in b4159d3 (R11): 66 → 65 slides. 16f73e2 also removed the notebook's ECB/CBC image exercise (cells 21–22) and the notes wording that pointed students to it; slides and notes present code and output without asking students to run it (R12).
+## 08 — Asymmetric Cryptography and Cryptographic Implementation (R17)
 
-Add a brief model-artifact interpretation beside signature slides 49–50 (`sign-v`, `sign`). A changed byte must fail verification in the existing signature example; the model analogy is conceptual unless separately executed. Preserve the meaning of the existing code examples, outputs and notebook; no seatwork or notebook exercise is restored. Execute the notebook and all demos end to end in a recorded environment before acceptance; compare observed outputs and expected invariants with the slides, repair mismatches, and retain the evidence. No new model download, training or model-specific code exercise.
+Purpose: explain how public-key cryptography solves key distribution and origin, how certificates bind keys to names, why key management and implementation decide whether cryptography works, and what quantum computing changes. R17 rebuilds 08 from scratch, superseding R04's revision.
 
-Sources: BASE-07; NOTEBOOK-07; OWASP-SUPPLY. Practical: preserve the notebook and existing crypto labs. Next 09 applies controls to communication; revisit the signature caveat in 11. Decisions A08/R04/R11; the 07 keep/move map identifies the existing 08 demonstration destinations. Complete the companion in this revision.
+Sources: BASE-06, BASE-07 and NOTEBOOK-07 through the shared coverage map. Duplicate topics (asymmetric/hybrid, signatures, PKI, key management) are taught once.
+
+Sequence (`decks/08-asymmetric-cryptography.md`): public key (the key-pair rule, RSA by hand with p = 61 and q = 53, textbook-RSA malleability → OAEP, signatures described correctly (correcting p31: signing is not encrypting a hash in general), PSS, hybrid encryption, non-repudiation and its limits); key exchange (Diffie-Hellman by hand, X25519, a man in the middle on unauthenticated Diffie-Hellman, motivating authentication and PKI); PKI (the trust problem, CAs and RAs, the real certificate chain re-captured at build, acting as a CA, revocation with CRL/OCSP/short-lived certificates, certificates that fail validation); key management (lifecycle, HSMs, randomness, PBKDF2/HKDF; correcting p42); implementation (side channels and timing, `hmac.compare_digest`, fault injection at concept level, common mistakes, the old-habits table); post-quantum cryptography; model signing and provenance (brief); recap and handoff to 09.
+
+PQC goals (author): what post-quantum cryptography is, why it is important and what makes it difficult, technically and for a business. Visible slides cover what a quantum computer changes, Shor at concept level (N = 15, a = 7), one Grover slide, harvest now/decrypt later, FIPS 203/204/205 with HQC and FN-DSA status, the final NIST IR 8547 timeline (October 2026), hybrid TLS key exchange (RFC 10024), a key and signature size comparison measured with OpenSSL 3.5 or later (or another verified implementation) at build, and the business side: inventory, crypto-agility, vendor and hardware dependencies, cost, timelines and uncertain arrival. Seven hidden slides carry the mechanics, linked to and from the visible slides, with the same explanation in the notes because PDF export drops hidden slides (`decks/08-pqc-background.md`).
+
+Model signing (A08, moved from 07): a valid signature supports integrity and origin relative to a trusted key; it does not prove safe model behaviour. A changed byte and an untrusted key both fail verification in code; no model download, training or exercise. Forward link to 11.
+
+Notebook: `notebooks/08_asymmetric_cryptography.ipynb`, in slide order, executed with its shell captures before acceptance (D08-03; Q29 environment, Q31 default). Practical: Lab 04 (JWT with ECDSA) is named in the PKI part. Content only (R17, DD-09). Removed: pass-the-hash, Kerberos, ransomware (R17); the p62 neural-network bullet waits for Q33.
+
+Budget: about 64 visible slides (60–68) plus 7 hidden, roughly two 50–60 minute sessions or one 90-minute block; pacing remains Q15b. Next 09: TLS, certificates and key exchange in network protocols. Revisited later: 11 (signature and C2PA limits). Decisions A08/R17.
 
 ## 09 — Network Security (old 08)
 
@@ -173,12 +183,12 @@ Sources: BASE-10; C2PA; FBI-SOCIAL; NIST-FORENSICS. Preserve Lab 08 The Sleuth K
 | Stable identity | Existing assignment | Related new decks | Planned disposition |
 |---|---|---|---|
 | LAB-01 | Python SSH | 09 remote access; preparatory Python use | Preserve number and path |
-| LAB-02 | Hashes and Passwords | 01 integrity, 07/08 crypto | Preserve |
-| LAB-03 | Introduction to JWT | 05, with crypto follow-through in 07/08 | Preserve number and path |
-| LAB-04 | JWT with ECDSA | 05 and 07/08 signatures | Preserve |
-| LAB-05 | FindIt for RC4 | 07/08 cryptography | Preserve |
+| LAB-02 | Hashes and Passwords | 01 integrity; 07 password storage (named in D07-U43) | Preserve |
+| LAB-03 | Introduction to JWT | 05, with HMAC follow-through in 07 | Preserve number and path |
+| LAB-04 | JWT with ECDSA | 05; 08 PKI and signatures (named in D08-U28) | Preserve |
+| LAB-05 | FindIt for RC4 | 07 stream ciphers (named in D07-U20) | Preserve |
 | LAB-06 | RAID 1/5 on Linux | 10 resilience | Preserve |
 | LAB-07 | Penetration Testing | 09 networks and 03 risk | Preserve |
 | LAB-08 | Sleuth Kit and Autopsy | 11 forensics | Preserve |
 
-There are eight existing lab identities with unchanged numbers and paths. The 08 notebook/demos and 11 demos/Lab 08 require recorded execution before their respective deck acceptances. The evidence contract is `.agents/skills/spec-driven-decks/references/labs-and-notes.md`. No practical is executed during planning. No weekly schedule, contact-hour total or assessment weight is asserted; Q15b retains that decision.
+There are eight existing lab identities with unchanged numbers and paths. The 07 and 08 demonstration notebooks (R17) and the 11 demos/Lab 08 require recorded execution before their respective deck acceptances. The evidence contract is `.agents/skills/spec-driven-decks/references/labs-and-notes.md`. No practical is executed during planning. No weekly schedule, contact-hour total or assessment weight is asserted; Q15b retains that decision.

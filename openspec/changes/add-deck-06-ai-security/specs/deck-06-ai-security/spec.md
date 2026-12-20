@@ -75,7 +75,7 @@ The deck SHALL connect context separation, access checks, constrained tools/argu
 
 ### Requirement: Prerequisite and closing continuity [D06-09]
 
-The deck and companion SHALL use 03 threat modeling, 04 least privilege and 05 injection/input/output handling as prerequisites. The core narrative SHALL close with a three-takeaway recap, a bridge to 07 Cryptography, a later-use pointer to 11 and a separate sign-off End.
+The deck and companion SHALL use 03 threat modeling, 04 least privilege and 05 injection/input/output handling as prerequisites. The core narrative SHALL close with a three-takeaway recap, a bridge to 07 Classical and Symmetric Cryptography, a later-use pointer to 11 and a separate sign-off End.
 
 #### Scenario: Follow entry and exit
 
