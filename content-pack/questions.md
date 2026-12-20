@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R11 in `deck-series.yaml`. Q19 and Q21–Q24 record the approved 2026-12-20 refinements; Q20 records the undecided vendor-risk destination. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R12 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements; Q20 records the undecided vendor-risk destination and Q26 the open End-slide wording. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -302,7 +302,7 @@ Affected requirements: D03-06–D03-08, CA-01–CA-04, CP-01.
 [Answer]: Add the case under R06. Keep technical depth at the paper's abstract/introduction level, with no protocol fields, message contents or attack steps. Distinguish company positions, researchers' observations and classroom risk analysis. Include mitigation feasibility, uncertain likelihood, financial transfer and remaining cardholder costs. Students complete a risk-register row from Visa's view and another from a cardholder's view and justify a response. Post-paper status stays unverified without primary evidence. Preserve exact attribution: Section IV-E reports positions, not a verbatim transcript; BBC attributes its zero-liability quotation to Apple describing Visa's policy.
 Answer date / authority: 2026-12-20 / course author (R06; source-attribution qualifications documented in source-verification.md)
 
-Superseded in part: Q24/R11 removes the risk-register activity and retires D03-08.
+Superseded in part: Q24/R11 removes the risk-register activity and retires D03-08. Q25/R12 makes the whole case presented material: the lecture explains the decision and its analysis; students are not asked to evaluate it.
 
 ## Q20 — Home for third-party and vendor risk management
 
@@ -381,3 +381,36 @@ Affected requirements: D03-07, D03-08 (retired), D08-02, CP-01.
 [Answer]: Add no student deliverables beyond what the author asked for. Remove any added student activity, exercise, seatwork, quiz, discussion prompt, assessment item, risk-register exercise, capstone or check-for-understanding requirement with its verification rows and tasks, including the 03 Apple Pay/Visa risk-register activity. The Crypto Hands-On seatwork slide and its notebook cells were removed from `main` in b4159d3: the 08 specs and notes plans no longer require or preserve seatwork, and the deck has 65 source slides instead of 66. Keep lecture companions (Q8/Q17), existing labs and their links, existing worked examples and code demonstrations, and the review/report artifacts. In the 03 addendum, “existing risk-analysis exercises” reads “existing risk-analysis examples”.
 Answer date / authority: 2026-12-20 / course author (R11)
 
+## Q25 — Student asks in slides and notes
+
+Decision: May slides, speaker notes and lecture companions address any task, question or prompt to students?
+
+Why it matters: R11 removed added deliverables, but planning still contained scenarios and plan lines framed as student tasks, a closing rule requiring an audience action, and baseline slides and notes that set tasks or questions.
+
+Options: Present material only until the author specifies deliverables; keep prompts and checks for understanding in slides and notes.
+
+Recommendation: Present material only, applying one shared requirement to every deck.
+
+Affected requirements: DD-03, DD-07, DD-09 (new), CS-04, CP-01, D01-01, D02-02, D03-07, D04-06, D04-07, D05-03, D06-01, D06-07, D07-01, D07-04, D08-01, D08-02, D10-01, D11-01, D11-02, D11-03.
+
+[Answer]: “Do not put any deliverables in the slides. I will determine what they are later on. … Both the slides and the notes, at least for now, must just be examples and discussion. They should not ask anything from the student, no deliverable, no discussion, or anything.”
+Answer date / authority: 2026-12-20 / course author (R12)
+
+Meaning recorded in DD-09: slides, speaker notes and lecture companions present material — explanations, worked examples, demonstrations with captured output, case studies and the instructor's own discussion of them. They never address a task, question or prompt to students. Existing labs and the links to them, the 08 notebook and other code demonstrations, worked examples, lecture companions as instructor-facing material, and review artifacts remain. A slide may name an existing lab and what it covers; the lab's own instructions stay in the lab file. Baseline wording that sets students a task or question is rewritten as presented material, or removed with an R12 disposition under CP-01. `main` commits b4159d3 and 16f73e2 already removed the 08 seatwork slide (66 → 65 slides), the notebook seatwork cells and the notebook's ECB/CBC image exercise (zero-based cells 21–22), and the notes wording pointing students to that exercise and to `-showcerts`.
+
+## Q26 — End-slide “Questions?” sign-off
+
+Decision: Does the baseline End sign-off “Thank You / Questions?” (old 07 `end`, old 10 `end`) count as a student ask under R12?
+
+Why it matters: DD-07 allows End only a short sign-off. “Questions?” invites students to speak. The author's 16f73e2 edit removed other student-directed wording from old 07 and kept this sign-off.
+
+Options: Keep “Thank You / Questions?” as the theme sign-off; use a sign-off without a question, such as “Thank You”.
+
+Recommendation: Use “Thank You” alone in every deck. R12 excludes “discussion, or anything”, and a sign-off without a prompt satisfies DD-07 either way.
+
+Affected requirements: DD-07, DD-09, D08-02, D11-03, CP-01.
+
+[Answer]:
+Answer date / authority:
+
+Until answered, End-slide wording is pending: the coverage maps record the two baseline “Questions?” items against Q26 and no deck adds a new prompt.
