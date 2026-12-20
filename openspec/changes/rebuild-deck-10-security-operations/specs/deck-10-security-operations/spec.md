@@ -14,9 +14,9 @@ Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e
 
 The deck SHALL show AI assisting triage and incident handling through an illustrative summary or recommendation checked by a person against source evidence. It SHALL make no unsupported performance or autonomous-action claim.
 
-#### Scenario: Evaluate an assisted recommendation
+#### Scenario: Trace an assisted recommendation to a human decision
 
-- **WHEN** the learner reviews the addition beside old slides 14 and 16–18
+- **WHEN** the addition beside old slides 14 and 16–18 is reviewed
 - **THEN** the example distinguishes model suggestion, evidence check and human decision before response; uncertainty or an incorrect suggestion is handled through verification.
 
 ### Requirement: Baseline concepts accounted for in the rebuild [D10-02]

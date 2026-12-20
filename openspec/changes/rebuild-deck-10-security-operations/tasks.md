@@ -13,7 +13,7 @@ These are future production tasks. The approved pass is planning only; all tasks
 - [ ] 2.2 Write a new canonical slide plan with stable IDs, assertions, kickers, editable visual intent, sources and speaker notes; verify approved concepts and additions form a connected flow (DD-01–DD-03, D10-03).
 - [ ] 2.3 Integrate the assisted-triage/handling example beside old 14/16–18; verify evidence checking, human decision and absence of unsupported performance claims. (D10-01; content writer and academic review).
 - [ ] 2.4 Reconstruct the source p27–p29 RAID visuals with meaningful editable titles. Verify and date the inherited NIST SP 800-61 model and distinguish historical guidance from current practice. Verify the correction record, authoritative source support and preserved meaning in the plan and companion (CA-01, CP-01).
-- [ ] 2.5 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer (CA-03, DD-07).
+- [ ] 2.5 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer, and that slides, speaker notes and companion ask nothing of students (CA-03, DD-07, DD-09).
 
 ## 3. Construct and evaluate the rebuilt deck
 
