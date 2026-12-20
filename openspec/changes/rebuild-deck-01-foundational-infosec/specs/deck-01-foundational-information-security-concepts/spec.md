@@ -14,9 +14,9 @@ Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e
 
 The deck SHALL place training-data leakage beside confidentiality, data poisoning beside integrity, and model denial of service and runaway cost beside availability. Each example SHALL identify the affected asset and property without replacing existing examples.
 
-#### Scenario: Classify four AI failures
+#### Scenario: Locate four AI examples in the CIA sections
 
-- **WHEN** the learner reviews the confidentiality, integrity and availability sections
+- **WHEN** the confidentiality, integrity and availability sections are reviewed
 - **THEN** each required AI example appears in its matching section with an explained effect; leakage assumptions are stated, and resource/cost exhaustion is tied to the ability to provide service.
 
 ### Requirement: Baseline concepts accounted for in the rebuild [D01-02]
