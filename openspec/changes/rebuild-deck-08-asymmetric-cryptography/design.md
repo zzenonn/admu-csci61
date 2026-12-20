@@ -4,6 +4,8 @@
 
 R17 (2026-12-20, course author; Q30) replaces the planned revision of the hands-on deck with a rebuild. 08 draws on BASE-06 (66 slides, `a747b8a`), BASE-07 (65 slides at `16f73e2`) and NOTEBOOK-07 (66 cells at `16f73e2`). The author's `b4159d3` removed the seatwork slide and cells (R11). `16f73e2` removed the image exercise and student-directed notes; it is on `main` and not merged here. Production reads the `16f73e2` identities in `content-pack/baseline-verification.md`. Prior evaluated candidate and production run: none.
 
+R18 handoff into 09: its channel section applies 08’s key exchange, certificates and validation to a concept-level TLS 1.3 explanation and compares protection endpoints. This handoff adds no demonstration or new 08 topic.
+
 ## Goals / Non-Goals
 
 Goal: a fresh deck that teaches public-key cryptography, key exchange, PKI, key management, implementation and post-quantum cryptography with code and breaks in the flow; a brief model-signing application; a complete companion; a recorded demonstration notebook.

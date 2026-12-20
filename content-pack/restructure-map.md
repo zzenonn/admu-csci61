@@ -13,7 +13,7 @@ Decisions A01 and R01–R05, 2026-12-16, authority: course author. Baseline: `a7
 | 05 Secure Software Implementation | 05 Secure Software Implementation | BASE-05 | `deck-05-secure-software-implementation` / D05- | Rebuild from source; keep every concept or explicit author-visible disposition |
 | 06 Cryptography | 07 Classical and Symmetric Cryptography (R17) | BASE-06 with BASE-07 and NOTEBOOK-07 | `deck-07-classical-and-symmetric-cryptography` / D07- | Rebuild from both old crypto decks through `decks/07-08-coverage-map.md`; execute the 07 notebook before acceptance |
 | 07 Cryptography Hands-On | 08 Asymmetric Cryptography and Cryptographic Implementation (R17) | BASE-07 with BASE-06 and NOTEBOOK-07 | `deck-08-asymmetric-cryptography-and-implementation` / D08- | Rebuild (R17 replaces the R04 revision) from both old crypto decks through the same coverage map; execute the 08 notebook before acceptance |
-| 08 Network Security | 09 Network Security | BASE-08 | `deck-09-network-security` / D09- | Rebuild from source to shared standards; no AI additions |
+| 08 Network Security | 09 Network Security | BASE-08 | `deck-09-network-security` / D09- | R18 security-story rebuild; 65-slide disposition map, 40 planned slides; no AI |
 | 09 Security Operations | 10 Security Operations | BASE-09 | `deck-10-security-operations` / D10- | Rebuild from source; keep every concept or explicit author-visible disposition |
 | 10 Digital Forensics | 11 Digital Forensics | BASE-10 | `deck-11-digital-forensics` / D11- | Keep and revise; execute demos and Lab 08 before acceptance |
 | None | 06 AI Security | New D06-B01–B06 and B08 beats | `deck-06-ai-security` / D06- | Add lecture deck and companion |
@@ -28,12 +28,12 @@ R08–R10, authority course author, retain deck identities while changing these 
 |---|---|---|
 | Former D04-01: agent least privilege and action approval | D06-B04/B06; D06-06/D06-08 | Move all outcomes; retain backward reference to 04 general principles; retire old requirement ID |
 | Former D04-02: untrusted model output and context zone | D06-B04/B06; D06-06/D06-08 | Move all outcomes; 04 contains no AI teaching; retire old requirement ID |
-| BASE-08/p49 SSO | D04 operational IAM; D04-07 | Move this topic only; 04 design records later 09 removal |
-| BASE-08/p50 PAM | D04 operational IAM; D04-07 | Move this topic only; retain the other network topics for 09 |
+| BASE-08/p49 SSO | D04 operational IAM; D04-07 | Move this topic to 04; R18 records its removal in the 09 map |
+| BASE-08/p50 PAM | D04 operational IAM; D04-07 | Move this topic to 04; other source meanings follow R18’s itemised 09 dispositions |
 | BASE-04/p49 MFA | D04 Secure Access; D04-05 | Correct title to match MFA |
 | BASE-04/p39 and p50 subject/privilege text | D04 Secure Access; D04-05 | Consolidate duplicate meaning and map both historical identities |
 
-The 09 change and its verification scopes remain untouched for separate redesign. These moves occur in future teaching production; this pass changes planning only.
+R18 (2026-12-20, approved network brief) now reconciles the 09 change and its verification scopes. The old requirement to preserve all remaining remote-access material is superseded by the new cut/rewrite map at `content-pack/decks/09-coverage-map.md`. Teaching-file moves remain future production; planning changes no source bytes.
 
 R17 (2026-12-20, course author) moves within the crypto pair:
 
@@ -136,6 +136,6 @@ Existing references to inspect: `slides/README.md` and `notes/README.md` list 01
 
 ## Teaching continuity and checks
 
-03 threat model → 04 boundary controls → 05 input/output handling → 06 application lecture → 07 confidentiality and integrity with symmetric keys → 08 public keys, signatures, PKI, implementation and PQC → 09 network controls → 10 assisted incident decisions → 11 provenance/evidence. Keep 09 free of AI teaching. Shared examples may recur with a new purpose; no repeated topic is removed without approval.
+03 threat model → 04 boundary controls → 05 input/output handling → 06 application lecture → 07 confidentiality and integrity with symmetric keys → 08 public keys, signatures, PKI, implementation and PQC → 09 authenticated channels, layered network/edge controls → 10 monitoring, triage and incident response → 11 provenance/evidence. Keep 09 free of AI teaching. Shared examples may recur with a new purpose; no repeated topic is removed without approval.
 
 Verify eleven unique deck numbers, eight lab identities, exact destinations and no old current links. Compare every baseline concept and source slide ID with its mapped descendant and record each keep, move, correction, addition or approved removal/replacement. Preserve baseline counts as evidence, not as a fixed future slide limit. Every slide remains covered even if split. Q15b governs pacing. R17 supersedes Q9's concept/demonstration allocation; the shared 07/08 coverage map records every disposition. No assignment weights are changed.

@@ -19,7 +19,7 @@ The rebuild SHALL use BASE-04, including all 57 source slide identities, as sour
 - **WHEN** the rebuilt deck and companion are compared with BASE-04 and the outline
 - **THEN** every source item maps to stable candidate slide/state and companion destinations or a dated author-approved disposition; the coverage map records keeps, moves, corrections, additions and replacements, and missing required meaning blocks acceptance.
 - **AND** factual corrections retain source evidence and explain the changed claim; splitting or combining source slides preserves every required concept and its prerequisites.
-- **AND** the map includes BASE-08/p49 SSO and p50 PAM with their 04 destinations and explicit later-removal handoff to the 09 owner.
+- **AND** the map includes BASE-08/p49 SSO and p50 PAM with their 04 destinations and explicit removal handoff in the R18 09 coverage map.
 
 ### Requirement: Rebuilt deck and complete companion meet shared standards [D04-04]
 
@@ -60,4 +60,4 @@ Operational IAM SHALL include SSO and PAM moved from BASE-08/p49–p50 and a con
 - **WHEN** the comparison of the three federation-related technologies is reviewed
 - **THEN** SAML identity-provider/service-provider roles and authentication/attribute/authorization-decision statements are explained; OAuth's authorization server authenticates the resource owner and obtains authorization for limited resource-server access, without defining end-user authentication for the client; OpenID Connect adds end-user authentication and an ID Token.
 - **AND** SSO reuses authentication while services still apply access policy; PAM manages privileged access under least privilege; an ID Token is distinguished from an access token, and access tokens are not assumed to be JWTs.
-- **AND** the source map retains the moved SSO/PAM identities and later 09 handoff; the explanation links to 05 JWT without adding a protocol implementation practical.
+- **AND** the source map retains the moved SSO/PAM identities and R18 09 handoff; the explanation links to 05 JWT without adding a protocol implementation practical.

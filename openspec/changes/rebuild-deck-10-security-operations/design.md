@@ -4,6 +4,8 @@
 
 BASE-09 contains 35 source slides at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. The deck was converted from PowerPoint. See proposal.md for the rebuild decision. Source identities and hashes are confirmed in `content-pack/baseline-verification.md`; they establish preservation inputs, with no inherited acceptance verdict.
 
+Incoming R18 handoff from 09: monitor and maintain its network/edge controls, triage their alerts and coordinate incident response. The closing retailer case motivates operating controls and responding to warnings. This is a connection to the existing 10 content, not a new topic or practical.
+
 ## Goals / Non-Goals
 
 Goal: Create a fresh content plan and editable deck that preserves conceptual coverage, integrates the approved examples and ships with a full companion. Shared standards govern the whole result.

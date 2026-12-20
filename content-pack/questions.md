@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R16 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements. R13–R16 (same date, course author) answer Q12–Q14, Q18 and Q20, supersede Q15 and close the 07 case reference (Q27). R17 (same date, course author) restructures 07/08 into two integrated decks and is recorded as Q30. Q26 (End-slide wording), Q28 (ECB/CBC demonstration images under Q18, now in 07), Q29 (routes and practical environments the Q13 answer leaves unnamed), Q31 (demonstration notebooks), Q32 (retiring the superseded crypto files) and Q33 (the fault-injection neural-network bullet) are open. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R18 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements. R13–R16 (same date, course author) answer Q12–Q14, Q18 and Q20, supersede Q15 and close the 07 case reference (Q27). R17 (same date, course author) restructures 07/08 into two integrated decks and is recorded as Q30. Q26 (End-slide wording), Q28 (ECB/CBC demonstration images under Q18, now in 07), Q29 (routes and practical environments the Q13 answer leaves unnamed), Q31 (demonstration notebooks), Q32 (retiring the superseded crypto files) and Q33 (the fault-injection neural-network bullet) are open. R18/Q34 records the approved 09 security-story rewrite; Q35 holds its evidence gaps and Q36 its itemised cut sign-off. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -359,6 +359,8 @@ Affected requirements: D04-07, D04-03, CP-01, CS-04.
 [Answer]: Move SSO and PAM into 04. The 04 design records BASE-08/p49 SSO and BASE-08/p50 PAM and the later removal from 09. Preserve the other source-slide topics for their network owner. Do not edit the 09 change in this pass.
 Answer date / authority: 2026-12-20 / course author (R09)
 
+R18/Q34 now completes this planning handoff. The SSO/PAM move stands; the instruction to retain every other remote-access topic is superseded by the itemised 09 coverage map and Q36 cut register.
+
 ## Q23 — Operational IAM and Secure Access corrections
 
 Decision: Extend the preserved Secure Access sequence with identity operations and conceptual federation?
@@ -541,3 +543,55 @@ Affected requirements: D08-02, D08-10, CP-01.
 Answer date / authority:
 
 Until answered, the coverage map marks this bullet “pending Q33”; it is neither silently removed nor planned onto a slide.
+
+
+## Q34 — Approved 09 security-story rebuild
+
+Decision: Replace the previous all-content Network Security plan with the approved outline after the previous-semester networking course.
+
+Why it matters: The old plan retained all 65 slides' networking history and remote-access subject matter. The author now chooses a brief recap and an eight-part security story.
+
+Options: Approved security-story rebuild; retain the old broad networking survey.
+
+Recommendation: Apply the approved outline with a complete source disposition map, conceptual protocol explanations and editable diagrams.
+
+Affected requirements: D09-01–13, CP-01, CS-04/CS-06, DD-09; 04 SSO/PAM handoff; 08→09→10 progression.
+
+[Answer]: Rebuild in this order: brief layer controls; rogue AP, rogue DHCP, ARP spoofing, DNS cache poisoning (DNSSEC versus DoH/DoT), SSL stripping/HSTS, one slide each, then endpoint trust; TLS 1.3/IPsec/WireGuard/WPA2-WPA3 linked to 08; endpoint/insider limits and 04 defence in depth (old 04 p14–p21); firewalls/NGFW, DMZ, segmentation/microsegmentation, NAC/802.1X and VLAN hopping; zero trust/ZTNA citing NIST SP 800-207; edge threats before rate limiting, provider filtering/scrubbing, anycast, CDNs and WAFs; existing retailer case then recap. Cut BGP/RPKI, networking history, separate remote access, SSO/PAM (moved to 04), SPF/DKIM/DMARC, other incident stories and software demos. No AI or student asks. General illustrations only; cloud only as examples. Labs 01/07 and their links remain references. Supersede the earlier all-65-slide teaching plan, account for every source slide and list cuts for sign-off. Planning only, one writer, local commits; no subagents or production.
+Answer date / authority: 2026-12-20 / course author, approved `brief-network-09.md` (R18)
+
+The resulting planning budget is 40 visible slides including cover, recap and End; class-time allocation remains Q15b. This budget is a planning estimate, not an additional author answer on contact hours.
+
+## Q35 — 09 source gaps before production
+
+Decision: Obtain the remaining authoritative VLAN-hopping evidence and resolve the brief's claim that botnet floods represent “most DDoS”.
+
+Why it matters: NET-18 is required VLAN content but detailed switch behaviours/mitigations are not yet verified. CISA's March 2024 guide supports botnets occurring “often”; it supplies no majority prevalence estimate with a defined population. Neither approval of scope nor an HTTP success establishes those facts.
+
+Options: Obtain authoritative switching guidance and a dated/population-defined prevalence study; retain sourced conceptual VLAN coverage once verified and omit the unsupported majority wording; request a changed scope if required evidence cannot be obtained.
+
+Recommendation: Resolve VLAN evidence before content freeze and use the qualitative botnet explanation without “most” unless suitable statistics are verified. Keep both source limitations explicit in the evidence ledger; do not silently drop required VLAN content.
+
+Affected requirements: D09-07/S01, D09-09/S01, D09-13/S01, CA-01; NET-18 and NET-22.
+
+[Answer]:
+Answer date / authority:
+
+The writer attempted official switching references (404/generic pages) and NSA guidance (403); these are not cited as supporting evidence. The retailer's exact BMS/default-password path is also unverified, but no author choice is needed to correct that inherited assertion: the plan uses qualified reported credentials and an illustrative topology under R18.
+
+## Q36 — Itemised 09 cut-slide sign-off
+
+Decision: Review the per-slide dispositions implementing the already-approved outline, especially incidental topics omitted from its secure-channel set.
+
+Why it matters: R18 authorizes the restructure and specifically requests each old cut slide for sign-off. The map distinguishes whole-slide cuts, partial cuts, retained corrections and topics moved to other decks.
+
+Options: Sign off the map as written; identify particular source meanings to restore within the approved story and revise the budget; amend the outline explicitly.
+
+Recommendation: Sign off `content-pack/decks/09-coverage-map.md`: 65 rows; 23 whole-slide cuts **p05, p06, p07, p08, p09, p10, p13, p15, p18, p24, p29, p35, p36, p37, p38, p39, p40, p41, p44, p45, p46, p47, p52**. PGP/S/MIME (p07), VoIP/SRTP (p46) and secure voice (p52) are individually visible off-outline cuts. Review the partial-topic list too, including p49/p50 SSO/PAM moves to 04 and the retained but corrected retailer case.
+
+Affected requirements: D09-01/S01, CP-01, D04-03/D04-07.
+
+[Answer]:
+Answer date / authority:
+
+Outline authority is answered Q34/R18; this blank field records the requested later itemised sign-off, not a reason to stop authorized planning. No teaching source is removed by this pass.

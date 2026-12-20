@@ -16,7 +16,7 @@ These are future production tasks. The approved pass is planning only; all tasks
 - [ ] 2.5 Reconstruct trust/control diagrams with editable relationships and clear assertion titles; verify inherited design claims. Verify the correction record, authoritative source support and preserved meaning in the plan and companion (CA-01, CP-01).
 - [ ] 2.6 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer, and that slides, speaker notes and companion ask nothing of students (CA-03, DD-07, DD-09).
 - [ ] 2.7 Integrate SSO/PAM and conceptual federation; verify SAML/OAuth/OIDC roles, assertion/token meanings, application access decisions and the forward JWT link to 05 using authoritative sources (D04-07).
-- [ ] 2.8 Map BASE-08/p49 SSO and p50 PAM into 04 and record the handoff for 09's later removal. Verify remaining network topics are preserved for that owner and the 09 change stays outside this pass (D04-03, D04-07, CP-01).
+- [ ] 2.8 Map BASE-08/p49 SSO and p50 PAM into 04 and verify their removal from future 09 against its R18 coverage map; reconcile remaining network concepts with its explicit keep/rewrite/cut dispositions (D04-03, D04-07, CP-01).
 
 ## 3. Construct and evaluate the rebuilt deck
 

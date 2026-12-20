@@ -29,10 +29,10 @@ Use an editable identity-lifecycle diagram and a small federation comparison. Ma
 | BASE-04/p36–p51 | Keep all distinct access concepts and MFA | Preserved Secure Access sequence before operational IAM |
 | BASE-04/p49 | Correct “Classification Levels — Objects” to an assertion about MFA | MFA explanation and matching companion entry; static source text confirms the mismatch |
 | BASE-04/p50 and p39 | Consolidate duplicate subject/privilege text, preserving both source IDs | One complete subject/privilege explanation or purposeful recap; no distinct meaning is removed |
-| BASE-08/p49, SSO only | Move under R09 | 04 operational IAM; 09 will later drop its SSO teaching |
-| BASE-08/p50, PAM only | Move under R09 | 04 operational IAM; 09 will later drop its PAM teaching |
+| BASE-08/p49, SSO only | Move under R09 | 04 operational IAM; R18’s 09 map records the planned SSO removal |
+| BASE-08/p50, PAM only | Move under R09 | 04 operational IAM; R18’s 09 map records the planned PAM removal |
 
-The future 09 owner removes only the moved SSO/PAM topics, preserving the remaining remote-access, MFA, endpoint, firewall, RDP and VPN concepts from those source slides. Record the cross-deck handoff now; do not edit the 09 change, teaching files or its verification rows in this pass.
+R18/Q34 (2026-12-20, course author) supersedes the earlier promise to retain every remaining remote-access topic in 09. Its coverage map now keeps endpoint/firewall/channel meaning, moves SSO/PAM here and cuts the separate remote-access/RDP checklist. `content-pack/decks/09-coverage-map.md` accounts for each p49/p50 item; Q36 records sign-off. 09 also recalls BASE-04 p14–p21 defence in depth. This handoff changes planning only; teaching-file moves remain future work.
 
 Reconstruct trust/control diagrams with editable relationships and clear assertion titles; verify inherited design claims.
 

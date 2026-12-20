@@ -37,13 +37,13 @@ Deck, notes, screenshot and notebook paths and internal module references SHALL 
 
 ### Requirement: Prerequisites and handoffs [CS-04]
 
-The outline SHALL preserve 03 threat modeling, 04 least privilege and 05 injection/input/output handling as prerequisites for 06. It SHALL connect 06 to 07 integrity and 08 signatures and later 10/11 uses without removing existing topics or assigning unapproved assessment weights.
+The outline SHALL preserve 03 threat modeling, 04 least privilege and 05 injection/input/output handling as prerequisites for 06. It SHALL connect 06 to 07 integrity and 08 signatures and later 10/11 uses with explicit CP-01 dispositions and without assigning unapproved assessment weights.
 
 #### Scenario: Follow the course progression
 
 - **WHEN** a reviewer follows the deck purposes and recaps in order
 - **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names Lab 08 and a further resource without assigning students a task (DD-09); 07 and 08 each integrate theory and code, and 07's recap bridges to 08 through key distribution (R17); class-time pacing remains Q15b.
-- **AND** 04's conceptual federation links forward to 05 JWT; 06's retrieval/tool and layered-defence sections apply 04's general design principles.
+- **AND** 04's conceptual federation links forward to 05 JWT; 06's retrieval/tool and layered-defence sections apply 04's general design principles; 08 key exchange/certificates feed 09's TLS 1.3/channel comparison, 09 recalls 04 defence in depth, and 09 hands network/edge controls and alerts to 10 monitoring/triage/response (R18).
 
 ### Requirement: Owned planning and later migration [CS-05]
 
@@ -61,7 +61,7 @@ AI additions SHALL follow A01 and A03–A11 with R01–R10. Deck 04 SHALL have n
 #### Scenario: Audit additions by deck
 
 - **WHEN** the proposed or implemented additions are compared with the dated decisions
-- **THEN** 09 is rebuilt with its preserved network concepts and no AI content; 10 contains no new AI logging or other AI operations topic; 03 has no new social engineering section; every AI addition has an active dated authority and any proposed extra topic remains a question.
+- **THEN** 09 follows R18’s security story with all 65 source dispositions and no AI content; 10 contains no new AI logging or other AI operations topic; 03 has no new social engineering section; every AI addition has an active dated authority and any proposed extra topic remains a question.
 - **AND** 04 teaches general design and operational IAM without AI examples; 06 integrates agent least privilege, untrusted model output/context and human approval in B04/B06 with a backward reference to 04.
 
 ### Requirement: Explicit deck modes and companions [CS-07]

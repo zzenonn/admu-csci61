@@ -2,7 +2,7 @@
 
 Audience: undergraduate computer security students. Basic Python, HTTP, operating systems and networking are recommended; formal prerequisites were not supplied.
 
-The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R17 (2026-12-20) in `deck-series.yaml`. The 2026-12-20 passes cover 01–06 and shared planning; of 07–11, the 08 seatwork and image-exercise removals (R11, b4159d3/16f73e2), the series-wide presentation-only rule (R12, DD-09) and the R17 restructure of 07/08 into two integrated rebuilds are reflected; 09–11 await their separate redesign. Under R12, slides, speaker notes and companions present material and ask nothing of students; the learning purposes below describe what each deck explains, not tasks.
+The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R18 (2026-12-20) in `deck-series.yaml`. The 2026-12-20 passes cover 01–06 and shared planning; of 07–11, the 08 seatwork and image-exercise removals (R11, b4159d3/16f73e2), the series-wide presentation-only rule (R12, DD-09) and the R17 restructure of 07/08 into two integrated rebuilds are reflected; R18 now replans 09 around network security; 10–11 await their separate redesign. Under R12, slides, speaker notes and companions present material and ask nothing of students; the learning purposes below describe what each deck explains, not tasks.
 
 Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every baseline concept, example, caveat, visual meaning and practical is kept or has an explicit author-visible disposition under CP-01; removals and replacements require recorded author approval. The existing files are source material for the nine rebuilds (R17 adds 08). Ranges identify source coverage and permit a new slide structure. All 43 hashes were confirmed; see `baseline-verification.md`.
 
@@ -24,7 +24,7 @@ Keep and revise 11, completing its companion and executing the required practica
 | 06 | AI Security | Trace an LLM application's risks and justify boundary controls | Threat modeling in 03, least privilege in 04, injection/input/output handling in 05 | 07: integrity needs cryptographic foundations; 08 adds signatures and provenance |
 | 07 | Classical and Symmetric Cryptography | Explain classical and symmetric ciphers, hashes and MACs, each with the attack on its naive form | 01 and 04; basic Python | 08: sharing secret keys does not scale |
 | 08 | Asymmetric Cryptography and Cryptographic Implementation | Explain public keys, signatures, key exchange, PKI, key management, implementation and post-quantum cryptography | 07; basic Python | 09: apply TLS, certificates and key exchange to network protocols |
-| 09 | Network Security | Analyze layered communication and network controls | 04, 07 and 08 | 10: operate and respond within these systems |
+| 09 | Network Security | Explain untrusted paths, secure channels, layered controls and edge protection | Previous-semester networking; 04 defence in depth; 08 key exchange/certificates | 10: monitor, triage and respond to these controls and alerts |
 | 10 | Security Operations | Triage, respond, recover and maintain resilient systems | 03, 09; AI context from 06 for the short assisted-triage example | 11: preserve and examine evidence |
 | 11 | Digital Forensics | Acquire, examine, corroborate and report digital evidence | 07 hashes, 08 signatures, 10 incident handling | Lab 08 applies the evidence workflow (named, not assigned on the slides) |
 
@@ -86,7 +86,7 @@ Add a short operational IAM part after the access-control models and MFA, before
 
 Visual: an identity-lifecycle diagram and a compact identity-provider/client/service comparison with the access decision labelled. Use a general organisational example.
 
-Sources: BASE-04; BASE-08/p49–p50 (SSO/PAM only); NIST-IAM; SAML-CORE; OAUTH2; OIDC-CORE. No new lab. Next 05 implements controls and explains JWT. Decisions R08–R10 supersede A06's placement: 04 has no AI content; 06 applies its design principles. The 04 design records the later SSO/PAM removal from 09; the 09 change remains untouched in this pass.
+Sources: BASE-04; BASE-08/p49–p50 (SSO/PAM only); NIST-IAM; SAML-CORE; OAUTH2; OIDC-CORE. No new lab. Next 05 implements controls and explains JWT. Decisions R08–R10 supersede A06's placement: 04 has no AI content; 06 applies its design principles. R18 now records the SSO/PAM removal in 09’s coverage map; the separate remote-access section is also cut. 09 recalls 04 defence in depth from BASE-04 p14–p21.
 
 ## 05 — Secure Software Implementation
 
@@ -142,21 +142,25 @@ Model signing (A08, moved from 07): a valid signature supports integrity and ori
 
 Notebook: `notebooks/08_asymmetric_cryptography.ipynb`, in slide order, executed with its shell captures before acceptance (D08-03; Q29 environment, Q31 default). Practical: Lab 04 (JWT with ECDSA) is named in the PKI part. Content only (R17, DD-09). Removed: pass-the-hash, Kerberos, ransomware (R17); the p62 neural-network bullet waits for Q33.
 
-Budget: about 64 visible slides (60–68) plus 7 hidden, roughly two 50–60 minute sessions or one 90-minute block; pacing remains Q15b. Next 09: TLS, certificates and key exchange in network protocols. Revisited later: 11 (signature and C2PA limits). Decisions A08/R17.
+Budget: about 64 visible slides (60–68) plus 7 hidden, roughly two 50–60 minute sessions or one 90-minute block; pacing remains Q15b. Next 09: apply 08 key exchange, certificates and validation to TLS 1.3, then compare channel endpoints before layered network controls (R18). Revisited later: 11 (signature and C2PA limits). Decisions A08/R17.
 
-## 09 — Network Security (old 08)
+## 09 — Network Security (R18)
 
-Purpose: explain communication layers, protocol controls and network attack surfaces.
+Purpose: explain why an untrusted network needs authenticated endpoints, layered enforcement and upstream availability protection. The previous-semester networking course is assumed. R18/Q34 (2026-12-20, course author) supersedes the old “preserve all 65 slides” sequence; every BASE-08 slide still has a disposition in `decks/09-coverage-map.md`.
 
-Preserve all 65 slides: 1–34 OSI/TCP-IP, encryption, attacks and botnets; 35–46 networking evolution and multilayer protocols; 47–53 access and remote connectivity; 54–65 breach example and summary.
+Approved order: (1) one brief layer-control recap; (2) one slide each for rogue AP, rogue DHCP, ARP spoofing, DNS cache poisoning with DNSSEC versus DoH/DoT, and SSL stripping/HSTS, then the endpoint-trust payoff; (3) TLS 1.3, IPsec, WireGuard and WPA2/WPA3 linked to 08 key exchange/certificates; (4) compromised endpoints and authorised insiders, recalling 04 defence in depth (BASE-04 p14–p21); (5) firewalls/NGFW, DMZ, segmentation/microsegmentation, NAC/802.1X and VLAN hopping; (6) zero trust/ZTNA, citing NIST SP 800-207; (7) edge problems first—public-internet visibility/control limits, reflection/amplification, distributed botnet floods and application abuse over valid TLS—then rate limiting, provider filtering/scrubbing, anycast, CDNs and WAFs; (8) the retained retailer case, then recap and End.
 
-Rebuild the network deck from scratch using all 65 source slides under CP-01 and the shared standards. Preserve the network subject scope, explain inherited diagrams in editable form and produce its complete companion. No AI content or AI recap pointer is added.
+Budget: **40 visible slides**, including cover, recap and End; no hidden slides or divider-only additions. The unit and editable-diagram contracts are in `decks/09-network-security.md`. Cloud appears only as an example of existing principles. Illustrations stay general; the retailer case is the sole selected incident. No AI, software demos or student asks in slides, speaker notes or companion.
 
-Sources: BASE-08. Practical: Lab 01 Python SSH provides remote-access preparation; Lab 07 penetration testing supports network assessment. These are conceptual links, not a newly imposed chronological syllabus. Next 10 operates these systems; revisit network artifacts in 11. Decision A09/R03. Standards adoption and the companion are included in the rebuild under answered Q8/Q17.
+Cuts: networking history (including modems, X.25, Frame Relay, ATM, FCoE, iSCSI), separate remote access, SSO/PAM (moved to 04), BGP/RPKI, SPF/DKIM/DMARC and other incident stories. The coverage map lists 23 whole-slide cuts and every partial-topic cut/move for Q36 sign-off, including incidental email/voice topics outside the approved outline. Correct surviving remote-access titles and inherited protocol/case claims; p45's “iCSI” is identified as iSCSI in the cut record.
+
+Sources: RFC 8446, 6797, 4033–4035, 8484 and 7858; RFC 4301; IEEE 802.1X and RFC 3748; NIST SP 800-207, SP 800-41r1 and SP 800-153; WireGuard paper; Wi-Fi Alliance WPA3; CISA/FBI/MS-ISAC DDoS guidance; the 2014 Senate retailer report. Claim-level evidence NET-01–31 is in `source-verification.md`. VLAN-hopping detail and the brief’s “most DDoS” prevalence assertion remain unverified under Q35; do not teach an unsupported majority claim.
+
+Practical: retain [Lab 01 Python SSH](../labs/lab01_python_ssh_assignment.md) as a secure-channel resource and [Lab 07 Penetration Testing](../labs/lab07_penetration_testing.md) as a network-assessment resource; no remote-access section, demo, lab instructions or assignment is implied. Next 10 operates the controls through monitoring, triage and incident response; revisit network evidence in 11. A full future companion follows the planned units; production is not authorized here.
 
 ## 10 — Security Operations (old 09)
 
-Purpose: explain how people operate, triage and respond while retaining responsibility for decisions.
+Purpose: explain how people operate, triage and respond while retaining responsibility for decisions. Incoming handoff from 09: maintain and monitor its network/edge controls, triage their alerts and coordinate incident response; the retailer case motivates this operational responsibility.
 
 Preserve: old slides 1–7 logs/detection/monitoring/intelligence; 8–19 incident handling and SOC; 20–29 backup, availability and RAID; 30–35 change/configuration management and summary.
 
@@ -182,13 +186,13 @@ Sources: BASE-10; C2PA; FBI-SOCIAL; NIST-FORENSICS. Preserve Lab 08 The Sleuth K
 
 | Stable identity | Existing assignment | Related new decks | Planned disposition |
 |---|---|---|---|
-| LAB-01 | Python SSH | 09 remote access; preparatory Python use | Preserve number and path |
+| LAB-01 | [Python SSH](../labs/lab01_python_ssh_assignment.md) | 09 secure-channel reference (U13); preparatory Python use | Preserve number/path; reference only, no remote-access section or student ask |
 | LAB-02 | Hashes and Passwords | 01 integrity; 07 password storage (named in D07-U43) | Preserve |
 | LAB-03 | Introduction to JWT | 05, with HMAC follow-through in 07 | Preserve number and path |
 | LAB-04 | JWT with ECDSA | 05; 08 PKI and signatures (named in D08-U28) | Preserve |
 | LAB-05 | FindIt for RC4 | 07 stream ciphers (named in D07-U20) | Preserve |
 | LAB-06 | RAID 1/5 on Linux | 10 resilience | Preserve |
-| LAB-07 | Penetration Testing | 09 networks and 03 risk | Preserve |
+| LAB-07 | [Penetration Testing](../labs/lab07_penetration_testing.md) | 09 network-assessment reference (U21) and 03 risk | Preserve number/path; reference only in 09 |
 | LAB-08 | Sleuth Kit and Autopsy | 11 forensics | Preserve |
 
 There are eight existing lab identities with unchanged numbers and paths. The 07 and 08 demonstration notebooks (R17) and the 11 demos/Lab 08 require recorded execution before their respective deck acceptances. The evidence contract is `.agents/skills/spec-driven-decks/references/labs-and-notes.md`. No practical is executed during planning. No weekly schedule, contact-hour total or assessment weight is asserted; Q15b retains that decision.
