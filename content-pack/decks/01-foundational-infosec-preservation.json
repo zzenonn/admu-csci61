@@ -1,0 +1,1247 @@
+{
+  "deck": "01",
+  "baseline": "BASE-01 slides/01_foundational_information_security_concepts.bento.html",
+  "baseline_commit": "a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e",
+  "baseline_sha256": "c8ea51cdb05c23a32d26dfb6a4b17a1f2bd643455f9cbab56e9d3c8ade616bfc",
+  "authority": "R03 (2026-12-16) rebuild; R12 (2026-12-20) no student asks; R16 production",
+  "assets": "No embedded image or asset from BASE-01 is reused (Q18/R16); every diagram is redrawn natively; all icons are not used.",
+  "companion": "notes/01_foundational_information_security_concepts.md (anchors are slide IDs)",
+  "approved_additions": [
+    {
+      "unit": "D01-AI-confidentiality",
+      "slides": [
+        "conf-ai-leakage-intro",
+        "conf-ai-leakage-flow",
+        "cia-ai-map"
+      ]
+    },
+    {
+      "unit": "D01-AI-integrity",
+      "slides": [
+        "int-ai-poisoning-intro",
+        "int-ai-poisoning-flow",
+        "cia-ai-map"
+      ]
+    },
+    {
+      "unit": "D01-AI-availability",
+      "slides": [
+        "avail-ai-consumption-intro",
+        "avail-ai-consumption-flows",
+        "cia-ai-map"
+      ]
+    },
+    {
+      "unit": "D01-AI-runaway-cost",
+      "slides": [
+        "avail-ai-consumption-intro",
+        "avail-ai-consumption-flows",
+        "cia-ai-map"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "baseline_id": "p01",
+      "baseline_title": "Security and Risk Management: Concepts and Principles",
+      "items": [
+        {
+          "item": "Deck title 'Foundational Information Security Concepts'",
+          "type": "heading",
+          "meaning": "Lecture identity"
+        },
+        {
+          "item": "Module heading 'Security and Risk Management: Concepts and Principles'",
+          "type": "heading",
+          "meaning": "Module identity; duplicate cover heading"
+        },
+        {
+          "item": "Author, CSCI 61, Ateneo de Manila University",
+          "type": "identity",
+          "meaning": "Established author/institution"
+        }
+      ],
+      "disposition": "correct",
+      "reason": "Duplicate cover heading resolved: the cover keeps one unique title; the module name moves to the module-map slide as course framing (D01-03, CA-01).",
+      "source_evidence": "Author decision recorded in D01 design (cover title).",
+      "destination_slide_ids": [
+        "cover",
+        "framing-module-map"
+      ],
+      "companion_anchor": "#cover"
+    },
+    {
+      "baseline_id": "p02",
+      "baseline_title": "Key Points Review",
+      "items": [
+        {
+          "item": "Alignment with the business",
+          "type": "concept",
+          "meaning": "Security serves the mission"
+        },
+        {
+          "item": "Senior Management support",
+          "type": "concept",
+          "meaning": "Programme needs executive backing"
+        },
+        {
+          "item": "Life safety is the first priority",
+          "type": "caveat",
+          "meaning": "Human life outranks other goals"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All three principles kept as declarative statements on a framing slide; heading 'Key Points Review' replaced by an assertion title.",
+      "source_evidence": "SP800-12R1 §§2.1, 3.1-3.2; FIPS-199 p. 3 (loss of life at HIGH impact). Life-safety priority labelled as a course principle.",
+      "destination_slide_ids": [
+        "framing-principles"
+      ],
+      "companion_anchor": "#framing-principles"
+    },
+    {
+      "baseline_id": "p03",
+      "baseline_title": "Information Security Concepts",
+      "items": [
+        {
+          "item": "Section divider 'Information Security Concepts'",
+          "type": "heading",
+          "meaning": "Opens concepts topic"
+        }
+      ],
+      "disposition": "structural consolidation (R03)",
+      "reason": "Section divider becomes the module-map item 'Security concepts: this lecture' and the course-framing kicker; no meaning lost.",
+      "source_evidence": "n/a (structural)",
+      "destination_slide_ids": [
+        "framing-module-map",
+        "framing-key-terms"
+      ],
+      "companion_anchor": "#framing-module-map"
+    },
+    {
+      "baseline_id": "p04",
+      "baseline_title": "Module Topic Areas",
+      "items": [
+        {
+          "item": "Security Concepts",
+          "type": "concept",
+          "meaning": "Topic 1"
+        },
+        {
+          "item": "Security Governance",
+          "type": "concept",
+          "meaning": "Topic 2"
+        },
+        {
+          "item": "Risk Management",
+          "type": "concept",
+          "meaning": "Topic 3"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept as numbered module map with handoff to 02 and 03.",
+      "source_evidence": "Outline 01 handoff; SP800-12R1 §1.4.",
+      "destination_slide_ids": [
+        "framing-module-map"
+      ],
+      "companion_anchor": "#framing-module-map"
+    },
+    {
+      "baseline_id": "p05",
+      "baseline_title": "The Information Security Triad",
+      "items": [
+        {
+          "item": "Confidentiality, Integrity, Availability",
+          "type": "concept",
+          "meaning": "Three properties"
+        },
+        {
+          "item": "'Formerly known as Destruction, Modification and Disclosure'",
+          "type": "claim",
+          "meaning": "Losses the triad prevents"
+        },
+        {
+          "item": "Pyramid/triangle figure",
+          "type": "visual",
+          "meaning": "Three interrelated parts"
+        }
+      ],
+      "disposition": "correct",
+      "reason": "Triad and its interrelation redrawn natively. Inaccurate claim that the triad was 'formerly known as' destruction/modification/disclosure corrected: these are the losses each property prevents (disclosure; modification or destruction; disruption).",
+      "source_evidence": "FIPS-199 p. 2 'A loss of confidentiality is the unauthorized disclosure...'; SP800-12R1 §1.4.",
+      "destination_slide_ids": [
+        "framing-key-terms",
+        "cia-triad",
+        "cia-ai-map"
+      ],
+      "companion_anchor": "#framing-key-terms"
+    },
+    {
+      "baseline_id": "p06",
+      "baseline_title": "Confidentiality",
+      "items": [
+        {
+          "item": "Protection of a sensitive asset from improper disclosure",
+          "type": "definition",
+          "meaning": "Confidentiality"
+        },
+        {
+          "item": "Intellectual property: research, business plans",
+          "type": "example",
+          "meaning": "IP assets"
+        },
+        {
+          "item": "Information: privacy, secrecy",
+          "type": "example",
+          "meaning": "Information assets"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All examples kept; 'secrecy' illustrated with credentials, keys, classified data.",
+      "source_evidence": "FIPS-199 p. 2 and note 3.",
+      "destination_slide_ids": [
+        "conf-definition"
+      ],
+      "companion_anchor": "#conf-definition"
+    },
+    {
+      "baseline_id": "p07",
+      "baseline_title": "Breaches of Confidentiality",
+      "items": [
+        {
+          "item": "Intentional: covert or overt",
+          "type": "concept",
+          "meaning": "Intent and visibility"
+        },
+        {
+          "item": "Accidental",
+          "type": "concept",
+          "meaning": "No intent"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept with hypothetical examples.",
+      "source_evidence": "SP800-12R1 §§4.1.2, 10.2.",
+      "destination_slide_ids": [
+        "conf-breach-forms"
+      ],
+      "companion_anchor": "#conf-breach-forms"
+    },
+    {
+      "baseline_id": "p08",
+      "baseline_title": "Breaches of Confidentiality",
+      "items": [
+        {
+          "item": "Covert channels: timing",
+          "type": "concept",
+          "meaning": "Signal via resource timing"
+        },
+        {
+          "item": "Covert channels: storage",
+          "type": "concept",
+          "meaning": "Signal via shared storage"
+        },
+        {
+          "item": "Protection of displayed data: reports, screens",
+          "type": "control",
+          "meaning": "Output protection"
+        },
+        {
+          "item": "Clean desk, clear screen, screen filters",
+          "type": "control",
+          "meaning": "Physical/display controls"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Covert channels taught at definition level only (no techniques) with native two-lane figure, introduced with a short meaning on the preceding slide; display/desk controls on their own slide.",
+      "source_evidence": "NIST-GLOSSARY covert channel/timing/storage (CNSSI 4009-2022; SP 800-53r5); SP800-53R5 SC-31, PE-5, AC-11; SP800-12R1 §5.4.3.",
+      "destination_slide_ids": [
+        "conf-covert-channels",
+        "conf-display-protection"
+      ],
+      "companion_anchor": "#conf-covert-channels"
+    },
+    {
+      "baseline_id": "p09",
+      "baseline_title": "Effect of Confidentiality Breaches",
+      "items": [
+        {
+          "item": "Legal penalties: privacy laws",
+          "type": "effect",
+          "meaning": "Legal"
+        },
+        {
+          "item": "Due care and due diligence; negligence",
+          "type": "concept",
+          "meaning": "Legal standard of care"
+        },
+        {
+          "item": "Financial: loss of revenue, missed opportunities",
+          "type": "effect",
+          "meaning": "Financial"
+        },
+        {
+          "item": "Reputational damage",
+          "type": "effect",
+          "meaning": "Reputation"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept; the legal effect is explained in plain language as liability where reasonable care was not taken; the terms due care, due diligence and negligence are defined in the final section.",
+      "source_evidence": "PH-CIVIL-CODE Arts. 1173, 2176; SP800-12R1 §10.16.",
+      "destination_slide_ids": [
+        "conf-breach-effects",
+        "care-negligence-relationship"
+      ],
+      "companion_anchor": "#conf-breach-effects"
+    },
+    {
+      "baseline_id": "p10",
+      "baseline_title": "Ensuring Confidentiality",
+      "items": [
+        {
+          "item": "Policy",
+          "type": "control",
+          "meaning": "Starts with policy"
+        },
+        {
+          "item": "Access controls: need-to-know",
+          "type": "control",
+          "meaning": "Which information"
+        },
+        {
+          "item": "Access controls: least privilege",
+          "type": "control",
+          "meaning": "Which permissions"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept; need-to-know vs least privilege distinguished.",
+      "source_evidence": "SP800-53R5 AC-1, AC-3, AC-6; NIST-GLOSSARY need-to-know.",
+      "destination_slide_ids": [
+        "conf-policy-access"
+      ],
+      "companion_anchor": "#conf-policy-access"
+    },
+    {
+      "baseline_id": "p11",
+      "baseline_title": "Enforcing Confidentiality",
+      "items": [
+        {
+          "item": "Encryption",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Masking",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Obfuscation",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Tokenization",
+          "type": "control",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All four kept with definitions; obfuscation qualified as effort-raising only.",
+      "source_evidence": "SP800-12R1 glossary (encryption); SP800-53R5 SI-19(4), SR-9(1); PCI-TOKEN §1.3.",
+      "destination_slide_ids": [
+        "conf-hiding-methods"
+      ],
+      "companion_anchor": "#conf-hiding-methods"
+    },
+    {
+      "baseline_id": "p12",
+      "baseline_title": "Tokenization",
+      "items": [
+        {
+          "item": "Flow: Client -> Payment card -> Gasoline pump -> Bank -> Token -> Gasoline merchant",
+          "type": "visual",
+          "meaning": "Card number replaced by token for merchant"
+        }
+      ],
+      "disposition": "correct",
+      "reason": "Payment/gasoline flow redrawn natively, labelled hypothetical; 'Bank' clarified as bank or payment processor running the tokenization system with a card data vault; arrows distinguish card number from token; caveat that the vault still needs protection.",
+      "source_evidence": "PCI-TOKEN §§1.3, 2.2.",
+      "destination_slide_ids": [
+        "conf-hiding-methods",
+        "conf-tokenization-flow"
+      ],
+      "companion_anchor": "#conf-hiding-methods"
+    },
+    {
+      "baseline_id": "p13",
+      "baseline_title": "Key Points Review",
+      "items": [
+        {
+          "item": "Confidentiality is one of three interrelated parts; relative importance depends on the operational environment",
+          "type": "concept",
+          "meaning": "Weighting varies"
+        },
+        {
+          "item": "All security functions begin with policy",
+          "type": "concept",
+          "meaning": "Policy first"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept as section summary; FIPS 199 example qualified: public web content normally prioritizes integrity and availability while credentials and unreleased records still need confidentiality.",
+      "source_evidence": "FIPS-199 p. 3 examples.",
+      "destination_slide_ids": [
+        "conf-key-points"
+      ],
+      "companion_anchor": "#conf-key-points"
+    },
+    {
+      "baseline_id": "p14",
+      "baseline_title": "Describe Integrity",
+      "items": [
+        {
+          "item": "Section divider",
+          "type": "heading",
+          "meaning": "Opens integrity"
+        }
+      ],
+      "disposition": "structural consolidation (R03)",
+      "reason": "Divider replaced by 'Integrity' kicker and conf-key-points 'Next: integrity' bridge.",
+      "source_evidence": "n/a",
+      "destination_slide_ids": [
+        "conf-key-points",
+        "int-definition"
+      ],
+      "companion_anchor": "#conf-key-points"
+    },
+    {
+      "baseline_id": "p15",
+      "baseline_title": "Integrity",
+      "items": [
+        {
+          "item": "Accuracy, precision, trustworthiness",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "Of information and information systems processing",
+          "type": "concept",
+          "meaning": "Data vs system integrity"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept; precision explained as exactness.",
+      "source_evidence": "SP800-12R1 §1.4 (data integrity, system integrity); FIPS-199 p. 2.",
+      "destination_slide_ids": [
+        "int-definition"
+      ],
+      "companion_anchor": "#int-definition"
+    },
+    {
+      "baseline_id": "p16",
+      "baseline_title": "Integrity usage",
+      "items": [
+        {
+          "item": "Authenticity: files, evidence, logs",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "Reliability: usefulness",
+          "type": "concept",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept; authenticity defined as assurance a record is genuine and from its claimed source; integrity and authentication shown working together; log defined at first use; the classification of non-repudiation under integrity is taught in the non-repudiation section.",
+      "source_evidence": "FIPS-199 p. 2; SP800-12R1 §9.1.3.2.",
+      "destination_slide_ids": [
+        "int-authenticity-reliability"
+      ],
+      "companion_anchor": "#int-authenticity-reliability"
+    },
+    {
+      "baseline_id": "p17",
+      "baseline_title": "Breaches of Integrity",
+      "items": [
+        {
+          "item": "Unauthorized modifications: intentional, accidental, transmission errors",
+          "type": "concept",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept with NIST 'do'/'do not' and $1,000/$10,000 examples.",
+      "source_evidence": "SP800-12R1 §9.1.2.",
+      "destination_slide_ids": [
+        "int-breach-types"
+      ],
+      "companion_anchor": "#int-breach-types"
+    },
+    {
+      "baseline_id": "p18",
+      "baseline_title": "Effect of Integrity Breaches",
+      "items": [
+        {
+          "item": "Life safety: pharmaceutical",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Damage to equipment and processes",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Breach of contract: penalties, loss of customers",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Reputational damage",
+          "type": "effect",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept as hypothetical examples.",
+      "source_evidence": "FIPS-199 p. 3.",
+      "destination_slide_ids": [
+        "int-breach-effects"
+      ],
+      "companion_anchor": "#int-breach-effects"
+    },
+    {
+      "baseline_id": "p19",
+      "baseline_title": "Ensuring Integrity",
+      "items": [
+        {
+          "item": "Separation of duties: prevent and/or detect fraud and errors",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Mutual exclusivity (MutEx)",
+          "type": "control",
+          "meaning": "Conflicting roles"
+        },
+        {
+          "item": "Dual control",
+          "type": "control",
+          "meaning": "Two-person"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept; collusion defined; limit stated.",
+      "source_evidence": "SP800-53R5 AC-5, AC-3(2); NIST-GLOSSARY separation of duty (SP 800-192).",
+      "destination_slide_ids": [
+        "int-separation-of-duties"
+      ],
+      "companion_anchor": "#int-separation-of-duties"
+    },
+    {
+      "baseline_id": "p20",
+      "baseline_title": "Ensuring Integrity",
+      "items": [
+        {
+          "item": "Parity bits",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Checksums",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Check digits",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Header and trailer records",
+          "type": "control",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All four kept in a native table with the explicit limit that attackers can recompute them.",
+      "source_evidence": "SP800-12R1 §§7.3.3.2, 9.1.2, glossary; SP800-53R5 SI-7; IRS-P1220 Part B §7 (control totals). Check digit: no primary source retrieved (gap).",
+      "destination_slide_ids": [
+        "int-check-values",
+        "int-error-checks-table"
+      ],
+      "companion_anchor": "#int-check-values"
+    },
+    {
+      "baseline_id": "p21",
+      "baseline_title": "Ensuring Integrity",
+      "items": [
+        {
+          "item": "Hashing",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Digital signatures",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Code signing: patches",
+          "type": "example",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept; the trusted certificate, not the signature alone, links the key to the publisher; a valid signature is not evidence of flaw-free code.",
+      "source_evidence": "FIPS-180-4; FIPS-186-5; SP800-53R5 CM-14, SI-7(15).",
+      "destination_slide_ids": [
+        "int-hash-function",
+        "int-signature-concept",
+        "int-code-signing"
+      ],
+      "companion_anchor": "#int-hash-function"
+    },
+    {
+      "baseline_id": "p22",
+      "baseline_title": "Hashing Uses",
+      "items": [
+        {
+          "item": "Document -> Hashing function -> DIGEST figure",
+          "type": "visual",
+          "meaning": "Fixed-length digest"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Redrawn natively as a cryptographic hash function with two illustrative document-to-digest flows; comparison against a trusted reference digest; a match alone does not authenticate the source.",
+      "source_evidence": "FIPS-180-4 Explanation; NIST-GLOSSARY hash function.",
+      "destination_slide_ids": [
+        "int-hash-function"
+      ],
+      "companion_anchor": "#int-hash-function"
+    },
+    {
+      "baseline_id": "p23",
+      "baseline_title": "Hashing Uses",
+      "items": [
+        {
+          "item": "User -> Password -> Hashing function -> Digest figure",
+          "type": "visual",
+          "meaning": "Password storage"
+        }
+      ],
+      "disposition": "correct",
+      "reason": "Corrected to salted password hashing with salt and cost factor, presented as the recommended practice; enrolment and login lanes; Lab 02 named as coverage only.",
+      "source_evidence": "SP800-63B4 §3.1.1.2.",
+      "destination_slide_ids": [
+        "int-password-storage",
+        "int-password-flow"
+      ],
+      "companion_anchor": "#int-password-storage"
+    },
+    {
+      "baseline_id": "p24",
+      "baseline_title": "Digital Signature",
+      "items": [
+        {
+          "item": "Document -> hashing function -> digest -> asymmetric encryption algorithm with sender's private key -> digital signature -> to recipient",
+          "type": "visual",
+          "meaning": "Signing"
+        }
+      ],
+      "disposition": "correct",
+      "reason": "'Asymmetric encryption algorithm' corrected to signing algorithm (signing is not generally encryption); verification half with public key added so the function is complete.",
+      "source_evidence": "FIPS-186-5 Abstract and DSS explanation; SP800-12R1 §9.1.3.2.",
+      "destination_slide_ids": [
+        "int-signature-concept",
+        "int-signature-flow"
+      ],
+      "companion_anchor": "#int-signature-concept"
+    },
+    {
+      "baseline_id": "p25",
+      "baseline_title": "Enforcing Integrity",
+      "items": [
+        {
+          "item": "Policy",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Access control",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Input validation",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Audit",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "WORM",
+          "type": "control",
+          "meaning": "Write-once media"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept with definitions.",
+      "source_evidence": "SP800-53R5 AC-3, SI-10, AU-9(1); SP800-12R1 §10.3.",
+      "destination_slide_ids": [
+        "int-enforcement-controls"
+      ],
+      "companion_anchor": "#int-enforcement-controls"
+    },
+    {
+      "baseline_id": "p26",
+      "baseline_title": "Key Points Review",
+      "items": [
+        {
+          "item": "Integrity protects information and information processing",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "Enforced through many controls, in transit and storage",
+          "type": "concept",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept as section summary.",
+      "source_evidence": "SP800-12R1 §1.4.",
+      "destination_slide_ids": [
+        "int-key-points"
+      ],
+      "companion_anchor": "#int-key-points"
+    },
+    {
+      "baseline_id": "p27",
+      "baseline_title": "Describe Availability",
+      "items": [
+        {
+          "item": "Section divider",
+          "type": "heading",
+          "meaning": ""
+        }
+      ],
+      "disposition": "structural consolidation (R03)",
+      "reason": "Divider replaced by kicker and 'Next: availability' bridge.",
+      "source_evidence": "n/a",
+      "destination_slide_ids": [
+        "int-key-points",
+        "avail-definition"
+      ],
+      "companion_anchor": "#int-key-points"
+    },
+    {
+      "baseline_id": "p28",
+      "baseline_title": "Availability",
+      "items": [
+        {
+          "item": "Resource accessible when needed",
+          "type": "definition",
+          "meaning": ""
+        },
+        {
+          "item": "Data, network, system, process, people",
+          "type": "example",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept with all five resource types.",
+      "source_evidence": "FIPS-199 p. 2.",
+      "destination_slide_ids": [
+        "avail-definition"
+      ],
+      "companion_anchor": "#avail-definition"
+    },
+    {
+      "baseline_id": "p29",
+      "baseline_title": "Breaches of Availability",
+      "items": [
+        {
+          "item": "Intentional: DoS, DDoS, malware, ransomware, sabotage",
+          "type": "cause",
+          "meaning": ""
+        },
+        {
+          "item": "Accidental: deletion of wrong file, misconfiguration, power off",
+          "type": "cause",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept. Intentional causes on their own slide with DoS, DDoS, malware and ransomware defined visibly; accidental causes moved beside failures and natural events.",
+      "source_evidence": "NIST-GLOSSARY denial of service; SP800-53R5 SC-5.",
+      "destination_slide_ids": [
+        "avail-intentional-causes",
+        "avail-other-causes"
+      ],
+      "companion_anchor": "#avail-intentional-causes"
+    },
+    {
+      "baseline_id": "p30",
+      "baseline_title": "Breaches of Availability",
+      "items": [
+        {
+          "item": "Hardware failure, software failure, natural events",
+          "type": "cause",
+          "meaning": ""
+        },
+        {
+          "item": "Utility failure: power, network",
+          "type": "cause",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept on one slide with p29's accidental causes.",
+      "source_evidence": "SP800-12R1 §10.6.",
+      "destination_slide_ids": [
+        "avail-other-causes"
+      ],
+      "companion_anchor": "#avail-other-causes"
+    },
+    {
+      "baseline_id": "p31",
+      "baseline_title": "Effect of Lost Availability",
+      "items": [
+        {
+          "item": "Life safety",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Interruption to business",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Violations of regulatory requirements",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Breach of contract: cloud, network",
+          "type": "effect",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept.",
+      "source_evidence": "FIPS-199 p. 3.",
+      "destination_slide_ids": [
+        "avail-loss-effects"
+      ],
+      "companion_anchor": "#avail-loss-effects"
+    },
+    {
+      "baseline_id": "p32",
+      "baseline_title": "Ensuring Availability",
+      "items": [
+        {
+          "item": "Replication - backups",
+          "type": "control",
+          "meaning": "Copies of data"
+        },
+        {
+          "item": "Redundancy: alternate or diverse networks",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Clustering",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Scalability",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Resiliency: failover, fault tolerant",
+          "type": "control",
+          "meaning": ""
+        }
+      ],
+      "disposition": "correct",
+      "reason": "All kept; replication and backups distinguished with a native two-lane figure: live replication copies updates, so deletions or corruption may propagate; backups keep separate recovery points; neither guarantees recovery without configuration and restore tests.",
+      "source_evidence": "SP800-53R5 CP-6, CP-8(2), CP-9, CP-9(6), SC-5; NIST-GLOSSARY failover, fault tolerance; SP800-12R1 §8.4.",
+      "destination_slide_ids": [
+        "avail-resilience-methods",
+        "avail-replication-vs-backups"
+      ],
+      "companion_anchor": "#avail-resilience-methods"
+    },
+    {
+      "baseline_id": "p33",
+      "baseline_title": "Enforcing Availability",
+      "items": [
+        {
+          "item": "Policies",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Architecture: design, single points of failure",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Access control: least privilege (read-only)",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Cross training",
+          "type": "control",
+          "meaning": "People availability"
+        }
+      ],
+      "disposition": "keep",
+      "reason": "All kept; cross-training explained as practice (no primary quotation).",
+      "source_evidence": "SP800-53R5 CP-2, CP-8(2), AC-6; SP800-12R1 §7.2.2.2.",
+      "destination_slide_ids": [
+        "avail-enforcement"
+      ],
+      "companion_anchor": "#avail-enforcement"
+    },
+    {
+      "baseline_id": "p34",
+      "baseline_title": "Key Points Review",
+      "items": [
+        {
+          "item": "Availability based on criticality",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "Critical resources designed to be resilient",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "Element of BC/DR planning",
+          "type": "concept",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept; BC and DR defined.",
+      "source_evidence": "SP800-53R5 CP-2; SP800-12R1 §10.6.",
+      "destination_slide_ids": [
+        "avail-key-points"
+      ],
+      "companion_anchor": "#avail-key-points"
+    },
+    {
+      "baseline_id": "p35",
+      "baseline_title": "Describe Non-repudiation",
+      "items": [
+        {
+          "item": "Section divider",
+          "type": "heading",
+          "meaning": ""
+        }
+      ],
+      "disposition": "structural consolidation (R03)",
+      "reason": "Divider replaced by kicker and CIA-map transition.",
+      "source_evidence": "n/a",
+      "destination_slide_ids": [
+        "cia-ai-map",
+        "nr-definition"
+      ],
+      "companion_anchor": "#cia-ai-map"
+    },
+    {
+      "baseline_id": "p36",
+      "baseline_title": "Non-repudiation",
+      "items": [
+        {
+          "item": "Repudiate - to deny",
+          "type": "definition",
+          "meaning": ""
+        },
+        {
+          "item": "Proof linking an action to a specific identity",
+          "type": "definition",
+          "meaning": ""
+        },
+        {
+          "item": "Electronic contracts, logs",
+          "type": "example",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept.",
+      "source_evidence": "SP800-53R5 AU-10; FIPS-199 p. 2.",
+      "destination_slide_ids": [
+        "nr-definition"
+      ],
+      "companion_anchor": "#nr-definition"
+    },
+    {
+      "baseline_id": "p37",
+      "baseline_title": "Breaches of Non-repudiation",
+      "items": [
+        {
+          "item": "Inability to link activity to an entity (person, process): shared ID",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "Invalid linkage: fake certificate",
+          "type": "concept",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept; shown again as breaks in the evidence chain.",
+      "source_evidence": "SP800-53R5 AC-2(9), IA-2; NIST-GLOSSARY PKI.",
+      "destination_slide_ids": [
+        "nr-breaches-effects",
+        "nr-evidence-chain"
+      ],
+      "companion_anchor": "#nr-breaches-effects"
+    },
+    {
+      "baseline_id": "p38",
+      "baseline_title": "Effect of Repudiation",
+      "items": [
+        {
+          "item": "Loss of trust",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Breach of contract",
+          "type": "effect",
+          "meaning": ""
+        },
+        {
+          "item": "Lack of evidence",
+          "type": "effect",
+          "meaning": ""
+        }
+      ],
+      "disposition": "structural consolidation (R03)",
+      "reason": "Effects consolidated onto the breaches slide; all three kept.",
+      "source_evidence": "n/a",
+      "destination_slide_ids": [
+        "nr-breaches-effects"
+      ],
+      "companion_anchor": "#nr-breaches-effects"
+    },
+    {
+      "baseline_id": "p39",
+      "baseline_title": "Ensuring Non-repudiation",
+      "items": [
+        {
+          "item": "Access controls: no shared IDs",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Digital signatures: blockchain",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Protection of logs: WORM",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "PKI: trustworthy certification process",
+          "type": "control",
+          "meaning": ""
+        }
+      ],
+      "disposition": "correct",
+      "reason": "All kept; blockchain defined visibly on nr-limits as a shared ledger of linked records, then given accurate limits (tamper-evident/resistant, not strictly immutable; no real-world identity binding) and signature limit (stolen key).",
+      "source_evidence": "SP800-53R5 IA-2, AU-9(1), SC-17; FIPS-186-5; NISTIR-8202 §§3.4.1, 7.1, 7.10.",
+      "destination_slide_ids": [
+        "nr-ensuring-controls",
+        "nr-limits",
+        "nr-evidence-chain"
+      ],
+      "companion_anchor": "#nr-ensuring-controls"
+    },
+    {
+      "baseline_id": "p40",
+      "baseline_title": "Enforcing Non-repudiation",
+      "items": [
+        {
+          "item": "Policies",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Certificates",
+          "type": "control",
+          "meaning": ""
+        },
+        {
+          "item": "Logging",
+          "type": "control",
+          "meaning": ""
+        }
+      ],
+      "disposition": "structural consolidation (R03)",
+      "reason": "Kept as the enforcement line of the controls slide.",
+      "source_evidence": "SP800-53R5 AU-10, SC-17.",
+      "destination_slide_ids": [
+        "nr-ensuring-controls"
+      ],
+      "companion_anchor": "#nr-ensuring-controls"
+    },
+    {
+      "baseline_id": "p41",
+      "baseline_title": "Key Points Review",
+      "items": [
+        {
+          "item": "Non-repudiation essential in e-commerce to protect all parties",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "Transaction details cannot be modified by either party",
+          "type": "claim",
+          "meaning": ""
+        }
+      ],
+      "disposition": "correct",
+      "reason": "'Cannot be modified' corrected to 'changes to signed transaction details can be detected' (signatures make change evident, not impossible).",
+      "source_evidence": "FIPS-186-5 Applications; SP800-53R5 AU-10.",
+      "destination_slide_ids": [
+        "nr-key-points"
+      ],
+      "companion_anchor": "#nr-key-points"
+    },
+    {
+      "baseline_id": "p42",
+      "baseline_title": "Due Care and Due Diligence",
+      "items": [
+        {
+          "item": "Section divider",
+          "type": "heading",
+          "meaning": ""
+        }
+      ],
+      "disposition": "structural consolidation (R03)",
+      "reason": "Divider replaced by kicker and 'Next: due care and due diligence' bridge.",
+      "source_evidence": "n/a",
+      "destination_slide_ids": [
+        "nr-key-points",
+        "care-due-care"
+      ],
+      "companion_anchor": "#nr-key-points"
+    },
+    {
+      "baseline_id": "p43",
+      "baseline_title": "Due Care",
+      "items": [
+        {
+          "item": "Precautions a prudent person would take to protect others from unreasonable harm",
+          "type": "definition",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept; reasonable-person standard and jurisdiction caveat added.",
+      "source_evidence": "LII-WEX due care, reasonable person.",
+      "destination_slide_ids": [
+        "care-due-care"
+      ],
+      "companion_anchor": "#care-due-care"
+    },
+    {
+      "baseline_id": "p44",
+      "baseline_title": "Due Diligence",
+      "items": [
+        {
+          "item": "Enforcement of the principles of due care",
+          "type": "definition",
+          "meaning": ""
+        }
+      ],
+      "disposition": "correct",
+      "reason": "Meaning kept and made precise: due diligence keeps due care in force through ongoing verification (audits, control tests, backup restore tests).",
+      "source_evidence": "SP800-12R1 §2.1 note 4, §§8.4, 10.3 (primary); LII-WEX due diligence (terminology).",
+      "destination_slide_ids": [
+        "care-due-diligence"
+      ],
+      "companion_anchor": "#care-due-diligence"
+    },
+    {
+      "baseline_id": "p45",
+      "baseline_title": "Negligence",
+      "items": [
+        {
+          "item": "Failure to act with due care or due diligence",
+          "type": "definition",
+          "meaning": ""
+        }
+      ],
+      "disposition": "correct",
+      "reason": "Kept, with qualification that liability depends on the applicable law, the duty owed, harm and causation; a security failure is not automatically negligence.",
+      "source_evidence": "PH-CIVIL-CODE Arts. 1173, 2176 (primary); LII-WEX negligence (terminology).",
+      "destination_slide_ids": [
+        "care-negligence-relationship"
+      ],
+      "companion_anchor": "#care-negligence-relationship"
+    },
+    {
+      "baseline_id": "p46",
+      "baseline_title": "Key Points Review",
+      "items": [
+        {
+          "item": "Due care and diligence: accountability and responsibility of senior managers and the board",
+          "type": "concept",
+          "meaning": ""
+        }
+      ],
+      "disposition": "keep",
+      "reason": "Kept.",
+      "source_evidence": "SP800-12R1 §§3.1-3.2.",
+      "destination_slide_ids": [
+        "care-leadership-accountability"
+      ],
+      "companion_anchor": "#care-leadership-accountability"
+    },
+    {
+      "baseline_id": "p47",
+      "baseline_title": "Summary",
+      "items": [
+        {
+          "item": "Topics woven through the rest of the course",
+          "type": "concept",
+          "meaning": ""
+        },
+        {
+          "item": "'The student must understand the importance and role that each concept plays in designing, implementing and managing an effective information security program'",
+          "type": "ask",
+          "meaning": "Audience-directed"
+        }
+      ],
+      "disposition": "rewrite audience ask (R12)",
+      "reason": "Rewritten as the recap title and takeaways stating each concept's role in designing, implementing and managing a programme; no audience-directed wording (R12, 2026-12-20).",
+      "source_evidence": "verification-scopes baseline_student_directed_items D01 p47.",
+      "destination_slide_ids": [
+        "closing-recap"
+      ],
+      "companion_anchor": "#closing-recap"
+    }
+  ]
+}

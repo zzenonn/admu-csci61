@@ -1,0 +1,1968 @@
+{
+  "deck_title": "Foundational Information Security Concepts",
+  "deck": "01",
+  "course": "CSCI 61",
+  "status": "content plan for construction, production run-1 (R16)",
+  "sources": [
+    {
+      "id": "FIPS-199",
+      "citation": "NIST FIPS 199, Standards for Security Categorization of Federal Information and Information Systems, February 2004",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf",
+      "use": "CIA definitions and losses; impact levels; categorization examples"
+    },
+    {
+      "id": "SP800-12R1",
+      "citation": "NIST SP 800-12 Rev. 1, An Introduction to Information Security, June 2017",
+      "url": "https://doi.org/10.6028/NIST.SP.800-12r1",
+      "use": "Key terms; mission alignment; senior management roles; checksums, parity, signatures; backups; contingency; audit"
+    },
+    {
+      "id": "SP800-53R5",
+      "citation": "NIST SP 800-53 Rev. 5, Security and Privacy Controls (OSCAL catalog release 5.2.0)",
+      "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "use": "Controls: AC-1/3/5/6/11, AC-2(9), AC-3(2), AU-9, AU-9(1), AU-10, CM-14, CP-2/6/8/8(2)/9/9(6), IA-2, PE-5, SC-5/17/31, SI-7(15), SI-10, SI-19(4), SR-9(1)"
+    },
+    {
+      "id": "NIST-GLOSSARY",
+      "citation": "NIST CSRC Glossary entries (covert channel, covert timing/storage channel, need-to-know, separation of duty, salt, hash function, digital signature, non-repudiation, public key infrastructure, denial of service, failover, fault tolerance)",
+      "url": "https://csrc.nist.gov/glossary",
+      "use": "Term definitions with their underlying NIST/CNSSI sources"
+    },
+    {
+      "id": "SP800-63B4",
+      "citation": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (2025), §3.1.1.2",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "use": "Salted password hashing, cost factor, salt length"
+    },
+    {
+      "id": "FIPS-186-5",
+      "citation": "NIST FIPS 186-5, Digital Signature Standard, February 2023",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+      "use": "Signature generation/verification, non-repudiation statement"
+    },
+    {
+      "id": "FIPS-180-4",
+      "citation": "NIST FIPS 180-4, Secure Hash Standard, August 2015",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+      "use": "Message digest properties"
+    },
+    {
+      "id": "NIST-AML",
+      "citation": "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations, March 2025",
+      "url": "https://doi.org/10.6028/NIST.AI.100-2e2025",
+      "use": "Privacy compromise, training data extraction, data poisoning, availability breakdown"
+    },
+    {
+      "id": "OWASP-2025",
+      "citation": "OWASP Top 10 for LLM Applications 2025: LLM02 Sensitive Information Disclosure, LLM04 Data and Model Poisoning, LLM10 Unbounded Consumption",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "use": "AI leakage, poisoning-as-integrity, denial of service and denial of wallet, controls"
+    },
+    {
+      "id": "PCI-TOKEN",
+      "citation": "PCI SSC, Information Supplement: PCI DSS Tokenization Guidelines, August 2011",
+      "url": "https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf",
+      "use": "Tokenization definition and flow"
+    },
+    {
+      "id": "NISTIR-8202",
+      "citation": "NISTIR 8202, Blockchain Technology Overview, October 2018",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf",
+      "use": "Tamper-evident ledger, immutability and identity limits, private-key theft"
+    },
+    {
+      "id": "LII-WEX",
+      "citation": "Legal Information Institute, Cornell Law School, Wex: due care, due diligence, negligence, reasonable person (reviewed 2025)",
+      "url": "https://www.law.cornell.edu/wex/",
+      "use": "Legal definitions; elements of negligence"
+    },
+    {
+      "id": "PH-CIVIL-CODE",
+      "citation": "Republic Act No. 386, Civil Code of the Philippines (1949), Articles 1173 and 2176",
+      "url": "https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html",
+      "use": "Philippine definition of negligence and liability for quasi-delict"
+    },
+    {
+      "id": "IRS-P1220",
+      "citation": "IRS Publication 1220 (Rev. 5-2026), Specifications for Electronic Filing of Forms 1097, 1098, 1099, 3921, 3922, 5498 and W-2G",
+      "url": "https://www.irs.gov/pub/irs-pdf/p1220.pdf",
+      "use": "Example of header/trailer records with control totals"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover",
+      "kicker": "",
+      "title": "Foundational Information Security Concepts",
+      "visible_text": [
+        "Foundational Information Security Concepts",
+        "CSCI 61",
+        "Miguel Zenon Nicanor Lerias Saavedra",
+        "Ateneo de Manila University"
+      ],
+      "visual_intent": "Theme cover (discs-cover). One unique 60px title; 32px course code; 24px author and institution. No other heading, no image beyond the theme footer logo.",
+      "layout_hint": "cover",
+      "speaker_notes": "This lecture introduces the vocabulary that the rest of CSCI 61 uses: the confidentiality, integrity and availability of information, the accountability property called non-repudiation, and the legal and management ideas of due care and due diligence. Each property is explained with its meaning, the ways it is lost, the effects of a loss and the controls that protect it. Familiar examples sit beside examples from AI systems, because a machine-learning model and its training data are information assets too. Transition: the first slide places this lecture inside the security and risk management module.",
+      "source_ids": [],
+      "requirement_ids": [
+        "D01-03",
+        "DD-02",
+        "DD-06",
+        "DD-08"
+      ],
+      "baseline_ids": [
+        "p01"
+      ],
+      "units": [
+        "p01",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "The lecture is Foundational Information Security Concepts for CSCI 61.",
+      "figure": false
+    },
+    {
+      "id": "framing-module-map",
+      "kind": "content",
+      "kicker": "Course framing",
+      "title": "Security concepts come first because governance and risk build on them.",
+      "visible_text": [
+        "Security and risk management module:",
+        "1. Security concepts: this lecture",
+        "2. Security governance: who decides and who is responsible",
+        "3. Risk management: which threats matter most and what to do about them"
+      ],
+      "visual_intent": "Numbered list of three module topics; item 1 marked 'this lecture' in bold text (not colour alone).",
+      "layout_hint": "title-numbered-list",
+      "speaker_notes": "The security and risk management module has three topic areas. Security concepts, covered here, give the shared vocabulary: what must be protected and what a loss looks like. Security governance, the next lecture, assigns responsibility for those goals through frameworks, laws and internal policies. Risk management, the lecture after that, decides which threats matter most and how to respond to them. Governance and risk both assume the concepts in this lecture, so they come first [SP800-12R1 §§1.4, 2.1]. Transition: three principles frame every decision made with these concepts.",
+      "source_ids": [
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-02"
+      ],
+      "baseline_ids": [
+        "p03",
+        "p04"
+      ],
+      "units": [
+        "p03",
+        "p04"
+      ],
+      "intended_takeaway": "This lecture supplies the vocabulary that governance and risk management use.",
+      "figure": false
+    },
+    {
+      "id": "framing-principles",
+      "kind": "content",
+      "kicker": "Course framing",
+      "title": "Three principles frame every security decision in this course.",
+      "visible_text": [
+        "Security aligns with the mission of the business it protects",
+        "Senior management supports the security programme",
+        "Life safety is the first priority"
+      ],
+      "visual_intent": "Three stacked statement panels (#F5F5F5) with numbers 1-3; text-only.",
+      "layout_hint": "title-statement-panels",
+      "speaker_notes": "First, security supports the organization's mission rather than standing apart from it; NIST describes information security as protecting the organization's assets, reputation, legal position and personnel in service of its mission [SP800-12R1 §2.1]. Second, a programme depends on senior-management support: NIST assigns the risk executive function to senior leaders such as board members and the chief executive, who carry overall responsibility for protection commensurate with risk [SP800-12R1 §§3.1-3.2]. Third, human life comes first. This is a course principle; it agrees with FIPS 199, which places loss of life or serious life-threatening injury at the highest impact level [FIPS-199 p. 3]. Caveat: safety, business and security goals are weighed together, but where lives are at stake, protecting people takes precedence. Transition: before the properties themselves, four basic terms.",
+      "source_ids": [
+        "SP800-12R1",
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-02",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p02"
+      ],
+      "units": [
+        "p02"
+      ],
+      "intended_takeaway": "Security serves the business, depends on senior support and puts life safety first.",
+      "figure": false
+    },
+    {
+      "id": "framing-key-terms",
+      "kind": "content",
+      "kicker": "Course framing",
+      "title": "Information security protects information and systems from unauthorized harm.",
+      "visible_text": [
+        "Information security: protection from unauthorized access, use, disclosure, disruption, modification or destruction",
+        "Asset: anything of value, such as data, systems, processes and people",
+        "Control: a safeguard or countermeasure that protects an asset",
+        "Policy: management's statement of what is protected, and how",
+        "Next figure: the three security properties and the loss each one prevents"
+      ],
+      "visual_intent": "Four term-definition rows (term in bold); final line is a 24px caption introducing the triad figure.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "NIST defines information security as protecting information and information systems from unauthorized access, use, disclosure, disruption, modification or destruction, in order to provide confidentiality, integrity and availability [SP800-12R1 §1.4]. An asset is anything the organization values: data, systems, processes and people. A control is a safeguard or countermeasure; NIST groups them as management, operational and technical controls [SP800-12R1 §1.4]. A policy is management's statement of what is protected and how; access-control policy, for example, sets purpose, scope, roles and responsibilities [SP800-53R5 AC-1]. Transition: the next figure shows the three properties, each beside the specific loss it prevents.",
+      "source_ids": [
+        "SP800-12R1",
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "D01-03",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p03",
+        "p05"
+      ],
+      "units": [
+        "p03",
+        "p05"
+      ],
+      "intended_takeaway": "Information security protects assets with controls directed by policy.",
+      "figure": false
+    },
+    {
+      "id": "cia-triad",
+      "kind": "content",
+      "kicker": "CIA triad",
+      "title": "Confidentiality, integrity and availability each prevent a different loss.",
+      "visible_text": [
+        "Confidentiality: authorized restrictions on access and disclosure. Loss: unauthorized disclosure",
+        "Integrity: guarding against improper modification or destruction. Loss: unauthorized modification or destruction",
+        "Availability: timely and reliable access and use. Loss: disruption of access or use",
+        "Source: FIPS 199 (2004), Security Objectives"
+      ],
+      "visual_intent": "Native triangle: three labelled vertex nodes (rect, solid outline) joined by solid lines to show the properties are interrelated. Beside each node a two-line label: property definition, then 'Loss:' in bold. Position, not colour, separates the three. 24px source caption.",
+      "layout_hint": "diagram-triad",
+      "speaker_notes": "The figure shows the three security objectives. Confidentiality means preserving authorized restrictions on access and disclosure, including personal privacy and proprietary information; its loss is unauthorized disclosure. Integrity means guarding against improper modification or destruction; its loss is unauthorized modification or destruction. Availability means timely and reliable access to and use of information; its loss is disruption of access or use [FIPS-199 p. 2; SP800-12R1 §1.4]. Disclosure, modification and destruction are therefore the losses the triad protects against, not an earlier name for the triad. The lines show that the three are interrelated: one control or incident can affect several at once. Transition: the confidentiality section comes first.",
+      "source_ids": [
+        "FIPS-199",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "D01-03",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p05"
+      ],
+      "units": [
+        "p05",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Each CIA property has a matching loss: disclosure, modification or destruction, disruption.",
+      "figure": true
+    },
+    {
+      "id": "conf-definition",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Confidentiality protects sensitive assets from improper disclosure.",
+      "visible_text": [
+        "Intellectual property: research and business plans",
+        "Personal information: privacy of individuals",
+        "Restricted information: secrecy of credentials, keys and classified data"
+      ],
+      "visual_intent": "Three category rows with short example labels; text-only.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Confidentiality protects a sensitive asset from improper disclosure [FIPS-199 p. 2]. The assets fall into two broad groups. Intellectual property includes research results and business plans whose value depends on competitors not seeing them. Information about people needs privacy, and some information needs secrecy, such as passwords, cryptographic keys and government classified data. NIST notes that system information such as password files and key-management data needs protection at the level of the most sensitive user data the system handles [FIPS-199 p. 3, note 3]. Transition: breaches of confidentiality happen in different ways.",
+      "source_ids": [
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p06"
+      ],
+      "units": [
+        "p06"
+      ],
+      "intended_takeaway": "Intellectual property, privacy and secrecy all depend on confidentiality.",
+      "figure": false
+    },
+    {
+      "id": "conf-breach-forms",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Confidentiality breaches can be intentional or accidental.",
+      "visible_text": [
+        "Intentional, overt: data is openly copied or published",
+        "Intentional, covert: data is moved in hidden ways that evade monitoring",
+        "Accidental: a misdirected email or an unattended report",
+        "Next figure: covert channels, hidden paths for information, in timing and storage forms"
+      ],
+      "visual_intent": "Two-column layout: 'Intentional' column with overt and covert rows; 'Accidental' column with one row. 24px caption introduces the covert-channel figure.",
+      "layout_hint": "two-column",
+      "speaker_notes": "An intentional breach is deliberate. It can be overt, done openly, such as copying files to a personal drive or publishing them, or covert, hidden so that it escapes monitoring. An accidental breach has no intent: an email sent to the wrong recipient, a report left on a printer, a screen visible to passers-by. Both lead to the same loss, unauthorized disclosure, and both need controls, but accidental breaches are reduced mainly by procedures and awareness, while intentional ones also need monitoring and access restriction [SP800-12R1 §§4.1.2, 10.2]. Transition: the next figure shows two forms of covert channel, timing and storage, at a high level.",
+      "source_ids": [
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03"
+      ],
+      "baseline_ids": [
+        "p07"
+      ],
+      "units": [
+        "p07"
+      ],
+      "intended_takeaway": "Breaches differ by intent and visibility but cause the same loss.",
+      "figure": false
+    },
+    {
+      "id": "conf-covert-channels",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Covert channels move information through features not meant for communication.",
+      "visible_text": [
+        "Timing channel: a sender varies its use of a shared resource; a receiver observes changed response times",
+        "Storage channel: a sender writes a shared storage location; a receiver later reads it",
+        "Both break the security policy without exceeding either party's access rights",
+        "Definitions: NIST glossary (CNSSI 4009-2022; SP 800-53 Rev. 5)"
+      ],
+      "visual_intent": "Two stacked lanes. Each lane: 'Sender' box -> middle box ('Shared resource' with clock label for timing; 'Shared storage location' for storage) -> 'Receiver' box, with solid arrows. A dashed outline around both lanes labelled 'Allowed access only'. Lanes are distinguished by their text labels and icons drawn from rect/text, not colour.",
+      "layout_hint": "diagram-two-lane",
+      "speaker_notes": "A covert channel is an unintended or unauthorized channel that lets two cooperating entities transfer information in a way that violates the security policy but does not exceed their access authorizations [NIST-GLOSSARY covert channel]. In a timing channel, one entity signals by modulating its own use of a system resource so that the response time seen by the other changes. In a storage channel, one entity writes a storage location, directly or indirectly, that the other later reads [NIST-GLOSSARY covert timing channel, covert storage channel]. The figure stays at this level: the point is that ordinary access controls do not see these flows. Systems handling highly sensitive data use covert channel analysis during development to find and limit them [SP800-53R5 SC-31]. Transition: disclosure can also happen through what is displayed.",
+      "source_ids": [
+        "NIST-GLOSSARY",
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p08"
+      ],
+      "units": [
+        "p08",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Timing and storage channels leak information without breaking access rules.",
+      "figure": true
+    },
+    {
+      "id": "conf-display-protection",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Displayed and printed data needs protection too.",
+      "visible_text": [
+        "Reports: printing and collection are controlled",
+        "Screens: locked when unattended; screen filters narrow the viewing angle",
+        "Clean desk: papers and media are stored away when unattended",
+        "Clear screen: sensitive data is closed when not in use"
+      ],
+      "visual_intent": "Two-by-two grid of labelled panels: Reports, Screens, Clean desk, Clear screen.",
+      "layout_hint": "grid-2x2",
+      "speaker_notes": "Technical controls protect stored data, but information is also exposed when it is displayed or printed. NIST's example is a system that limits confidential reports to one printer; unless physical measures also limit who can collect that printer's output, the objective is not met [SP800-12R1 §5.4.3]. Output devices such as monitors and printers can be placed in secured or monitored areas, and fitted with screen filters [SP800-53R5 PE-5]. A device lock prevents access when a user steps away briefly [SP800-53R5 AC-11]. Clean-desk and clear-screen rules apply the same idea to papers, removable media and open windows. Transition: when disclosure does happen, the consequences are legal, financial and reputational.",
+      "source_ids": [
+        "SP800-12R1",
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p08"
+      ],
+      "units": [
+        "p08"
+      ],
+      "intended_takeaway": "Reports, screens and desks are disclosure paths that need controls.",
+      "figure": false
+    },
+    {
+      "id": "conf-breach-effects",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Confidentiality breaches can cause legal, financial and reputational harm.",
+      "visible_text": [
+        "Legal: privacy-law penalties, and liability where reasonable care was not taken",
+        "Financial: lost revenue and missed opportunities",
+        "Reputational: lost trust of customers and partners"
+      ],
+      "visual_intent": "Three labelled rows (Legal, Financial, Reputational), each with its examples.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Legal effects can include penalties under privacy laws. An organization can also be held liable if it did not take the care a reasonable organization would have taken to protect the data; the end of this lecture names and explains that standard. Whether liability follows depends on the applicable law and the facts [PH-CIVIL-CODE Arts. 1173, 2176]. Financial effects can include lost revenue and missed opportunities, such as a competitor using leaked plans. Reputational damage can follow because customers and partners trust the organization less; NIST notes that disclosure of sensitive information by employees can destroy an organization's reputation or cripple it financially [SP800-12R1 §10.16]. Transition: protection begins with policy and access control.",
+      "source_ids": [
+        "PH-CIVIL-CODE",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p09"
+      ],
+      "units": [
+        "p09"
+      ],
+      "intended_takeaway": "Disclosure can bring legal, financial and reputational consequences.",
+      "figure": false
+    },
+    {
+      "id": "conf-policy-access",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Confidentiality starts with policy and access control.",
+      "visible_text": [
+        "Policy: states who may see which information",
+        "Need-to-know: access only to the information one's duties require",
+        "Least privilege: only the permissions needed to perform a function",
+        "Source: NIST SP 800-53 Rev. 5, AC-6; NIST glossary"
+      ],
+      "visual_intent": "Policy as a top banner panel; two panels beneath it (Need-to-know, Least privilege) joined to the banner by solid lines showing that both implement the policy.",
+      "layout_hint": "banner-with-two-panels",
+      "speaker_notes": "Every security function begins with policy: management decides what is protected and who may access it [SP800-53R5 AC-1]. Access control enforces that decision [SP800-53R5 AC-3]. Need-to-know is a decision that a recipient requires specific information to carry out official duties [NIST-GLOSSARY need-to-know]; it concerns which information. Least privilege grants only the authorized accesses necessary to accomplish assigned tasks [SP800-53R5 AC-6]; it concerns which permissions, such as read but not write. A payroll clerk may need to read salary records for one department, but not to change them, and not to see another department's. Transition: beyond restricting access, several methods hide the data itself.",
+      "source_ids": [
+        "SP800-53R5",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p10"
+      ],
+      "units": [
+        "p10"
+      ],
+      "intended_takeaway": "Policy defines access; need-to-know and least privilege restrict it.",
+      "figure": false
+    },
+    {
+      "id": "conf-hiding-methods",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Encryption, masking, obfuscation and tokenization hide data differently.",
+      "visible_text": [
+        "Encryption: transforms data so only holders of the key can read it",
+        "Masking: replaces characters, such as showing only the last four digits",
+        "Obfuscation: makes data or code harder to interpret; it raises effort only",
+        "Tokenization: replaces a value with a surrogate called a token",
+        "Next figure: tokenization during a card payment at a fuel station"
+      ],
+      "visual_intent": "Four rows, method name in bold. 24px caption introduces the tokenization flow.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "Encryption is the cryptographic transformation of data into ciphertext [SP800-12R1 glossary]; a key, a secret value, controls who can reverse it. Masking replaces part of a value with repeated characters such as XXXX, so a screen or receipt shows only what is needed [SP800-53R5 SI-19(4)]. Obfuscation makes data or code harder to understand and reverse engineer; it adds effort and time for an adversary but is not a substitute for encryption [SP800-53R5 SR-9(1)]. Tokenization replaces a sensitive value, classically a card's primary account number, with a surrogate token; security relies on the token revealing nothing about the original [PCI-TOKEN §1.3]. Transition: the next figure follows a card payment at a fuel station to show where the token replaces the card number.",
+      "source_ids": [
+        "SP800-12R1",
+        "SP800-53R5",
+        "PCI-TOKEN"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p11"
+      ],
+      "units": [
+        "p11"
+      ],
+      "intended_takeaway": "Four methods hide data; only encryption and tokenization remove readable values.",
+      "figure": false
+    },
+    {
+      "id": "conf-tokenization-flow",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Tokenization lets a merchant keep a token instead of the card number.",
+      "visible_text": [
+        "Driver presents payment card",
+        "Fuel pump reads the card number",
+        "Bank or payment processor stores the number in a protected vault and returns a token",
+        "Fuel merchant keeps only the token for records and refunds",
+        "Hypothetical illustration. Based on PCI SSC Tokenization Guidelines (2011), §§1.3, 2.2"
+      ],
+      "visual_intent": "Left-to-right native flow of five boxes: Driver -> Payment card -> Fuel pump -> Bank or payment processor (with an attached box 'Card data vault') -> Fuel merchant. Arrow labels: 'card number' (solid) up to the processor; 'token' (dashed) from the processor to the merchant, legend explains solid = card number, dashed = token. 24px caption.",
+      "layout_hint": "diagram-flow-horizontal",
+      "speaker_notes": "This hypothetical flow follows one fuel purchase. The driver presents a card; the pump reads the card number and sends it for authorization. The bank or payment processor runs the tokenization system: it stores the card number in a protected card data vault and returns a token to the merchant [PCI-TOKEN §2.2]. The fuel merchant stores only the token for receipts, refunds and reporting. Because a token by itself cannot feasibly be turned back into the card number, a breach of the merchant's records exposes tokens rather than card numbers [PCI-TOKEN §1.3]. Caveat: tokenization moves the protection problem to the vault and the tokenization system, which still need strong controls, and it does not remove the merchant's other compliance duties [PCI-TOKEN §1.3]. Transition: the same confidentiality question arises in AI systems.",
+      "source_ids": [
+        "PCI-TOKEN"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01",
+        "CA-02"
+      ],
+      "baseline_ids": [
+        "p12"
+      ],
+      "units": [
+        "p12",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Tokenization keeps card numbers out of merchant systems.",
+      "figure": true
+    },
+    {
+      "id": "conf-ai-leakage-intro",
+      "kind": "content",
+      "kicker": "Confidentiality: AI example",
+      "title": "AI models can expose sensitive data from their training.",
+      "visible_text": [
+        "Artificial intelligence (AI) model: software whose behaviour is learned from examples called training data",
+        "Training data can include sensitive records, such as personal details",
+        "Some models memorize fragments and can reproduce them in output",
+        "Leakage depends on sensitive data being present, memorized and exposed through output",
+        "Not every model memorizes or leaks every record",
+        "Next figure: how training-data leakage becomes a confidentiality loss"
+      ],
+      "visual_intent": "Definition line, then three statements; the last two set apart as a conditions-and-caveat panel. 24px caption introduces the leakage flow.",
+      "layout_hint": "title-bullets-with-caveat",
+      "speaker_notes": "An artificial intelligence, or AI, model here means a machine-learning model: software whose behaviour is learned from examples, the training data, rather than written as explicit rules. Training data can contain personal or confidential information. Research reviewed by NIST shows that some generative language models memorize parts of their training data and can reproduce sensitive strings such as email addresses or phone numbers [NIST-AML §3.3.2]; NIST also notes such outputs can wrongly attribute the information. Leakage depends on three conditions: the sensitive data was present in training, the model retained it in a reproducible form, and it is exposed through output [NIST-AML §§3.1.2, 3.3.2; OWASP-2025 LLM02]. Not every model memorizes or leaks every record; the point is a confidentiality risk, not a certainty. Transition: the next figure traces that path step by step.",
+      "source_ids": [
+        "NIST-AML",
+        "OWASP-2025"
+      ],
+      "requirement_ids": [
+        "D01-01",
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-AI-confidentiality"
+      ],
+      "intended_takeaway": "Leakage needs sensitive data that is present, memorized and exposed; it is a risk, not a certainty.",
+      "figure": false
+    },
+    {
+      "id": "conf-ai-leakage-flow",
+      "kind": "content",
+      "kicker": "Confidentiality: AI example",
+      "title": "Training-data leakage is a confidentiality loss through model output.",
+      "visible_text": [
+        "Sensitive record (asset)",
+        "Training data (assumption 1: record included)",
+        "Model (assumption 2: fragment memorized)",
+        "Output to an unauthorized user (exposure)",
+        "Property lost: confidentiality (unauthorized disclosure)",
+        "Controls from this section: sensitive data is masked or removed before training; data sources follow least privilege",
+        "Sources: NIST AI 100-2 E2025 §§2.1.2, 3.3.2; OWASP LLM02:2025"
+      ],
+      "visual_intent": "Horizontal flow of four boxes (Sensitive record -> Training data -> Model -> Output to unauthorized user). Assumption labels above two arrows: 'Assumption 1: data was included' and 'Assumption 2: fragment memorized' (dashed arrows mark conditional steps). Below the flow, a bordered control bar listing masking/removal and least privilege, linked by dotted lines to the training-data and data-source boxes. 24px caption.",
+      "layout_hint": "diagram-flow-horizontal",
+      "speaker_notes": "The figure applies the confidentiality definition. The asset is a sensitive record, for example personal information or confidential business data [OWASP-2025 LLM02]. The record enters the training data; that is the first assumption. Training may leave a fragment memorized; that is the second, and the dashed arrows mark these conditional steps. If an unauthorized user later receives that fragment in model output, information has been disclosed without authorization, which is exactly a loss of confidentiality [FIPS-199 p. 2]. NIST notes that the AI field often calls this a privacy compromise, but that it covers confidentiality of training data and the model [NIST-AML §2.1.2]. The controls are ones already introduced: sanitize, mask or tokenize sensitive content before training, and apply least privilege to the data the model can reach [OWASP-2025 LLM02]. Transition: a summary of confidentiality.",
+      "source_ids": [
+        "NIST-AML",
+        "OWASP-2025",
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-01",
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-AI-confidentiality",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Leaked training data is unauthorized disclosure, handled with familiar controls.",
+      "figure": true
+    },
+    {
+      "id": "conf-key-points",
+      "kind": "content",
+      "kicker": "Confidentiality",
+      "title": "Confidentiality is one part of an interrelated triad and begins with policy.",
+      "visible_text": [
+        "All three properties matter; their relative weight depends on the organization",
+        "Publicly released web content normally prioritizes integrity and availability",
+        "Credentials and unreleased records behind that content still need confidentiality",
+        "All security functions begin with policy",
+        "Next: integrity"
+      ],
+      "visual_intent": "Summary statements; the FIPS 199 example indented beneath the first statement.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Confidentiality is one of three interrelated properties. All three matter, but their relative importance depends on the organization's operating environment. FIPS 199 gives examples: for public information on a web server, the information type has no confidentiality impact but moderate integrity and availability impact; sensitive investigative information has high confidentiality impact; routine administrative data may be low on all three [FIPS-199 p. 3]. The public-web example concerns the published content only: the server's administrator credentials and any unreleased records are different information types and still need confidentiality [FIPS-199 p. 3, note 3]. Whatever the weighting, controls follow from policy, which records management's decisions about what is protected [SP800-53R5 AC-1]. Transition: integrity is next, starting with what accurate and trustworthy information means.",
+      "source_ids": [
+        "FIPS-199",
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-02"
+      ],
+      "baseline_ids": [
+        "p13"
+      ],
+      "units": [
+        "p13"
+      ],
+      "intended_takeaway": "CIA weighting varies by organization; policy comes first.",
+      "figure": false
+    },
+    {
+      "id": "int-definition",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Integrity keeps information and its processing accurate and trustworthy.",
+      "visible_text": [
+        "Accuracy: values are correct",
+        "Precision: values keep the exactness required",
+        "Trustworthiness: data and results can be relied on",
+        "Applies to information and to the systems that process it"
+      ],
+      "visual_intent": "Three property rows, then a bordered statement spanning the slide: 'information' and 'system processing' as two labelled boxes side by side.",
+      "layout_hint": "title-bullets-with-statement",
+      "speaker_notes": "Integrity ensures the accuracy, precision and trustworthiness of information and of information-system processing. Accuracy means the value is correct. Precision means it keeps the exactness required; a dosage stored as 2.5 mg must not become 2 or 3. Trustworthiness means people and systems can rely on it. NIST separates data integrity, the property that data has not been altered in an unauthorized manner in storage, processing or transit, from system integrity, the quality of a system that performs its intended function unimpaired and free from unauthorized manipulation, intentional or accidental [SP800-12R1 §1.4]. Transition: integrity is what makes records authentic and reliable.",
+      "source_ids": [
+        "SP800-12R1",
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p14",
+        "p15"
+      ],
+      "units": [
+        "p14",
+        "p15"
+      ],
+      "intended_takeaway": "Integrity covers both data and the processing that uses it.",
+      "figure": false
+    },
+    {
+      "id": "int-authenticity-reliability",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Integrity supports authentic and reliable records.",
+      "visible_text": [
+        "Authenticity: assurance that a file, piece of evidence or log is genuine and from its claimed source",
+        "Integrity shows a record is unaltered; authentication shows where it came from",
+        "Reliability: information stays useful for its purpose",
+        "A log is a time-stamped record of system events"
+      ],
+      "visual_intent": "Two columns: Authenticity (files, evidence, logs) and Reliability (usefulness); a bridging line between them states that integrity and authentication work together; log definition as a 24px note beneath.",
+      "layout_hint": "two-column",
+      "speaker_notes": "Integrity supports two uses of records. Authenticity is assurance that a file, a piece of evidence or a log is genuine and comes from its claimed source; a log is a time-stamped record of events on a system, such as logins and changes. Preserving the bits of a record shows only that it was not altered; it cannot by itself show where the record came from or that its content is true. Integrity controls therefore work with authentication controls, such as the digital signatures explained later in this section [FIPS-199 p. 2; SP800-12R1 §9.1.3.2]. Reliability means the information remains useful: a report built from altered data may look correct and still mislead a decision. Transition: integrity is lost through unauthorized modification.",
+      "source_ids": [
+        "FIPS-199",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p16"
+      ],
+      "units": [
+        "p16"
+      ],
+      "intended_takeaway": "Integrity and authentication together make records authentic and reliable.",
+      "figure": false
+    },
+    {
+      "id": "int-breach-types",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Unauthorized changes come from intent, accident or transmission errors.",
+      "visible_text": [
+        "Intentional: fraud, tampering or malicious software",
+        "Accidental: a mistyped value or an overwritten file",
+        "Transmission errors: bits altered by noise in transit",
+        "A changed character can matter: 'do' becomes 'do not', $1,000 becomes $10,000"
+      ],
+      "visual_intent": "Three labelled columns (Intentional, Accidental, Transmission error); example line spans beneath.",
+      "layout_hint": "three-column",
+      "speaker_notes": "A breach of integrity is an unauthorized modification. It can be intentional, as in fraud or tampering, often with malicious software, meaning software written to cause harm. It can be accidental, such as entering a wrong value or saving over the right file. It can also come from transmission errors, where noise on a link changes bits in transit. NIST's examples show why automated detection matters: a person scanning data may not notice that 'do' became 'do not' or that $1,000 became $10,000, and may not know what the correct value should be [SP800-12R1 §9.1.2]. Transition: these changes can have serious effects.",
+      "source_ids": [
+        "SP800-12R1",
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p17"
+      ],
+      "units": [
+        "p17"
+      ],
+      "intended_takeaway": "Integrity can be lost on purpose, by mistake or by noise.",
+      "figure": false
+    },
+    {
+      "id": "int-breach-effects",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Integrity breaches can endanger lives, equipment and contracts.",
+      "visible_text": [
+        "Life safety: a wrong value in a pharmaceutical formulation or dosage record",
+        "Equipment and processes: altered control settings damage machinery",
+        "Contracts: penalties and lost customers",
+        "Reputation: trust in the organization's records falls"
+      ],
+      "visual_intent": "Four labelled rows; hypothetical examples.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Hypothetical examples show the range. In pharmaceutical production or patient care, a changed quantity in a formulation or dosage record can harm people, so life safety is the most serious effect. In industrial settings, an altered setpoint in a control system can damage equipment or disrupt a process. Commercially, incorrect deliveries or billing can breach contracts, bringing penalties and the loss of customers. In each case the organization's reputation for reliable records suffers. These effects follow the FIPS 199 impact levels, which range from limited to severe or catastrophic harm, including loss of life [FIPS-199 p. 3]. Transition: one class of controls addresses people who could change records on their own.",
+      "source_ids": [
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01",
+        "CA-02"
+      ],
+      "baseline_ids": [
+        "p18"
+      ],
+      "units": [
+        "p18"
+      ],
+      "intended_takeaway": "Altered data can harm people, equipment, contracts and reputation.",
+      "figure": false
+    },
+    {
+      "id": "int-separation-of-duties",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Separation of duties prevents one person completing a sensitive task alone.",
+      "visible_text": [
+        "Separation of duties: a task is split so fraud would need collusion, meaning secret cooperation",
+        "Mutually exclusive duties: conflicting roles, such as preparing and approving a payment, never go to one person",
+        "Dual control: two authorized people act together, such as two keys for one vault",
+        "Purpose: prevent and detect fraud and errors"
+      ],
+      "visual_intent": "Three panels left to right: 'Separation of duties' (one task split across two named roles), 'Mutually exclusive duties' (Prepare / Approve boxes with a crossed connector meaning 'not the same person'), 'Dual control' (two person boxes both connected to one action box). Connector styles carry meaning, not colour.",
+      "layout_hint": "three-panel-relationships",
+      "speaker_notes": "Separation of duties addresses the abuse of authorized privileges: it divides functions among different people so that misuse would require collusion, meaning two or more people secretly cooperating [SP800-53R5 AC-5]. NIST's example is that the person who authorizes a paycheck should not also prepare it [NIST-GLOSSARY separation of duty]. Mutually exclusive duties are the static form: conflicting roles are defined so that one person cannot hold both. Dual control, also called dual authorization or two-person control, requires two authorized people to complete one action [SP800-53R5 AC-3(2)]. These controls prevent fraud and errors, and they also detect them, because the second person sees the first person's work. Caveat: they do not stop collusion, so some organizations also rotate duties. Transition: other integrity controls are computations that reveal change.",
+      "source_ids": [
+        "SP800-53R5",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p19"
+      ],
+      "units": [
+        "p19"
+      ],
+      "intended_takeaway": "Dividing duties means fraud or error needs a second person.",
+      "figure": false
+    },
+    {
+      "id": "int-check-values",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Integrity checks add a computed value that reveals change.",
+      "visible_text": [
+        "A value is computed from the data's contents",
+        "The value is stored or sent together with the data",
+        "Verification recomputes the value and compares: a mismatch reveals a change",
+        "Next table: four such checks and what each one catches"
+      ],
+      "visual_intent": "Three numbered steps in a row (Compute -> Attach -> Recompute and compare) with arrows. 24px caption introduces the table.",
+      "layout_hint": "three-step-row",
+      "speaker_notes": "Many integrity controls share one pattern. A function computes a value that depends on the contents of the data. The value is stored or transmitted together with the data. Later the value is computed again and compared with the one kept; equal values indicate the data is unchanged, and a difference reveals that something changed [SP800-12R1 glossary, checksum; §7.3.3.2]. The checks differ in what they can detect and whether an attacker can defeat them. Transition: the next table compares four simple checks by how each works and where it is used.",
+      "source_ids": [
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p20"
+      ],
+      "units": [
+        "p20"
+      ],
+      "intended_takeaway": "Compute, attach, recompute and compare is the shared pattern.",
+      "figure": false
+    },
+    {
+      "id": "int-error-checks-table",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Four simple checks detect accidental changes to data.",
+      "visible_text": [
+        "Parity bit | one extra bit makes the count of 1-bits even or odd | memory and serial links",
+        "Checksum | a value computed from the contents | files and network messages",
+        "Check digit | a final digit computed from the other digits | account numbers and barcodes",
+        "Header and trailer records | start and end records carry record counts and totals | batch files",
+        "They catch noise and typing errors; anyone who changes the data can also recompute them",
+        "Next figure: a cryptographic hash function, which computes a fixed-length digest designed for integrity checking"
+      ],
+      "visual_intent": "Native table, 28px: header row (Check | How it works | Typical use) in #FFFFFF on #0077A3; four rows. Below the table a 32px limit statement; 24px caption introduces the hash figure.",
+      "layout_hint": "table",
+      "speaker_notes": "A parity bit is one extra bit chosen so that the number of 1-bits is even or odd; a single flipped bit then breaks the rule. A checksum is a value computed from the contents and kept with the data for detecting changes [SP800-12R1 glossary]. A check digit is a final digit computed from the other digits of an identifier such as an account number or barcode, so that most common typing mistakes produce an invalid number. Header and trailer records mark the start and end of a batch file and carry counts and totals that must match the records in between; electronic tax-filing formats, for example, reject files whose summary totals disagree with the detail records [IRS-P1220 Part B §7]. All four detect unintentional change. NIST notes that anyone who modifies a message can also replace its error-detection code [SP800-12R1 §9.1.2]. Transition: the next figure shows a cryptographic hash function, a digest function designed for integrity checking.",
+      "source_ids": [
+        "SP800-12R1",
+        "SP800-53R5",
+        "IRS-P1220"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "DD-04",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p20"
+      ],
+      "units": [
+        "p20",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Simple checks catch accidents but not deliberate tampering.",
+      "figure": true
+    },
+    {
+      "id": "int-hash-function",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "A cryptographic hash function turns any input into a fixed-length digest.",
+      "visible_text": [
+        "Document -> cryptographic hash function -> digest A",
+        "Document with one character changed -> same function -> digest B",
+        "A changed input is expected to produce a different digest",
+        "An integrity check compares a recomputed digest with a trusted reference digest",
+        "A matching digest alone does not show who produced the data",
+        "Source: FIPS 180-4; NIST glossary (FIPS 186-5)"
+      ],
+      "visual_intent": "Two parallel illustrative flows: top 'Document' -> 'Cryptographic hash function' -> 'Digest A'; bottom 'Document with one character changed' -> same function box -> 'Digest B (different)'. Digests labelled, not shown as real values (illustrative). A third small element: 'Trusted reference digest' box joined to a 'Compare' box that also receives a recomputed digest. 24px source caption.",
+      "layout_hint": "diagram-flow-two-row",
+      "speaker_notes": "A cryptographic hash function maps a message of any length to a fixed-length output called a message digest. Approved functions are designed so that finding an input for a given digest, or two inputs with the same digest, is computationally infeasible, and a changed input is expected to produce a different digest [FIPS-180-4 Explanation; NIST-GLOSSARY hash function]. The two illustrative flows show that expectation: one changed character gives a different digest. For an integrity check, a digest is recorded when the data is known to be good and kept as a trusted reference; later the digest is recomputed and compared with that reference. A match is evidence that the data is unchanged relative to the reference. Caveat: a digest stored beside the file can be replaced along with it, and a match alone does not show who produced the data; references are kept separately or signed, which comes shortly. Transition: hashes also protect stored passwords.",
+      "source_ids": [
+        "FIPS-180-4",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01",
+        "CA-02"
+      ],
+      "baseline_ids": [
+        "p21",
+        "p22"
+      ],
+      "units": [
+        "p21",
+        "p22",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "A recomputed digest that matches a trusted reference shows the data is unchanged.",
+      "figure": true
+    },
+    {
+      "id": "int-password-storage",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Salted password hashing protects stored password records.",
+      "visible_text": [
+        "Recommended practice: each password is stored as a salted hash, never as the password itself",
+        "Salt: a random value stored with each password's hash",
+        "Cost factor: a setting that makes each hash slower to compute, so guessing is slower",
+        "Equal passwords then produce different stored values",
+        "Next figure: enrolling a password, then checking it at login"
+      ],
+      "visual_intent": "Four statements, with 'salt' and 'cost factor' in bold. 24px caption introduces the password flow.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "A system that checks passwords does not need to keep the passwords. NIST requires verifiers, the systems that check a claimed password, to store passwords in a form resistant to offline attacks: salted and hashed with a password hashing scheme that takes the password, a salt and a cost factor [SP800-63B4 §3.1.1.2]. A salt is a non-secret random value, at least 32 bits, stored with each hash so that two accounts with the same password do not have the same stored value [SP800-63B4 §3.1.1.2; NIST-GLOSSARY salt]. The cost factor makes each computation deliberately slower, so someone who obtains the stored hashes must spend far more effort per guess; NIST says it should be as high as practical and increased over time. Caveat: this is the recommended practice, not a description of every system. Transition: the next figure shows the two moments when the scheme runs, enrolment and login.",
+      "source_ids": [
+        "SP800-63B4",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p23"
+      ],
+      "units": [
+        "p23"
+      ],
+      "intended_takeaway": "Salt and cost factor make stored password records resistant to guessing.",
+      "figure": false
+    },
+    {
+      "id": "int-password-flow",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Login recomputes the salted hash and compares it with the stored value.",
+      "visible_text": [
+        "Enrolment: password + new random salt + cost factor -> password hashing scheme -> store salt, cost and hash",
+        "Login: entered password + stored salt and cost -> same scheme -> compare with stored hash",
+        "Match: accept. No match: reject",
+        "NIST SP 800-63B-4 §3.1.1.2. Lab 02 (labs/lab02_hashes_and_passwords.md) covers salted password verification"
+      ],
+      "visual_intent": "Two horizontal lanes labelled 'Enrolment' and 'Login'. Enrolment ends in a cylinder-like 'Stored record: salt, cost, hash' box; a dashed arrow from that record feeds the Login lane's inputs and its compare step. Compare box branches to 'Accept' (solid) and 'Reject' (dotted). 24px caption with lab reference.",
+      "layout_hint": "diagram-two-lane",
+      "speaker_notes": "At enrolment the system generates a new random salt, runs the password, salt and cost factor through the hashing scheme, and stores the salt, a reference to the scheme and cost, and the resulting hash [SP800-63B4 §3.1.1.2]. The password itself is discarded. At login the user enters a password; the system reads the stored salt and cost, runs the same scheme, and compares the result with the stored hash. Equal values mean the entered password is correct; otherwise the login is rejected. Because the salt differs per account, identical passwords have different stored hashes. Lab 02, in labs/lab02_hashes_and_passwords.md, covers this verification process with salted password entries. Transition: the next integrity control adds proof of who produced the data.",
+      "source_ids": [
+        "SP800-63B4"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "DD-09",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p23"
+      ],
+      "units": [
+        "p23",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Verification recomputes the hash with the stored salt; the password is never stored.",
+      "figure": true
+    },
+    {
+      "id": "int-signature-concept",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "A digital signature binds a document to the signer's private key.",
+      "visible_text": [
+        "Key pair: a private key kept secret and a matching public key shared openly",
+        "Signing applies the private key to the document's digest",
+        "Anyone with the public key can verify the signature",
+        "Next figure: signing a document, then verifying it"
+      ],
+      "visual_intent": "Key-pair panel (two linked boxes: Private key - kept secret; Public key - shared) above two statements. 24px caption introduces the signature flow.",
+      "layout_hint": "panel-with-bullets",
+      "speaker_notes": "A digital signature uses a key pair: a private key that only the signer holds and a matching public key that can be shared. Data is signed by applying the signer's private key; for efficiency the private key is applied to the shorter digest of the data rather than the whole document [SP800-12R1 §9.1.3.2]. Any party with the public key can verify the signature [SP800-12R1 §9.1.3.2]. FIPS 186-5 states that signature generation uses the private key, verification uses the corresponding public key, and signatures detect unauthorized modification and authenticate the signatory [FIPS-186-5 Abstract]. Caveat: signing is not the same as encrypting with the private key; that description fits only one algorithm's arithmetic, and the standard's other signature algorithms encrypt nothing. Transition: the next figure shows both halves, signing and verifying.",
+      "source_ids": [
+        "SP800-12R1",
+        "FIPS-186-5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p21",
+        "p24"
+      ],
+      "units": [
+        "p21",
+        "p24"
+      ],
+      "intended_takeaway": "Signing uses the private key; verification uses the public key.",
+      "figure": false
+    },
+    {
+      "id": "int-signature-flow",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Verification checks a document against the signer's public key.",
+      "visible_text": [
+        "Sender: document -> hash function -> digest -> signing algorithm with sender's private key -> signature",
+        "Document and signature travel to the recipient",
+        "Recipient: verification algorithm with sender's public key, document and signature -> valid or invalid",
+        "Valid: unchanged since signing and signed with the matching private key",
+        "Source: FIPS 186-5 (2023); NIST SP 800-12 Rev. 1 §9.1.3.2"
+      ],
+      "visual_intent": "Two lanes separated by a vertical dashed line labelled 'transfer'. Sender lane: Document -> Hash function -> Digest -> 'Signing algorithm' (input arrow from 'Sender's private key') -> Signature. Arrow carries 'Document + signature' across. Recipient lane: 'Verification algorithm' with inputs Document, Signature and 'Sender's public key' -> outputs 'Valid' (solid border) or 'Invalid' (dashed border). Labels carry all meaning.",
+      "layout_hint": "diagram-two-lane",
+      "speaker_notes": "On the sender's side the document is hashed and the signing algorithm combines the digest with the sender's private key to produce the signature, which travels with the document. On the recipient's side the verification algorithm uses the document, the signature and the sender's public key. If the signature verifies, the recipient has confidence that the data was not modified after signing and that the holder of the matching private key signed it [SP800-12R1 §9.1.3.2; FIPS-186-5 Abstract]. If anything changed, verification fails. A digital signature therefore provides origin authentication, data integrity and support for signer non-repudiation [NIST-GLOSSARY digital signature]. Caveat: it does not provide confidentiality; the document is still readable. Transition: the most common everyday use is signing software.",
+      "source_ids": [
+        "FIPS-186-5",
+        "SP800-12R1",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "D01-03",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p24"
+      ],
+      "units": [
+        "p24",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "A valid signature shows the data is unchanged and which key signed it.",
+      "figure": true
+    },
+    {
+      "id": "int-code-signing",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Code signing lets a system verify a patch before installing it.",
+      "visible_text": [
+        "The vendor signs software updates and patches",
+        "Before installing, the system verifies the signature with a certificate it trusts",
+        "Certificate: a signed record that binds a public key to its owner",
+        "The trusted certificate links the key to the publisher; a signature alone does not",
+        "A valid signature is not evidence that the code is free of flaws"
+      ],
+      "visual_intent": "Short three-box row (Vendor signs -> Patch + signature -> System verifies, then installs) above the two statements; text labels only.",
+      "layout_hint": "row-with-bullets",
+      "speaker_notes": "Code signing applies digital signatures to software. Organizations can refuse to install updates, patches, drivers or firmware unless they are signed with a certificate the organization recognizes and approves [SP800-53R5 CM-14]. A certificate is a signed record that binds a public key to its owner, issued by a certificate authority. The signature shows that the code was signed with a particular private key and has not changed since; the trusted certificate is what associates that key with the publisher [SP800-53R5 SI-7(15); FIPS-186-5 Abstract]. Verifying both before installation protects against tampered or substituted updates. Caveat: a valid signature is not evidence that the code is free of flaws, and it depends on the publisher's key having been well protected. Transition: integrity also applies to the data an AI model learns from.",
+      "source_ids": [
+        "SP800-53R5",
+        "FIPS-186-5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p21"
+      ],
+      "units": [
+        "p21"
+      ],
+      "intended_takeaway": "A signature plus a trusted certificate identifies the publisher and shows no change.",
+      "figure": false
+    },
+    {
+      "id": "int-ai-poisoning-intro",
+      "kind": "content",
+      "kicker": "Integrity: AI example",
+      "title": "Poisoned training data corrupts what a model learns.",
+      "visible_text": [
+        "Training data is an integrity asset: a model learns its behaviour from it",
+        "Data poisoning inserts or modifies training records without authorization",
+        "Altered records can corrupt learned behaviour, causing wrong or biased outputs",
+        "Some poisoning hides a behaviour that appears only when a trigger phrase is present",
+        "Next figure: where poisoning enters and what it can corrupt"
+      ],
+      "visual_intent": "Three statements; 24px caption introduces the poisoning flow.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Because a model learns from its training data, the integrity of that data affects the integrity of the model. In a data poisoning attack, an adversary controls part of the training data by inserting or modifying training samples [NIST-AML §2.1.1]. Models trained on data collected from many sources offer more places for altered records to enter [NIST-AML §3.2.1]. Altered records can degrade performance, bias output, or create a hidden behaviour that appears only when a particular trigger is present [OWASP-2025 LLM04]. Not every bad record changes what a model does; the risk is that some can. OWASP classifies data poisoning as an integrity attack because tampering with training data affects the model's ability to make accurate predictions [OWASP-2025 LLM04]. Transition: the next figure shows where poisoning enters and which assets it can corrupt.",
+      "source_ids": [
+        "NIST-AML",
+        "OWASP-2025"
+      ],
+      "requirement_ids": [
+        "D01-01",
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-AI-integrity"
+      ],
+      "intended_takeaway": "Poisoning is unauthorized modification of training data that can corrupt a model.",
+      "figure": false
+    },
+    {
+      "id": "int-ai-poisoning-flow",
+      "kind": "content",
+      "kicker": "Integrity: AI example",
+      "title": "Data poisoning is an integrity loss in the training data and the model.",
+      "visible_text": [
+        "Data sources",
+        "Training data (asset: altered records inserted)",
+        "Training",
+        "Model (asset: behaviour can be altered)",
+        "Wrong outputs for some inputs, passed to users and downstream systems",
+        "Controls: records of where data came from and how it changed; versioned datasets",
+        "Controls: validated data and outputs; restricted rights to change training data",
+        "Sources: NIST AI 100-2 E2025 §§2.1.1, 3.2.1; OWASP LLM04:2025"
+      ],
+      "visual_intent": "Horizontal flow: Data sources -> Training data -> Training -> Model -> Outputs. A separate box 'Altered records' joins the Training data box by a dashed arrow (unauthorized change). The Training data and Model boxes carry an 'Integrity' label. Control bar beneath linked by dotted lines to Training data and Model. 24px caption.",
+      "layout_hint": "diagram-flow-horizontal",
+      "speaker_notes": "The figure applies the integrity definition, unauthorized modification, to an AI pipeline. Data from many sources forms the training set; altered records enter it, shown by the dashed arrow. Training turns the data into model behaviour, so the model is the second asset that can be affected. If the altered records take effect, outputs are wrong for some inputs, and users or downstream systems that trust those outputs inherit the error [NIST-AML §§2.1.1, 3.2.1]. The controls echo familiar integrity controls: keep records of where each dataset came from and how it was changed, keep versions so manipulation can be detected, validate data and outputs against trusted sources, and limit who can change training data [OWASP-2025 LLM04]. Caveat: poisoning can also be used to degrade availability, but the example here is the integrity effect. Transition: integrity is enforced by several general controls.",
+      "source_ids": [
+        "NIST-AML",
+        "OWASP-2025",
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-01",
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-AI-integrity",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Poisoning can corrupt training data and model behaviour; records of data origin and validation protect them.",
+      "figure": true
+    },
+    {
+      "id": "int-enforcement-controls",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Policy, access control, validation, audit and WORM storage enforce integrity.",
+      "visible_text": [
+        "Policy: states who may change what",
+        "Access control: allows only authorized changes",
+        "Input validation: rejects malformed or out-of-range values",
+        "Audit: a review of records of who changed what and when",
+        "WORM: write-once, read-many storage for records that must not change"
+      ],
+      "visual_intent": "Five short rows, term in bold; text-only.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "Policy states who may change which information. Access control enforces it, so only authorized changes occur [SP800-53R5 AC-3]. Input validation checks syntax and meaning, such as character set, length and numerical range; if a field accepts 1 to 100, inputs like 387 or abc are rejected [SP800-53R5 SI-10]. An audit is an independent review of records and activities, and an audit trail records who accessed a system and what they did [SP800-12R1 §10.3]. WORM, write-once read-many, storage can be written once and then only read; NIST lists recordable optical discs as examples and distinguishes switchable write-protection, which is not write-once [SP800-53R5 AU-9(1)]. Transition: a summary of integrity.",
+      "source_ids": [
+        "SP800-53R5",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p25"
+      ],
+      "units": [
+        "p25"
+      ],
+      "intended_takeaway": "General controls keep changes authorized, valid, recorded and fixed.",
+      "figure": false
+    },
+    {
+      "id": "int-key-points",
+      "kind": "content",
+      "kicker": "Integrity",
+      "title": "Integrity protects information and processing in storage and in transit.",
+      "visible_text": [
+        "Integrity covers information and the systems that process it",
+        "Many controls combine: people, checks, hashes and signatures",
+        "They protect data in storage, during processing and in transit",
+        "Next: availability"
+      ],
+      "visual_intent": "Summary statements.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Integrity is essential to protect both information and information processing. It is enforced by many controls working together: separation of duties for people, error-detection checks for accidents, hashes and signatures for deliberate change, and policy, validation, audit and write-once storage around them. NIST's data-integrity definition covers data in storage, during processing and in transit [SP800-12R1 §1.4]. Transition: the third property, availability, asks whether resources are there when needed.",
+      "source_ids": [
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-02"
+      ],
+      "baseline_ids": [
+        "p26"
+      ],
+      "units": [
+        "p26"
+      ],
+      "intended_takeaway": "Integrity uses layered controls across storage, processing and transit.",
+      "figure": false
+    },
+    {
+      "id": "avail-definition",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Availability means resources are accessible when they are needed.",
+      "visible_text": [
+        "Data",
+        "Network",
+        "System",
+        "Process",
+        "People"
+      ],
+      "visual_intent": "Five labelled tiles in one row under the definition 'Timely and reliable access to and use of'; tiles are equal, label-only.",
+      "layout_hint": "definition-with-tiles",
+      "speaker_notes": "Availability ensures timely and reliable access to and use of information [FIPS-199 p. 2]. The resource can be data, a network, a system, a business process or a person: a payroll process that cannot run, or the only administrator who knows a system being away, both make a resource unavailable. How quickly access is needed depends on the service; NIST's definition of denial of service notes that time-critical can mean milliseconds or hours [NIST-GLOSSARY denial of service]. Transition: availability is lost in several ways.",
+      "source_ids": [
+        "FIPS-199",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p27",
+        "p28"
+      ],
+      "units": [
+        "p27",
+        "p28"
+      ],
+      "intended_takeaway": "Availability applies to data, networks, systems, processes and people.",
+      "figure": false
+    },
+    {
+      "id": "avail-intentional-causes",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Deliberate attacks and sabotage interrupt availability.",
+      "visible_text": [
+        "Denial of service (DoS): preventing authorized access, or delaying time-critical operations",
+        "Distributed denial of service (DDoS): a DoS carried out from many sources at once",
+        "Malware: malicious software. Ransomware: malware that locks or encrypts data and demands payment",
+        "Sabotage: deliberate damage, for example by an insider"
+      ],
+      "visual_intent": "Four term-definition rows under the label 'Intentional'.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "Denial of service is the prevention of authorized access to resources or the delaying of time-critical operations [NIST-GLOSSARY denial of service]. A distributed denial of service uses many sources at once, so blocking one source does not stop it. Malware is malicious software; ransomware is malware that encrypts or locks data and demands payment, which makes the data unavailable to its owner. Sabotage is deliberate damage to systems or equipment, for example by an insider with legitimate access. All of these are intentional; NIST notes that denial-of-service events can also arise from a lack of capacity planning, a reminder that causes are not always malicious [SP800-53R5 SC-5]. Transition: mistakes, failures and natural events interrupt availability too.",
+      "source_ids": [
+        "NIST-GLOSSARY",
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p29"
+      ],
+      "units": [
+        "p29"
+      ],
+      "intended_takeaway": "DoS, DDoS, malware, ransomware and sabotage are deliberate availability threats.",
+      "figure": false
+    },
+    {
+      "id": "avail-other-causes",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Mistakes, failures and natural events also interrupt availability.",
+      "visible_text": [
+        "Accidental: deleting the wrong file, misconfiguration, switching off power",
+        "Failures: hardware, software, and utilities such as power and network",
+        "Natural events: storms, floods, fires and earthquakes"
+      ],
+      "visual_intent": "Three labelled columns: Accidental, Failures, Natural events.",
+      "layout_hint": "three-column",
+      "speaker_notes": "Accidental causes include deleting the wrong file, a misconfiguration that stops a service, or switching off a server or its power. Non-human causes matter as much: NIST lists power outages, hardware failure, fire and storms as contingencies that can disrupt system operations [SP800-12R1 §10.6]. Software failures, and the loss of utilities such as electrical power or network connectivity, interrupt service even when every component is otherwise sound. Natural events such as floods and earthquakes can disable a whole site, which is why some controls later in this section depend on a separate location. Transition: the effects of losing availability range from inconvenience to danger.",
+      "source_ids": [
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p29",
+        "p30"
+      ],
+      "units": [
+        "p29",
+        "p30"
+      ],
+      "intended_takeaway": "Accidents, failures and natural events interrupt availability without any attacker.",
+      "figure": false
+    },
+    {
+      "id": "avail-loss-effects",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Lost availability can threaten lives, operations and contracts.",
+      "visible_text": [
+        "Life safety: clinical or emergency systems that cannot respond",
+        "Business interruption: work and sales stop",
+        "Regulatory violations: required services or reports missed",
+        "Breach of contract: missed cloud or network service commitments"
+      ],
+      "visual_intent": "Four labelled rows; hypothetical examples.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "If a clinical or emergency system is down, people can be harmed, so life safety again comes first. More commonly, an outage interrupts the business: staff cannot work and customers cannot buy. Regulated organizations may violate requirements when mandated services or reports are unavailable. Providers of cloud or network services commit to availability levels in contracts, so an outage can be a breach of contract. FIPS 199 frames these as degradation or loss of mission capability, damage to assets, financial loss and harm to individuals [FIPS-199 p. 3]. Transition: AI services add two availability examples of their own.",
+      "source_ids": [
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01",
+        "CA-02"
+      ],
+      "baseline_ids": [
+        "p31"
+      ],
+      "units": [
+        "p31"
+      ],
+      "intended_takeaway": "Outages harm people, operations, compliance and contracts.",
+      "figure": false
+    },
+    {
+      "id": "avail-ai-consumption-intro",
+      "kind": "content",
+      "kicker": "Availability: AI examples",
+      "title": "AI services run on finite compute that every request consumes.",
+      "visible_text": [
+        "Inference: the model computing a response to a request",
+        "Each request uses processors, memory and time",
+        "Pay-per-use AI services also charge for every request",
+        "Next figure: two separate threats to service, exhausted capacity and unaffordable cost"
+      ],
+      "visual_intent": "Three statements; 24px caption introduces the two-lane figure.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "When a model computes a response, called inference, it uses processors, memory and time. Large language models are computationally demanding, so capacity is finite [OWASP-2025 LLM10]. Many AI services are also billed per use, so every request has a cost. OWASP's unbounded consumption entry describes applications that allow excessive and uncontrolled inference, with risks including denial of service, economic losses and service degradation [OWASP-2025 LLM10]. These lead to two separate examples, one about capacity and one about cost. Transition: the next figure shows the two as separate lanes that end in the same place, the service no longer being available.",
+      "source_ids": [
+        "OWASP-2025",
+        "NIST-AML"
+      ],
+      "requirement_ids": [
+        "D01-01",
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-AI-availability",
+        "D01-AI-runaway-cost"
+      ],
+      "intended_takeaway": "Model inference consumes finite and billed resources.",
+      "figure": false
+    },
+    {
+      "id": "avail-ai-consumption-flows",
+      "kind": "content",
+      "kicker": "Availability: AI examples",
+      "title": "Resource exhaustion and runaway cost each threaten service continuity.",
+      "visible_text": [
+        "Resource exhaustion: excessive or oversized requests -> compute and memory exhausted -> slow or failed responses",
+        "Runaway cost: heavy use of a pay-per-use service -> charges exceed budget -> service slowed or suspended",
+        "Both lanes end in: service unavailable to legitimate users",
+        "Assets: model serving capacity; the operating budget",
+        "Controls: input size limits; rate limits and quotas (caps on requests per user or period)",
+        "Controls: timeouts; monitoring of resource use",
+        "Sources: OWASP LLM10:2025; NIST AI 100-2 E2025 §2.1.2"
+      ],
+      "visual_intent": "Two horizontal lanes with distinct labels 'Resource exhaustion' (top) and 'Runaway cost' (bottom), each a four-box flow with solid arrows. Both lanes end at one shared box at the right, 'Service unavailable to legitimate users', marked 'Availability lost'. Control bar beneath linked to both lanes by dotted lines. Lane identity carried by labels and position.",
+      "layout_hint": "diagram-two-lane",
+      "speaker_notes": "The top lane is model denial of service by resource exhaustion. Floods of requests, very large inputs or unusually demanding queries can deplete compute and memory until the system slows or stops responding, so other users cannot obtain service [OWASP-2025 LLM10]. NIST describes availability breakdown as interference that disrupts other users' timely and reliable access to a model's service [NIST-AML §2.1.2]. The bottom lane is runaway cost. On a pay-per-use service, high volumes of operations can create charges the owner cannot sustain; OWASP calls this denial of wallet [OWASP-2025 LLM10]. The service may then be slowed, suspended or shut down, so the cost becomes an availability loss. Controls for both include input size limits; rate limits and quotas, which cap how many requests one user can make in a period; timeouts; and monitoring of resource use [OWASP-2025 LLM10]. Transition: the general methods for keeping services available.",
+      "source_ids": [
+        "OWASP-2025",
+        "NIST-AML"
+      ],
+      "requirement_ids": [
+        "D01-01",
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-AI-availability",
+        "D01-AI-runaway-cost",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Exhausted capacity and unaffordable cost both end service continuity.",
+      "figure": true
+    },
+    {
+      "id": "avail-resilience-methods",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Redundancy, clustering, scaling and failover keep services running.",
+      "visible_text": [
+        "Redundancy: spare components and alternate or diverse network paths",
+        "Clustering: several servers share one service",
+        "Scalability: capacity grows with demand",
+        "Resiliency: failover switches to a standby; fault tolerance keeps running through a component failure",
+        "Next figure: replication compared with backups, two ways of keeping copies of data"
+      ],
+      "visual_intent": "Four term rows; 24px caption introduces the replication-backup figure.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "Redundancy provides spare components and alternate or diverse network paths, so one failure does not stop the service; NIST recommends alternate telecommunications services that do not share a single point of failure with the primary [SP800-53R5 CP-8(2)]. Clustering runs one service on several servers. Scalability adds capacity as demand grows; NIST notes that more capacity combined with service redundancy reduces susceptibility to denial of service [SP800-53R5 SC-5]. Resiliency covers failover, automatically switching to a redundant or standby system when the active one fails [NIST-GLOSSARY failover], and fault tolerance, the ability of a system to continue running when components fail [NIST-GLOSSARY fault tolerance]. Transition: copies of data are another method, and two kinds behave very differently.",
+      "source_ids": [
+        "SP800-53R5",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p32"
+      ],
+      "units": [
+        "p32"
+      ],
+      "intended_takeaway": "Spare capacity and automatic switching keep services available.",
+      "figure": false
+    },
+    {
+      "id": "avail-replication-vs-backups",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Replication supports continuity; backups support recovery.",
+      "visible_text": [
+        "Live replication (illustration): updates on the primary are copied to a replica",
+        "A deletion or corruption on the primary may be copied too",
+        "Backups: separate recovery points kept at chosen times",
+        "Neither guarantees recovery without correct configuration and restore tests"
+      ],
+      "visual_intent": "Two lanes. Top lane labelled 'Live replication (illustration)': Primary box -> Replica box joined by a solid arrow labelled 'updates copied'; a 'deleted file' marker in the primary with a dashed arrow labelled 'may be copied' to the replica. Bottom lane 'Backups': Primary -> three dated copy boxes (Day 1, Day 2, Day 3) inside a dashed 'separate storage' outline, with a return arrow 'restore Day 2'. Text labels, not colour, carry meaning.",
+      "layout_hint": "diagram-two-lane",
+      "speaker_notes": "Replication maintains a secondary system that mirrors the primary, copying information as it changes; with geographic separation it can also serve as an alternate site [SP800-53R5 CP-9(6)]. The top lane illustrates live replication, where updates are copied to the replica. That protects against a hardware or site failure, but a deletion, corruption or encryption on the primary may be copied as well, depending on how the replication is configured. Backups are copies taken at chosen points in time and kept separately, at an alternate storage site where needed [SP800-53R5 CP-6, CP-9]; they keep recovery points from before a problem. NIST stresses that backup frequency follows how often data changes, that backups must be tested to show they are usable, and that they must be stored securely [SP800-12R1 §8.4]. Neither mechanism guarantees recovery unless it is configured correctly and restores are tested. Transition: availability is also enforced through policy, architecture, access control and people.",
+      "source_ids": [
+        "SP800-53R5",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p32"
+      ],
+      "units": [
+        "p32",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Replication keeps services running; separate, tested backups make recovery possible.",
+      "figure": true
+    },
+    {
+      "id": "avail-enforcement",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Policy, architecture, access control and cross-training enforce availability.",
+      "visible_text": [
+        "Policy: sets criticality and recovery priorities",
+        "Architecture: avoids single points of failure, parts whose loss stops the service",
+        "Access control: least privilege, such as read-only access where change is not needed",
+        "Cross-training: more than one person can perform each critical task"
+      ],
+      "visual_intent": "Four labelled rows; text-only.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "A contingency plan identifies essential functions, recovery objectives and restoration priorities [SP800-53R5 CP-2]. Architecture and design remove single points of failure, components whose failure stops the whole service [SP800-53R5 CP-8(2)]; NIST notes that some architectures are intrinsically more reliable, using fault tolerance, redundancy or RAID disk arrays [SP800-12R1 §7.2.2.2]. Least privilege protects availability too: a user with read-only access cannot delete or misconfigure the resource [SP800-53R5 AC-6]. People are a resource as well; cross-training means more than one person can run each critical task, so an absence does not stop operations. Cross-training is a widely used practice explained here rather than a quoted control. Transition: a summary of availability.",
+      "source_ids": [
+        "SP800-53R5",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p33"
+      ],
+      "units": [
+        "p33"
+      ],
+      "intended_takeaway": "Plans, design, least privilege and cross-training protect availability.",
+      "figure": false
+    },
+    {
+      "id": "avail-key-points",
+      "kind": "content",
+      "kicker": "Availability",
+      "title": "Availability protection matches how critical each resource is.",
+      "visible_text": [
+        "The more critical the resource, the stronger its protection",
+        "Critical resources are designed to be resilient",
+        "Availability underpins continuity planning, which keeps essential work running",
+        "It also underpins recovery planning, which restores systems after a disaster",
+        "Next figure: the triad with a familiar and an AI example for each property"
+      ],
+      "visual_intent": "Three summary statements; 24px caption introduces the CIA-AI map.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Availability is based on the criticality of the resource: not every system needs the same protection, and contingency plans reflect the degree of restoration each needs [SP800-53R5 CP-2]. Critical resources are designed to be resilient from the start. Availability is an essential element of business continuity planning, which keeps essential functions running during a disruption, and disaster recovery planning, which restores systems after a major event [SP800-12R1 §10.6]. Transition: before moving beyond the triad, the next figure gathers the three properties with one familiar and one AI example each.",
+      "source_ids": [
+        "SP800-53R5",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03"
+      ],
+      "baseline_ids": [
+        "p34"
+      ],
+      "units": [
+        "p34"
+      ],
+      "intended_takeaway": "Criticality drives availability design and continuity planning.",
+      "figure": false
+    },
+    {
+      "id": "cia-ai-map",
+      "kind": "content",
+      "kicker": "CIA triad",
+      "title": "Each AI example maps to the same property as a familiar one.",
+      "visible_text": [
+        "Confidentiality: misdirected report | training-data leakage",
+        "Integrity: altered payment amount | data poisoning",
+        "Availability: DDoS or ransomware | resource exhaustion and runaway cost",
+        "AI security is revisited in depth in 06"
+      ],
+      "visual_intent": "The triad from the CIA figure redrawn natively: three vertex nodes. Each node has two attached labels, 'Familiar:' and 'AI:', positioned left and right of the node so the pairing is read by position and label. 24px caption.",
+      "layout_hint": "diagram-triad",
+      "speaker_notes": "This figure brings the three sections together. A misdirected report and training-data leakage both lose confidentiality through unauthorized disclosure. An altered payment amount and poisoned training data both lose integrity through unauthorized modification. A distributed denial of service or ransomware outage, and a model exhausted by requests or shut down by runaway cost, all lose availability through disruption of access [FIPS-199 p. 2; NIST-AML §§2.1.2, 3.1.2; OWASP-2025 LLM02, LLM04, LLM10]. The point is that AI systems need no new security vocabulary at this level: the assets are new, the properties are the same. The 06 lecture on AI security develops these examples further. Transition: the triad does not record who did what, which leads to non-repudiation.",
+      "source_ids": [
+        "FIPS-199",
+        "NIST-AML",
+        "OWASP-2025"
+      ],
+      "requirement_ids": [
+        "D01-01",
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-AI-confidentiality",
+        "D01-AI-integrity",
+        "D01-AI-availability",
+        "D01-AI-runaway-cost",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "AI examples fit the existing CIA properties.",
+      "figure": true
+    },
+    {
+      "id": "nr-definition",
+      "kind": "content",
+      "kicker": "Non-repudiation",
+      "title": "Non-repudiation links an action to a specific identity with proof.",
+      "visible_text": [
+        "Repudiate: to deny having done something",
+        "Non-repudiation: evidence that an identified person or process performed an action",
+        "Examples: electronic contracts, signed approvals and logs"
+      ],
+      "visual_intent": "Two definitions with an example row; text-only.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "To repudiate is to deny. Non-repudiation protects against an individual falsely denying having performed an action, such as creating information, sending or receiving a message, or approving something [SP800-53R5 AU-10]. It establishes proof that links an action to a specific identity, a person or a process acting for one. Electronic contracts depend on it, as do signed approvals and logs that record who did what. NIST obtains non-repudiation through techniques including digital signatures and digital message receipts [SP800-53R5 AU-10]. FIPS 199 includes non-repudiation under integrity; it is treated separately here because the identity link needs its own controls [FIPS-199 p. 2]. Transition: the link can fail in two ways.",
+      "source_ids": [
+        "SP800-53R5",
+        "FIPS-199"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p35",
+        "p36"
+      ],
+      "units": [
+        "p35",
+        "p36"
+      ],
+      "intended_takeaway": "Non-repudiation is proof linking an action to an identity.",
+      "figure": false
+    },
+    {
+      "id": "nr-breaches-effects",
+      "kind": "content",
+      "kicker": "Non-repudiation",
+      "title": "Non-repudiation fails when the identity link is missing or false.",
+      "visible_text": [
+        "Missing link: a shared ID hides which person or process acted",
+        "Invalid link: a fake certificate ties a key to the wrong identity",
+        "Effects: loss of trust, breach of contract, lack of evidence",
+        "Next figure: the chain of evidence that non-repudiation needs"
+      ],
+      "visual_intent": "Two failure rows (Missing link, Invalid link) above one effects row; 24px caption introduces the evidence-chain figure.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "A breach of non-repudiation is an inability to link an activity to an identified entity, a person or a process. With a shared account, many people use one ID, so the log shows what happened but not who did it; NIST warns of the lack of accountability with shared and group accounts [SP800-53R5 AC-2(9)]. An invalid linkage is worse: a fake or wrongly issued certificate binds a public key to the wrong identity, so a valid signature points at the wrong party. The effects are a loss of trust between parties, contracts that cannot be enforced, and a lack of evidence when a dispute or investigation needs it. Transition: the next figure shows the full chain of links from identity to evidence and what breaks each one.",
+      "source_ids": [
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p37",
+        "p38"
+      ],
+      "units": [
+        "p37",
+        "p38"
+      ],
+      "intended_takeaway": "Shared IDs and fake certificates break the link; trust and evidence are lost.",
+      "figure": false
+    },
+    {
+      "id": "nr-evidence-chain",
+      "kind": "content",
+      "kicker": "Non-repudiation",
+      "title": "Non-repudiation needs an unbroken chain from identity to protected evidence.",
+      "visible_text": [
+        "Unique identity -> key bound by certificate -> signed action -> protected record -> third-party verification",
+        "Breaks: shared ID | fake certificate | stolen private key | altered or deleted log",
+        "Sources: NIST SP 800-53 Rev. 5 AU-10, AU-9, IA-2; FIPS 186-5"
+      ],
+      "visual_intent": "Five chain-link boxes left to right joined by solid connectors. Under each of the first four, a dashed 'break' box naming what breaks that link (shared ID; fake certificate; stolen private key; altered or deleted log). Link/break pairing is shown by vertical position and dashed versus solid borders.",
+      "layout_hint": "diagram-chain",
+      "speaker_notes": "Each link must hold. Users are uniquely identified and authenticated [SP800-53R5 IA-2]; a shared ID breaks the first link. The user's public key is bound to that identity by a certificate from a trustworthy public key infrastructure, the framework that issues, maintains and revokes certificates [NIST-GLOSSARY public key infrastructure]; a fake certificate breaks the second. The action is signed with the private key; if the key is stolen, the signature no longer shows who acted. The record of the action is protected from unauthorized modification and deletion [SP800-53R5 AU-9]. Finally a third party can verify that the claimed signatory produced the signature, which is why the signatory cannot easily repudiate it [FIPS-186-5 Applications]. Transition: the controls that build this chain.",
+      "source_ids": [
+        "SP800-53R5",
+        "NIST-GLOSSARY",
+        "FIPS-186-5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p37",
+        "p39"
+      ],
+      "units": [
+        "p37",
+        "p39",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Identity, key, signature and protected record must all hold.",
+      "figure": true
+    },
+    {
+      "id": "nr-ensuring-controls",
+      "kind": "content",
+      "kicker": "Non-repudiation",
+      "title": "Unique IDs, signatures, protected logs and PKI provide the evidence.",
+      "visible_text": [
+        "Access control: unique IDs, no shared accounts",
+        "Digital signatures: tie a record to a private key",
+        "Protected logs: write-once (WORM) storage for audit trails",
+        "Public key infrastructure (PKI): a trusted process for issuing and revoking certificates",
+        "Enforced through policies, certificate management and logging"
+      ],
+      "visual_intent": "Four control rows and a final enforcement line set apart beneath a rule.",
+      "layout_hint": "title-definitions",
+      "speaker_notes": "Access control supplies unique identities and avoids shared IDs [SP800-53R5 IA-2, AC-2(9)]. Digital signatures tie a record to the private key that signed it [FIPS-186-5 Abstract]. Logs are protected, for example by writing audit trails to hardware-enforced write-once media [SP800-53R5 AU-9(1)]. A public key infrastructure, or PKI, is the framework that issues, maintains and revokes certificates; a trustworthy certification process issues certificates only to verified owners and revokes them when keys are compromised [NIST-GLOSSARY public key infrastructure; SP800-53R5 SC-17]. These mechanisms are enforced through policies requiring individual accounts and signed approvals, certificate management, and logging. Transition: each mechanism has limits, including a related technology, blockchain.",
+      "source_ids": [
+        "SP800-53R5",
+        "FIPS-186-5",
+        "NIST-GLOSSARY"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p39",
+        "p40"
+      ],
+      "units": [
+        "p39",
+        "p40"
+      ],
+      "intended_takeaway": "Identity, signature, log and certificate controls build non-repudiation.",
+      "figure": false
+    },
+    {
+      "id": "nr-limits",
+      "kind": "content",
+      "kicker": "Non-repudiation",
+      "title": "Signatures and blockchains prove which key acted, not who held it.",
+      "visible_text": [
+        "A signature shows which private key signed",
+        "A stolen key signs for whoever holds it",
+        "Blockchain: a shared ledger of linked, signed records kept by many parties",
+        "Blockchains are tamper-evident and tamper-resistant, not strictly immutable",
+        "Linking keys to people needs certificates and processes outside the ledger"
+      ],
+      "visual_intent": "Two signature statements, then a 'Blockchain' group: definition line followed by two limit statements.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "A signature verifies against a public key, so it proves use of the matching private key. Binding that key to a person depends on the certificate and on how well the key is protected; if a private key is stolen, the thief has full use of it [NISTIR-8202 §3.4.1; FIPS-186-5 Applications]. A blockchain is a shared digital ledger of linked records, each transaction signed, kept by many participants rather than one central authority [NISTIR-8202 Executive Summary]. Blockchains are tamper-evident, meaning changes show, and tamper-resistant, meaning changes are hard to make; NIST notes they are often called immutable but that this is not strictly true, because there are situations in which a blockchain can be modified [NISTIR-8202 §7.1]. A blockchain's signature checks link transactions to owners of private keys but provide no facility for associating real-world identities with them; that needs processes outside the blockchain [NISTIR-8202 §7.10]. Transition: a summary of non-repudiation.",
+      "source_ids": [
+        "NISTIR-8202",
+        "FIPS-186-5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p39"
+      ],
+      "units": [
+        "p39"
+      ],
+      "intended_takeaway": "Cryptographic evidence binds keys; identity binding needs certificates and key protection.",
+      "figure": false
+    },
+    {
+      "id": "nr-key-points",
+      "kind": "content",
+      "kicker": "Non-repudiation",
+      "title": "Non-repudiation protects every party to an electronic transaction.",
+      "visible_text": [
+        "Both parties can show what was agreed and by whom",
+        "Changes to signed transaction details can be detected",
+        "Next: due care and due diligence"
+      ],
+      "visual_intent": "Two summary statements.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "In electronic commerce, non-repudiation protects the interests of all parties to a transaction. A signed and logged transaction lets the buyer show what was ordered and the seller show what was accepted. Changes to signed transaction details can be detected, because the signature would no longer verify and the protected record would disagree [FIPS-186-5 Applications; SP800-53R5 AU-10]. The precise claim is detection: the cryptography does not physically prevent someone from editing a copy; it makes the edit evident. Transition: the last concepts concern the responsibility of the people who run the organization.",
+      "source_ids": [
+        "FIPS-186-5",
+        "SP800-53R5"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-02",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p41"
+      ],
+      "units": [
+        "p41"
+      ],
+      "intended_takeaway": "Signed, protected transactions make later changes evident.",
+      "figure": false
+    },
+    {
+      "id": "care-due-care",
+      "kind": "content",
+      "kicker": "Due care and due diligence",
+      "title": "Due care means taking the precautions a reasonable person would take.",
+      "visible_text": [
+        "Due care: the precautions a prudent, reasonable person would take to protect others from unreasonable harm",
+        "Also called reasonable care or ordinary care",
+        "Security example: patching, access control and backups that match the risk"
+      ],
+      "visual_intent": "Definition panel with two supporting lines.",
+      "layout_hint": "definition-panel",
+      "speaker_notes": "Due care, also called reasonable or ordinary care, is the standard of care a reasonable person would exercise in the same or similar circumstances [LII-WEX due care]. In security terms it means the precautions a prudent organization would take to protect others, such as customers and employees, from unreasonable harm: patching known weaknesses, controlling access, keeping backups, all in proportion to the risk. The standard is objective: it asks what a reasonable person would have done, not what this person happened to intend [LII-WEX reasonable person]. Caveat: these terms come from law, and their exact legal meaning varies by jurisdiction and context; here they describe responsibility in managing security. Transition: due care must be kept in force.",
+      "source_ids": [
+        "LII-WEX"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p42",
+        "p43"
+      ],
+      "units": [
+        "p42",
+        "p43"
+      ],
+      "intended_takeaway": "Due care is the reasonable-person standard of precaution.",
+      "figure": false
+    },
+    {
+      "id": "care-due-diligence",
+      "kind": "content",
+      "kicker": "Due care and due diligence",
+      "title": "Due diligence keeps due care in force by checking that it works.",
+      "visible_text": [
+        "Due diligence: ongoing verification that precautions are in place and effective",
+        "Security examples: audits, control tests and backup restore tests",
+        "Next figure: how due care, due diligence and negligence relate"
+      ],
+      "visual_intent": "Definition panel with an example line; 24px caption introduces the relationship figure.",
+      "layout_hint": "definition-panel",
+      "speaker_notes": "Due diligence enforces the principles of due care by checking them. NIST describes sound security management as due diligence in taking all practical steps so that security decisions protect the organization's information and the systems in its care [SP800-12R1 §2.1, note 4]. In practice that means ongoing verification: audits, which independently review records and activities [SP800-12R1 §10.3]; tests that controls work as intended; and restore tests showing that backups are actually usable [SP800-12R1 §8.4]. The term also has a legal sense: the reasonable care or attention expected to avoid liability, such as reviewing records before an acquisition [LII-WEX due diligence]. Transition: the next figure relates due care, due diligence and negligence.",
+      "source_ids": [
+        "SP800-12R1",
+        "LII-WEX"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-03",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p44"
+      ],
+      "units": [
+        "p44"
+      ],
+      "intended_takeaway": "Due diligence verifies and maintains due care.",
+      "figure": false
+    },
+    {
+      "id": "care-negligence-relationship",
+      "kind": "content",
+      "kicker": "Due care and due diligence",
+      "title": "Failing due care or due diligence can amount to negligence.",
+      "visible_text": [
+        "Due care: reasonable precautions are taken",
+        "Due diligence: those precautions are verified and maintained",
+        "A failure of either can lead to a claim of negligence",
+        "Liability depends on the applicable law, the duty owed, harm and causation",
+        "A security failure is not automatically negligence",
+        "Sources: Civil Code of the Philippines, Arts. 1173 and 2176; terminology: LII Wex"
+      ],
+      "visual_intent": "Two boxes 'Due care' and 'Due diligence' joined by a two-way solid arrow ('diligence keeps care in force'). A dashed arrow from both labelled 'failure' leads to a box 'Possible negligence claim'. Beneath it, four small boxes in a row: Applicable law, Duty owed, Harm, Causation, grouped by a bracket labelled 'liability depends on'. 24px source caption.",
+      "layout_hint": "diagram-relationship",
+      "speaker_notes": "Negligence names a failure of care; in this lecture's terms, a failure of due care or due diligence. The Civil Code of the Philippines defines it as the omission of the diligence required by the nature of the obligation and the circumstances of persons, time and place, and makes whoever causes damage to another through fault or negligence liable to pay for it [PH-CIVIL-CODE Arts. 1173, 2176]. The figure separates the failure from liability: whether liability follows depends on the applicable law, the duty owed, the harm and whether the failure caused it. Other legal systems use similar terms, which the Wex legal dictionary summarizes [LII-WEX negligence]; the tests are not universal. Caveat: a security failure is not automatically negligence; courts and regulators decide on the facts. Transition: who is accountable.",
+      "source_ids": [
+        "PH-CIVIL-CODE",
+        "LII-WEX"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-03",
+        "VE-01",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p45"
+      ],
+      "units": [
+        "p45",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "Negligence is a failure of care; liability depends on law, duty, harm and causation.",
+      "figure": true
+    },
+    {
+      "id": "care-leadership-accountability",
+      "kind": "content",
+      "kicker": "Due care and due diligence",
+      "title": "Senior managers and the board are accountable for due care and diligence.",
+      "visible_text": [
+        "The board and executives set the organization's risk direction",
+        "The chief executive holds overall responsibility for protection",
+        "Leaders remain accountable for oversight when tasks are delegated"
+      ],
+      "visual_intent": "Three statements; text-only.",
+      "layout_hint": "title-bullets",
+      "speaker_notes": "Due care and due diligence are concepts of accountability and responsibility in the conduct of senior managers and the board of directors. NIST assigns the risk executive function to senior leaders such as board members and the chief executive, who view risk across the whole organization [SP800-12R1 §3.1]. The chief executive has the overall responsibility to provide protections commensurate with the risk and magnitude of harm [SP800-12R1 §3.2]. Staff carry out the controls, and many tasks are delegated, but leaders remain accountable for overseeing whether reasonable care was taken and verified. This is where governance begins, the subject of the next lecture. Transition: the closing summary.",
+      "source_ids": [
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-02",
+        "DD-01",
+        "DD-02",
+        "CA-01"
+      ],
+      "baseline_ids": [
+        "p46"
+      ],
+      "units": [
+        "p46"
+      ],
+      "intended_takeaway": "Leaders are accountable for care and diligence.",
+      "figure": false
+    },
+    {
+      "id": "closing-recap",
+      "kind": "recap",
+      "kicker": "Closing",
+      "title": "These concepts underpin designing, implementing and managing a security programme.",
+      "visible_text": [
+        "Confidentiality, integrity and availability each prevent a distinct loss, in AI systems too",
+        "Non-repudiation needs an unbroken chain from identity to protected evidence",
+        "Due care and due diligence define the accountability leaders carry",
+        "Next: security governance principles",
+        "Revisited later: AI security (06)"
+      ],
+      "visual_intent": "Recap on discs-default: three numbered takeaways at 32px; 'Next:' and 'Revisited later:' lines at 24px below a rule. No figure.",
+      "layout_hint": "recap",
+      "speaker_notes": "The concepts in this lecture run through the rest of the course, and each has a role in designing, implementing and managing an effective information security programme. First, the triad: each property prevents a distinct loss, and AI examples such as training-data leakage, data poisoning, resource exhaustion and runaway cost fit the same properties. Second, non-repudiation depends on every link from a unique identity to protected evidence. Third, due care and due diligence describe the accountability of senior management and the board. The next lecture, security governance principles, assigns responsibility for these goals. The AI examples are revisited in depth in 06 AI Security.",
+      "source_ids": [
+        "FIPS-199",
+        "SP800-12R1"
+      ],
+      "requirement_ids": [
+        "D01-03",
+        "DD-07",
+        "DD-09",
+        "DD-02"
+      ],
+      "baseline_ids": [
+        "p47"
+      ],
+      "units": [
+        "p47",
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "CIA, non-repudiation and due care form the course's foundation.",
+      "figure": false
+    },
+    {
+      "id": "end",
+      "kind": "end",
+      "kicker": "",
+      "title": "Thank you",
+      "visible_text": [
+        "Thank you"
+      ],
+      "visual_intent": "Theme end slide (discs-end), 64px sign-off only.",
+      "layout_hint": "end",
+      "speaker_notes": "End of lecture.",
+      "source_ids": [],
+      "requirement_ids": [
+        "DD-07",
+        "D01-03"
+      ],
+      "baseline_ids": [],
+      "units": [
+        "D01-rebuilt-cover-titles-figures-closing"
+      ],
+      "intended_takeaway": "The lecture has ended.",
+      "figure": false
+    }
+  ]
+}
