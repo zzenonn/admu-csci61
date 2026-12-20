@@ -29,7 +29,7 @@ Supplied material SHALL be classified as reusable source, depth reference or bac
 
 The following requirements also apply to every applicable instance of this scenario:
 
-Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for rebuild or revision. Third-party images and embedded assets need separate permission and subject records before reuse; see Q18. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes.
+Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for rebuild or revision. Under Q18/R16 (2026-12-20, course author), no image or embedded asset from the old decks is reused: every diagram is reconstructed natively as editable Bento shapes, flow diagrams especially, and other old images are not used. The DISCS footer logo is the only retained theme image. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes.
 
 ### Requirement: Preserve sequence and earlier passes [CP-03]
 
