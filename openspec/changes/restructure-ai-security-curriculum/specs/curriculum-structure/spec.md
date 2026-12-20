@@ -4,7 +4,7 @@
 
 Keep eleven decks, eight existing lab identities and all teaching references consistent while inserting AI Security after Secure Software Implementation.
 
-Decisions A01 and A03–A11 with R01–R05 (2026-12-16), refined by R06–R10 (2026-12-20), authority course author; exact map: content-pack/restructure-map.md.
+Decisions A01 and A03–A11 with R01–R05 (2026-12-16), refined by R06–R12 (2026-12-20), authority course author; exact map: content-pack/restructure-map.md.
 
 ## ADDED Requirements
 
@@ -42,7 +42,7 @@ The outline SHALL preserve 03 threat modeling, 04 least privilege and 05 injecti
 #### Scenario: Follow the course progression
 
 - **WHEN** a reviewer follows the deck purposes and recaps in order
-- **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names an application task/resource; 07 keeps the concepts and points to the mapped 08 practice; class-time pacing remains Q15b.
+- **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names Lab 08 and a further resource without assigning students a task (DD-09); 07 keeps the concepts and points to the mapped 08 practice; class-time pacing remains Q15b.
 - **AND** 04's conceptual federation links forward to 05 JWT; 06's retrieval/tool and layered-defence sections apply 04's general design principles.
 
 ### Requirement: Owned planning and later migration [CS-05]

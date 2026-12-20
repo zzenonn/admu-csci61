@@ -29,4 +29,4 @@ Future slide/notes/screenshot/notebook paths and shared indexes; use integrated 
 
 Authority: A01 and R01–R05, 2026-12-16, course author. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
 
-R06–R10, 2026-12-20, authority course author, refine these plans from `8877f66`. Changes for 07–11 remain outside this pass.
+R06–R10, 2026-12-20, authority course author, refine these plans from `8877f66`; changes for 07–11 remained outside that pass. R12, same date and authority, applies the shared presentation-only rule (DD-09) to all eleven decks, including 07–11.

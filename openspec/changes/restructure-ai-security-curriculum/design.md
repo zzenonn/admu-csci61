@@ -20,7 +20,9 @@ Keep 08 and 11 for revision, with full companions and recorded execution. 08 exe
 
 Rebuild 03 first as the pilot. Its content flow, complete companion and preservation/review evidence support author review. Deck 06 follows; the supervisor schedules the rest after that review. Q15b retains class-time pacing.
 
-R06–R10 (2026-12-20, authority course author) add the 03 payment risk case and 04 operational IAM, and relocate all former A06 applications to 06 B04/B06. 04 retains general design/access foundations and contains no AI teaching. The exact outcome/source-item moves are in `content-pack/restructure-map.md`; D04-01/D04-02 retire in favour of D06-06/D06-08. The 04 design records BASE-08 SSO/PAM's later removal from 09; the 07–11 changes and their verification assignments remain untouched in this pass.
+R06–R10 (2026-12-20, authority course author) add the 03 payment risk case and 04 operational IAM, and relocate all former A06 applications to 06 B04/B06. 04 retains general design/access foundations and contains no AI teaching. The exact outcome/source-item moves are in `content-pack/restructure-map.md`; D04-01/D04-02 retire in favour of D06-06/D06-08. The 04 design records BASE-08 SSO/PAM's later removal from 09; the 07–11 changes and their verification assignments were untouched in that pass.
+
+R12 (2026-12-20, authority course author) applies DD-09 to every deck: slides, speaker notes and companions present material and ask nothing of students. The final deck's closing names Lab 08 and a further resource rather than an audience action. Existing labs, their numbers and links, and the 08 notebook are unchanged.
 
 ## Risks / Trade-offs
 
