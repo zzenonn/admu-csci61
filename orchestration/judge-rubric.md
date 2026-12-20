@@ -32,11 +32,12 @@ Inspect full-resolution images, sequence frames and interaction evidence; use co
 | Dimension | Scope | Acceptable anchor (3) | Concrete failure |
 |---|---|---|---|
 | Correctness | Claims, examples, diagrams, practicals and notes | Terms, mechanisms and caveats are accurate | A central explanation is false or misleading |
-| Depth | Each required topic against the outline | Enough explanation and examples support the audience task | A topic is named but its required mechanism is absent |
+| Depth | Each required topic against the outline | Enough explanation and examples support the outline's learning purpose | A topic is named but its required mechanism is absent |
 | Evidence integrity | Dated/historical/empirical claims and assets | Exact claims trace to dated sources or actual runs | Invented output, unverified identification or unsupported absolute |
 | Sequence | Concepts, prerequisites, handoffs and notes | Prerequisites precede dependent ideas and examples support objectives | An unexplained term prevents following the reasoning |
 | Preservation | Every baseline item and repair diff | Required meanings, selected assets and ordering are accounted for | A repair removes a required caveat or silently substitutes an asset |
 | Practical and companion | Every deck's notes; labs where required | Notes follow the slides; literal steps match observed evidence | Notes disagree with a slide or claim an unrun command succeeded |
+| Presented material (DD-09) | Every slide/state, speaker note and companion entry | Material is explained, demonstrated or discussed by the instructor; labs and the notebook are named with their paths and coverage | A slide or note asks students to answer, predict, compare, decide, discuss, reflect, run or submit anything, or restates a lab task list |
 
 Both judges receive rendered slides. The academic packet additionally includes outline, content plan, speaker/lecture notes, sources, source mapping and lab transcripts.
 
@@ -71,6 +72,8 @@ The 2026-12-20 academic additions apply to 03, 04 and 06:
 | D03 risk analysis | Case follows responses and residual/acceptable risk; the lecture explains likelihood/impact, controls, residual risk and response options from both stakeholders' positions; financial transfer and remaining user costs are distinguished | Severity is treated as probability, control effectiveness or universal reimbursement is assumed, an actual internal register/motive is invented, protocol fields/message contents/attack steps replace the risk discussion, or a student activity, risk-register exercise or discussion prompt is added |
 | D04 Secure Access and operational IAM | All named models/MFA survive; title/duplicate dispositions are mapped; lifecycle and reviews precede conceptual federation with accurate roles, SSO/PAM and a 05 JWT link | A model disappears, MFA retains the wrong title, mover/leaver access persists without explanation, OAuth is taught as end-user authentication, or every token is assumed to be a JWT |
 | D04/D06 placement | 04 teaches general principles with no AI content; B04/B06 apply all four moved outcomes, including independent authorization and absent/denied approval paths, with a backward reference | AI teaching remains in 04, a moved outcome is omitted, or model-generated approval grants access |
+
+R12 (2026-12-20, course author) applies DD-09 to all eleven decks: both judges treat any task, question or prompt addressed to students in slides, speaker notes or the companion as a blocking finding. The visual judge reads rendered text; the academic judge also reads notes and the companion and checks each inventoried baseline ask's R12 disposition. Subject-matter questions explained in place are content.
 
 No new acceptance run is implied by this rubric revision. The 09 change and its assignments remain for the separate redesign; the 04 source map records the SSO/PAM handoff.
 

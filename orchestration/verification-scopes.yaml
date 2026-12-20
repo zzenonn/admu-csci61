@@ -21,6 +21,9 @@ rules:
     failures to builder.
   repairs: Repair clear P2s with P0/P1s; pair slides/speaker/lecture notes, inspect neighbouring claims and deduplicate
     underlying defects across reports. Record author decisions separately from unfinished work and stopping bounds.
+  student_asks: DD-09 under R12 applies to every deck. Read the content plan, every rendered slide/state, speaker
+    notes and companion; any task, question or prompt addressed to students blocks. Each baseline item listed under
+    presentation_scopes receives an R12 rewrite or disposition in the coverage map.
 decks:
   D01:
     baseline_source: BASE-01
@@ -716,6 +719,35 @@ lab_scopes:
   - LAB-07
   - LAB-08
   numbering: Existing numbers and paths retained under R01; exact paths in restructure-map.md
+presentation_scopes:
+  requirement: DD-09
+  decision: R12
+  method: Static reading of baseline Bento JSON visible text and speaker notes at origin/main 16f73e2, 2026-12-20.
+    Subject-matter questions (DREAD criteria in old 03 p18, IR/DF questions in old 10 ir-vs-df, Five Whys in old 09
+    p16) and practitioner guidance written in the second person (old 10 conduct, hash-verify) are content, not asks.
+  already_removed_on_main:
+    D08: b4159d3 removed seatwork and its notebook cells; 16f73e2 removed the notebook ECB/CBC image exercise
+      (zero-based cells 21-22) and the ecb-image and openssl notes pointing to that exercise and -showcerts
+  baseline_student_directed_items:
+    D01:
+      p47: visible "The student must understand..." becomes a summary statement of the concepts' role
+    D05:
+      p10: notes "Look at these two requests... What's the issue here?" becomes an explanation of the status-code
+        difference
+    D07:
+      p34: visible challenge question about Alice's public key becomes a stated problem
+      p53: visible "Does this show up in the ciphertext?" becomes a statement of how frequencies carry over
+    D08:
+      agenda: notes "code students run in the notebook" describes the notebook code instead
+      speed-code: notes "Run it in the notebook; your numbers will differ" states that timings vary by machine
+      end: visible "Questions?" pending Q26
+    D11:
+      custody: notes "Lab 08 has you write one" states that Lab 08 includes a custody record
+      lab: visible "What you will do" task list becomes a description of what Lab 08 covers with its path; notes
+        "Students need their Kali VM" become the lab's platform requirements
+      end: visible "Questions?" pending Q26
+  no_items_found: [D02, D03, D04, D09, D10]
+  new_decks: D06 has no baseline; DD-09 applies to its new content
 series_scope: CSCI61 eleven-deck inventory, eight existing lab identities, eight rebuilds/two revisions/one new
   lecture and exact current-reference map
 baseline_commit: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e
@@ -731,8 +763,9 @@ decisions:
 planning_revision:
   date: '2026-12-20'
   authority: course author
-  decisions: [R06, R07, R08, R09, R10, R11]
-  scope: D01-D06 and affected shared planning; of D07-D11 only the D08 seatwork removal (R11) is applied
+  decisions: [R06, R07, R08, R09, R10, R11, R12]
+  scope: D01-D06 and affected shared planning; of D07-D11 the D08 seatwork removal (R11) and the series-wide
+    presentation-only rule (R12, DD-09) are applied
   retired_requirements:
     D04-01: outcomes integrated into D06-06 and D06-08 under R08
     D04-02: outcomes integrated into D06-06 and D06-08 under R08

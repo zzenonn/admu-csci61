@@ -26,12 +26,12 @@ Each content slide SHALL use a full-sentence takeaway title with the outline's t
 
 ### Requirement: Introduce figures before showing them [DD-03]
 
-A preceding slide or earlier progressive state SHALL introduce a figure's question, data and comparison before revealing it. Figures SHALL retain only detail needed for the message, use readable labels, and sit beside their explanation. Emphasis SHALL remain understandable without colour.
+A preceding slide or earlier progressive state SHALL state what a figure shows, its data and comparison before revealing it. Figures SHALL retain only detail needed for the message, use readable labels, and sit beside their explanation. Emphasis SHALL remain understandable without colour.
 
 #### Scenario: Inspect a figure reveal
 
 - **WHEN** a figure first appears
-- **THEN** the audience has already been told what to inspect and its labels, caption and emphasis support the stated takeaway.
+- **THEN** the preceding explanation has already stated what the figure shows, and its labels, caption and emphasis support the stated takeaway.
 
 ### Requirement: Readable type hierarchy [DD-04]
 
@@ -146,13 +146,28 @@ Native ft-rule at y=652; teaching content ends above y=652. Preserve page/total 
 
 ### Requirement: Recap followed by End [DD-07]
 
-The core narrative SHALL end with a recap content slide, then an End slide containing a short sign-off only. The recap SHALL use kicker Closing, an assertion title, 3 takeaways, a Next: bridge and a Revisited later: pointer. For a final or standalone talk, the bridge SHALL name an audience action and the pointer a relevant resource.
+The core narrative SHALL end with a recap content slide, then an End slide containing a short sign-off only. The recap SHALL use kicker Closing, an assertion title, 3 takeaways, a Next: bridge and a Revisited later: pointer. For a final or standalone talk, the bridge SHALL name the related material that follows, such as an existing lab, and the pointer a relevant resource; neither SHALL assign students a task (DD-09).
 
 #### Scenario: Close the narrative
 
 - **WHEN** the last two core slides are inspected
-- **THEN** the recap consolidates the learning and provides the next step, and End adds no new teaching content.
+- **THEN** the recap consolidates the learning and names what follows, and End adds no new teaching content and no prompt to students.
 - **AND** any backup material is separately labelled and follows the same sourcing, accessibility and review rules.
+
+### Requirement: Presented material without student asks [DD-09]
+
+Slides, progressive states, speaker notes and lecture companions SHALL present material: explanations, worked examples, demonstrations with captured output, case studies and the instructor's own discussion of them. They SHALL ask nothing of students until the author specifies deliverables. Authority: R12/Q25, 2026-12-20, course author.
+
+#### Scenario: Read the deck and notes for student asks
+
+- **WHEN** the content plan, every rendered slide and state, the speaker notes and the lecture companion are read in order
+- **THEN** each presents material, and none asks students to answer, predict, compare, choose, judge, discuss, reflect, run, complete or submit anything; a rhetorical question addressed to the audience appears as a statement, while a question that is part of the subject, such as an assessment criterion or an investigator's question, is explained in place.
+- **AND** existing labs, the 08 notebook and code demonstrations are named with their paths and what they cover, while their instructions stay in the lab or notebook; recap and End slides assign no audience action.
+- **AND** baseline wording that set students a task or question is rewritten as presented material or removed with a dated R12 disposition under CP-01; any remaining ask is a blocking finding.
+
+The following requirements also apply to every applicable instance of this scenario:
+
+Excluded asks: tasks, questions or prompts addressed to students, activities, exercises, seatwork, quizzes, polls, predictions, reflections, discussion prompts, checks for understanding, assessment items and other deliverables. Kept material: existing labs and their links, the 08 notebook and code demonstrations, worked examples, lecture companions as instructor-facing material, and review and report artifacts. The profile's `presentation_contract` and the baseline inventory in `orchestration/verification-scopes.yaml` resolve this rule for each deck.
 
 ### Requirement: Consistent theme and language [DD-08]
 

@@ -14,10 +14,11 @@ These future implementation tasks are intentionally unchecked. This authorizatio
 - [ ] 2.2 Check an approved representative artifact against all theme gaps; verify actual contrast, type, footer, fonts, glyphs and presenter navigation with full images and findings (DD-04–DD-08, RT-01–RT-03).
 - [ ] 2.3 Calibrate separate visual/academic packets; verify identity and complete report coverage against selected anchors (DR-01, DR-02).
 - [ ] 2.4 Check the 03 rebuild pilot sources, permissions, preservation and companion; verify all claims/diagrams/assets and baseline destinations have evidence (CA-01–CA-04, CP-01–CP-03, VE-01–VE-03).
+- [ ] 2.5 Read every content plan, rendered slide/state, speaker note and companion for student asks; verify presented material only, lab and notebook links without restated task lists, and an R12 rewrite or disposition for each inventoried baseline ask (DD-09, CP-01).
 
 ## 3. Evaluate adoption and hand off
 
-- [ ] 3.1 Complete standards adoption in the eight rebuilds and two revisions without dropping meaning; verify shared scenarios for each affected candidate and retain all mandatory findings (DD-01–DD-08, CA-03).
+- [ ] 3.1 Complete standards adoption in the eight rebuilds and two revisions without dropping meaning; verify shared scenarios for each affected candidate and retain all mandatory findings (DD-01–DD-09, CA-03).
 - [ ] 3.2 Apply the bounded stop policy; verify all-role usage counters, reserved handoff capacity and same-candidate acceptance without averaging (DR-03). Repair clear P2s with P0/P1s, synchronize slides/notes and check neighbours; verify reserved final P2 capacity and record the policy’s final-pass checks, targeted reviews and selected deliverable after acceptance.
 - [ ] 3.3 Perform report-only goldfish and deliver evidence indexes; verify final status, human evidence and publication/archival boundaries (DR-04). Run goldfish after any final P2 pass; distinguish author decisions from unfinished clear fixes and record each stopping bound.
 

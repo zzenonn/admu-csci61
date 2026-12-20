@@ -20,6 +20,8 @@ R03 selects eight full rebuilds using the baseline as source material; R04 retai
 
 Keep every baseline concept and practical outcome or record an explicit author-visible disposition under CP-01. Removals and replacements require recorded author approval; rebuilds may use a fresh slide structure with preserved prerequisites. Each future added slide/state gets a stable ID and source/requirement mapping; inherited slides keep lineage even if split. Sources and permissions follow the inventory, not assumptions about an embedded asset.
 
+R12/Q25 (2026-12-20, course author) adds DD-09: slides, speaker notes and lecture companions present material only and ask nothing of students until the author specifies deliverables. Labs, the 08 notebook, code demonstrations, worked examples, companions and review artifacts remain. DD-03 states what a figure shows rather than posing a question, and DD-07 names the material that follows a final talk instead of an audience action. Baseline wording that set students a task or question receives a rewrite or a dated R12 disposition under CP-01; the End-slide “Questions?” wording waits for Q26.
+
 Use DISCS at `273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39` and the course theme contract. Proposed `#FFFFFF` on `#0077A3` measures 5.039:1; actual pairs need candidate evidence. No role route or execution environment is selected.
 
 ## Risks / Trade-offs
@@ -34,7 +36,7 @@ Use integrated source baseline a747b8a and resolve Q11–Q14/Q18 where applicabl
 
 ## Execution and verification
 
-Requirements: CA-01, CA-02, CA-03, CA-04, CP-01, CP-02, CP-03, DD-01, DD-02, DD-03, DD-04, DD-05, DD-06, DD-07, DD-08, DR-01, DR-02, DR-03, DR-04, RT-01, RT-02, RT-03, VE-01, VE-02, VE-03. Scenario assignments are in `orchestration/verification-map.csv`; scope sets are in `orchestration/verification-scopes.yaml`.
+Requirements: CA-01, CA-02, CA-03, CA-04, CP-01, CP-02, CP-03, DD-01, DD-02, DD-03, DD-04, DD-05, DD-06, DD-07, DD-08, DD-09, DR-01, DR-02, DR-03, DR-04, RT-01, RT-02, RT-03, VE-01, VE-02, VE-03. Scenario assignments are in `orchestration/verification-map.csv`; scope sets are in `orchestration/verification-scopes.yaml`.
 
 Planning validation: `openspec validate --all --strict`. Future build/render commands remain unbound until Q13 and production authorization. Future evaluation requires all required rendered slides/states, source and preservation checks, full companion coverage, structured runtime outcomes and separate fresh visual/academic reports under the frozen policy. The raw checker’s zero exit cannot establish a pass. Goldfish is report-only after the main loop and any final P2 pass close.
 
@@ -46,4 +48,4 @@ Follow `final_p2_pass` in `orchestration/termination-policy.yaml` after acceptan
 
 ## Open Questions
 
-Q11–Q14, Q15b and Q18 remain open where applicable. Q10 remains a separate lab-index decision. Rebuild/revision modes and companion ownership are already answered; the future production run needs its own authority and resolved dependent inputs.
+Q11–Q14, Q15b, Q18 and Q26 remain open where applicable. Q10 remains a separate lab-index decision. Rebuild/revision modes and companion ownership are already answered; the future production run needs its own authority and resolved dependent inputs.
