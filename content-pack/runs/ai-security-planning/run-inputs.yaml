@@ -107,13 +107,13 @@ revision:
   reusable_evidence: Confirmed source identities and hashes only; no inherited execution, rendering or judge pass
   brief: content-pack/runs/ai-security-planning/revision-brief.md
 restructure:
-  decision: Insert lecture-only 06 after 05; shift old 06–10 upward once; eight rebuilds and two revise-only decks
+  decision: Insert lecture-only 06 after 05; shift old 06–10 upward once; eight rebuilds and two revise-only decks; R17 (2026-12-20) makes 08 a rebuild and maps old 06/07 jointly to new 07/08
   mapping: content-pack/restructure-map.md
   ownership: Sole planning writer now; supervisor later owns exact renames/indexes; deck runs own their content
     and row fragments
-  handoffs: 03 threat modeling → 04 boundaries → 05 input/output → 06 lecture; 07 concepts → 08 code demonstrations; 09 no
+  handoffs: 03 threat modeling → 04 boundaries → 05 input/output → 06 lecture; 07 classical/symmetric → 08 asymmetric/implementation/PQC, each with theory and code (R17); 09 no
     AI; 10 assisted triage/handling; 11 evidence
-  validation: Eleven unique deck numbers; eight existing lab identities; eight rebuilds/two revisions/one new lecture;
+  validation: Eleven unique deck numbers; eight existing lab identities; nine rebuilds/one revision/one new lecture (R17);
     preserved hashes and complete disposition maps; strict validation
   production_order:
     pilot: '03' # historical R05 pilot; superseded by R16
@@ -124,7 +124,7 @@ restructure:
 notes:
   explanations: Every rebuild produces its companion; each revise-only deck completes its companion in the revision;
     scaffold is planning only
-  practical_steps: 08 notebook/demos and 11 demos/Lab 08 execute literally before acceptance using recorded environments,
+  practical_steps: 07 and 08 demonstration notebooks (R17) and 11 demos/Lab 08 execute literally before acceptance using recorded environments,
     input hashes, outputs and mismatch repair evidence
   verification: NOT RUN; no practical, renderer, judge or production environment executed
   references: content-pack/source-verification.md and orchestration/source-asset-inventory.csv

@@ -162,7 +162,7 @@ Slides, progressive states, speaker notes and lecture companions SHALL present m
 
 - **WHEN** the content plan, every rendered slide and state, the speaker notes and the lecture companion are read in order
 - **THEN** each presents material, and none asks students to answer, predict, compare, choose, judge, discuss, reflect, run, complete or submit anything; a rhetorical question addressed to the audience appears as a statement, while a question that is part of the subject, such as an assessment criterion or an investigator's question, is explained in place.
-- **AND** existing labs, the 08 notebook and code demonstrations are named with their paths and what they cover, while their instructions stay in the lab or notebook; recap and End slides assign no audience action.
+- **AND** existing labs, the 07 and 08 demonstration notebooks and code demonstrations are named with their paths and what they cover, while their instructions stay in the lab or notebook; recap and End slides assign no audience action.
 - **AND** baseline wording that set students a task or question is rewritten as presented material or removed with a dated R12 disposition under CP-01; any remaining ask is a blocking finding.
 
 The following requirements also apply to every applicable instance of this scenario:

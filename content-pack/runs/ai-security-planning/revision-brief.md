@@ -12,7 +12,7 @@ R06–R10, dated 2026-12-20 with authority course author, refine 01–06 and sha
 
 ## Required changes
 
-Keep every baseline concept, example, caveat, visual meaning and practical outcome, or record its explicit author-visible disposition under CP-01. Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch, using the existing decks as sources. Keep and revise 08 and 11. Produce complete slide-order companions in every rebuild and complete them in the two revisions.
+Keep every baseline concept, example, caveat, visual meaning and practical outcome, or record its explicit author-visible disposition under CP-01. Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch, using the existing decks as sources. Keep and revise 08 and 11. Produce complete slide-order companions in every rebuild and complete them in the two revisions. R17 (2026-12-20, course author) supersedes this for 08: 07 and 08 are both rebuilt, integrating theory and code from both old crypto decks.
 
 Remove: no blanket removal authority. The 07 design maps theory topics to retained explanations and existing 08 code demonstrations. A clear factual correction records its evidence under R03; a removal or replacement needs a dated author disposition.
 

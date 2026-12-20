@@ -10,7 +10,7 @@ The course has no shared specification or evidence contract. The AI curriculum c
 - Bind the standards to the CSCI 61 audience, existing paths and pinned DISCS theme.
 - Record production gaps and unresolved author choices without claiming current deck compliance.
 - Require slides, speaker notes and lecture companions to present material without student asks or deliverables (DD-09, R12).
-- Apply the refreshed `5e51a4d` clear-fix workflow, paired slide/notes repairs, defect deduplication and reserved final P2 pass to the eight rebuilds, two revisions and new lecture deck.
+- Apply the refreshed `5e51a4d` clear-fix workflow, paired slide/notes repairs, defect deduplication and reserved final P2 pass to the rebuilds, revisions and new lecture deck (nine rebuilds and one revision after R17).
 
 ## Capabilities
 

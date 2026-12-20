@@ -18,7 +18,7 @@ These future implementation tasks are intentionally unchecked. This authorizatio
 
 ## 3. Evaluate adoption and hand off
 
-- [ ] 3.1 Complete standards adoption in the eight rebuilds and two revisions without dropping meaning; verify shared scenarios for each affected candidate and retain all mandatory findings (DD-01–DD-09, CA-03).
+- [ ] 3.1 Complete standards adoption in the nine rebuilds and one revision (R17 makes 08 a rebuild) without dropping meaning; verify shared scenarios for each affected candidate and retain all mandatory findings (DD-01–DD-09, CA-03).
 - [ ] 3.2 Apply the bounded stop policy; verify all-role usage counters, reserved handoff capacity and same-candidate acceptance without averaging (DR-03). Repair clear P2s with P0/P1s, synchronize slides/notes and check neighbours; verify reserved final P2 capacity and record the policy’s final-pass checks, targeted reviews and selected deliverable after acceptance.
 - [ ] 3.3 Perform report-only goldfish and deliver evidence indexes; verify final status, human evidence and publication/archival boundaries (DR-04). Run goldfish after any final P2 pass; distinguish author decisions from unfinished clear fixes and record each stopping bound.
 

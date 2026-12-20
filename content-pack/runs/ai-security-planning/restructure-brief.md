@@ -2,7 +2,7 @@
 
 ## Decision and baseline
 
-A01 and R01–R05, dated 2026-12-16 with authority course author, define eleven decks: eight rebuilds, two retained-deck revisions with execution testing, and new lecture-only 06. Pilot 03 first, then 06; schedule the remaining decks after author review of the pilot. Q15b retains class-time pacing.
+A01 and R01–R05, dated 2026-12-16 with authority course author, define eleven decks: eight rebuilds, two retained-deck revisions with execution testing, and new lecture-only 06. Pilot 03 first, then 06; schedule the remaining decks after author review of the pilot. Q15b retains class-time pacing. R17 (2026-12-20, course author) later restructures 07/08 into two integrated rebuilds from both old crypto decks (nine rebuilds, one revision); see `content-pack/decks/07-08-coverage-map.md`.
 
 R06–R10, dated 2026-12-20 with authority course author, refine only 01–06 and affected shared planning: 03 gains the payment risk case; 04 gains operational IAM and contains no AI content; its four AI applications move to 06. Record source-item moves through the canonical map. The 07–11 changes remained outside that pass. R12 (same date and authority) applies the presentation-only rule DD-09 to all eleven decks.
 

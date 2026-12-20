@@ -34,3 +34,7 @@ Commit `16f73e2` on `main` (“Crypto Hands-On: remove the image exercise and st
 
 The `ecb-image` slide keeps its pre-rendered ECB/CBC images as a demonstration. The removed exercise is a dated author disposition under CP-01, not a coverage gap.
 
+## 2026-12-20 R17 restructure of 07/08
+
+R17 (course author) rebuilds both crypto decks from BASE-06, BASE-07 and NOTEBOOK-07. `content-pack/decks/07-08-coverage-map.md` uses the identities above: BASE-06 at `a747b8a` (66 slides) and BASE-07/NOTEBOOK-07 at `16f73e2` (65 slides, 66 cells). On 2026-12-20 the `16f73e2` files were read with `git show` and their SHA-256 values matched this record; this branch's working copies still have the pre-`16f73e2` bytes (deck `fab2b60a…`, notebook `744ecc44…`). No source byte changed in the R17 pass; the ecb-image images are not reused (Q18; regeneration pending Q28).
+
