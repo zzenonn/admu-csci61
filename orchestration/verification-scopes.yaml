@@ -452,6 +452,8 @@ decks:
     baseline_path: slides/07_cryptography_hands_on.bento.html
     author_removed_ids:
       seatwork: R11; removed with its notebook cells on main in b4159d3; 66 to 65 slides
+    author_edits_after_removal: 16f73e2 removed notebook cells 21-22 (ECB/CBC image exercise; 68 to 66 cells) and
+      student-directed wording in ecb-image and openssl notes; slide identities unchanged
     baseline_slide_ids:
     - cover
     - agenda

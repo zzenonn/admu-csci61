@@ -2,7 +2,7 @@
 
 ## Context
 
-BASE-07 had 66 slides at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. The author removed the encrypt-and-sign seatwork slide and its notebook cells on `main` in `b4159d3` (R11, 2026-12-20), leaving 65 slides; `content-pack/baseline-verification.md` records the post-removal identities. The deck becomes 08 through the exact restructure map. R04 (2026-12-16, course author) selects revision of the retained deck with execution testing. Prior evaluated candidate and production run: none supplied; existing files are preservation sources.
+BASE-07 had 66 slides at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. The author removed the encrypt-and-sign seatwork slide and its notebook cells on `main` in `b4159d3` (R11, 2026-12-20), leaving 65 slides. The author's `16f73e2` on `main` (same date) then removed the notebook's “Exercise: encrypt an image with ECB and CBC” cells (zero-based 21–22; 68 → 66 cells), the `ecb-image` note pointing to that exercise and the `openssl` note's “Try -showcerts” instruction. `content-pack/baseline-verification.md` records the post-removal identities; the revision starts from `16f73e2`. The deck becomes 08 through the exact restructure map. R04 (2026-12-16, course author) selects revision of the retained deck with execution testing. Prior evaluated candidate and production run: none supplied; existing files are preservation sources.
 
 ## Goals / Non-Goals
 
@@ -10,7 +10,9 @@ Keep the deck’s teaching structure and practical outcomes, add the approved AI
 
 ## Decisions
 
-Keep the existing signature code and briefly connect it to model-file integrity/provenance beside sign-v/sign. Label the model analogy conceptual and distinguish trusted origin/integrity from safe behavior. Preserve all classical ciphers, XOR/OTP, block modes, hashes/HMAC/passwords, public-key/hybrid examples, key exchange, PKI and key management. The removed `seatwork` identity has a dated author disposition (R11) and is neither restored nor replaced.
+Keep the existing signature code and briefly connect it to model-file integrity/provenance beside sign-v/sign. Label the model analogy conceptual and distinguish trusted origin/integrity from safe behavior. Preserve all classical ciphers, XOR/OTP, block modes, hashes/HMAC/passwords, public-key/hybrid examples, key exchange, PKI and key management. The removed `seatwork` identity has a dated author disposition (R11) and is neither restored nor replaced. The `ecb-image` slide keeps its pre-rendered ECB/CBC images as a demonstration; the removed notebook exercise is not restored.
+
+R12 (2026-12-20, course author) applies DD-09. Slides and notes present code with captured output and name the notebook path; they do not ask students to run code. Rewrite the remaining baseline wording: `agenda` notes “code students run in the notebook” describe the notebook code; `speed-code` notes “Run it in the notebook; your numbers will differ” state that timings vary by machine; the `end` “Questions?” wording waits for Q26.
 
 Keep notebook, code and practical learning outcomes; execution may require source-backed corrections, which remain visible in the preservation diff. No model download, training, model-specific code exercise or other student deliverable is added.
 

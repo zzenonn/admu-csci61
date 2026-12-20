@@ -4,7 +4,7 @@ All tasks are future production work and remain unchecked. This pass is planning
 
 ## 1. Prepare the retained-deck revision
 
-- [ ] 1.1 Confirm pilot review, assigned schedule, production authority and applicable Q11–Q14/Q18 answers; verify baseline a747b8a with the R11 seatwork removal (b4159d3, 65 slides), exact path map and a fresh bounded run with final-P2/handoff reserves (CS-03, CS-08, DR-03).
+- [ ] 1.1 Confirm pilot review, assigned schedule, production authority and applicable Q11–Q14/Q18 answers; verify baseline a747b8a with the R11 seatwork removal (b4159d3, 65 slides) and the 16f73e2 image-exercise and notes removal (notebook 66 cells), exact path map and a fresh bounded run with final-P2/handoff reserves (CS-03, CS-08, DR-03).
 - [ ] 1.2 Pin the supported tool stack and exclusive environment; verify versions, host/resources, learner context, official downloads/integrity and input identities before documenting results (CA-02, D08-03).
 
 ## 2. Revise content and verify practicals
@@ -12,7 +12,7 @@ All tasks are future production work and remain unchecked. This pass is planning
 - [ ] 2.1 Integrate the approved A08 examples into the retained deck; verify exact sources, evidence labels and bounded claims against the specification (D08-01, CA-01).
 - [ ] 2.2 Execute the full notebook and every demonstration end to end; retain literal command/cell/action records, actual outputs, exit outcomes, timestamps and environment/input hashes for every required step (D08-03).
 - [ ] 2.3 Compare all observed outputs with slides and applicable lab instructions; verify nonempty outputs and claimed invariants, route mismatches to content writer or builder, and rerun affected work after repair (include a fresh full clean-kernel notebook run; CA-02, D08-03).
-- [ ] 2.4 Complete the companion in slide order from verified evidence; verify explanations, source citations, limitations, setup, cleanup and explicitly unrun branches agree with slides and practicals (CA-03, D08-02).
+- [ ] 2.4 Complete the companion in slide order from verified evidence; verify explanations, source citations, limitations, setup, cleanup and explicitly unrun branches agree with slides and practicals, and that slides, speaker notes and companion ask nothing of students (CA-03, D08-02, DD-09).
 - [ ] 2.5 Complete the preservation/disposition map and scoped standards corrections; verify every source concept, example, practical outcome and approved AI addition remains accounted for (CP-01, D08-02).
 
 ## 3. Evaluate the revised deck

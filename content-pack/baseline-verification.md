@@ -22,3 +22,15 @@ Commit `b4159d3` on `main`, merged into this branch at `33e0416`, removed the en
 
 The removal is a dated author disposition under CP-01, not a coverage gap. No other baseline record changed.
 
+## 2026-12-20 author edit 16f73e2 to BASE-07
+
+Commit `16f73e2` on `main` (“Crypto Hands-On: remove the image exercise and student-directed wording in notes”) is not yet merged into this branch. It was read with `git show` and compared with its parent `33e0416`. It removes the notebook's “Exercise: encrypt an image with ECB and CBC” markdown cell and its `encrypt_image` code cell (zero-based cells 21–22; 68 → 66 cells). In the deck it changes two speaker notes only: `ecb-image` no longer says “The notebook has the same exercise.”, and `openssl` replaces “Run in a terminal (Kali or any Linux/macOS)… Try -showcerts to see the whole chain.” with descriptive wording. Slide identities, visible text and screenshots are unchanged. Authority: course author, consistent with R12/Q25. The 08 revision starts from these identities:
+
+| Path | SHA-256 | Count |
+|---|---|---|
+| `slides/07_cryptography_hands_on.bento.html` | `b5e55553d991d8dc8fed6a7d2fc3ba9c6327b2d19a9c742f37824649efdeb8b2` | 65 slides |
+| `notebooks/07_cryptography_hands_on.ipynb` | `8b9a50c6ec946047f0b59865008bcc6bbc8cb1f963214d87ddd9401fe7ac3782` | 66 cells |
+| `slides/screenshots/07_cryptography_hands_on` | `bbc337ca11c7430c0b3f6bd5fa43466d8da98482d423b8e49bcb9aa808edceb4` | 65 files, unchanged |
+
+The `ecb-image` slide keeps its pre-rendered ECB/CBC images as a demonstration. The removed exercise is a dated author disposition under CP-01, not a coverage gap.
+
