@@ -13,7 +13,7 @@ These future production tasks remain unchecked. R01/R05 are recorded 2026-12-16 
 - [ ] 2.2 Write paired direct/indirect injection and retrieval/tool explanations; integrate untrusted context zones and least privilege for agent tools from former D04-01/D04-02 into B04. Verify attacker control, application enforcement, illustrative effects, the XSS distinction and the backward reference to 04's general principles (D06-05, D06-06, CA-02, R08).
 - [ ] 2.3 Explain poisoning, supply chain and layered controls; integrate zero trust for model output and human approval before risky actions into B06. Verify lifecycle/signature limits and granted/absent/denied approval paths, reject model-authored approval claims and map all four relocated applications to OWASP sources and the companion (D06-07, D06-08, R08).
 - [ ] 2.4 Create the three editable visual sources and preceding explanations; verify their semantic relationships and redundant labels in content review (D06-02, VE-01).
-- [ ] 2.5 Write the full slide-order companion and recap–End pair; verify explanations, sources, caveats, three takeaways, the 07 bridge and 11 later-use pointer (CA-03, D06-09, DD-07).
+- [ ] 2.5 Write the full slide-order companion and recap–End pair; verify explanations, sources, caveats, three takeaways, the 07 bridge and 11 later-use pointer, and that slides, speaker notes and companion ask nothing of students (CA-03, D06-09, DD-07, DD-09).
 
 ## 3. Build and evaluate
 

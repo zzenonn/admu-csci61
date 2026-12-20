@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Teach undergraduate students to analyze LLM application trust boundaries and justify controls through sourced lecture examples and editable diagrams.
+Explain LLM application trust boundaries and the controls that address them to undergraduate students through sourced lecture examples and editable diagrams.
 
-Authority: A01/R01, 2026-12-16, and R08, 2026-12-20, course author. Sources: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, OWASP-AGENCY, NIST-AML and ATLAS. R08 relocates former D04-01/D04-02 outcomes into D06-06/D06-08. The detailed lecture sequence is in content-pack/decks/06-ai-security.md.
+Authority: A01/R01, 2026-12-16, and R08, 2026-12-20, course author. Sources: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, OWASP-AGENCY, NIST-AML and ATLAS. R08 relocates former D04-01/D04-02 outcomes into D06-06/D06-08. R12, 2026-12-20, course author: slides, speaker notes and companion ask nothing of students (DD-09). The detailed lecture sequence is in content-pack/decks/06-ai-security.md.
 
 ## ADDED Requirements
 
@@ -14,8 +14,8 @@ The deck SHALL explain user input, application instructions, optional retrieval,
 
 #### Scenario: Trace an ordinary request
 
-- **WHEN** a student follows D06-B01
-- **THEN** the student can locate each component, explain which data enters inference, identify the application that authorizes tool effects, and distinguish training-data changes from runtime context.
+- **WHEN** D06-B01 and its companion entries are reviewed
+- **THEN** they show each component, explain which data enters inference, identify the application that authorizes tool effects, and distinguish training-data changes from runtime context.
 
 ### Requirement: Editable boundary and comparison visuals [D06-02]
 
@@ -24,7 +24,7 @@ The deck SHALL include an editable application trust-boundary diagram, paired di
 #### Scenario: Inspect the three required visuals
 
 - **WHEN** the reviewer compares each diagram source with the rendered sequence
-- **THEN** all required components and trust boundaries are legible, attack origin and consequence are distinguished, controls map to boundaries and clearly labelled illustrative cases, and a preceding explanation states what to inspect.
+- **THEN** all required components and trust boundaries are legible, attack origin and consequence are distinguished, controls map to boundaries and clearly labelled illustrative cases, and a preceding explanation states what each visual shows.
 
 ### Requirement: Dated OWASP risk map [D06-04]
 
@@ -58,10 +58,10 @@ The deck SHALL place prompts and retrieved context in an untrusted zone and appl
 
 The deck SHALL distinguish poisoning of training/fine-tuning or retrieval data from tampering with supplied model artifacts or dependencies. It SHALL explain verification of origin and integrity without claiming that signatures prove safe behavior.
 
-#### Scenario: Locate a poisoned or substituted artifact
+#### Scenario: Explain a poisoned or substituted artifact
 
-- **WHEN** the learner compares a changed dataset/document and a replaced model file
-- **THEN** the learner identifies the affected lifecycle stage, asset and integrity boundary, and selects an appropriate data or artifact check with its limitations; claim sources distinguish taxonomy from a measured exploit.
+- **WHEN** D06-B05 presents a changed dataset/document and a replaced model file
+- **THEN** the explanation names the affected lifecycle stage, asset and integrity boundary, and the appropriate data or artifact check with its limitations; claim sources distinguish taxonomy from a measured exploit.
 
 ### Requirement: Defences tied to application boundaries [D06-08]
 

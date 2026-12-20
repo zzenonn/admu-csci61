@@ -8,7 +8,7 @@ Change: `openspec/changes/add-deck-06-ai-security/`. Capability: `deck-06-ai-sec
 
 ## Purpose and sequence
 
-Students will trace an LLM request through application boundaries, identify where untrusted content can affect behavior, and justify controls through sourced conceptual examples.
+The lecture traces an LLM request through application boundaries, shows where untrusted content can affect behavior, and explains the controls through sourced conceptual examples. Under R12 (2026-12-20, course author), slides, speaker notes and companion present this material and ask nothing of students (DD-09).
 
 | Beat | Explanation and observable takeaway | Source / requirements |
 |---|---|---|
@@ -47,7 +47,7 @@ Do not expand brief survey categories into extra course sections. Proposed missi
 2. A paired direct/indirect injection trace using the same benign task. Label attacker control, instruction/data confusion, attempted action and application consequence.
 3. A before/after control diagram or table tying each selected hardening control to a boundary and its expected effect in a labelled lecture example. Include the human approval point for the illustrative risky action, independent validation of model output, least-privilege tool/data permissions and the untrusted context zone. Show that missing or denied approval blocks execution and a model-generated approval claim is insufficient.
 
-Introduce each visual's question before showing it. Use native DISCS primitives and the profile's measured contrast choices. No generated or documentary imagery is required.
+State what each visual shows before showing it. Use native DISCS primitives and the profile's measured contrast choices. No generated or documentary imagery is required.
 
 ## Lecture evidence
 

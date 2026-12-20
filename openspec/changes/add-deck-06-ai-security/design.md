@@ -18,6 +18,8 @@ Use OWASP-AGENCY's minimum functionality/permissions, human approval and complet
 
 Use three editable visuals: application boundaries, paired injection traces and a control map with expected effects. Label all illustrative outputs and do not imply measurement. This lets the lecture explain application-enforced authorization without a selected model or execution environment.
 
+R12 (2026-12-20, course author) applies DD-09: the traces, control map and companion are presented and explained by the lecture. No slide or note asks students to trace, classify, choose a control or predict an outcome.
+
 Create a canonical content plan with stable slide/state IDs, source/requirement mappings and speaker notes, plus the complete slide-order lecture companion. Use the pinned DISCS theme and numeric contrast choices in the shared profile; the proposed title-bar pair is 5.039:1.
 
 ## Risks / Trade-offs
