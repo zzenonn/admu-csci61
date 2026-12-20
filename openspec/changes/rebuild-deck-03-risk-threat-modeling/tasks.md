@@ -16,6 +16,9 @@ These are future production tasks. The approved pass is planning only; all tasks
 - [ ] 2.5 Integrate phishing, voice/video deepfakes and impersonation into 13–16 and 20; verify all examples and original agent categories without a new section. (D03-03; content writer and academic review).
 - [ ] 2.6 Resolve the duplicate cover heading; preserve accidental, structural and environmental threat agents and the existing RASQ social-engineering vector. Verify the correction record, authoritative source support and preserved meaning in the plan and companion (CA-01, CP-01).
 - [ ] 2.7 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer (CA-03, DD-07).
+- [ ] 2.8 Place the Apple Pay Express Transit/Visa case after risk responses and inherent/residual/acceptable risk; map every technical/disclosure claim to EMV-RP sections and every public quotation to its named speaker and labelled 2021 secondary source. Verify paper-time status, comparison limits and absence of protocol fields, message contents or attack steps (D03-06, CA-01).
+- [ ] 2.9 Write the stakeholder/control comparison; distinguish reported fraud checks from observed tests, financial transfer from mitigation, and analytical dispute/remote-lock candidates from verified effects. Verify likelihood uncertainty, changing costs, risk ownership and source limits in the plan and companion (D03-07).
+- [ ] 2.10 Specify the two-perspective risk-register discussion and answer guidance; verify both rows require assumptions, residual/acceptable risk, a chosen response, rationale and review trigger, with no invented incidence or required corporate motive (D03-08).
 
 ## 3. Construct and evaluate the rebuilt deck
 

@@ -9,6 +9,8 @@ This legacy deck was converted from PowerPoint. The course author selected a ful
 - Rebuild the deck from scratch using BASE-03 (47 source slides) under content-preservation; keep every baseline concept or an explicit author-visible disposition.
 - Retain risk/assets, threat modeling, agents, aggregation, impact, attack surfaces, assessment/registers, responses, controls and residual risk. Integrate ATLAS with methodologies; prompts, documents, tools and model files with attack surfaces; phishing, voice/video deepfakes and impersonation with the existing agent/vector content.
 - Resolve the duplicate cover heading; preserve accidental, structural and environmental threat agents and the existing RASQ social-engineering vector.
+- Add the Apple Pay Express Transit/Visa risk-decision case after responses and residual/acceptable risk. Use the published paper for technical/disclosure facts and labelled 2021 secondary reporting for public statements; keep the explanation at consequence level.
+- Compare stakeholder costs, compensating controls, financial transfer and mitigation feasibility, then ask students to complete Visa/cardholder risk-register rows and justify responses.
 - Produce a complete lecture companion in slide order and fresh whole-deck evidence under the bounded repair policy.
 
 ## Capabilities
@@ -26,3 +28,5 @@ None; no accepted capabilities exist. This change replaces the earlier revision 
 Future `slides/03_risk_and_threat_modeling.bento.html`, `notes/03_risk_and_threat_modeling.md`, editable content/visual sources and fresh screenshots. BASE-03 remains historical evidence. Shared standards and the exact restructure map apply.
 
 Authority: A05/R03, 2026-12-16, course author. R05 selects this rebuild as the first pilot. This pass writes planning only; all production tasks remain unchecked.
+
+R06, 2026-12-20, authority course author, adds the case within that pilot. Its source and content boundaries are in `content-pack/decks/03-risk-threat-modeling.md` and `content-pack/source-verification.md`.
