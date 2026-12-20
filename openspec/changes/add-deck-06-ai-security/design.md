@@ -12,6 +12,10 @@ Explain one LLM application through consistent boundary diagrams, sourced mechan
 
 Use ordered beats D06-B01–B06 and B08 from `content-pack/decks/06-ai-security.md`. Introduce application anatomy before the dated OWASP map, then direct/indirect injection, retrieval/tools, poisoning/supply chain, layered controls and the recap. Retain the existing beat IDs for source continuity.
 
+R08 (2026-12-20, authority course author) moves all A06 AI design applications from 04 into B04/B06. Retire former planned D04-01/D04-02 and carry their outcomes in D06-06/D06-08. B04 separates untrusted prompts/retrieval, the model, application authorization and tool/data effects; limit agent tools and data through least privilege. B06 applies zero trust to model output through independent validation and policy enforcement, and human approval before risky actions. An absent or denied approval blocks the action; a model-generated approval claim grants no permission. Refer backward to 04's general least privilege, zero trust, approval and trust-zone principles. No AI example is needed in 04 to establish these prerequisites.
+
+Use OWASP-AGENCY's minimum functionality/permissions, human approval and complete mediation guidance with OWASP-INJECTION and OWASP-OUTPUT. Update the existing boundary/control visuals and companion instead of adding a separate principles section. Include all four applications in source and requirement maps; keep outcomes illustrative and lecture-only.
+
 Use three editable visuals: application boundaries, paired injection traces and a control map with expected effects. Label all illustrative outputs and do not imply measurement. This lets the lecture explain application-enforced authorization without a selected model or execution environment.
 
 Create a canonical content plan with stable slide/state IDs, source/requirement mappings and speaker notes, plus the complete slide-order lecture companion. Use the pinned DISCS theme and numeric contrast choices in the shared profile; the proposed title-bar pair is 5.039:1.

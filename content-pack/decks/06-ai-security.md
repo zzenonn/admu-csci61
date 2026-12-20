@@ -2,6 +2,8 @@
 
 Planning run: `ai-security-planning`. The 03 rebuild is the first pilot; 06 follows. R01/R05, dated 2026-12-16 with authority course author, make this a lecture deck. Class-time pacing remains Q15b. Production is outside this planning pass.
 
+R08, dated 2026-12-20 with authority course author, relocates all four former A06 applications from 04 into D06-B04/B06. 04 provides general design principles and contains no AI teaching.
+
 Change: `openspec/changes/add-deck-06-ai-security/`. Capability: `deck-06-ai-security`. Future deck: `slides/06_ai_security.bento.html`. Future companion: `notes/06_ai_security.md`. Practical applicability: none; software stack `[]`; host and lab path not applicable because this deck is lecture-only.
 
 ## Purpose and sequence
@@ -13,9 +15,9 @@ Students will trace an LLM request through application boundaries, identify wher
 | D06-B01 | Explain a user request, application instructions, optional retrieval, model inference/output and application-mediated tool request. Distinguish the model from the application and training from inference at introductory depth. | OWASP-INJECTION, OWASP-2025; D06-01 |
 | D06-B02 | Locate the ten OWASP 2025 categories in the application. Give each a short meaning and example; use the list as an organizing reference, not proof of completeness. | OWASP-2025; D06-04 |
 | D06-B03 | Compare direct injection in user input with indirect injection in a retrieved document. Show the task, attacker-controlled text, crossed trust boundary and consequence. Prompt injection is not the same mechanism as XSS. | OWASP-INJECTION; D06-05 |
-| D06-B04 | Explain why retrieval relevance does not establish trust or access rights. Show how excessive tool privileges turn model-generated requests into actions. | OWASP-2025, OWASP-INJECTION; D06-06 |
+| D06-B04 | Explain why retrieval relevance does not establish trust or access rights. Place prompts/retrieved context in an untrusted zone and apply least privilege to agent tools and data. Separate the model, application authorization and tool effects; refer backward to 04. | OWASP-2025, OWASP-INJECTION, OWASP-AGENCY; D06-06; former D04-01/D04-02 |
 | D06-B05 | Distinguish poisoning training/fine-tuning or retrieval data from tampering with a supplied model/dependency. Identify the artifact and affected integrity boundary. | NIST-AML, OWASP-SUPPLY; D06-07 |
-| D06-B06 | Map controls to boundaries: context separation, data access checks, constrained tools, argument validation, safe output handling, approval before risky actions, resource limits and verified artifacts. State remaining uncertainty. | OWASP-INJECTION, OWASP-OUTPUT, OWASP-SUPPLY; D06-08 |
+| D06-B06 | Apply 04's general principles to the B04 boundaries: least privilege, zero trust for model output, context separation and human approval before risky actions. Map access checks, constrained tools/arguments, safe output handling, resource limits and verified artifacts to their risks. Model text grants no authority; show granted/absent/denied approval and remaining limits. | OWASP-INJECTION, OWASP-OUTPUT, OWASP-AGENCY, OWASP-SUPPLY; D06-08; former D04-01/D04-02 |
 | D06-B08 | Recap three takeaways, bridge to 07 Cryptography and point to later evidence/provenance in 11. Follow with a separate sign-off End. | D06-09, DD-07 |
 
 B01 precedes the risk map. B03/B04 precede control selection. B01–B06 and B08 retain their stable beat identities. These are beats, not a fixed slide count. Added explanation can split a beat without removing its meaning. Preserve 03 threat modeling, 04 least privilege and 05 validation/output handling as explicit prerequisites.
@@ -43,7 +45,7 @@ Do not expand brief survey categories into extra course sections. Proposed missi
 
 1. An application diagram: user → application → optional retrieval → model → application output/tool mediation. Distinguish trusted policy/configuration, untrusted input/context, data access and tools. Use text labels and boundary shapes; no colour-only meaning.
 2. A paired direct/indirect injection trace using the same benign task. Label attacker control, instruction/data confusion, attempted action and application consequence.
-3. A before/after control diagram or table tying each selected hardening control to a boundary and its expected effect in a labelled lecture example. Include the human approval point for the simulated risky action.
+3. A before/after control diagram or table tying each selected hardening control to a boundary and its expected effect in a labelled lecture example. Include the human approval point for the illustrative risky action, independent validation of model output, least-privilege tool/data permissions and the untrusted context zone. Show that missing or denied approval blocks execution and a model-generated approval claim is insufficient.
 
 Introduce each visual's question before showing it. Use native DISCS primitives and the profile's measured contrast choices. No generated or documentary imagery is required.
 
@@ -55,7 +57,7 @@ Use authoritative source passages to support each mechanism and limit. The acade
 
 ## Sources, notes and closing
 
-Sources are depth references: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, NIST-AML and ATLAS in the source inventory. Paraphrase claims with dated citations. No source artwork or prior-course text is licensed by inclusion in that inventory.
+Sources are depth references: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, OWASP-AGENCY, NIST-AML and ATLAS in the source inventory. The former D04 OWASP occurrences move into B04/B06 and are recorded there without duplicating active source rows. Paraphrase claims with dated citations. No source artwork or prior-course text is licensed by inclusion in that inventory.
 
 The companion follows the eventual slide IDs. Explain the diagrams, each risk category, the direct/indirect comparison, control limits and the distinction between expected effects and observations. Planning does not supply observed outputs.
 

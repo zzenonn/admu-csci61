@@ -4,7 +4,7 @@
 
 Teach undergraduate students to analyze LLM application trust boundaries and justify controls through sourced lecture examples and editable diagrams.
 
-Authority: A01/R01, 2026-12-16, course author. Sources: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, NIST-AML and ATLAS. The detailed lecture sequence is in content-pack/decks/06-ai-security.md.
+Authority: A01/R01, 2026-12-16, and R08, 2026-12-20, course author. Sources: OWASP-2025, OWASP-INJECTION, OWASP-SUPPLY, OWASP-OUTPUT, OWASP-AGENCY, NIST-AML and ATLAS. R08 relocates former D04-01/D04-02 outcomes into D06-06/D06-08. The detailed lecture sequence is in content-pack/decks/06-ai-security.md.
 
 ## ADDED Requirements
 
@@ -46,12 +46,13 @@ The deck SHALL compare direct attacker instructions in user input with indirect 
 
 ### Requirement: Retrieval and tool risk boundaries [D06-06]
 
-The deck SHALL explain untrusted retrieval content, data access boundaries and excessive agent tool privileges. Relevance, model confidence and a tool request SHALL not be presented as authorization.
+The deck SHALL place prompts and retrieved context in an untrusted zone and apply least privilege to agent tools and data. It SHALL distinguish the model, application authorization and tool effects, referring backward to 04's general principles. Relevance, model confidence and a tool request SHALL not be presented as authorization.
 
 #### Scenario: Evaluate a retrieved instruction and tool request
 
 - **WHEN** a relevant retrieved document asks for an action beyond the user task
 - **THEN** the example separates retrieval from access authorization and tool execution; a control outside the model limits data and tools to permitted scope and requests approval before the illustrative risky action.
+- **AND** B04's labelled boundary diagram and companion identify untrusted context, model output, application enforcement and protected effects; all four relocated AI applications are integrated with B06 and attributed to 04's general design principles.
 
 ### Requirement: Poisoning and model supply chain [D06-07]
 
@@ -64,12 +65,13 @@ The deck SHALL distinguish poisoning of training/fine-tuning or retrieval data f
 
 ### Requirement: Defences tied to application boundaries [D06-08]
 
-The deck SHALL connect context separation, access checks, constrained tools/arguments, safe output handling, human approval, resource limits and verified artifacts to their relevant risks. It SHALL explain that prompt instructions alone are not an enforceable authorization boundary.
+The deck SHALL connect context separation, access checks, constrained tools/arguments, zero trust for model output, safe output handling, human approval, resource limits and verified artifacts to their risks. It SHALL apply 04's general principles through enforcement outside the model. Prompt instructions or model-authored approval claims SHALL not constitute authorization.
 
 #### Scenario: Assess control effects and limits
 
 - **WHEN** the before/after control map is reviewed
 - **THEN** each chosen control names its boundary and expected effect, the lecture traces how application policy handles approval absent or denied before a protected action, and distinguishes expected control effects from observed results. Illustrative outputs remain labelled; no execution result is asserted.
+- **AND** B06 shows validation/policy enforcement before model output affects tools or data, limits tools to the task's privileges, and requires human approval before the risky action; granted approval still passes the application's other access checks. The companion cites OWASP-AGENCY, OWASP-INJECTION and OWASP-OUTPUT and connects to B04's untrusted context zone.
 
 ### Requirement: Prerequisite and closing continuity [D06-09]
 

@@ -8,6 +8,7 @@ Students need to connect injection, threat modeling and least privilege to an LL
 
 - Plan application anatomy, the dated OWASP LLM Top 10, direct/indirect injection, retrieval/tool risks, poisoning, model supply chain and defences.
 - Specify editable diagrams, a complete lecture companion and clearly labelled conceptual examples.
+- Integrate the four former 04 AI applications into retrieval/tool boundaries and layered defences: agent least privilege, zero trust for model output, human approval before risky actions and untrusted context as a trust zone.
 - Preserve the 03/04/05 prerequisites and hand off to new 07 cryptography.
 
 ## Capabilities
@@ -25,3 +26,5 @@ None. The repository has no accepted OpenSpec capabilities. Existing-deck revisi
 Future slides/06_ai_security.bento.html and notes/06_ai_security.md. The new lecture deck follows the 03 rebuild pilot under R05; pacing stays Q15b. Nothing is built or executed now.
 
 Authority: A01/R01/R05, 2026-12-16, course author. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
+
+R08, 2026-12-20, authority course author, moves all A06 applications here; 04 teaches general design without AI content. D06-06/D06-08 retain the moved outcomes and refer backward to 04.

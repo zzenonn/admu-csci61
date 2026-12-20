@@ -11,10 +11,12 @@ These are future production tasks. The approved pass is planning only; all tasks
 
 - [ ] 2.1 Inventory every source slide’s concepts, examples, caveats, visuals and practical outcomes; deliver the author-visible keep/move/correct/disposition map and verify no baseline item is missing (D04-03, CP-01).
 - [ ] 2.2 Write a new canonical slide plan with stable IDs, assertions, kickers, editable visual intent, sources and speaker notes; verify approved concepts and additions form a connected flow (DD-01–DD-03, D04-04).
-- [ ] 2.3 Integrate agent least privilege and pre-action approval; verify allowed, absent-approval and denied-approval paths in the diagram and companion. (D04-01; content writer and academic review).
-- [ ] 2.4 Integrate output/context trust zones; verify application enforcement separates untrusted text from protected effects. (D04-02; content writer and academic review).
+- [ ] 2.3 Preserve every named Secure Access model and MFA; correct p49's title and consolidate p50/p39 with both source identities retained. Verify 04 contains no AI teaching and the former applications map to D06-06/D06-08 under R08 (D04-05, CP-01).
+- [ ] 2.4 Add lifecycle provisioning/deprovisioning and periodic access review/recertification after the models and MFA; verify joiner/mover/leaver transitions, accountable review and removal of obsolete access against NIST-IAM (D04-06).
 - [ ] 2.5 Reconstruct trust/control diagrams with editable relationships and clear assertion titles; verify inherited design claims. Verify the correction record, authoritative source support and preserved meaning in the plan and companion (CA-01, CP-01).
 - [ ] 2.6 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer (CA-03, DD-07).
+- [ ] 2.7 Integrate SSO/PAM and conceptual federation; verify SAML/OAuth/OIDC roles, assertion/token meanings, application access decisions and the forward JWT link to 05 using authoritative sources (D04-07).
+- [ ] 2.8 Map BASE-08/p49 SSO and p50 PAM into 04 and record the handoff for 09's later removal. Verify remaining network topics are preserved for that owner and the 09 change stays outside this pass (D04-03, D04-07, CP-01).
 
 ## 3. Construct and evaluate the rebuilt deck
 

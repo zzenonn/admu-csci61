@@ -14,7 +14,25 @@ This authorization is planning only: one writer, no subagents, construction, ren
 
 Use rebuild mode under R03 (2026-12-16, course author). Reconstruct the slide sequence and visual explanations from the source concepts in a fresh design. Source slide numbers below are anchors for coverage. A new slide structure may split or combine material while preserving prerequisites and the approved teaching progression.
 
-Retain principles, integration, defence in depth, availability, controls, zones, access/security models and evaluation criteria. Integrate agent least privilege, untrusted model output, human approval before risky actions and untrusted context into the matching principle and trust-zone explanations.
+Retain principles, integration, defence in depth, availability, controls, zones, access/security models and evaluation criteria. R08 (2026-12-20, authority course author) makes 04 free of AI content. General least privilege, zero trust, approval and trust-zone principles remain; all four AI applications move into 06's retrieval/tool-boundary and layered-defence sections with backward references to these principles. Former planned D04-01/D04-02 are retired without ID reuse; D06-06/D06-08 carry their outcomes.
+
+R09/R10 (2026-12-20, authority course author) add a short operational IAM part after Secure Access models and MFA, before evaluation criteria. Preserve old 36–51: subject/object relationships; reference monitor; Bell-LaPadula; Biba; Brewer-Nash; HRU; Graham-Denning; access matrix; MAC, DAC, NDAC, RBAC, rule-based and attribute-based access; and MFA. Use new slide structure as needed to keep the sequence readable.
+
+Teach a joiner being provisioned with needed access, a mover having old access removed and new access approved, and a leaver being deprovisioned. Periodic access reviews/recertification ask an accountable reviewer to revalidate business need and remove obsolete privileges. Use NIST-IAM AC-2 and AC-6(7), keeping review frequency organization-defined rather than inventing a universal interval.
+
+Move SSO and PAM into this IAM part. Explain SSO as reuse of an authentication session across services while each service still enforces access policy. Explain PAM as management of privileged accounts, approved elevated access and review, grounded in least privilege. Compare SAML, OAuth 2.0 and OpenID Connect through roles and meanings: an identity provider authenticates for SAML; its assertions can convey authentication, attributes or authorization decisions, while the service applies its policy. OAuth's authorization server authenticates the resource owner, obtains authorization and issues limited access tokens; the resource server enforces access. OAuth alone is not an end-user authentication protocol for the client. OpenID Connect adds authentication through an OpenID Provider and an ID Token for the relying party. An ID Token describes authentication/identity claims; an access token authorizes resource access within its scope. Access tokens need not be JWTs. Link forward to 05 for JWT format and validation; no protocol implementation exercise is added.
+
+Use an editable identity-lifecycle diagram and a small federation comparison. Mark who authenticates, who authorises/enforces access and what each assertion or token conveys. Sources are NIST-IAM, SAML-CORE, OAUTH2 and OIDC-CORE. The companion explains each role and the difference between authentication, authorization and token representation.
+
+| Source item | Authorized disposition | Destination and follow-up |
+|---|---|---|
+| BASE-04/p36–p51 | Keep all distinct access concepts and MFA | Preserved Secure Access sequence before operational IAM |
+| BASE-04/p49 | Correct “Classification Levels — Objects” to an assertion about MFA | MFA explanation and matching companion entry; static source text confirms the mismatch |
+| BASE-04/p50 and p39 | Consolidate duplicate subject/privilege text, preserving both source IDs | One complete subject/privilege explanation or purposeful recap; no distinct meaning is removed |
+| BASE-08/p49, SSO only | Move under R09 | 04 operational IAM; 09 will later drop its SSO teaching |
+| BASE-08/p50, PAM only | Move under R09 | 04 operational IAM; 09 will later drop its PAM teaching |
+
+The future 09 owner removes only the moved SSO/PAM topics, preserving the remaining remote-access, MFA, endpoint, firewall, RDP and VPN concepts from those source slides. Record the cross-deck handoff now; do not edit the 09 change, teaching files or its verification rows in this pass.
 
 Reconstruct trust/control diagrams with editable relationships and clear assertion titles; verify inherited design claims.
 
