@@ -56,7 +56,7 @@ Sources: BASE-02; NIST-RMF; ISO-AIMS; EU-ACT. No new lab. Next 03 applies govern
 
 ## 03 — Risk and Threat Modeling
 
-Purpose: apply the risk process to threat models and judge a documented risk decision from different stakeholders' views.
+Purpose: apply the risk process to threat models and explain a documented risk decision from different stakeholders' views.
 
 Preserve: slides 1–12 risk/assets/threat modeling; 13–16 threat agents; 17–22 aggregation, impact and attack surface; 23–41 assessment and registers; 42–47 response, controls and residual risk.
 
@@ -68,11 +68,11 @@ After risk responses and inherent/residual/acceptable risk, add the Apple Pay Ex
 
 Use exact, attributed excerpts from Section IV-E as the paper's report of company positions. Label BBC's 30 September 2021 coverage as secondary reporting: Visa described such fraud as impractical at scale; Apple described Visa's zero-liability protection. These statements support a classroom analysis of low assessed likelihood and acceptable residual risk, not a verified internal risk register or undisclosed motive. Separate the asserted fraud checks from the researchers' contrary observations. Discuss fraud detection, disputes and remote lock as compensating-control candidates, distinguishing an asserted control from a demonstrated effect. Treat zero-liability and chargebacks as financial risk transfer; allocation, conditions and effectiveness require evidence rather than assumed universal reimbursement.
 
-Map likelihood × impact, accept/mitigate/transfer/avoid, compensating controls, and inherent/residual/acceptable risk. Discuss how cheaper or better-known attacks can change likelihood, how financial payouts differ from cardholders' time, stress and disputed charges, and how divided responsibility can leave a risk without a clear owner. Mastercard's comparison shows mitigation was technically feasible. Close with one risk-register row from Visa's view and another from a cardholder's view; require a chosen response and rationale with assumptions and a review trigger.
+Map likelihood × impact, accept/mitigate/transfer/avoid, compensating controls, and inherent/residual/acceptable risk. Discuss how cheaper or better-known attacks can change likelihood, how financial payouts differ from cardholders' time, stress and disputed charges, and how divided responsibility can leave a risk without a clear owner. Mastercard's comparison shows mitigation was technically feasible. The case is lecture material only (R11): no student activity, risk-register exercise or discussion prompt.
 
-Visual: a labelled four-surface LLM application sketch, short actor/vector examples, and an editable stakeholder/control comparison leading to the two risk-register rows. Detailed case sequence and evidence limits are in `decks/03-risk-threat-modeling.md`.
+Visual: a labelled four-surface LLM application sketch, short actor/vector examples, and an editable stakeholder/control comparison. Detailed case sequence and evidence limits are in `decks/03-risk-threat-modeling.md`.
 
-Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL; EMV-RP (primary, Sections I, IV-B–E, IV-G and IX); VISA-BBC-2021 (public statements only, secondary). No new lab. Next 04 places controls on these boundaries; revisit the application map in 06. Decisions A05/R03/R05/R06. This remains the first rebuild pilot; its full companion and preservation map are part of author review.
+Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL; EMV-RP (primary, Sections I, IV-B–E, IV-G and IX); VISA-BBC-2021 (public statements only, secondary). No new lab. Next 04 places controls on these boundaries; revisit the application map in 06. Decisions A05/R03/R05/R06/R11. This remains the first rebuild pilot; its full companion and preservation map are part of author review.
 
 ## 04 — Secure System Design
 

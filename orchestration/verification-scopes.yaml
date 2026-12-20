@@ -195,7 +195,6 @@ decks:
     - D03-VISA-context
     - D03-VISA-positions
     - D03-VISA-risk
-    - D03-VISA-register
     - D03-source-disposition-map
     - D03-rebuilt-cover-titles-figures-closing
     - D03-complete-companion
@@ -731,16 +730,16 @@ decisions:
 planning_revision:
   date: '2026-12-20'
   authority: course author
-  decisions: [R06, R07, R08, R09, R10]
+  decisions: [R06, R07, R08, R09, R10, R11]
   scope: D01-D06 and affected shared planning; D07-D11 changes and assignments untouched
   retired_requirements:
     D04-01: outcomes integrated into D06-06 and D06-08 under R08
     D04-02: outcomes integrated into D06-06 and D06-08 under R08
+    D03-08: risk-register activity removed under R11; no student activity replaces it
   unit_mapping:
     D03-VISA-context: D03-06/S01
     D03-VISA-positions: D03-06/S02
     D03-VISA-risk: D03-07/S01
-    D03-VISA-register: D03-08/S01
     D04-preserved-access-models-and-MFA: D04-05/S01
     D04-MFA-title-and-duplicate-correction: D04-05/S01
     D04-identity-lifecycle: D04-06/S01

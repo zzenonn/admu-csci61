@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R10 in `deck-series.yaml`. Q19 and Q21–Q23 record the approved 2026-12-20 refinements; Q20 records the undecided vendor-risk destination. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R11 in `deck-series.yaml`. Q19 and Q21–Q24 record the approved 2026-12-20 refinements; Q20 records the undecided vendor-risk destination. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -302,6 +302,8 @@ Affected requirements: D03-06–D03-08, CA-01–CA-04, CP-01.
 [Answer]: Add the case under R06. Keep technical depth at the paper's abstract/introduction level, with no protocol fields, message contents or attack steps. Distinguish company positions, researchers' observations and classroom risk analysis. Include mitigation feasibility, uncertain likelihood, financial transfer and remaining cardholder costs. Students complete a risk-register row from Visa's view and another from a cardholder's view and justify a response. Post-paper status stays unverified without primary evidence. Preserve exact attribution: Section IV-E reports positions, not a verbatim transcript; BBC attributes its zero-liability quotation to Apple describing Visa's policy.
 Answer date / authority: 2026-12-20 / course author (R06; source-attribution qualifications documented in source-verification.md)
 
+Superseded in part: Q24/R11 removes the risk-register activity and retires D03-08.
+
 ## Q20 — Home for third-party and vendor risk management
 
 Decision: Place vendor assessment, contracts and ongoing monitoring in 03 Risk and Threat Modeling or 02 Security Governance?
@@ -363,3 +365,19 @@ Affected requirements: D04-05–D04-07, D04-03, CA-01, CP-01.
 
 [Answer]: Preserve the reference monitor, Bell-LaPadula, Biba, Brewer-Nash, HRU, Graham-Denning, access matrix, MAC/DAC/NDAC/RBAC/rule/attribute models and MFA. Follow them with joiner/mover/leaver provisioning and deprovisioning, periodic access reviews and recertification, and SAML/OAuth 2.0/OpenID Connect roles and assertions at conceptual depth. Link forward to 05 JWT. Correct old p49's wrong MFA title and consolidate p50's duplicate of p39 while mapping both source identities to the preserved meaning.
 Answer date / authority: 2026-12-20 / course author (R10)
+
+## Q24 — Student deliverables beyond the author's request
+
+Decision: Keep the student activities, exercises and seatwork that planning passes added or preserved, or limit the specs to the deliverables the author requested?
+
+Why it matters: Labs and activities will be planned separately. Unrequested deliverables add scope, verification rows and production work.
+
+Options: Remove added student deliverables from every spec file; keep them pending a separate activities plan.
+
+Recommendation: Remove them, keeping lecture companions, existing labs and links, existing worked examples and code demonstrations, and the review/report artifacts the workflow uses.
+
+Affected requirements: D03-07, D03-08 (retired), D08-02, CP-01.
+
+[Answer]: Add no student deliverables beyond what the author asked for. Remove any added student activity, exercise, seatwork, quiz, discussion prompt, assessment item, risk-register exercise, capstone or check-for-understanding requirement with its verification rows and tasks, including the 03 Apple Pay/Visa risk-register activity. The Crypto Hands-On seatwork slide and its notebook cells were removed from `main` in b4159d3: the 08 specs and notes plans no longer require or preserve seatwork, and the deck has 65 source slides instead of 66. Keep lecture companions (Q8/Q17), existing labs and their links, existing worked examples and code demonstrations, and the review/report artifacts. In the 03 addendum, “existing risk-analysis exercises” reads “existing risk-analysis examples”.
+Answer date / authority: 2026-12-20 / course author (R11)
+

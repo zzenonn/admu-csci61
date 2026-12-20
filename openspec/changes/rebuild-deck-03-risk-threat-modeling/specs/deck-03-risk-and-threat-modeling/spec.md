@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Rebuild the full risk-analysis and threat-modeling sequence, integrating approved AI examples and a documented payment risk decision that students assess from two stakeholder perspectives.
+Rebuild the full risk-analysis and threat-modeling sequence, integrating approved AI examples and a documented payment risk decision explained as lecture material.
 
-A05/R06; sources BASE-03, ATLAS, OWASP-INJECTION, NIST-AML, FBI-SOCIAL, EMV-RP and VISA-BBC-2021. R06 is dated 2026-12-20, authority course author.
+A05/R06/R11; sources BASE-03, ATLAS, OWASP-INJECTION, NIST-AML, FBI-SOCIAL, EMV-RP and VISA-BBC-2021. R06 and R11 are dated 2026-12-20, authority course author. R11 retires D03-08 without reusing its ID; the case adds no student activity.
 
 Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e. Shared standards apply to the whole rebuilt deck; R03 includes legacy corrections and a complete slide-order companion. This specification plans a future rebuild from scratch and authorizes no teaching-file edits now. Source slide numbers identify coverage anchors, not fixed final positions.
 
@@ -76,21 +76,12 @@ The deck SHALL place the Apple Pay Express Transit/Visa case after risk response
 
 ### Requirement: Risk decision and stakeholder costs [D03-07]
 
-The case SHALL apply likelihood × impact, accept/mitigate/transfer/avoid, compensating controls and inherent/residual/acceptable risk. It SHALL distinguish source-supported positions from classroom analysis and compare organizational financial loss with cardholder costs. It SHALL explain financial transfer without claiming that it removes the vulnerability.
+The case SHALL explain likelihood × impact, accept/mitigate/transfer/avoid, compensating controls and inherent/residual/acceptable risk as lecture material. It SHALL distinguish source-supported positions from the lecture's analysis and compare organizational financial loss with cardholder costs. It SHALL explain financial transfer without claiming that it removes the vulnerability. It SHALL add no student activity, risk-register exercise, discussion prompt or seatwork.
 
 #### Scenario: Assess the risk argument
 
-- **WHEN** students examine the reported decision not to deploy a fix at paper time
-- **THEN** they can connect Visa's low assessed likelihood argument to acceptance, identify fraud detection, dispute handling and remote lock as controls to assess, and distinguish asserted or proposed controls from verified effectiveness.
-- **AND** zero-liability and chargebacks are discussed as financial transfer with unverified conditions/allocation explicitly bounded; cardholder time, stress and disputed charges remain part of the analysis, with no invented payout or universal coverage claim.
-- **AND** the discussion considers likelihood changing as attacks become cheaper or better known, divided ownership leaving a risk unresolved, and the technically feasible mitigation shown by the comparisons; no unsupported motives or real-world incidence figures are asserted.
-
-### Requirement: Two-perspective risk-register discussion [D03-08]
-
-The case SHALL close with a short activity in which students complete one risk-register row from Visa's view and one from a cardholder's view, then choose and justify a risk response. The activity and companion guidance SHALL accept different defensible responses grounded in the case evidence and stated assumptions.
-
-#### Scenario: Compare two risk-register rows
-
-- **WHEN** students complete the case discussion
-- **THEN** each row identifies the asset/loss and owner, likelihood/impact assumptions, controls and evidence, residual risk, acceptable threshold, chosen response and rationale, and a review trigger.
-- **AND** the comparison explains whose costs and control responsibilities are counted, separates severity from likelihood, and avoids presenting an illustrative row as either company's actual internal register.
+- **WHEN** the risk-decision part and its companion entries are reviewed
+- **THEN** they connect Visa's low assessed likelihood argument to acceptance, present fraud detection, dispute handling and remote lock as controls whose effectiveness the case evidence does not establish, and distinguish asserted or proposed controls from verified effectiveness.
+- **AND** zero-liability and chargebacks are explained as financial transfer with unverified conditions/allocation explicitly bounded; cardholder time, stress and disputed charges remain part of the analysis, with no invented payout or universal coverage claim.
+- **AND** the explanation addresses likelihood changing as attacks become cheaper or better known, divided ownership leaving a risk unresolved, and the technically feasible mitigation shown by the comparisons; no unsupported motives or real-world incidence figures are asserted.
+- **AND** the slides, speaker notes and companion contain no student activity, risk-register exercise, discussion prompt or seatwork for the case.

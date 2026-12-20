@@ -10,7 +10,7 @@ This legacy deck was converted from PowerPoint. The course author selected a ful
 - Retain risk/assets, threat modeling, agents, aggregation, impact, attack surfaces, assessment/registers, responses, controls and residual risk. Integrate ATLAS with methodologies; prompts, documents, tools and model files with attack surfaces; phishing, voice/video deepfakes and impersonation with the existing agent/vector content.
 - Resolve the duplicate cover heading; preserve accidental, structural and environmental threat agents and the existing RASQ social-engineering vector.
 - Add the Apple Pay Express Transit/Visa risk-decision case after responses and residual/acceptable risk. Use the published paper for technical/disclosure facts and labelled 2021 secondary reporting for public statements; keep the explanation at consequence level.
-- Compare stakeholder costs, compensating controls, financial transfer and mitigation feasibility, then ask students to complete Visa/cardholder risk-register rows and justify responses.
+- Explain stakeholder costs, compensating controls, financial transfer and mitigation feasibility as lecture material; the case adds no student activity, exercise or discussion prompt.
 - Produce a complete lecture companion in slide order and fresh whole-deck evidence under the bounded repair policy.
 
 ## Capabilities
@@ -29,4 +29,4 @@ Future `slides/03_risk_and_threat_modeling.bento.html`, `notes/03_risk_and_threa
 
 Authority: A05/R03, 2026-12-16, course author. R05 selects this rebuild as the first pilot. This pass writes planning only; all production tasks remain unchecked.
 
-R06, 2026-12-20, authority course author, adds the case within that pilot. Its source and content boundaries are in `content-pack/decks/03-risk-threat-modeling.md` and `content-pack/source-verification.md`.
+R06, 2026-12-20, authority course author, adds the case within that pilot; R11, same date and authority, removes its risk-register activity and retires D03-08. Its source and content boundaries are in `content-pack/decks/03-risk-threat-modeling.md` and `content-pack/source-verification.md`.

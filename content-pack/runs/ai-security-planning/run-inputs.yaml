@@ -66,8 +66,8 @@ deck:
   - editable risk-process relationships
   - four-surface application sketch
   - actor and attack-vector examples
-  - editable stakeholder/control comparison and two-perspective risk-register table
-  practical: No execution practical; preserve risk-analysis examples and Lab 07 reference; add risk-register discussion
+  - editable stakeholder/control comparison
+  practical: No execution practical; preserve risk-analysis examples and Lab 07 reference; the case adds no student activity (R11)
   scope: All 47 baseline source slide identities and concepts under CP-01; A05/R03/R05/R06; complete companion; class-time
     Q15b
   bridge: 'Next: Secure System Design (04)'
@@ -77,9 +77,10 @@ deck:
   - R03
   - R05
   - R06
+  - R11
   acceptance_example: Every source concept is mapped or explicitly disposed; AI examples belong in the existing
     methodology, surface and actor/vector flow; the payment case follows responses/residual risk with sourced
-    positions and two-perspective register rows; a learner can follow the risk process and companion
+    positions and lecture-only risk analysis; a learner can follow the risk process and companion
   implementation: Fresh content plan and editable deck using shared standards; no construction in this pass
 outline:
   narrative: Security goals and governance lead to threat modeling, design, software and AI applications; cryptography,
