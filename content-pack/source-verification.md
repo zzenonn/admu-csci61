@@ -1,6 +1,6 @@
 # Source verification record
 
-Checked 2026-12-16, with case/IAM/agency verification added 2026-12-20 through local source reading and bounded public HTTP reads. These are claim-level planning records, not lab or runtime evidence. SHA-256 values identify response bytes or the supplied PDF at the recorded location; source text can change. External documents are depth references for original explanations with citations. No external artwork is approved by these reads. Reverify the exact teaching claims at production freeze.
+Checked 2026-12-16, with case/IAM/agency and vendor/supply-chain verification added 2026-12-20 through local source reading and bounded public HTTP reads. These are claim-level planning records, not lab or runtime evidence. SHA-256 values identify response bytes or the supplied PDF at the recorded location; source text can change. External documents are depth references for original explanations with citations. No external artwork is approved by these reads. Reverify the exact teaching claims at production freeze.
 
 The approved brief supplies scope. It does not supply evidence for factual claims. NIST’s publication-specific record is used for AI RMF 1.0 instead of the changing general landing page. ISO and EUR-Lex access gaps remain open under Q11.
 
@@ -335,3 +335,49 @@ R08 moves the existing D04 OWASP source occurrences to the corresponding D06 occ
 Static Bento JSON text was checked 2026-12-20 without rendering. BASE-04/p36 begins “Secure Access”; p38 covers the reference monitor; p41–p48 identify the preserved security/access models; p49's text concerns SFA/MFA but is titled “Classification Levels — Objects”; p50 repeats p39's subject/privilege text. BASE-08/p49 includes SSO among remote-access topics and p50 includes PAM beside VPNs. Their baseline hashes remain those in `baseline-inventory.csv`. This verifies the location and wording of source content, not inherited factual correctness.
 
 R09/R10 authorize the SSO/PAM move to 04, the MFA title correction and consolidation of duplicate meaning. Keep both p39/p50 identities in the preservation map. Retain other networking topics for the future 09 owner; its change is untouched.
+
+## NIST-CSCRM — Cybersecurity supply chain risk management
+
+Source: J. Boyens, A. Smith, N. Bartol, K. Winkler, A. Holbrook and M. Fallon, NIST SP 800-161 Revision 1 Update 1, *Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations*, May 2022, includes updates as of 1 November 2024, https://doi.org/10.6028/NIST.SP.800-161r1-upd1; record https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final; PDF https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161r1-upd1.pdf.
+
+Checked 2026-12-20; record and PDF HTTP `200`. PDF SHA-256: `d2bacbf4053adbbe11628f74f071077d8fd59ba99754a3aab34d7813c1cb3d40`; record SHA-256: `a1fd625f209e7f37cecc125b1e55d06da971c2659acbbb2c76e20e46fec003cb`. The NIST record shows the original Revision 1 (5 May 2022) as withdrawn on 1 November 2024 and superseded by this update; cite `SP 800-161r1-upd1`. Page numbers are printed pages. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| SCRM-01 | Supply-chain cybersecurity risk is the potential for harm or compromise arising from suppliers, their supply chains, and their products or services. Threats can exploit weaknesses in what is delivered or in the supply chain itself. | Section 1, pp. 1–2. Section 1 uses “suppliers, developers, system integrators, external system service providers, and other ICT/OT-related service providers” for the parties; the deck may call them vendors and service providers. |
+| SCRM-02 | Risk can come from beyond direct suppliers. A disruption at a supplier several tiers down can affect the acquirer, and a vendor's access to an organization's systems can become a path to a breach. | Section 1, pp. 1–2: unnamed examples of a ransomware disruption “three tiers down” and a breach “tied to an HVAC vendor with access”. Present them as general patterns; no named incident is taught from this source. “Fourth party” is the lecture's name for a supplier's own supplier; NIST says “sub-tier” suppliers and contractors and asks for controls to be flowed down to them (Section 1.4.3, p. 6; Appendix A). |
+| SCRM-03 | Organizations have limited visibility into how acquired technology is built and delivered. Software commonly includes smaller components from multiple tiers, and known-vulnerable components can go undetected inside larger products. | Abstract; Section 1, p. 2. Supports dependencies as attack surface; no prevalence figure is taught. |
+| SCRM-04 | Developers often hold privileged access, and outsourcing reduces the acquirer's visibility into and control of outsourced functions. Agreements set out responsibilities between the parties. | Appendix A.1.1.1, p. 66; Section 1.5.1, p. 10. Supports “access granted to third parties” as attack surface. |
+| SCRM-05 | Before onboarding: carry out due diligence and a supplier risk assessment, evaluate bidders against security criteria, and assess the product or service before deployment. | Section 3.1.2, pp. 40–41. The initial due-diligence assessment is not exhaustive (p. 41). |
+| SCRM-06 | Contracts and service-level agreements carry the security requirements. They can define audit-information coordination, supplier audits, the end of the relationship and termination when a risk cannot be brought within acceptable levels. | Section 3.1.2, p. 41 (termination provisions); Appendix A.2.3 AC-24, p. 76 (service-level agreements); A.2.5 AU-1 and AU-16, pp. 80 and 83 (supplier audits; contract language on audit information); A.2.19 SA-9(3) items g–h, p. 142 (contract completion and safe termination). “Right to audit” is the lecture's name for these audit provisions; NIST does not use the phrase. |
+| SCRM-07 | After the contract starts, monitor for changes in the supplier, the product and the environment, and reassess when they change. | Section 3.1.2, p. 41; Section 3.6, p. 55 (“continuously monitoring suppliers”); Appendix G.2.4, p. 291 (ongoing monitoring and reassessment triggers). |
+| SCRM-08 | At offboarding, revoke supplier access promptly, have credentials returned, and plan a secure termination that includes removing data. | Appendix A.2.3 AC-3(8), p. 71; A.2.19 SA-9(3) h, p. 142. |
+| SCRM-09 | Regardless of who performs an outsourced service, the acquirer remains ultimately responsible and accountable for the resulting risk to its systems and data. | Appendix A.1.1.1, p. 66, quoted: “the acquirer is ultimately responsible and accountable for the risk to the enterprise’s systems and data that result from the use of these services.” This statement covers outsourced services; extending it to every transfer is the lecture's interpretation (see RISK-01). |
+| SCRM-10 | Supply-chain risk responses combine acceptance, avoidance, mitigation, transfer and sharing; an enterprise may share part of its risk with a supplier through contract terms. | Appendix G, Task 3-2, p. 283; Appendix H glossary, “risk response”, p. 295. |
+
+## NIST-SSC — Software supply chain attacks
+
+Source: R. Chandramouli, F. Kautz and S. Torres-Arias, NIST SP 800-204D, *Strategies for the Integration of Software Supply Chain Security in DevSecOps CI/CD Pipelines*, February 2024, https://doi.org/10.6028/NIST.SP.800-204D; record https://csrc.nist.gov/pubs/sp/800/204/d/final; PDF https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-204D.pdf.
+
+Checked 2026-12-20; HTTP `200`. PDF SHA-256: `74e404d98c9dd74722b678246e5127ffeede71c4b80d0c631c995650128174e8`; record SHA-256: `3e621f7a6f494f6421234e45bb30ac227bedf6c783ba90f3dbb5268e1f364de9`. Printed pages. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| SSC-01 | The software supply chain includes writing code, managing dependencies, and building, packaging and delivering software. Attacks can subvert or insert a step, steal build-system credentials to sign malicious software, or cause naming collisions between packages. | Section 2.1, p. 4. General terms only. |
+| SSC-02 | Supply-chain attacks are attractive because they enter through legitimate channels such as software updates and spread widely through implicit trust in those channels. | Section 2.2, pp. 4–5. The section names two incidents; the deck keeps illustrations unnamed, and the author shares specific incidents in class. |
+| SSC-03 | A supply-chain attack compromises an artifact, step or actor, propagates through the chain and is then exploited against downstream consumers. A defect differs from an attack by intent. | Sections 2.4.1–2.4.2, pp. 6–7. |
+| SSC-04 | Attack vectors include malware, ingested libraries and dependencies, social engineering of developers, and network or physical attacks. Targets include source code, credentials, signing keys and build systems. The provenance of ingested components needs checking. | Sections 3.1.3–3.1.4, p. 9. The forward links to 05 (package verification) and 06 (model and data supply chain) rely on those decks' own sources (PACKAGE-STUDY, OWASP-SUPPLY, NIST-AML). |
+
+## NIST-RISK — Risk transfer limits
+
+Source: Joint Task Force Transformation Initiative, NIST SP 800-39, *Managing Information Security Risk: Organization, Mission, and Information System View*, March 2011; record https://csrc.nist.gov/pubs/sp/800/39/final; PDF https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-39.pdf.
+
+Checked 2026-12-20; HTTP `200`. PDF SHA-256: `cf680760d171fc590396c1d98eef184af96efa971ef9880830cd2912ea1a54a8`; record SHA-256: `98ec8b402af00dc96898ae05ece4b9017a8d081e01a6b05bede758184963bb75`. The record lists no withdrawal; no later edition is claimed. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| RISK-01 | Insurance is an example of risk transfer. Transfer “reduces neither the likelihood of harmful events occurring nor the consequences in terms of harm”. Suppliers and service providers are external risk relationships to which risk can be transferred or from which it can be imposed. | Section 3.3, “Risk Sharing or Transfer”, p. 43; Section 2.1, pp. 7–8. SP 800-39 also describes transfer as shifting “responsibility or liability”. The lecture's statement that transfer moves cost but not accountability therefore rests on SCRM-09 for outsourced services, the Visa case's transfer limits (D03-07) and this harm statement. Label it lecture interpretation, not a quotation from SP 800-39. |
+
+### Vendor-risk evidence limits
+
+The illustrations stay general and unnamed. Named incidents that appear in these sources are not taught from them, and no incidence, prevalence or cost figure is taught. Contract and insurance terms vary; no specific clause, SLA value, audit frequency or insurance coverage is presented as standard. NIST's federal-acquisition context (FASCSA, Executive Order 14028) is not taught as a legal duty for other organizations. The lecture's terms for NIST's concepts are its own: vendor for supplier or service provider, fourth party for a sub-tier supplier, right to audit for supplier-audit provisions, and offboarding for the end of the relationship with access revocation and data removal.
