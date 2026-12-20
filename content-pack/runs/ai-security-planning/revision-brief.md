@@ -8,6 +8,8 @@ Prior run: no evaluated production run supplied. Integrated source baseline: `a7
 
 R01–R05, dated 2026-12-16 with authority course author, authorize these planning revisions. The current worktree and branch are `/home/hermes/projects/admu-csci61-ai-spec` and `spec/ai-security-curriculum`; planning records are in `content-pack/runs/ai-security-planning/`. Before any future production run, bind its separate worktree/branch, evidence directory, tools, ownership and approved budget. No production worktree or process is created in this pass.
 
+R06–R10, dated 2026-12-20 with authority course author, refine 01–06 and shared planning from `8877f66`: the 03 payment risk case, operational IAM and general design only in 04, and relocation of its four AI applications to 06. The 04 design carries the later SSO/PAM handoff; changes for 07–11 remain read-only in this pass.
+
 ## Required changes
 
 Keep every baseline concept, example, caveat, visual meaning and practical outcome, or record its explicit author-visible disposition under CP-01. Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch, using the existing decks as sources. Keep and revise 08 and 11. Produce complete slide-order companions in every rebuild and complete them in the two revisions.
@@ -28,7 +30,7 @@ Keep the approved theme and closing conventions. Bridges follow the outline: 03 
 
 ## Boundaries and completion
 
-The sole writer owns content-pack, OpenSpec changes and orchestration now. The separately committed intact package refresh is the only package edit. Existing teaching artifacts and reference checkouts remain read-only. No subagents, builds, rendering, judges, practical execution or servers are authorized.
+The sole writer owns affected content-pack, 03/04/06 and shared restructure planning, and orchestration now. The separately committed intact package refresh is complete and read-only. Existing teaching artifacts and reference checkouts remain read-only. No subagents, builds, rendering, judges, practical execution or servers are authorized.
 
 Future deck owners supply their candidate evidence and verification fragments; the supervisor owns shared rows and exact renames. Retain prior evidence. If a prior production process is active, its owner must stop it and verify exit within existing authority before starting a fresh run.
 

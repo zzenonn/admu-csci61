@@ -1,4 +1,4 @@
-# Judge rubric — csci61-deck-rubric-v2
+# Judge rubric — csci61-deck-rubric-v3
 
 Audience: Undergraduate computer security students. Prerequisites: No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking. Deck 06 uses concepts from 03, 04 and 05.
 
@@ -62,6 +62,17 @@ These textual examples are proposals for Q12. No rendered anchor or judge run is
 Preservation accounts for every baseline concept, example, caveat, visual meaning and practical outcome through the candidate or an explicit author-visible disposition. Rebuilds may change slide structure; missing required meaning remains a failure. Every rebuild produces a complete companion and every revision completes it. An unreadable asset, missing companion or missing required slide is not optional. Required missing content remains in the expected assignment. New 09 must contain no AI teaching; new 10 must contain no new prompt/tool-call logging; 03 must retain its existing threat-agent/vector structure.
 
 The academic judge must check edition consistency between 05/06, ISO/EU evidence under Q11, the bounded signature/C2PA claims, and actual recorded execution of the complete 08 notebook/demos and 11 demos/Lab 08 with The Sleuth Kit and Autopsy on the identified evidence image. No source’s extra recommendations expand the approved curriculum.
+
+The 2026-12-20 academic additions apply to 03, 04 and 06:
+
+| Scope | Acceptable evidence | Concrete failure |
+|---|---|---|
+| D03 payment risk case | EMV-RP section citations support every technical/disclosure fact; exact speaker/source attribution distinguishes reported speech and secondary public statements; paper-time status and later uncertainty are explicit | A company transcript is invented, BBC's Apple quotation is presented as a direct Visa quotation, a technical claim relies on news, or present fix status is asserted without primary evidence |
+| D03 risk analysis and activity | Case follows responses and residual/acceptable risk; both stakeholder rows justify likelihood/impact, controls, residual risk, a response and review trigger; financial transfer and remaining user costs are distinguished | Severity is treated as probability, control effectiveness or universal reimbursement is assumed, an actual internal register/motive is invented, or protocol fields/message contents/attack steps replace the risk discussion |
+| D04 Secure Access and operational IAM | All named models/MFA survive; title/duplicate dispositions are mapped; lifecycle and reviews precede conceptual federation with accurate roles, SSO/PAM and a 05 JWT link | A model disappears, MFA retains the wrong title, mover/leaver access persists without explanation, OAuth is taught as end-user authentication, or every token is assumed to be a JWT |
+| D04/D06 placement | 04 teaches general principles with no AI content; B04/B06 apply all four moved outcomes, including independent authorization and absent/denied approval paths, with a backward reference | AI teaching remains in 04, a moved outcome is omitted, or model-generated approval grants access |
+
+No new acceptance run is implied by this rubric revision. The 09 change and its assignments remain for the separate redesign; the 04 source map records the SSO/PAM handoff.
 
 The 03 rebuild is the pilot, followed by lecture-only 06. Check its complete source-item map and companion before author review; the remaining schedule follows that review. Execution mismatches in 08/11 route to content writer or builder, with paired artifact/notes repairs and full affected-path reruns.
 

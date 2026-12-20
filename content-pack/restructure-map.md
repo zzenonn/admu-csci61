@@ -20,6 +20,21 @@ Decisions A01 and R01–R05, 2026-12-16, authority: course author. Baseline: `a7
 
 Network Security has its own `rebuild-deck-09-network-security` change and D09 requirements. Source slide IDs remain stable in historical lineage; rebuilt slides receive stable candidate IDs mapped to every baseline concept and approved disposition. Old 06 is BASE-06 / new D07, distinct from new D06 AI Security. The integrated base includes PRs #4/#5/#7; all hashes were checked in `baseline-verification.md`.
 
+## Approved content moves within the 2026-12-20 pass
+
+R08–R10, authority course author, retain deck identities while changing these content destinations:
+
+| Source identity or planned outcome | Destination | Disposition |
+|---|---|---|
+| Former D04-01: agent least privilege and action approval | D06-B04/B06; D06-06/D06-08 | Move all outcomes; retain backward reference to 04 general principles; retire old requirement ID |
+| Former D04-02: untrusted model output and context zone | D06-B04/B06; D06-06/D06-08 | Move all outcomes; 04 contains no AI teaching; retire old requirement ID |
+| BASE-08/p49 SSO | D04 operational IAM; D04-07 | Move this topic only; 04 design records later 09 removal |
+| BASE-08/p50 PAM | D04 operational IAM; D04-07 | Move this topic only; retain the other network topics for 09 |
+| BASE-04/p49 MFA | D04 Secure Access; D04-05 | Correct title to match MFA |
+| BASE-04/p39 and p50 subject/privilege text | D04 Secure Access; D04-05 | Consolidate duplicate meaning and map both historical identities |
+
+The 09 change and its verification scopes remain untouched for separate redesign. These moves occur in future teaching production; this pass changes planning only.
+
 ## Exact path map
 
 For screenshot directory rows, every existing `sNN.jpg` retains its basename during a directory rename. Rebuilt, revised and new decks later require fresh screenshots; preserve earlier evidence outside the delivery tree.

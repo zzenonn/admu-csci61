@@ -11,6 +11,7 @@ AI application risks build directly on Secure Software Implementation. Adding a 
 - Preserve Labs 01–08 with their existing numbers and paths.
 - Plan eight rebuilds, two retained-deck revisions with mandatory execution, and the new lecture-only 06.
 - Rebuild 03 first as the pilot; 06 follows; schedule the rest after author review of the pilot.
+- Reconcile R06–R10 within 01–06/shared planning: the 03 payment risk case, general design and operational IAM in 04, and all former 04 AI applications in 06. Record the SSO/PAM handoff without editing the 09 change.
 
 ## Capabilities
 
@@ -27,3 +28,5 @@ None. The repository has no accepted OpenSpec capabilities. Existing-deck revisi
 Future slide/notes/screenshot/notebook paths and shared indexes; use integrated baseline a747b8a after merged PRs #4/#5/#7. No physical rename now.
 
 Authority: A01 and R01–R05, 2026-12-16, course author. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
+
+R06–R10, 2026-12-20, authority course author, refine these plans from `8877f66`. Changes for 07–11 remain outside this pass.

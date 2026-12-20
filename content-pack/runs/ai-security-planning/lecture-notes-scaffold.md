@@ -8,10 +8,10 @@ Every teaching slide needs its stable ID, assertion, explanation, diagram relati
 |---|---|---|
 | 01 | All CIA, non-repudiation, due-care and diligence material; explain the four AI examples and their asset/property mapping | Concept classification; reference the preserved hashes/passwords lab |
 | 02 | Governance, roles, frameworks and documents; distinguish the three AI instruments and acceptable-use policy | Compare a policy statement and implementation procedure |
-| 03 | Full risk sequence; explain ATLAS, four LLM surfaces and embedded social-engineering examples | Apply the existing risk analysis to the labelled app diagram |
-| 04 | Full principles/control-model sequence; explain agent privileges, approval, output trust and context zone | Trace one allowed and one blocked action |
+| 03 | Full risk sequence; ATLAS, four LLM surfaces, embedded social-engineering examples and the documented Apple Pay/Visa case | Compare Visa/cardholder risk-register rows after responses and residual/acceptable risk; distinguish facts, reported positions and analysis |
+| 04 | Full general principles and Secure Access models/MFA; lifecycle, access reviews, SSO/PAM and conceptual federation; no AI teaching | Trace joiner/mover/leaver access and distinguish SAML/OAuth/OIDC roles and assertions; link forward to 05 JWT |
 | 05 | Full coding/authentication/JWT sequence; explain injection versus XSS, output consumers and package checks | Preserve JWT Labs 03/04 and connect the application concepts to lecture 06 |
-| 06 | D06-B01–B06 and B08; explain all diagrams, dated risk categories, attack mechanisms, controls and limits | Sourced illustrative request and control traces; no execution claims |
+| 06 | D06-B01–B06 and B08; explain diagrams, risks, mechanisms and limits; apply 04's principles through all four relocated AI examples in B04/B06 | Sourced illustrative request/control traces with least privilege, untrusted context/output and granted/absent/denied human approval; no execution claims |
 | 07 | All crypto theory; explain brief model signing/provenance example and signature limits | Follow the per-topic keep/move map to existing 08 practice |
 | 08 | All code examples, outputs, seatwork and crypto caveats; label model analogy conceptual | Execute the complete notebook and every demo; bind displayed outputs to actual transcripts |
 | 09 | All existing network content; no AI additions | Preserve SSH and penetration-testing connections |
@@ -20,7 +20,7 @@ Every teaching slide needs its stable ID, assertion, explanation, diagram relati
 
 ## Pilot explanation outline
 
-The 03 rebuild is the pilot. Explain the complete risk process and the preserved analysis examples; place ATLAS within threat-modeling methods, trace four LLM application surfaces, and integrate phishing/deepfake examples into the existing actor/vector structure. Each source concept receives a destination or explicit author-visible disposition. The companion explains the new diagrams and why each example supports its surrounding topic. End with the 04 design bridge and later 06 application.
+The 03 rebuild is the pilot. Explain the complete risk process and the preserved analysis examples; place ATLAS within threat-modeling methods, trace four LLM application surfaces, and integrate phishing/deepfake examples into the existing actor/vector structure. Each source concept receives a destination or explicit author-visible disposition. After responses and residual/acceptable risk, explain the Apple Pay/Visa case using section-cited paper facts and attributed secondary public statements. Compare financial transfer, mitigation and remaining user costs, then guide the two risk-register rows. Preserve the case's historical and evidential limits. End with the 04 design bridge and later 06 application.
 
 The following 06 companion explains context assembly and permission enforcement, all ten pinned risk categories, direct/indirect entry, retrieval trust, tool permissions, poisoned data, model artifacts, layered controls and residual limits. Label its request/control traces illustrative and connect origin/integrity to 07 and later evidence interpretation to 11.
 

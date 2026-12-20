@@ -1,12 +1,12 @@
 # Run ai-security-planning — approved rebuild planning
 
-Use the installed spec-driven-decks curriculum-restructure and revision-run procedures. The revised brief dated 2026-12-16 authorizes one writer to update planning and commit locally. It permits no subagents, deck construction, rendering, judges, practical execution or servers. The intact package refresh from upstream `5e51a4d` is the only allowed package change and is committed separately as `2c7c8ff`.
+Use the installed spec-driven-decks curriculum-restructure and revision-run procedures. The brief dated 2026-12-20 authorizes one writer to update planning for 01–06 and affected shared files and commit locally. It permits no subagents, deck construction, rendering, judges, practical execution or servers. The intact package refresh from upstream `5e51a4d` is complete in `2c7c8ff`; its directory is read-only.
 
 ## Bindings and ownership
 
 Worktree: `/home/hermes/projects/admu-csci61-ai-spec`. Branch: `spec/ai-security-curriculum`. Integrated source baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e` after PRs #4/#5/#7. The 43 source hashes and all ten deck byte comparisons are confirmed in `content-pack/baseline-verification.md`.
 
-Own content-pack, OpenSpec changes and orchestration. Existing teaching materials, AGENTS, the refreshed package and both reference checkouts are read-only. The future supervisor owns exact renames and indexes; each deck run owns its content, companion, practical evidence and assigned rows. No other writer is active.
+This pass starts at planning commit `8877f66`. Own affected content-pack, 03/04/06 and shared restructure planning artifacts, and orchestration. Changes for 07–11, existing teaching materials, AGENTS, the refreshed package and reference checkouts are read-only. The future supervisor owns exact renames and indexes; each deck run owns its content, companion, practical evidence and assigned rows. No other writer is active.
 
 Read `run-inputs.yaml`, the profile, outline, restructure map, 03/06 addenda, revision brief, questions, source/theme records and orchestration contracts. Report planning in `content-pack/PLANNING-SUMMARY.md`. Validation command: `openspec validate --all --strict`. Build and render commands remain unbound.
 
@@ -18,11 +18,13 @@ Keep and revise 08 and 11. Complete their companions in the revisions. Execute 0
 
 Pilot the rebuild of 03 first; 06 follows as a lecture deck. Schedule the rest after author review of the pilot. Labs 01–08 retain their numbers and paths. Q15b retains class-time pacing.
 
+R06–R10 refine 01–06: add the documented Apple Pay/Visa risk case after 03 responses and residual/acceptable risk; 04 has no AI teaching and adds operational IAM after its preserved access models; move the four former 04 AI applications into 06 B04/B06 with backward references. The 04 design records SSO/PAM's later removal from 09 without editing that change. Q20 alone retains the undecided vendor-risk home.
+
 ## Planning order
 
-1. Read the upstream change in full, refresh the intact package, compare every file and commit that refresh alone.
-2. Apply the changed procedure, templates and standards to every instantiated workflow artifact.
-3. Record the course author’s dated decisions and reconcile the profile, outline, maps, addenda, changes and evidence contracts.
+1. Read the approved brief, existing plans and evidence contracts; retain the completed package refresh unchanged.
+2. Verify the payment case from the supplied paper and permitted public statements; verify IAM claims from authoritative standards.
+3. Record the course author’s dated decisions and reconcile affected profile, outline, maps, addenda, changes and evidence contracts within 01–06/shared scope.
 4. Reread every changed file; check source preservation, mode/identity/requirement coverage, numeric contrast, evidence ownership and remaining questions.
 5. Run strict validation and consistency checks, commit the complete planning result and deliver the commit list, validation result and open-question count.
 

@@ -1,7 +1,7 @@
 # Descriptive contract: implement through a project harness or supervised decisions.
 # Resolve profile tokens and record approval before freezing.
 policy_version: csci61-deck-policy-v2
-approval: {"status": "proposed_not_authorized_for_production", "planning_authority": "Revised brief, 2026-12-16, course author", "required_decisions": ["Q12", "Q13", "Q14"], "production_authorization": null}
+approval: {"status": "proposed_not_authorized_for_production", "planning_authority": "Revised briefs, 2026-12-16 and 2026-12-20, course author", "required_decisions": ["Q12", "Q13", "Q14"], "production_authorization": null}
 freeze:
   - specs_and_expanded_applicability
   - outline_profile_briefs_author_decisions
@@ -127,7 +127,7 @@ handoff:
   run_close_scenarios: check_stop_decision_final_p2_disposition_and_goldfish_report_after_candidate_loop
   incomplete_run_close: report_incomplete_handoff_without_reopening_repairs
   human_evidence: ["author approval of profile and calibration", "author review of classroom readability and teaching scope", "author final deck acceptance"]
-  rule: "This authorization covers revised planning files, the separately committed intact package refresh and local commits only. No deck, screenshot, notes, lab or notebook edits; no builds, renders, judges or servers. Supervisor handles push and draft PR. Future production, publication and archival require their own authority."
+  rule: "The 2026-12-20 authorization covers one writer's 01–06 and affected shared planning revisions and local commits only. Changes for 07–11 and the completed package refresh remain read-only. No subagents, deck, screenshot, notes, lab or notebook edits; no builds, renders, judges, practicals or servers. Supervisor handles push. Future production, publication and archival require their own authority."
   automatic_publish_or_archive: false
 planning_status: No production candidate or run has been evaluated
 preflight:

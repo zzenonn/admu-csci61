@@ -4,7 +4,7 @@
 
 Keep eleven decks, eight existing lab identities and all teaching references consistent while inserting AI Security after Secure Software Implementation.
 
-Decisions A01 and A03–A11 with R01–R05, dated 2026-12-16, authority course author; exact map: content-pack/restructure-map.md.
+Decisions A01 and A03–A11 with R01–R05 (2026-12-16), refined by R06–R10 (2026-12-20), authority course author; exact map: content-pack/restructure-map.md.
 
 ## ADDED Requirements
 
@@ -43,10 +43,11 @@ The outline SHALL preserve 03 threat modeling, 04 least privilege and 05 injecti
 
 - **WHEN** a reviewer follows the deck purposes and recaps in order
 - **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names an application task/resource; 07 keeps the concepts and points to the mapped 08 practice; class-time pacing remains Q15b.
+- **AND** 04's conceptual federation links forward to 05 JWT; 06's retrieval/tool and layered-defence sections apply 04's general design principles.
 
 ### Requirement: Owned planning and later migration [CS-05]
 
-This revision SHALL change only authorized planning artifacts and the intact package refresh. Future physical renames SHALL have a selected integration baseline and one owner, preserve source/data bytes except approved edits, and precede affected deck runs. The selected source baseline SHALL be integrated main at a747b8a after PRs #4/#5/#7.
+This revision SHALL change only authorized planning artifacts; the completed package refresh SHALL remain read-only. Future physical renames SHALL have a selected integration baseline and one owner, preserve source/data bytes except approved edits, and precede affected deck runs. The selected source baseline SHALL be integrated main at a747b8a after PRs #4/#5/#7.
 
 #### Scenario: Review the planning handoff
 
@@ -55,12 +56,13 @@ This revision SHALL change only authorized planning artifacts and the intact pac
 
 ### Requirement: Approved AI boundaries [CS-06]
 
-AI additions SHALL follow A01 and A03–A11 with R01–R05. New 09 SHALL gain no AI content. New 10 SHALL add only assisted triage and incident handling, with no prompt or tool-call logging. Social engineering examples SHALL stay within existing 03 threat-agent/vector content.
+AI additions SHALL follow A01 and A03–A11 with R01–R10. Deck 04 SHALL have no AI content; its four former applications SHALL appear in 06 B04/B06. New 09 SHALL gain no AI content. New 10 SHALL add only assisted triage and incident handling, with no prompt or tool-call logging. Social engineering examples SHALL stay within existing 03 threat-agent/vector content.
 
 #### Scenario: Audit additions by deck
 
 - **WHEN** the proposed or implemented additions are compared with the dated decisions
 - **THEN** 09 is rebuilt with its preserved network concepts and no AI content; 10 contains no new AI logging or other AI operations topic; 03 has no new social engineering section; every AI addition has an active dated authority and any proposed extra topic remains a question.
+- **AND** 04 teaches general design and operational IAM without AI examples; 06 integrates agent least privilege, untrusted model output/context and human approval in B04/B06 with a backward reference to 04.
 
 ### Requirement: Explicit deck modes and companions [CS-07]
 

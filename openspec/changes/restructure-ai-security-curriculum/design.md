@@ -20,6 +20,8 @@ Keep 08 and 11 for revision, with full companions and recorded execution. 08 exe
 
 Rebuild 03 first as the pilot. Its content flow, complete companion and preservation/review evidence support author review. Deck 06 follows; the supervisor schedules the rest after that review. Q15b retains class-time pacing.
 
+R06–R10 (2026-12-20, authority course author) add the 03 payment risk case and 04 operational IAM, and relocate all former A06 applications to 06 B04/B06. 04 retains general design/access foundations and contains no AI teaching. The exact outcome/source-item moves are in `content-pack/restructure-map.md`; D04-01/D04-02 retire in favour of D06-06/D06-08. The 04 design records BASE-08 SSO/PAM's later removal from 09; the 07–11 changes and their verification assignments remain untouched in this pass.
+
 ## Risks / Trade-offs
 
 Reference drift → apply the exact map once and inspect internal text, metadata, notes and notebook links. Lost concepts during rebuilding → map every baseline item with a dated disposition and review the complete map. Old screenshots or outputs mistaken for fresh evidence → retain their historical identity and require new render or execution evidence. Unresolved source/tool/rights decisions → keep their dependent work pending and attempt available evidence within budget.
@@ -38,4 +40,4 @@ Freeze the profile’s final P2 allowance inside the totals: proposed six invoca
 
 ## Open Questions
 
-Q10–Q14, Q15b and Q18 remain open. They concern the lab index, source editions/evidence, theme/calibration, routes/tools, budgets, pacing and asset permissions. Rebuild/revise modes, source baseline, companion ownership and pilot order are already decided. The author’s planning approval does not launch production.
+Q10–Q14, Q15b, Q18 and Q20 remain open in the question register. Rebuild/revise modes, source baseline, companion ownership, pilot order and the R06/R08–R10 content decisions are already decided. The author’s planning approval does not launch production.

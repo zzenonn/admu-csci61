@@ -4,6 +4,8 @@
 
 A01 and R01–R05, dated 2026-12-16 with authority course author, define eleven decks: eight rebuilds, two retained-deck revisions with execution testing, and new lecture-only 06. Pilot 03 first, then 06; schedule the remaining decks after author review of the pilot. Q15b retains class-time pacing.
 
+R06–R10, dated 2026-12-20 with authority course author, refine only 01–06 and affected shared planning: 03 gains the payment risk case; 04 gains operational IAM and contains no AI content; its four AI applications move to 06. Record source-item moves through the canonical map. The 07–11 changes remain outside this pass.
+
 Integrated source baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Worktree/branch: `/home/hermes/projects/admu-csci61-ai-spec` / `spec/ai-security-curriculum`. PRs #4/#5/#7 are merged; source hashes were verified.
 
 ## Old-to-new map
@@ -12,7 +14,7 @@ Integrated source baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Worktree
 
 ## Ownership
 
-One writer owns content-pack, OpenSpec changes and orchestration in this pass. The intact package refresh is a separate completed exception. Existing teaching files and reference checkouts remain read-only. The future supervisor applies exact renames/shared indexes once; deck owners supply their content/companion and evidence fragments. 08 owns notebook/demo execution; 11 owns demo/Lab 08 execution. Merge verification rows by requirement/scenario/scope.
+One writer owns affected content-pack, 03/04/06 and shared restructure planning, and orchestration in this pass. The intact package refresh is complete and read-only. Existing teaching files and reference checkouts remain read-only. The future supervisor applies exact renames/shared indexes once; deck owners supply their content/companion and evidence fragments. 08 owns notebook/demo execution; 11 owns demo/Lab 08 execution. Merge verification rows by requirement/scenario/scope.
 
 ## Teaching connections
 

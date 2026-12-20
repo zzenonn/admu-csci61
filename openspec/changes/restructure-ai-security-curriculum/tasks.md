@@ -17,7 +17,7 @@ Future implementation tasks remain unchecked. This pass updates planning only.
 ## 3. Verify integrated scope and handoff
 
 - [ ] 3.1 Review the complete 03 pilot and companion with the author, follow with 06 and then schedule the rest; verify the review decision and exact order are recorded (CS-08).
-- [ ] 3.2 Audit the integrated scope against dated decisions; verify every concept’s disposition, network’s no-AI content, operations’ triage/handling-only additions and 03’s existing actor/vector placement (CS-06, CS-07, CP-01).
+- [ ] 3.2 Audit the integrated scope against dated decisions; verify every concept's disposition, 04's general-design/IAM scope without AI, the four relocated outcomes in 06, the 03 case after responses/residual risk, network's no-AI content, operations' triage/handling-only additions and 03's existing actor/vector placement. Record the later 09 SSO/PAM handoff without editing that change in this pass (CS-06, CS-07, CP-01, R06–R10).
 - [ ] 3.3 Reconcile each deck’s evidence fragment, including recorded 08/11 execution, normalized defects and final P2 disposition; verify mandatory evidence and run-close records use the selected candidate identities (DR-03, DR-04).
 - [ ] 3.4 Run openspec validate --all --strict and review the exact identity/link/ownership manifest; verify the final report distinguishes planning checks, executed evidence and required author review (CS-01–CS-08).
 

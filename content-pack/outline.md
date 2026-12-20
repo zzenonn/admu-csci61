@@ -2,7 +2,7 @@
 
 Audience: undergraduate computer security students. Basic Python, HTTP, operating systems and networking are recommended; formal prerequisites were not supplied.
 
-The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. AI additions follow A01 and A03–A11 with revisions R01–R05, all recorded on 2026-12-16 in `deck-series.yaml`.
+The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R10 (2026-12-20) in `deck-series.yaml`. The current pass covers 01–06 and shared planning; 07–11 changes await their separate redesign.
 
 Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every baseline concept, example, caveat, visual meaning and practical is kept or has an explicit author-visible disposition under CP-01; removals and replacements require recorded author approval. The existing files are source material for the eight rebuilds. Ranges identify source coverage and permit a new slide structure. All 43 hashes were confirmed; see `baseline-verification.md`.
 
@@ -19,7 +19,7 @@ Keep and revise 08 and 11, completing their companions and executing the require
 | 01 | Foundational Information Security Concepts | Classify losses of confidentiality, integrity and availability | Introductory security vocabulary | 02: governance assigns responsibility for these goals |
 | 02 | Security Governance Principles | Distinguish governance frameworks, legal duties and internal documents | 01 | 03: turn organizational priorities into risk questions |
 | 03 | Risk and Threat Modeling | Identify actors, assets, attack surfaces and risk responses | 01–02 | 04: select controls at trust boundaries |
-| 04 | Secure System Design | Apply privilege, trust zones and control models | 03 | 05: implement boundaries in software |
+| 04 | Secure System Design | Apply design principles, access models and operational IAM | 03 | 05: implement boundaries and examine JWT |
 | 05 | Secure Software Implementation | Validate inputs, handle outputs and review dependencies | 04; basic HTTP/Python | 06: extend injection reasoning to LLM applications |
 | 06 | AI Security | Trace an LLM application's risks and justify boundary controls | Threat modeling in 03, least privilege in 04, injection/input/output handling in 05 | 07: integrity and provenance need cryptographic foundations |
 | 07 | Cryptography | Explain encryption, authentication, signatures and key management | 01 and 04 | 08: apply the primitives in code |
@@ -56,7 +56,7 @@ Sources: BASE-02; NIST-RMF; ISO-AIMS; EU-ACT. No new lab. Next 03 applies govern
 
 ## 03 — Risk and Threat Modeling
 
-Purpose: identify where AI changes an existing threat model without replacing the risk process.
+Purpose: apply the risk process to threat models and judge a documented risk decision from different stakeholders' views.
 
 Preserve: slides 1–12 risk/assets/threat modeling; 13–16 threat agents; 17–22 aggregation, impact and attack surface; 23–41 assessment and registers; 42–47 response, controls and residual risk.
 
@@ -64,21 +64,27 @@ Add MITRE ATLAS beside methodology slide 12. Describe it as a knowledge base of 
 
 Integrate AI-written phishing, voice/video deepfakes and impersonation into the existing threat-agent content at slides 13–16 and the social-engineering attack vector on RASQ slide 20. Keep actor motivation distinct from technique. Preserve accidental, structural and environmental agents; no standalone social engineering section.
 
-Visual: a labelled four-surface LLM application sketch and short actor/vector examples in the existing sequence.
+After risk responses and inherent/residual/acceptable risk, add the Apple Pay Express Transit/Visa case as the applied example. The paper reports large ordinary contactless payments from a locked iPhone with a Visa transit card, tests using the researchers' own cards, a High severity rating, and different outcomes for Mastercard on iPhone and Visa on Samsung Pay. Teach consequences and mitigation feasibility at abstract/introduction depth. Section IV-E records Apple and Visa's positions and repeated unflagged tests; Sections I and IV-G support the availability of fixes on either side. Date “neither had deployed a fix” to the paper's writing. The paper's advice is to disable Express Transit for Visa cards; post-paper status remains unverified.
 
-Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL. No new lab. Next 04 places controls on these boundaries; revisit the application map in 06. Decision A05/R03/R05. This is the first rebuild pilot; its full companion and preservation map are part of author review.
+Use exact, attributed excerpts from Section IV-E as the paper's report of company positions. Label BBC's 30 September 2021 coverage as secondary reporting: Visa described such fraud as impractical at scale; Apple described Visa's zero-liability protection. These statements support a classroom analysis of low assessed likelihood and acceptable residual risk, not a verified internal risk register or undisclosed motive. Separate the asserted fraud checks from the researchers' contrary observations. Discuss fraud detection, disputes and remote lock as compensating-control candidates, distinguishing an asserted control from a demonstrated effect. Treat zero-liability and chargebacks as financial risk transfer; allocation, conditions and effectiveness require evidence rather than assumed universal reimbursement.
+
+Map likelihood × impact, accept/mitigate/transfer/avoid, compensating controls, and inherent/residual/acceptable risk. Discuss how cheaper or better-known attacks can change likelihood, how financial payouts differ from cardholders' time, stress and disputed charges, and how divided responsibility can leave a risk without a clear owner. Mastercard's comparison shows mitigation was technically feasible. Close with one risk-register row from Visa's view and another from a cardholder's view; require a chosen response and rationale with assumptions and a review trigger.
+
+Visual: a labelled four-surface LLM application sketch, short actor/vector examples, and an editable stakeholder/control comparison leading to the two risk-register rows. Detailed case sequence and evidence limits are in `decks/03-risk-threat-modeling.md`.
+
+Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL; EMV-RP (primary, Sections I, IV-B–E, IV-G and IX); VISA-BBC-2021 (public statements only, secondary). No new lab. Next 04 places controls on these boundaries; revisit the application map in 06. Decisions A05/R03/R05/R06. This remains the first rebuild pilot; its full companion and preservation map are part of author review.
 
 ## 04 — Secure System Design
 
-Purpose: apply existing design principles to an agent whose output can request actions.
+Purpose: apply general design principles and access-control models, then explain how identities and permissions are maintained.
 
-Preserve: slides 1–13 design principles; 14–21 integration, defence in depth and availability; 22–35 controls and trust zones; 36–51 access and security models; 52–57 evaluation criteria.
+Preserve: slides 1–13 design principles; 14–21 integration, defence in depth and availability; 22–35 controls and trust zones; 36–51 Secure Access; 52–57 evaluation criteria. Secure Access retains the reference monitor, Bell-LaPadula, Biba, Brewer-Nash, HRU, Graham-Denning, access matrix, MAC/DAC/NDAC/RBAC/rule/attribute models and MFA. Correct p49's “Classification Levels — Objects” title to match MFA; consolidate duplicated p50/p39 meaning with both source identities preserved in the coverage map.
 
-Add least privilege for agent tools at slide 5; zero trust for model output beside slides 7–9; human approval for risky actions beside those control discussions; untrusted prompts and retrieved context as a trust zone beside slide 26. Model text cannot grant authorization.
+Add a short operational IAM part after the access-control models and MFA, before evaluation criteria: joiner/mover/leaver provisioning and deprovisioning; periodic access reviews and recertification; SSO and PAM from BASE-08/p49–p50; conceptual federation with SAML, OAuth 2.0 and OpenID Connect. Explain who authenticates, who authorises access and what each assertion or token conveys. OAuth delegates limited access; OpenID Connect adds authentication and an ID Token; SAML supports authentication, attribute and authorization-decision statements. Receiving a token does not itself grant every application permission. Link forward to 05's JWT material.
 
-Visual: an editable boundary diagram separating context, model, application authorization and tools. Show the human approval point before a risky action.
+Visual: an identity-lifecycle diagram and a compact identity-provider/client/service comparison with the access decision labelled. Use a general organisational example.
 
-Sources: BASE-04; OWASP-INJECTION; OWASP-OUTPUT; OWASP-2025. No new lab. Next 05 implements controls; revisit this diagram in 06. Decision A06.
+Sources: BASE-04; BASE-08/p49–p50 (SSO/PAM only); NIST-IAM; SAML-CORE; OAUTH2; OIDC-CORE. No new lab. Next 05 implements controls and explains JWT. Decisions R08–R10 supersede A06's placement: 04 has no AI content; 06 applies its design principles. The 04 design records the later SSO/PAM removal from 09; the 09 change remains untouched in this pass.
 
 ## 05 — Secure Software Implementation
 
@@ -96,13 +102,13 @@ Sources: BASE-05; OWASP-INJECTION; OWASP-OUTPUT; OWASP-2025; PACKAGE-STUDY. Prac
 
 Purpose: explain an LLM application’s trust boundaries, classify representative risks and justify controls with sourced lecture examples.
 
-Sequence: D06-B01 application anatomy; B02 OWASP risk map; B03 direct/indirect prompt injection; B04 retrieval and tool boundaries; B05 data/model poisoning and supply chain; B06 layered defences; B08 recap and cryptography bridge. Detailed outcomes and visuals are in `decks/06-ai-security.md`.
+Sequence: D06-B01 application anatomy; B02 OWASP risk map; B03 direct/indirect prompt injection; B04 retrieval and tool boundaries; B05 data/model poisoning and supply chain; B06 layered defences; B08 recap and cryptography bridge. R08 integrates all four former 04 AI applications into B04/B06: least privilege for agent tools, zero trust for model output, human approval before risky actions and untrusted context as a trust zone. Refer backward to 04's general principles; model text cannot grant authorization. Detailed outcomes and visuals are in `decks/06-ai-security.md`.
 
-Sources: OWASP-2025; OWASP-INJECTION; OWASP-SUPPLY; OWASP-OUTPUT; NIST-AML; ATLAS. Explain all ten OWASP 2025 categories at survey depth, with deeper examples only for the approved scope. No additional AI topic or assessment is inferred.
+Sources: OWASP-2025; OWASP-INJECTION; OWASP-SUPPLY; OWASP-OUTPUT; OWASP-AGENCY; NIST-AML; ATLAS. Explain all ten OWASP 2025 categories at survey depth, with deeper examples only for the approved scope. No additional AI topic or assessment is inferred.
 
 Practical applicability: lecture-only, with no software stack or execution requirement. Direct and indirect injection remain sourced conceptual examples. Illustrative effects are labelled; no attack result is claimed as measured.
 
-Next 07 introduces the signature foundations for provenance. Revisit tool boundaries in 10’s assisted decisions and provenance/evidence in 11. Decisions A01/R01/R05. Produce after the 03 pilot; class-time pacing remains Q15b.
+Next 07 introduces the signature foundations for provenance. Revisit tool boundaries in 10’s assisted decisions and provenance/evidence in 11. Decisions A01/R01/R05/R08. Produce after the 03 pilot; class-time pacing remains Q15b.
 
 ## 07 — Cryptography (old 06)
 

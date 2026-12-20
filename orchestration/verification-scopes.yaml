@@ -4,8 +4,8 @@ rules:
     Source slide IDs are coverage anchors, not a required rebuilt slide count.
   expansion: Before production freeze, map each baseline item and planned unit to actual candidate slide/state IDs,
     claims/assets, companion entries and required execution cases; preserve absent required units in assignments.
-  scope_resolution: A DNN/whole-deck row assigns every listed baseline_slide_id and planned_unit plus all required
-    generated states; a DNN/figures or assets row expands from that same complete set
+  scope_resolution: A DNN/whole-deck row assigns every listed baseline_slide_id, additional_source_item and planned_unit
+    plus all required generated states; a DNN/figures or assets row expands from that same complete set
   optional_photos_and_cultural_artwork: No new such assets required. VE-02/VE-03 are NOT_APPLICABLE for a deck only
     after inventory inspection proves none are used; baseline assets must be classified first
   static_presentations: No custom interaction required. Presenter forward/back navigation and any required progressive
@@ -192,6 +192,10 @@ decks:
     - D03-LLM-surfaces
     - D03-AI-agent-examples
     - D03-AI-RASQ-vector
+    - D03-VISA-context
+    - D03-VISA-positions
+    - D03-VISA-risk
+    - D03-VISA-register
     - D03-source-disposition-map
     - D03-rebuilt-cover-titles-figures-closing
     - D03-complete-companion
@@ -262,10 +266,12 @@ decks:
     - p56
     - p57
     planned_units:
-    - D04-agent-privilege
-    - D04-action-approval
-    - D04-output-trust
-    - D04-context-zone
+    - D04-preserved-access-models-and-MFA
+    - D04-MFA-title-and-duplicate-correction
+    - D04-identity-lifecycle
+    - D04-access-reviews-recertification
+    - D04-SSO-PAM
+    - D04-federation-and-JWT-bridge
     - D04-source-disposition-map
     - D04-rebuilt-cover-titles-figures-closing
     - D04-complete-companion
@@ -274,6 +280,15 @@ decks:
     change_path: openspec/changes/rebuild-deck-04-secure-system-design
     acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
     required_execution: false
+    scope_limit: general design and operational IAM; no AI teaching
+    additional_source_items:
+    - BASE-08/p49/SSO
+    - BASE-08/p50/PAM
+    source_dispositions:
+      BASE-04/p49: correct MFA title
+      BASE-04/p50: consolidate duplicated p39 subject/privilege meaning; map both source identities
+      BASE-08/p49/SSO: move into D04; later D09 removal recorded in D04 design only
+      BASE-08/p50/PAM: move into D04; later D09 removal recorded in D04 design only
   D05:
     baseline_source: BASE-05
     baseline_path: slides/05_secure_software_implementation.bento.html
@@ -336,6 +351,10 @@ decks:
     - D06-B05
     - D06-B06
     - D06-B08
+    - D06-agent-privilege
+    - D06-action-approval
+    - D06-output-trust
+    - D06-context-zone
     - D06-cover
     - D06-end
     - D06-complete-companion
@@ -709,6 +728,29 @@ decisions:
   - R03
   - R04
   - R05
+planning_revision:
+  date: '2026-12-20'
+  authority: course author
+  decisions: [R06, R07, R08, R09, R10]
+  scope: D01-D06 and affected shared planning; D07-D11 changes and assignments untouched
+  retired_requirements:
+    D04-01: outcomes integrated into D06-06 and D06-08 under R08
+    D04-02: outcomes integrated into D06-06 and D06-08 under R08
+  unit_mapping:
+    D03-VISA-context: D03-06/S01
+    D03-VISA-positions: D03-06/S02
+    D03-VISA-risk: D03-07/S01
+    D03-VISA-register: D03-08/S01
+    D04-preserved-access-models-and-MFA: D04-05/S01
+    D04-MFA-title-and-duplicate-correction: D04-05/S01
+    D04-identity-lifecycle: D04-06/S01
+    D04-access-reviews-recertification: D04-06/S01
+    D04-SSO-PAM: D04-07/S01
+    D04-federation-and-JWT-bridge: D04-07/S01
+    D06-agent-privilege: D06-B04/B06; D06-06/S01 and D06-08/S01
+    D06-action-approval: D06-B04/B06; D06-06/S01 and D06-08/S01
+    D06-output-trust: D06-B04/B06; D06-06/S01 and D06-08/S01
+    D06-context-zone: D06-B04/B06; D06-06/S01 and D06-08/S01
 execution_scopes:
   D08:
     requirement: D08-03
