@@ -156,7 +156,7 @@ The core narrative SHALL end with a recap content slide, then an End slide conta
 
 ### Requirement: Presented material without student asks [DD-09]
 
-Slides, progressive states, speaker notes and lecture companions SHALL present material: explanations, worked examples, demonstrations with captured output, case studies and the instructor's own discussion of them. They SHALL ask nothing of students until the author specifies deliverables. Authority: R12/Q25, 2026-12-20, course author.
+Slides, progressive states, speaker notes and lecture companions SHALL present material: explanations, worked examples, demonstrations with captured output, case studies and the instructor's own discussion of them. This is the current scope, in force until the author specifies deliverables: they SHALL ask nothing of students. Labs and student activities will be planned later by the author; existing labs and their links stay. Authority: R12/Q25 and R15, 2026-12-20, course author.
 
 #### Scenario: Read the deck and notes for student asks
 

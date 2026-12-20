@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R12 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements; Q20 records the undecided vendor-risk destination and Q26 the open End-slide wording. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R16 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements. R13–R16 (same date, course author) answer Q12–Q14, Q18 and Q20, supersede Q15 and close the 07 case reference (Q27). Q26 (End-slide wording), Q28 (08 demonstration images under Q18) and Q29 (routes and practical environments the Q13 answer leaves unnamed) are open. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -179,8 +179,8 @@ Recommendation: Keep the theme with the documented adaptations. Select an accept
 
 Affected requirements: DD-04–DD-08, RT-02, DR-02, DR-03.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Approve the documented theme adaptations: white titles on #0077A3 at 5.039:1 and the other recorded numeric contrast, type and footer choices in `deck-series.yaml`. Calibration examples are selected at production preflight. Actual composited pairs still need render evidence.
+Answer date / authority: 2026-12-20 / course author (R16)
 
 ## Q13 — Role routes and execution tools
 
@@ -194,8 +194,8 @@ Recommendation: Choose routes after a small authorized preflight. Maintain indep
 
 Affected requirements: RT-01–RT-03, DR-01–DR-04, CS-05, D08-03, D11-04.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Content writer: Opus 5.5 (`claude -p --model us.anthropic.claude-opus-5-5`). Builder: Sonnet 5.5 (`claude -p --model us.anthropic.claude-sonnet-5-5`). Orchestrator, visual judge, academic judge and goldfish: separate fresh read-only Astra contexts (`codex exec -p astra-plan`). Runs execute on the Hermes host, one deck at a time, with no worker instance. The loop harness lives at `tools/loop/` inside the checkout, untracked (excluded locally, not committed).
+Answer date / authority: 2026-12-20 / course author (R16). Supervisor and adjudicator routes and the 08/11 practical environments are not named in this answer; see Q29.
 
 ## Q14 — Production budgets
 
@@ -209,8 +209,8 @@ Recommendation: Use preflight measurements to select a realistic budget. Lab set
 
 Affected requirements: DR-03, DR-04, D08-03, D11-04.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Per deck: 48 invocations, 5 repair rounds, 90 minutes wall time and a 10-minute action limit. The single final P2 pass and the goldfish reserve sit inside those totals. The existing reserves are retained: six invocations/ten minutes for the final P2 pass and one invocation/five minutes for goldfish/reporting, leaving 41 invocations and 75 minutes for the main loop. No provider spend cap was set.
+Answer date / authority: 2026-12-20 / course author (R16)
 
 ## Q15 — Pilot order
 
@@ -226,6 +226,8 @@ Affected requirements: CS-04, CS-08, D03-04, D03-05, CP-01.
 
 [Answer]: Rebuild 03 Risk and Threat Modeling first as the pilot. Deck 06 AI Security follows. Schedule the remaining decks after the author reviews the pilot. Class-time pacing remains open separately as Q15b.
 Answer date / authority: 2026-12-16 / course author
+
+Superseded 2026-12-20 / course author (R16): the author released 01–03 for production together. Runs still execute one deck at a time (Q13); 06 follows, and the remaining schedule follows author review of 01–03. Each run still needs its own go.
 
 ### Q15b — Class-time pacing
 
@@ -284,8 +286,8 @@ Recommendation: Inventory each reused occurrence before production and keep unce
 
 Affected requirements: CP-01, CP-02, VE-01–VE-03, DD-06.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Keep the DISCS footer logo. Reuse no images or embedded assets from the old decks; reconstruct every diagram natively as editable Bento shapes, flow diagrams especially. `reuse_policy` and the source-asset inventory record old images as “redraw natively” or “not used”.
+Answer date / authority: 2026-12-20 / course author (R16). The 08 ECB/CBC demonstration images are not diagrams; their replacement is Q28.
 
 ## Q19 — Apple Pay Express Transit and Visa risk case
 
@@ -316,10 +318,10 @@ Recommendation: 03, where the case gives a concrete example of shared responsibi
 
 Affected requirements: CS-04, CP-01; future 02/03 content requirements and the separately redesigned 09 scope.
 
-[Answer]:
-Answer date / authority:
+[Answer]: “This vendor risks supply chain attacks. I think it can go into number 3.” Third-party, vendor and supply-chain risk belong in 03 Risk and Threat Modeling. 03 adds vendors, suppliers, service providers and software dependencies as threat sources and attack surface, software supply-chain attacks in general terms, and vendor risk treatment, with general unnamed illustrations; the author shares specific incidents in class. Material only: no student activity, exercise or discussion prompt.
+Answer date / authority: 2026-12-20 / course author (R13). Implemented as D03-09 in the 03 change; the 09 change is not edited in this pass.
 
-Record date / authority: 2026-12-20 / course author (R07). Destination remains undecided. This entry creates no teaching assignment and no edit to the 09 change.
+Record date / authority: 2026-12-20 / course author (R07); destination answered by R13.
 
 ## Q21 — AI applications of design principles
 
@@ -396,6 +398,8 @@ Affected requirements: DD-03, DD-07, DD-09 (new), CS-04, CP-01, D01-01, D02-02, 
 [Answer]: “Do not put any deliverables in the slides. I will determine what they are later on. … Both the slides and the notes, at least for now, must just be examples and discussion. They should not ask anything from the student, no deliverable, no discussion, or anything.”
 Answer date / authority: 2026-12-20 / course author (R12)
 
+R15 (2026-12-20, course author) restates this as the current scope: labs and student activities will be planned later by the author, slides and notes focus on content for now, and existing labs and their links stay.
+
 Meaning recorded in DD-09: slides, speaker notes and lecture companions present material — explanations, worked examples, demonstrations with captured output, case studies and the instructor's own discussion of them. They never address a task, question or prompt to students. Existing labs and the links to them, the 08 notebook and other code demonstrations, worked examples, lecture companions as instructor-facing material, and review artifacts remain. A slide may name an existing lab and what it covers; the lab's own instructions stay in the lab file. Baseline wording that sets students a task or question is rewritten as presented material, or removed with an R12 disposition under CP-01. `main` commits b4159d3 and 16f73e2 already removed the 08 seatwork slide (66 → 65 slides), the notebook seatwork cells and the notebook's ECB/CBC image exercise (zero-based cells 21–22), and the notes wording pointing students to that exercise and to `-showcerts`.
 
 ## Q26 — End-slide “Questions?” sign-off
@@ -414,3 +418,50 @@ Affected requirements: DD-07, DD-09, D08-02, D11-03, CP-01.
 Answer date / authority:
 
 Until answered, End-slide wording is pending: the coverage maps record the two baseline “Questions?” items against Q26 and no deck adds a new prompt.
+
+## Q27 — 07 reference to the Apple Pay/Visa case
+
+Decision: Should 07 Cryptography refer back to the 03 Apple Pay/Visa case?
+
+Why it matters: A separate 07/08 planning brief raised the question; no 07 change or record contains such a reference.
+
+Options: 07 stands alone; 07 refers back to the case.
+
+Recommendation: Not applicable; answered directly.
+
+Affected requirements: D07-01–D07-04, CS-04.
+
+[Answer]: 07 Cryptography stands on its own and does not refer back to the Apple Pay/Visa case.
+Answer date / authority: 2026-12-20 / course author (R14). Closed: no 07 reference is planned.
+
+## Q28 — 08 ECB/CBC demonstration images under the Q18 reuse rule
+
+Decision: How should revise-only 08 replace its three embedded demonstration images (`img-plain`, `img-ecb`, `img-cbc` on the `ecb-image` slide), now that Q18 reuses no old-deck images?
+
+Why it matters: D08-02 keeps `ecb-image` and its pre-rendered ECB/CBC images as a demonstration. These images show encryption output and are not diagrams, so “reconstruct natively as Bento shapes” does not fit them. The two author rules conflict for this one slide.
+
+Options: Regenerate the three images from the recorded D08-03 notebook execution and treat them as new captured output; redraw the pattern-leak idea natively as an editable illustration; drop the images and explain the result in text.
+
+Recommendation: Regenerate them from the recorded notebook execution, which D08-03 already requires. Record the regenerated files as new evidence, not as reuse.
+
+Affected requirements: D08-02, D08-03, CP-01, CP-02, VE-01.
+
+[Answer]:
+Answer date / authority:
+
+Until answered, the inventory marks these images as not reused and pending Q28.
+
+## Q29 — Routes and environments not named in the Q13 answer
+
+Decision: Who fills the supervisor and adjudicator roles, and which pinned environments run the 08 notebook/demos and the 11 Sleuth Kit/Autopsy material?
+
+Why it matters: The Q13 answer binds the writer, builder, orchestrator, both judges and goldfish. The termination policy allows one adjudication pass, and D08-03/D11-04 require recorded execution environments before acceptance.
+
+Options: Name an adjudicator route (for example, another separate fresh read-only Astra context) and a supervisor; pin the 08/11 environments at their production preflight.
+
+Recommendation: Use a separate fresh read-only Astra context for adjudication and the course author's supervising session as supervisor. Pin the 08/11 environments when those decks are scheduled; 01–03 need no practical environment.
+
+Affected requirements: DR-01–DR-03, D08-03, D11-04.
+
+[Answer]:
+Answer date / authority:

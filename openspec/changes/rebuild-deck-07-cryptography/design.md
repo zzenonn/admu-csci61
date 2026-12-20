@@ -18,6 +18,8 @@ Retain terminology, XOR/IV, symmetric/asymmetric/hybrid systems, integrity, hash
 
 Resolve the p54 title/diagram-label issue and source-backed signature corrections, including the inherited encrypt-the-hash generalization. Preserve cryptanalysis meaning.
 
+R14 (2026-12-20, course author): 07 stands on its own. It does not refer back to the 03 Apple Pay/Visa case (Q27, closed).
+
 Before construction, inventory each baseline concept, example, caveat, visual relationship and practical outcome. The content-preservation map records source deck/slide/item, disposition (keep, move, correct or approved replacement/removal), reason, supporting evidence, author authority where required, and destination slide/state plus companion heading. Every baseline item remains visible to author review. R03 covers clear source-backed factual corrections; scope changes or uncertain semantic removals enter the question register. Missing required material blocks acceptance. Under R12 (2026-12-20, course author), the plan, slides, speaker notes and companion present material and ask nothing of students (DD-09). Baseline p34's challenge question about Alice's public key becomes a stated problem, and p53's “Does this show up in the ciphertext?” becomes a statement of how letter frequencies carry over into monoalphabetic ciphertext.
 
 Create one canonical content plan with stable new IDs, beat, kind, kicker, assertion, teaching text, visual intent, sources, speaker notes, requirements and takeaway. Write the lecture companion in that same order during the rebuild. Keep historical source IDs in the map. The source count is a preservation inventory, not a target slide count.

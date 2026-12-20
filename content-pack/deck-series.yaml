@@ -1,5 +1,5 @@
 profile_version: 2
-status: proposed_production_profile_with_approved_content_scope
+status: author_approved_production_profile_with_approved_content_scope # Q12–Q14/Q18 answered 2026-12-20; calibration examples selected at production preflight
 series:
   id: csci61-computer-security
   name: CSCI 61 — Computer Security
@@ -32,10 +32,14 @@ series:
     - {id: R10, date: "2026-12-20", authority: course author, decision: "After 04 Secure Access models, add joiner/mover/leaver provisioning and deprovisioning, periodic access reviews and recertification, and conceptual SAML/OAuth 2.0/OpenID Connect federation with a forward link to 05 JWT. Preserve all existing models and MFA; correct p49's MFA title and consolidate duplicated p50/p39 meaning."}
     - {id: R11, date: "2026-12-20", authority: course author, decision: "Add no student deliverables beyond those the author requested; labs and activities are planned separately. Remove added student activities, exercises, seatwork, quizzes, discussion prompts, assessment items, risk-register exercises, capstones and check-for-understanding requirements with their verification rows and tasks, including the 03 Apple Pay/Visa risk-register activity (D03-08 retired). The 08 seatwork slide and its notebook cells were removed from main in b4159d3; 08 has 65 source slides, not 66. Keep lecture companions (Q8/Q17), existing labs and links, existing worked examples and code demonstrations, and workflow review/report artifacts."}
     - {id: R12, date: "2026-12-20", authority: course author, decision: "“Do not put any deliverables in the slides. I will determine what they are later on. … Both the slides and the notes, at least for now, must just be examples and discussion. They should not ask anything from the student, no deliverable, no discussion, or anything.” Recorded as Q25 and shared requirement DD-09; applies to all eleven decks. main commits b4159d3 and 16f73e2 removed the 08 seatwork slide (66 → 65 slides), the notebook seatwork cells and the notebook ECB/CBC image exercise (zero-based cells 21–22)."}
+    - {id: R13, date: "2026-12-20", authority: course author, decision: "Third-party, vendor and supply-chain risk belong in 03 Risk and Threat Modeling (“This vendor risks supply chain attacks. I think it can go into number 3”). Answers Q20. 03 adds vendors, suppliers, service providers and software dependencies as threat sources and attack surface, general software supply-chain attacks, and vendor risk treatment, as lecture material with unnamed illustrations (D03-09)."}
+    - {id: R14, date: "2026-12-20", authority: course author, decision: "07 Cryptography stands on its own and does not refer back to the 03 Apple Pay/Visa case."}
+    - {id: R15, date: "2026-12-20", authority: course author, decision: "Labs and student activities will be planned later by the author. Slides and notes focus on content for now; existing labs and their links stay. DD-09 states this current scope until the author specifies deliverables."}
+    - {id: R16, date: "2026-12-20", authority: course author, decision: "Production answers: Q12 approves the documented theme adaptations, with calibration examples selected at production preflight; Q13 binds the role routes, Hermes host and local loop harness; Q14 sets 48 invocations, 5 repair rounds, 90 wall minutes and a 10-minute action limit per deck, with the final P2 and goldfish reserves inside those totals; Q18 keeps the DISCS footer logo and reuses no images or embedded assets from the old decks. Q15 is superseded: 01–03 are released for production together. Production authorization for a run remains a separate go."}
 presentation_contract:
   requirement: DD-09
   decision: R12
-  status: in force until the author specifies student deliverables
+  status: "Current scope (R12/R15): in force until the author specifies student deliverables. Labs and student activities will be planned later by the author; existing labs and their links stay."
   rule: "Slides, speaker notes and lecture companions present material only: explanations, worked examples, demonstrations with captured output, case studies and the instructor's own discussion of them. They address no task, question, prompt, activity, exercise, seatwork, quiz, poll, prediction, reflection, discussion prompt, check for understanding, assessment item or other deliverable to students."
   questions: "A question that is part of the subject, such as a method's assessment criteria or an investigator's question, stays as content and is explained in place. A rhetorical question addressed to the audience becomes a statement or assertion title."
   labs: "A slide or note may name an existing lab or the notebook, its path and what it covers. The lab's own instructions stay in the lab file and are not restated as a task list on a slide."
@@ -49,9 +53,10 @@ production_plan:
   rebuild: ["01", "02", "03", "04", "05", "07", "09", "10"]
   revise_only: ["08", "11"]
   new_lecture: ["06"]
-  pilot: "03"
+  pilot: "03" # historical R05 pilot; superseded by R16
+  first_production_batch: ["01", "02", "03"] # R16/Q15: released together; runs execute one deck at a time
   next: "06"
-  remaining_schedule: after_author_reviews_pilot
+  remaining_schedule: after_author_reviews_01_to_03
   pacing: open_Q15b
   notes: Rebuild companions ship with their rebuilds; revise-only companions are completed in their revisions
 paths:
@@ -83,9 +88,10 @@ theme:
     - {role: muted_and_footer, foreground: "#666666", background: "#FFFFFF", ratio: 5.742, minimum: 4.5}
     - {role: cover_subject_and_diagram_labels, foreground: "#0077A3", background: "#FFFFFF", ratio: 5.039, minimum: 4.5}
     - {role: title_bars_and_table_headers, foreground: "#FFFFFF", background: "#0077A3", ratio: 5.039, minimum: 4.5}
-  logo_rule: "Proposed Q12: retain repeated DISCS logo only in the native footer as the explicit theme-footer exception; no additional repeated branding. Permission confirmation remains open."
+  logo_rule: "Approved Q12/Q18 (2026-12-20, course author): keep the repeated DISCS logo only in the native footer as the explicit theme-footer exception; no additional repeated branding."
   footer: "Native ft-rule at y=652; teaching content ends above y=652. Preserve page/total tokens, ft-page at (64,666), DISCS logo at (980,660), and department identity at (1016,662). Identity-only text uses the listed 16px/12px exceptions."
   diagram_components: [rect, ellipse, line, text, table, code]
+  adaptations_status: approved_Q12_2026-12-20 # numeric choices below; actual composited pairs still need render evidence
   adaptations:
     - {feature: title bars and table headers, change: Use "#FFFFFF" on "#0077A3" at 5.039:1, verifier: builder and visual judge, evidence: actual composited pairs and renders}
     - {feature: cover subject, change: Use "#0077A3" on "#FFFFFF" at 5.039:1, verifier: builder and visual judge, evidence: cover style and render}
@@ -122,33 +128,36 @@ closing:
   bridge_label: "Next:"
   revisit_label: "Revisited later:"
 sources:
-  reuse_policy: "Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for rebuild or revision. Each baseline concept is kept or receives an explicit author-visible disposition; removals and replacements require recorded author approval. Third-party images and embedded assets need separate permission and subject records before reuse; see Q18. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes."
+  reuse_policy: "Existing CSCI 61 decks and labs are baseline sources to preserve, with author-owned text reusable for rebuild or revision. Each baseline concept is kept or receives an explicit author-visible disposition; removals and replacements require recorded author approval. Q18/R16 (2026-12-20, course author): reuse no images or embedded assets from the old decks. Reconstruct every diagram natively as editable Bento shapes, flow diagrams especially, preserving its teaching meaning; any other old image is not used. The only retained theme image is the DISCS footer logo. Authoritative external documents are depth references: paraphrase with citations, without copying their slides, sequence or artwork. The installed CSCI 273 example is background workflow evidence only and supplies no course content or model routes."
   provenance_rule: "Keep lineage, baseline hashes and reuse permissions in planning/source records. Teaching prose explains the subject. Preserve useful factual citations and legally required credits."
   inventory_path: orchestration/source-asset-inventory.csv
   verification_path: content-pack/source-verification.md
 roles:
-  supervisor: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: shared planning and authorized integration}
-  orchestrator: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: assigned run and evidence ledger}
-  content_writer: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: assigned content and companion sources}
-  builder: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: assigned editable deck and runtime repairs}
-  visual_judge: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: fresh read-only visual packet}
-  academic_judge: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: separate fresh read-only academic packet}
-  adjudicator: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: read-only conflicting evidence}
-  goldfish: {actor: null, interface: null, selection: author_to_choose_Q13, permissions: rendered slides alone in fresh read-only context}
+  selection: answered_Q13_2026-12-20_course_author
+  execution_host: Hermes host; one deck at a time; no worker instance
+  harness: tools/loop/ inside the checkout, untracked and excluded locally through .git/info/exclude; not committed
+  supervisor: {actor: null, interface: null, selection: not named in the Q13 answer; Q29, permissions: shared planning and authorized integration}
+  orchestrator: {actor: Astra, interface: "codex exec -p astra-plan", selection: Q13, permissions: "fresh read-only context; assigned run and evidence ledger"}
+  content_writer: {actor: Opus 5.5, interface: "claude -p --model us.anthropic.claude-opus-5-5", selection: Q13, permissions: assigned content and companion sources}
+  builder: {actor: Sonnet 5.5, interface: "claude -p --model us.anthropic.claude-sonnet-5-5", selection: Q13, permissions: assigned editable deck and runtime repairs}
+  visual_judge: {actor: Astra, interface: "codex exec -p astra-plan", selection: Q13, permissions: separate fresh read-only visual packet}
+  academic_judge: {actor: Astra, interface: "codex exec -p astra-plan", selection: Q13, permissions: separate fresh read-only academic packet}
+  adjudicator: {actor: null, interface: null, selection: not named in the Q13 answer; Q29, permissions: read-only conflicting evidence}
+  goldfish: {actor: Astra, interface: "codex exec -p astra-plan", selection: Q13, permissions: rendered slides alone in a separate fresh read-only context}
 budgets:
-  status: proposed_defaults_for_author_selection_Q14
-  invocations: 32
-  repair_rounds: 3 # main loop; one separate final P2 pass
-  wall_minutes: 60
+  status: approved_Q14_2026-12-20_course_author # per deck
+  invocations: 48
+  repair_rounds: 5 # main loop; one separate final P2 pass
+  wall_minutes: 90
   action_minutes: 10
   no_progress_cycles: 2
   repairs_per_defect: 2
   evidence_retries_per_scope: 1
   adjudication_passes: 1
-  final_p2_invocations: 6 # reserved inside the 32-invocation total; proposed under Q14
-  final_p2_minutes: 10 # reserved inside the 60-minute total; proposed under Q14
-  goldfish_invocations: 1
-  handoff_minutes: 5
+  final_p2_invocations: 6 # reserved inside the 48-invocation total
+  final_p2_minutes: 10 # reserved inside the 90-minute total
+  goldfish_invocations: 1 # reserved inside the 48-invocation total
+  handoff_minutes: 5 # reserved inside the 90-minute total
   cost_basis: invocation_and_wall_time_proxy
   provider_spend_cap: null
 review:
@@ -159,11 +168,11 @@ review:
   max_p2_per_deck: 3
   max_p2_per_slide: 1
   rubric_version: csci61-deck-rubric-v3
-  calibration_record: Proposed textual anchors in orchestration/judge-rubric.md; author selects rendered examples under Q12 before production review
+  calibration_record: Textual anchors in orchestration/judge-rubric.md; Q12 (2026-12-20) selects the rendered calibration examples at production preflight, before production review
 runtime:
-  environment: "Proposed Bento Slides 1.3.2 shell, 1280×720 presentation canvas, Chromium via Playwright. Host, browser and Playwright versions remain unbound under Q13; no runtime executed."
+  environment: "Proposed Bento Slides 1.3.2 shell, 1280×720 presentation canvas, Chromium via Playwright, on the Hermes host (Q13, 2026-12-20). Runs execute one deck at a time with no worker instance. Exact browser and Playwright versions are recorded at production preflight; no runtime executed."
   checks: "Parse check.py validation findings, slide/screenshot counts, loaded fonts and browser errors. Add all-element and footer geometry, actual contrast, glyph review, presenter navigation and state coverage. Record PASS/FAIL/UNKNOWN; a zero raw checker exit is insufficient."
-  harness: Supervised contract proposed; no harness installed. Select tools and a structured check adapter under Q13; verify clear-fix repair, residual finding and final P2 pass behavior against the frozen policy.
+  harness: "Loop harness at tools/loop/ inside the checkout (Q13, 2026-12-20): untracked, excluded locally through .git/info/exclude and never committed. Not present at this planning commit. Verify its structured check adapter, clear-fix repair, residual finding and final P2 pass behavior against the frozen policy at production preflight."
   theme_check_record: "2026-12-16 static inspection of pinned helpers, generated Bento JSON and checker; content-pack/theme-contract.md. No rendering or checker execution in this planning task."
 labs:
   required: true # existing practicals; deck-specific applicability is explicit below
@@ -173,10 +182,10 @@ labs:
     D08: Notebook and all demos end to end in a recorded environment; observed outputs agree with slides and companion
     D11: All demos and Lab 08 The Sleuth Kit and Autopsy on a recorded evidence image; observed outputs agree with slides, lab and companion
   software_stack:
-    - {deck: D08, product: Python/Jupyter and dependencies used by the existing cryptography notebook and demos, version: null, selection: Q13, verification: future literal execution required}
-    - {deck: D11, product: The Sleuth Kit and Autopsy plus documented demo utilities, version: null, selection: Q13, verification: future literal execution required}
+    - {deck: D08, product: Python/Jupyter and dependencies used by the existing cryptography notebook and demos, version: null, selection: "not covered by the Q13 answer; Q29", verification: future literal execution required}
+    - {deck: D11, product: The Sleuth Kit and Autopsy plus documented demo utilities, version: null, selection: "not covered by the Q13 answer; Q29", verification: future literal execution required}
   host_spec:
-    selection: Record and pin supported environments under Q13 before production
+    selection: "Record and pin supported 08/11 environments before their production; Q29"
     required_fields: [OS/release, architecture, CPU_features, vCPU, RAM, disk, exact_versions, user_privileges, working_directory, network, input_hashes, inherited_state]
     evidence_image: labs/lab08/rvaldez_usb.dd.gz and labs/lab08/rvaldez_usb.dd.sha256
   isolation: one_exclusive_environment_per_active_deck
@@ -185,6 +194,6 @@ labs:
   mismatch_routing: Content/claim/output interpretation to content writer; runtime/setup/tool failures to builder; mixed findings to content first
   execution_status: NOT_RUN_planning_only
 delivery:
-  rule: "The 2026-12-20 authorization covers one writer's planning revisions for 01–06 and affected shared files, plus local commits. The workflow refresh is complete and its directory is read-only. R11 aligns the 08 planning records with the author's seatwork removal in b4159d3. R12 applies its presentation-only rule across all thirteen changes, including 07–11, and records 16f73e2. No subagents, deck, screenshot, notes, lab or notebook edits; no builds, renders, judges, practicals or servers. Supervisor handles push. Future production, publication and archival require their own authority."
+  rule: "The 2026-12-20 authorization covers one writer's planning revisions for 01–06 and affected shared files, plus local commits. The workflow refresh is complete and its directory is read-only. R11 aligns the 08 planning records with the author's seatwork removal in b4159d3. R12 applies its presentation-only rule across all thirteen changes, including 07–11, and records 16f73e2. The R13–R16 pass records vendor/supply-chain risk in 03, the standalone 07, the current content-only scope and the Q12–Q14/Q18 production answers, with local commits only. No subagents, deck, screenshot, notes, lab or notebook edits; no builds, renders, judges, practicals or servers. Supervisor handles push. Future production, publication and archival require their own authority."
   evidence_location: Production evidence directory outside this repository remains unbound; planning records live in content-pack and orchestration
   retention: until_author_authorizes_cleanup
