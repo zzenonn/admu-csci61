@@ -4,27 +4,27 @@
 
 Keep eleven decks, eight existing lab identities and all teaching references consistent while inserting AI Security after Secure Software Implementation.
 
-Decisions A01 and A03–A11 with R01–R05 (2026-12-16), refined by R06–R16 (2026-12-20), authority course author; exact map: content-pack/restructure-map.md.
+Decisions A01 and A03–A11 with R01–R05 (2026-12-16), refined by R06–R17 (2026-12-20), authority course author; exact map: content-pack/restructure-map.md. R17 restructures the two crypto decks into 07 Classical and Symmetric Cryptography and 08 Asymmetric Cryptography and Cryptographic Implementation, both rebuilt from both old crypto decks through content-pack/decks/07-08-coverage-map.md.
 
 ## ADDED Requirements
 
 ### Requirement: Eleven unique ordered decks [CS-01]
 
-The series SHALL insert 06 AI Security after 05, retain 01–05, and map old 06/07/08/09/10 to new 07/08/09/10/11 with every baseline concept kept or explicitly disposed under CP-01. Historical source identities SHALL remain traceable.
+The series SHALL insert 06 AI Security after 05, retain 01–05, map old 08/09/10 to new 09/10/11, and map old 06/07 jointly to new 07/08 through the R17 coverage map, with every baseline concept kept or explicitly disposed under CP-01. Historical source identities SHALL remain traceable.
 
 #### Scenario: Inspect the series inventory
 
 - **WHEN** the restructured course inventory is reviewed
-- **THEN** it has exactly eleven unique numbers 01–11; AI Security follows 05; Cryptography, Cryptography Hands-On, Network Security, Security Operations and Digital Forensics appear as 07–11; every old deck maps to exactly one descendant.
+- **THEN** it has exactly eleven unique numbers 01–11; AI Security follows 05; Classical and Symmetric Cryptography, Asymmetric Cryptography and Cryptographic Implementation, Network Security, Security Operations and Digital Forensics appear as 07–11; old 08–10 each map to exactly one descendant, and every slide and notebook cell of old 06/07 has one disposition in the coverage map.
 
 ### Requirement: Existing lab identities and paths [CS-02]
 
-The series SHALL retain Labs 01–08, their current numbers, paths and learning outcomes. Deck 06 SHALL be lecture-only. The 08 notebook/demos and 11 demos/Lab 08 SHALL receive the execution evidence required by their revision specifications before acceptance.
+The series SHALL retain Labs 01–08, their current numbers, paths and learning outcomes. Deck 06 SHALL be lecture-only. The 07 and 08 demonstration notebooks and the 11 demos/Lab 08 SHALL receive the execution evidence their specifications require before acceptance.
 
 #### Scenario: Review the lab schedule and paths
 
 - **WHEN** the inventory is prepared for implementation
-- **THEN** it contains exactly eight existing lab identities at their original paths; the 06 content plan has no practical dependency, and the 08/11 acceptance plans include their mandatory recorded execution.
+- **THEN** it contains exactly eight existing lab identities at their original paths; the 06 content plan has no practical dependency, and the 07, 08 and 11 acceptance plans include their mandatory recorded execution.
 
 ### Requirement: One exact reference migration [CS-03]
 
@@ -37,12 +37,12 @@ Deck, notes, screenshot and notebook paths and internal module references SHALL 
 
 ### Requirement: Prerequisites and handoffs [CS-04]
 
-The outline SHALL preserve 03 threat modeling, 04 least privilege and 05 injection/input/output handling as prerequisites for 06. It SHALL connect 06 to 07/08 signatures and later 10/11 uses without removing existing topics or assigning unapproved assessment weights.
+The outline SHALL preserve 03 threat modeling, 04 least privilege and 05 injection/input/output handling as prerequisites for 06. It SHALL connect 06 to 07 integrity and 08 signatures and later 10/11 uses without removing existing topics or assigning unapproved assessment weights.
 
 #### Scenario: Follow the course progression
 
 - **WHEN** a reviewer follows the deck purposes and recaps in order
-- **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names Lab 08 and a further resource without assigning students a task (DD-09); 07 keeps the concepts and points to the mapped 08 code demonstrations; class-time pacing remains Q15b.
+- **THEN** the 03→04→05→06 progression is explicit; 06 bridges to 07, 07 to 08, 08 to 09, 09 to 10 and 10 to 11; final 11 names Lab 08 and a further resource without assigning students a task (DD-09); 07 and 08 each integrate theory and code, and 07's recap bridges to 08 through key distribution (R17); class-time pacing remains Q15b.
 - **AND** 04's conceptual federation links forward to 05 JWT; 06's retrieval/tool and layered-defence sections apply 04's general design principles.
 
 ### Requirement: Owned planning and later migration [CS-05]
@@ -66,12 +66,12 @@ AI additions SHALL follow A01 and A03–A11 with R01–R10. Deck 04 SHALL have n
 
 ### Requirement: Explicit deck modes and companions [CS-07]
 
-Decks 01, 02, 03, 04, 05, 07, 09 and 10 SHALL be rebuilt from scratch to shared standards using the baseline as source material under CP-01. Decks 08 and 11 SHALL be kept and revised with recorded execution before acceptance. Every rebuild SHALL produce its slide-order companion, and each revise-only deck SHALL complete its companion in its revision.
+Decks 01–05 and 07–10 SHALL be rebuilt from scratch to shared standards using the baseline as source material under CP-01; R17 makes 08 a rebuild. Deck 11 SHALL be kept and revised with recorded execution before acceptance. Every rebuild SHALL produce its slide-order companion, and the revise-only deck SHALL complete its companion in its revision.
 
 #### Scenario: Inspect production scope by deck
 
 - **WHEN** the per-deck changes and ownership map are reviewed
-- **THEN** eight rebuild changes, two revision changes and one new lecture-deck change cover all eleven identities; covers, placeholder titles, inherited claims and standards adoption belong to their rebuild owners; all companions are assigned to their deck changes.
+- **THEN** nine rebuild changes, one revision change and one new lecture-deck change cover all eleven identities; covers, placeholder titles, inherited claims and standards adoption belong to their rebuild owners; all companions are assigned to their deck changes; 07 and 08 share one coverage map.
 
 ### Requirement: Pilot before the remaining schedule [CS-08]
 

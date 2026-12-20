@@ -12,11 +12,13 @@ Keep identities, prerequisites, preserved concepts and evidence ownership consis
 
 Use the exact table in `content-pack/restructure-map.md` as the single canonical old/new path, title, capability and requirement-prefix map. Preserve BASE-01–BASE-10 and historical source slide IDs. Candidate IDs in rebuilt decks map to source concepts and dispositions. Current references change once; archived evidence keeps its original identity.
 
-The supervisor owns the later rename transaction and shared indexes. Rename old 10→11 down through 06→07 before new 06 occupies its path; the crypto notebook shifts 07→08. Labs 01–08 and the Lab 08 evidence bundle keep their paths. No global numeric replacement is used.
+The supervisor owns the later rename transaction and shared indexes. Rename old 10→11 down through 06→07 before new 06 occupies its path; the crypto notebook shifts 07→08. Under R17 those two crypto renames are interim: rebuilt 07 and 08 take new slugs and notebooks, and the interim files' retirement is Q32. Labs 01–08 and the Lab 08 evidence bundle keep their paths. No global numeric replacement is used.
 
-Eight converted decks are rebuilt from scratch: 01, 02, 03, 04, 05, 07, 09 and 10. Each integrates its approved additions and completes a companion; every baseline concept is retained or explicitly disposed under CP-01. Standards, cover/title and inherited-claim repairs are part of each rebuild. 07 records the per-topic keep/move allocation to existing 08 code demonstrations. Network remains free of AI content and Security Operations adds assisted triage/handling only.
+Nine converted decks are rebuilt from scratch: 01, 02, 03, 04, 05, 07, 08, 09 and 10. Each integrates its approved additions and completes a companion; every baseline concept is retained or explicitly disposed under CP-01. Standards, cover/title and inherited-claim repairs are part of each rebuild. Network remains free of AI content and Security Operations adds assisted triage/handling only.
 
-Keep 08 and 11 for revision, with full companions and recorded execution. 08 executes the notebook and every demo end to end; 11 executes all demos and Lab 08 on a recorded evidence image. The package’s labs-and-notes contract governs actual outputs and environments. Deck 06 is lecture-only.
+R17 (2026-12-20, course author; Q30) replaces the theory/hands-on pair: 07 Classical and Symmetric Cryptography and 08 Asymmetric Cryptography and Cryptographic Implementation each integrate theory and code, drawing on both old crypto decks and the notebook through one coverage map (`content-pack/decks/07-08-coverage-map.md`). Each executes its own demonstration notebook before acceptance (Q31 default). Pass-the-hash, Kerberos and ransomware are removed. Model signing moves to 08.
+
+Keep 11 for revision, with a full companion and recorded execution of all demos and Lab 08 on a recorded evidence image. The package’s labs-and-notes contract governs actual outputs and environments. Deck 06 is lecture-only.
 
 R16 (2026-12-20, course author) releases 01–03 for production together, superseding the 03-first pilot of R05. Runs execute one deck at a time on the Hermes host. Their content flow, complete companions and preservation/review evidence support author review. Deck 06 follows; the supervisor schedules the rest after that review. Q15b retains class-time pacing.
 
@@ -34,7 +36,7 @@ After production authority, assign the 01–03 runs, then the exact rename trans
 
 ## Verification and completion
 
-CS-01–CS-08 and the shared standards map to `orchestration/verification-map.csv`. Check eleven unique deck numbers, eight lab identities, exact destinations, preserved source coverage, all handoffs and assigned companions/execution evidence. Planning validation is `openspec validate --all --strict`.
+CS-01–CS-08 and the shared standards map to `orchestration/verification-map.csv`. Check eleven unique deck numbers, eight lab identities, exact destinations, preserved source coverage (including the shared 07/08 coverage map), all handoffs and assigned companions/execution evidence. Planning validation is `openspec validate --all --strict`.
 
 Future runs repair every clear finding within scope, including P2s with P0/P1s. Pair slide/speaker/lecture corrections and check neighbouring claims. Count each underlying defect once across judges, keep all affected IDs and route missing observations to the assigned verifier. Record only author decisions in questions; unfinished clear repairs retain owners and stopping bounds.
 
@@ -42,4 +44,4 @@ Freeze the profile’s final P2 allowance inside the totals: six invocations/ten
 
 ## Open Questions
 
-Q10, Q11, Q15b, Q26, Q28 and Q29 remain open in the question register; R13–R16 (2026-12-20) answered Q12–Q14, Q18 and Q20 and superseded Q15. Rebuild/revise modes, source baseline, companion ownership, pilot order and the R06/R08–R10 content decisions are already decided. The author’s planning approval does not launch production.
+Q10, Q11, Q15b, Q26, Q28, Q29 and Q31–Q33 remain open in the question register; R13–R16 (2026-12-20) answered Q12–Q14, Q18 and Q20 and superseded Q15; R17 (Q30) restructured 07/08. Rebuild/revise modes, source baseline, companion ownership, pilot order and the R06/R08–R10 content decisions are already decided. The author’s planning approval does not launch production.
