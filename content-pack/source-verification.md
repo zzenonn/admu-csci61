@@ -495,13 +495,14 @@ Sources: E. Barker and A. Roginsky, NIST SP 800-131A Rev. 2, *Transitioning the 
 | TRANS-02 | NIST announced in December 2022 that SHA-1 should be phased out by 31 December 2030 in favour of SHA-2 and SHA-3. | NIST news item. |
 | TRANS-03 | Draft (October 2024): Rev. 3 would retire ECB for confidentiality and deprecate SHA-1 and 224-bit hashes through 2030, disallowing them afterwards. It states that AES-128, -192 and -256 “will remain secure for the foreseeable future” even with quantum computers. | Rev. 3 ipd, Note to Reviewers; §1, PDF p. 14; §2, footnote 4, PDF p. 15. Teach as a proposal with its date. |
 
-#### SHA1-COLLISION — SHA-1 collision
+#### SHA1-COLLISION and RFC-6151 — SHA-1 and MD5 collisions
 
-Source: M. Stevens, E. Bursztein, P. Karpman, A. Albertini and Y. Markov, “The first collision for full SHA-1”, CRYPTO 2017; IACR ePrint 2017/190, https://eprint.iacr.org/2017/190. HTTP `200`; SHA-256 `be5b67c0c81451f590b72a9eb0e55c6d9b25abd38e96c03c6e4c228ebbfb4fd6`. Verification: `verified_abstract_only`.
+Source: M. Stevens, E. Bursztein, P. Karpman, A. Albertini and Y. Markov, “The first collision for full SHA-1”, CRYPTO 2017; IACR ePrint 2017/190, https://eprint.iacr.org/2017/190. HTTP `200`; SHA-256 `be5b67c0c81451f590b72a9eb0e55c6d9b25abd38e96c03c6e4c228ebbfb4fd6`. Verification: `verified_abstract_only` for SHA1-01; `verified_selected_claims` for MD5-01.
 
 | Claim ID | Permitted teaching claim | Evidence and qualification |
 |---|---|---|
-| SHA1-01 | A collision for full SHA-1 was published in 2017. | ePrint title and record. Supports “MD5 and SHA-1 have practical collision attacks” for SHA-1; the MD5 half needs its own source (Wang and Yu, EUROCRYPT 2005), which is `unverified` in this pass. Until then the slide names SHA-1 only, or cites TRANS-02. |
+| SHA1-01 | A collision for full SHA-1 was published in 2017. | ePrint title and record. |
+| MD5-01 | MD5 is no longer acceptable where collision resistance is required, such as digital signatures; by 2007 collisions could be found in seconds on a PC, and collision attacks were applied to X.509 certificates. New designs should not use HMAC-MD5. | RFC 6151 §2 and §2.1 (S. Turner and L. Chen, *Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms*, March 2011, https://www.rfc-editor.org/rfc/rfc6151.txt, HTTP `200`, SHA-256 `4e5599d99a0d335560c0a47a959e91469ee47d49edcd224aa2b7b0b0a6b8588d`). With SHA1-01 this supports “MD5 and SHA-1 have practical collision attacks”. |
 
 ### Hashes, MACs and passwords
 
@@ -687,5 +688,5 @@ Verification: `verified_selected_claims` from the abstracts, and from the full t
 - Illustrations stay general; no incident is named on a slide unless a verified source supports it.
 - Numbers shown as program output (digests, timings, sizes, certificate dates) come from the build-time notebook run and the recorded environment, never from these planning reads or the old deck's screenshots.
 - The ateneo.edu certificate chain (old `pki-v`/`openssl`, captured 21 October 2026) is re-captured at build. The old dates are not taught.
-- Unverified in this pass, and not taught until verified: the MD5 collision source (Wang and Yu, 2005); the SC081v3 intermediate validity steps; whether drafts of the HQC and FN-DSA FIPS have been published; the full text of Boneh, DeMillo and Lipton beyond its abstract; the text of EO 14412 and OMB M-26-15 beyond IR 8547's account.
+- Unverified in this pass, and not taught until verified: the SC081v3 intermediate validity steps; whether drafts of the HQC and FN-DSA FIPS have been published; the full text of Boneh, DeMillo and Lipton beyond its abstract; the text of EO 14412 and OMB M-26-15 beyond IR 8547's account.
 - Drafts (SP 800-38A Rev. 1, SP 800-131A Rev. 3) are taught as dated proposals and rechecked at freeze.
