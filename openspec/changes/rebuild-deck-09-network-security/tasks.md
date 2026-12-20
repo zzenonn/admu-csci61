@@ -13,7 +13,7 @@ These are future production tasks. The approved pass is planning only; all tasks
 - [ ] 2.2 Write a new canonical slide plan with stable IDs, assertions, kickers, editable visual intent, sources and speaker notes; verify approved concepts and additions form a connected flow (DD-01–DD-03, D09-02).
 - [ ] 2.3 Recompose OSI/TCP-IP and layer controls from source 1–34, networking evolution/protocols 35–46, access/remote connectivity 47–53 and breach/summary 54–65; verify all concepts and visual meanings appear in the network-only plan (D09-01).
 - [ ] 2.4 Rebuild covers, assertion titles, protocol diagrams and closing to shared standards; verify inherited protocol and breach claims and produce the complete network companion. Verify the correction record, authoritative source support and preserved meaning in the plan and companion (CA-01, CP-01).
-- [ ] 2.5 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer (CA-03, DD-07).
+- [ ] 2.5 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer, and that slides, speaker notes and companion ask nothing of students (CA-03, DD-07, DD-09).
 
 ## 3. Construct and evaluate the rebuilt deck
 
