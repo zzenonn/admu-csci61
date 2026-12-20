@@ -16,7 +16,7 @@ The deck SHALL introduce prompt injection beside input validation and XSS, disti
 
 #### Scenario: Compare injection mechanisms
 
-- **WHEN** the learner reaches old slides 6–9 and the nearby AI addition
+- **WHEN** old slides 6–9 and the nearby AI addition are reviewed
 - **THEN** both mechanisms and their boundaries are explained, and ordinary sanitization is not presented as a complete prompt-injection defence.
 
 ### Requirement: Unchecked output as a downstream risk [D05-02]
@@ -34,8 +34,8 @@ The deck SHALL introduce the dated OWASP LLM Top 10 beside vulnerability lists a
 
 #### Scenario: Review a suggested dependency
 
-- **WHEN** the learner reviews vulnerability references and a suggested package name
-- **THEN** the OWASP edition matches 06; the learner checks a real registry and authoritative project origin rather than installing a name merely because a coding tool proposed it; illustrative examples make no universal prevalence claim.
+- **WHEN** the vulnerability references and a suggested package name are reviewed
+- **THEN** the OWASP edition matches 06; the example shows a check of a real registry and authoritative project origin rather than installing a name merely because a coding tool proposed it; illustrative examples make no universal prevalence claim.
 
 ### Requirement: Baseline concepts accounted for in the rebuild [D05-04]
 
