@@ -14,7 +14,7 @@ These are future production tasks. The approved pass is planning only; all tasks
 - [ ] 2.3 Integrate the adjacent AI RMF/ISO/EU comparison after Q11 evidence is available; verify instrument type, edition and bounded applicability with official passages. (D02-01; content writer and academic review).
 - [ ] 2.4 Integrate the AI acceptable-use policy example; verify its purpose, scope, permitted uses/data and escalation responsibility beside existing document types. (D02-02; content writer and academic review).
 - [ ] 2.5 Resolve the duplicate cover heading and verify inherited framework claims and dates. Verify the correction record, authoritative source support and preserved meaning in the plan and companion (CA-01, CP-01).
-- [ ] 2.6 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer (CA-03, DD-07).
+- [ ] 2.6 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer, and that slides, speaker notes and companion ask nothing of students (CA-03, DD-07, DD-09).
 
 ## 3. Construct and evaluate the rebuilt deck
 

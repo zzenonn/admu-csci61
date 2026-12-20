@@ -16,17 +16,17 @@ The deck SHALL introduce NIST AI RMF, ISO/IEC 42001 and the EU AI Act beside its
 
 #### Scenario: Compare governance instruments
 
-- **WHEN** the learner reaches the existing ISO/PCI/OWASP framework sequence
+- **WHEN** the existing ISO/PCI/OWASP framework sequence is reviewed
 - **THEN** all three AI references appear beside that sequence with source-supported purpose and type; existing frameworks remain; no unverified legal date, obligation or assertion of universal applicability is taught.
 
 ### Requirement: AI acceptable-use policy as a document type [D02-02]
 
 The documentation sequence SHALL include an AI acceptable-use policy example that explains purpose, scope, permitted uses/data and responsibility for escalation. It SHALL distinguish policy intent from implementation procedures.
 
-#### Scenario: Identify policy and procedure
+#### Scenario: Distinguish policy from procedure
 
-- **WHEN** the learner reviews the document-type and policy slides
-- **THEN** the AI example is identified as organizational policy; its scope and responsibilities are readable and relate to the existing policy/standard/guideline/procedure distinctions.
+- **WHEN** the document-type and policy slides are reviewed
+- **THEN** the AI example is presented as organizational policy; its scope and responsibilities are readable and relate to the existing policy/standard/guideline/procedure distinctions.
 
 ### Requirement: Baseline concepts accounted for in the rebuild [D02-03]
 
