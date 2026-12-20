@@ -18,7 +18,7 @@ Eight converted decks are rebuilt from scratch: 01, 02, 03, 04, 05, 07, 09 and 1
 
 Keep 08 and 11 for revision, with full companions and recorded execution. 08 executes the notebook and every demo end to end; 11 executes all demos and Lab 08 on a recorded evidence image. The package’s labs-and-notes contract governs actual outputs and environments. Deck 06 is lecture-only.
 
-Rebuild 03 first as the pilot. Its content flow, complete companion and preservation/review evidence support author review. Deck 06 follows; the supervisor schedules the rest after that review. Q15b retains class-time pacing.
+R16 (2026-12-20, course author) releases 01–03 for production together, superseding the 03-first pilot of R05. Runs execute one deck at a time on the Hermes host. Their content flow, complete companions and preservation/review evidence support author review. Deck 06 follows; the supervisor schedules the rest after that review. Q15b retains class-time pacing.
 
 R06–R10 (2026-12-20, authority course author) add the 03 payment risk case and 04 operational IAM, and relocate all former A06 applications to 06 B04/B06. 04 retains general design/access foundations and contains no AI teaching. The exact outcome/source-item moves are in `content-pack/restructure-map.md`; D04-01/D04-02 retire in favour of D06-06/D06-08. The 04 design records BASE-08 SSO/PAM's later removal from 09; the 07–11 changes and their verification assignments were untouched in that pass.
 
@@ -30,7 +30,7 @@ Reference drift → apply the exact map once and inspect internal text, metadata
 
 ## Migration Plan
 
-After production authority, assign the 03 pilot, then the exact rename transaction and 06 follow-up. Integrate each later deck with its content/companion/verification fragment after pilot review. Keep previous artifacts and evidence; retain the selected baseline if migration fails and report the specific incomplete transaction. Planning does not rename teaching files or authorize deletion of remnants.
+After production authority, assign the 01–03 runs, then the exact rename transaction and 06 follow-up. Integrate each later deck with its content/companion/verification fragment after the author reviews 01–03. Keep previous artifacts and evidence; retain the selected baseline if migration fails and report the specific incomplete transaction. Planning does not rename teaching files or authorize deletion of remnants.
 
 ## Verification and completion
 

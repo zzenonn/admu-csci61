@@ -27,4 +27,4 @@ None; no accepted capabilities exist. This change replaces the earlier revision 
 
 Future `slides/04_secure_system_design.bento.html`, `notes/04_secure_system_design.md`, editable content/visual sources and fresh screenshots. BASE-04 remains historical evidence. Shared standards and the exact restructure map apply.
 
-Authority: R03, 2026-12-16, and R08–R10, 2026-12-20, course author. R08 supersedes A06's placement. Schedule this rebuild after author review of the 03 pilot; 06 follows the pilot. This pass writes planning only; all production tasks remain unchecked. The 04 design records the later 09 SSO/PAM removal; the 09 change is outside this pass.
+Authority: R03, 2026-12-16, and R08–R10, 2026-12-20, course author. R08 supersedes A06's placement. Schedule this rebuild after author review of 01–03 (R16, 2026-12-20, superseding the 03-only pilot); 06 follows them. This pass writes planning only; all production tasks remain unchecked. The 04 design records the later 09 SSO/PAM removal; the 09 change is outside this pass.

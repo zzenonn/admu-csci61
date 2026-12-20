@@ -36,7 +36,7 @@ Stale outputs or assumed environments → execute the entire required procedure 
 
 ## Migration Plan
 
-Schedule after author review of the 03 rebuild pilot; 06 follows that pilot. The supervisor applies the exact old/new path map once before this revision. The deck run owns `slides/11_digital_forensics.bento.html`, `notes/11_digital_forensics.md`, its plan/assets/screenshots, practical repairs and D11 rows. Lab 08 and its evidence bundle retain their number and paths. Bind a fresh production branch/worktree, evidence directory and budget before launch; retain prior source and execution records. Only source hashes are reusable now; any later transcript reuse needs identical commands, inputs, versions, environment and claims.
+Schedule after author review of 01–03, which R16 (2026-12-20) released together in place of the 03-only pilot; 06 follows them. The supervisor applies the exact old/new path map once before this revision. The deck run owns `slides/11_digital_forensics.bento.html`, `notes/11_digital_forensics.md`, its plan/assets/screenshots, practical repairs and D11 rows. Lab 08 and its evidence bundle retain their number and paths. Bind a fresh production branch/worktree, evidence directory and budget before launch; retain prior source and execution records. Only source hashes are reusable now; any later transcript reuse needs identical commands, inputs, versions, environment and claims.
 
 ## Review and completion
 

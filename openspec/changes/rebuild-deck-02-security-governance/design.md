@@ -30,7 +30,7 @@ Omitted concepts during recomposition → account for every source item before b
 
 ## Migration Plan
 
-Schedule this deck after author review of the 03 rebuild pilot. Deck 06 follows that pilot; the supervisor sets the remaining order.
+R16 (2026-12-20, course author) releases this deck for production with 01–03 together, superseding the 03-first pilot; runs execute one deck at a time. Deck 06 follows; the supervisor sets the remaining order after author review of 01–03.
 
 The supervisor applies the exact source-to-future path map once where numbering changes. This run will own `slides/02_security_governance_principles.bento.html`, `notes/02_security_governance_principles.md`, its editable plan/assets, fresh screenshots and D02 verification rows. Prior run and selected evaluated candidate: none supplied. The integrated source base is a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e; the future production branch/worktree and evidence directory are assigned before launch under the revision brief. Retain superseded evidence and the source baseline; no teaching-file move occurs in this planning pass.
 

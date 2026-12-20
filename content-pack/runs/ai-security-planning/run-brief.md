@@ -16,7 +16,7 @@ Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch using existing decks as s
 
 Keep and revise 08 and 11. Complete their companions in the revisions. Execute 08’s notebook and every demo end to end; execute 11’s demos and Lab 08 The Sleuth Kit and Autopsy on a recorded evidence image. The labs-and-notes contract requires environments, literal steps and observed outputs that agree with the slides and lab. Route content mismatches to the content writer and runtime/setup failures to the builder.
 
-Pilot the rebuild of 03 first; 06 follows as a lecture deck. Schedule the rest after author review of the pilot. Labs 01–08 retain their numbers and paths. Q15b retains class-time pacing.
+Pilot the rebuild of 03 first; 06 follows as a lecture deck. Schedule the rest after author review of the pilot. R16 (2026-12-20) supersedes this order: 01–03 are released together and run one deck at a time, then 06; the rest follow author review of 01–03. Labs 01–08 retain their numbers and paths. Q15b retains class-time pacing.
 
 R06–R10 refine 01–06: add the documented Apple Pay/Visa risk case after 03 responses and residual/acceptable risk; 04 has no AI teaching and adds operational IAM after its preserved access models; move the four former 04 AI applications into 06 B04/B06 with backward references. The 04 design records SSO/PAM's later removal from 09 without editing that change. Q20 alone retains the undecided vendor-risk home. R12 makes every deck's slides, speaker notes and companion present material without student asks (DD-09); Q26 holds the End-slide wording.
 

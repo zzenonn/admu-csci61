@@ -833,7 +833,8 @@ execution_evidence_fields:
 - reset, cleanup and unverified alternate-platform limits
 execution_status: NOT_RUN; planning only
 production_order:
-  pilot: D03
+  pilot: D03 # historical R05; superseded by R16
+  first_production_batch: [D01, D02, D03]
   next: D06
-  remaining: schedule after author review of D03
+  remaining: schedule after author review of D01-D03
   pacing: Q15b

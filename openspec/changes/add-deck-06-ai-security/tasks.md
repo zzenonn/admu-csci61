@@ -4,7 +4,7 @@ These future production tasks remain unchecked. R01/R05 are recorded 2026-12-16 
 
 ## 1. Prepare the follow-up deck
 
-- [ ] 1.1 Confirm author review of the 03 pilot, production authority and applicable Q11–Q14/Q18 answers; verify source editions, theme, routes and total/final-P2/handoff budgets before freeze (CS-08, DR-03).
+- [ ] 1.1 Confirm author review of 01–03, production authority and applicable Q11–Q14/Q18 answers; verify source editions, theme, routes and total/final-P2/handoff budgets before freeze (CS-08, DR-03).
 - [ ] 1.2 Confirm the supervisor’s completed rename transaction from a747b8a and map every planned beat to stable slide/state IDs; verify 03/04/05 prerequisites and consistent 05/06 OWASP editions (D06-04, D06-09, CP-02).
 
 ## 2. Write and review lecture content

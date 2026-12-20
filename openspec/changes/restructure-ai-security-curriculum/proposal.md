@@ -10,7 +10,7 @@ AI application risks build directly on Secure Software Implementation. Adding a 
 - Preserve every existing deck and lab; record exact paths, capability identities, handoffs and ownership.
 - Preserve Labs 01–08 with their existing numbers and paths.
 - Plan eight rebuilds, two retained-deck revisions with mandatory execution, and the new lecture-only 06.
-- Rebuild 03 first as the pilot; 06 follows; schedule the rest after author review of the pilot.
+- Rebuild 03 first as the pilot; 06 follows; schedule the rest after author review of the pilot. R16 (2026-12-20) supersedes this order: 01–03 are released together, one deck at a time, then 06.
 - Reconcile R06–R10 within 01–06/shared planning: the 03 payment risk case, general design and operational IAM in 04, and all former 04 AI applications in 06. Record the SSO/PAM handoff without editing the 09 change.
 
 ## Capabilities

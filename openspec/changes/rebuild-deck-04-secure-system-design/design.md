@@ -48,7 +48,7 @@ Omitted concepts during recomposition → account for every source item before b
 
 ## Migration Plan
 
-Schedule this deck after author review of the 03 rebuild pilot. Deck 06 follows that pilot; the supervisor sets the remaining order.
+Schedule this deck after author review of 01–03, which R16 (2026-12-20) released together in place of the 03-only pilot. Deck 06 follows them; the supervisor sets the remaining order.
 
 The supervisor applies the exact source-to-future path map once where numbering changes. This run will own `slides/04_secure_system_design.bento.html`, `notes/04_secure_system_design.md`, its editable plan/assets, fresh screenshots and D04 verification rows. Prior run and selected evaluated candidate: none supplied. The integrated source base is a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e; the future production branch/worktree and evidence directory are assigned before launch under the revision brief. Retain superseded evidence and the source baseline; no teaching-file move occurs in this planning pass.
 

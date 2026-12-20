@@ -4,7 +4,7 @@
 
 Keep eleven decks, eight existing lab identities and all teaching references consistent while inserting AI Security after Secure Software Implementation.
 
-Decisions A01 and A03–A11 with R01–R05 (2026-12-16), refined by R06–R12 (2026-12-20), authority course author; exact map: content-pack/restructure-map.md.
+Decisions A01 and A03–A11 with R01–R05 (2026-12-16), refined by R06–R16 (2026-12-20), authority course author; exact map: content-pack/restructure-map.md.
 
 ## ADDED Requirements
 
@@ -75,9 +75,9 @@ Decks 01, 02, 03, 04, 05, 07, 09 and 10 SHALL be rebuilt from scratch to shared 
 
 ### Requirement: Pilot before the remaining schedule [CS-08]
 
-The production sequence SHALL rebuild 03 Risk and Threat Modeling first and produce 06 AI Security next. The remaining decks SHALL be scheduled after the course author reviews the pilot. Class-time allocations SHALL remain explicit open decisions under Q15b until supplied.
+The production sequence SHALL produce 01, 02 and 03 as the first released batch, one deck at a time, and 06 AI Security next. The remaining decks SHALL be scheduled after the course author reviews 01–03. R16 (2026-12-20, course author) supersedes the earlier 03-only pilot. Class-time allocations SHALL remain explicit open decisions under Q15b until supplied.
 
 #### Scenario: Review the pilot handoff and schedule
 
 - **WHEN** production is scheduled
-- **THEN** the first deliverable is the complete 03 rebuild and companion with preservation/review evidence, 06 follows, and the remaining schedule records the pilot-review decision; no invented class hours or silent content cuts fill the pacing gap.
+- **THEN** the first deliverables are the complete 01, 02 and 03 rebuilds and companions with preservation/review evidence, 06 follows, and the remaining schedule records the author's review of 01–03; no invented class hours or silent content cuts fill the pacing gap.

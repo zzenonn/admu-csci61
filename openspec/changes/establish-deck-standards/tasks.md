@@ -13,7 +13,7 @@ These future implementation tasks are intentionally unchecked. This authorizatio
 - [ ] 2.1 Select or implement a structured checker; verify deliberate defects return FAIL/nonzero and incomplete checks return UNKNOWN/nonzero despite raw checker exit zero (RT-02).
 - [ ] 2.2 Check an approved representative artifact against all theme gaps; verify actual contrast, type, footer, fonts, glyphs and presenter navigation with full images and findings (DD-04–DD-08, RT-01–RT-03).
 - [ ] 2.3 Calibrate separate visual/academic packets; verify identity and complete report coverage against selected anchors (DR-01, DR-02).
-- [ ] 2.4 Check the 03 rebuild pilot sources, permissions, preservation and companion; verify all claims/diagrams/assets and baseline destinations have evidence (CA-01–CA-04, CP-01–CP-03, VE-01–VE-03).
+- [ ] 2.4 Check the 01–03 rebuild sources, permissions, preservation and companion; verify all claims/diagrams/assets and baseline destinations have evidence (CA-01–CA-04, CP-01–CP-03, VE-01–VE-03).
 - [ ] 2.5 Read every content plan, rendered slide/state, speaker note and companion for student asks; verify presented material only, lab and notebook links without restated task lists, and an R12 rewrite or disposition for each inventoried baseline ask (DD-09, CP-01).
 
 ## 3. Evaluate adoption and hand off

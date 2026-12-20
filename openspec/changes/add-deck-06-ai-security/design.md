@@ -28,7 +28,7 @@ Examples mistaken for observed attacks → label their evidence type and cite me
 
 ## Migration Plan
 
-R05 (2026-12-16, course author) selects 03 as the first rebuild pilot and 06 as the follow-up. After production authorization and pilot review, the supervisor applies the exact old 06–10 to new 07–11 mapping before creating new 06. The deck run owns its deck, companion, content/visual sources, screenshots and D06 rows. No prior judged evidence can establish acceptance.
+R05 (2026-12-16, course author) selects 03 as the first rebuild pilot and 06 as the follow-up; R16 (2026-12-20) releases 01–03 together, and 06 still follows them. After production authorization and review of 01–03, the supervisor applies the exact old 06–10 to new 07–11 mapping before creating new 06. The deck run owns its deck, companion, content/visual sources, screenshots and D06 rows. No prior judged evidence can establish acceptance.
 
 ## Execution and verification
 

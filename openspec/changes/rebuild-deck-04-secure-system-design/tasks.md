@@ -5,7 +5,7 @@ These are future production tasks. The approved pass is planning only; all tasks
 ## 1. Prepare the rebuild
 
 - [ ] 1.1 Record production authority and applicable Q11–Q14/Q18 decisions; verify baseline a747b8a, source editions, permissions, route/tool bindings and approved total/final-P2/handoff budgets before freeze (CP-02, DR-03).
-- [ ] 1.2 Confirm the pilot review and assigned later schedule, owned paths and exact renames; verify no duplicate number shift and expand every required D04 scope (CS-03, CS-07, DR-01).
+- [ ] 1.2 Confirm the 01–03 review and assigned later schedule, owned paths and exact renames; verify no duplicate number shift and expand every required D04 scope (CS-03, CS-07, DR-01).
 
 ## 2. Recompose content and companion
 

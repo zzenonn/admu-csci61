@@ -1,4 +1,4 @@
-# Deck 03 — Risk and Threat Modeling pilot
+# Deck 03 — Risk and Threat Modeling (first production batch with 01 and 02)
 
 Decision R03/R05, 2026-12-16, authority course author: rebuild this deck first. R16 (2026-12-20, course author) supersedes that order: 01–03 are released for production together and run one deck at a time. The author reviews them before the remaining schedule is set; lecture-only 06 follows. Each run still needs its own go. This is a planning addendum. No slides or companion are produced in this pass.
 
@@ -77,4 +77,4 @@ Apply the shared CP/DR requirements and `orchestration/termination-policy.yaml`.
 
 Bind the final-pass reserve of six invocations/ten minutes and the handoff reserve of one invocation/five minutes inside the approved 48/90 totals (Q14). After ACCEPTED, one final P2 pass may replace the accepted candidate only after all required checks and targeted fresh reviews pass without a preservation regression. Otherwise retain the accepted candidate and all evidence, record the stopping bound, close repairs without retry and complete report-only goldfish.
 
-Production status: NOT RUN. The pilot plan is ready for later authorization; the current task permits planning and local commits only.
+Production status: NOT RUN. The plan is ready for its own production go under R16; the current task permits planning and local commits only.

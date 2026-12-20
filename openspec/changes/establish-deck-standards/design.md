@@ -32,7 +32,7 @@ Incomplete notes or demonstrated legacy defects → record FAIL; missing evaluat
 
 ## Migration Plan
 
-Use integrated source baseline a747b8a and resolve Q11–Q14/Q18 where applicable. Pilot the 03 rebuild, then 06, with the rest scheduled after author review. Instantiate scenario assignments, source permissions and fixed policy before future runs. Keep openspec/specs empty until authorized archival after implementation. No build or runtime adapter is installed by this change.
+Use integrated source baseline a747b8a and resolve Q11–Q14/Q18 where applicable. Produce 01–03 first, one deck at a time (R16, superseding the 03-only pilot), then 06, with the rest scheduled after author review. Instantiate scenario assignments, source permissions and fixed policy before future runs. Keep openspec/specs empty until authorized archival after implementation. No build or runtime adapter is installed by this change.
 
 ## Execution and verification
 

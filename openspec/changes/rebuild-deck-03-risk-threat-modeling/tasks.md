@@ -5,7 +5,7 @@ These are future production tasks. The approved pass is planning only; all tasks
 ## 1. Prepare the rebuild
 
 - [ ] 1.1 Record production authority and applicable Q11–Q14/Q18 decisions; verify baseline a747b8a, source editions, permissions, route/tool bindings and approved total/final-P2/handoff budgets before freeze (CP-02, DR-03).
-- [ ] 1.2 Confirm the 03 pilot authorization and author-review checkpoint, owned paths and exact renames; verify no duplicate number shift and expand every required D03 scope (CS-03, CS-08, DR-01).
+- [ ] 1.2 Confirm the R16 01–03 release, this run's own go and the author-review checkpoint, owned paths and exact renames; verify no duplicate number shift and expand every required D03 scope (CS-03, CS-08, DR-01).
 
 ## 2. Recompose content and companion
 
@@ -30,7 +30,7 @@ These are future production tasks. The approved pass is planning only; all tasks
 ## 4. Handoff
 
 - [ ] 4.1 After repairs close, run report-only goldfish on the selected deliverable and deliver FINAL.md, complete companion, source/disposition map and label-free author sheets; verify final-P2 disposition, budget use and every unresolved finding/evidence gap are recorded (DR-04).
-- [ ] 4.2 Record author review of the pilot before scheduling the rest; verify missing human evidence stays UNKNOWN and only author decisions enter the question register (DR-03, DR-04, CS-08).
+- [ ] 4.2 Record author review of 01–03 before scheduling the rest; verify missing human evidence stays UNKNOWN and only author decisions enter the question register (DR-03, DR-04, CS-08).
 
 ## Workflow follow-up
 

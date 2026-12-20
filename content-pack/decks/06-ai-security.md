@@ -1,6 +1,6 @@
 # Deck 06 addendum — AI Security
 
-Planning run: `ai-security-planning`. The 03 rebuild is the first pilot; 06 follows. R01/R05, dated 2026-12-16 with authority course author, make this a lecture deck. Class-time pacing remains Q15b. Production is outside this planning pass.
+Planning run: `ai-security-planning`. 01–03 are the first production batch (R16, superseding the 03-only pilot); 06 follows. R01/R05, dated 2026-12-16 with authority course author, make this a lecture deck. Class-time pacing remains Q15b. Production is outside this planning pass.
 
 R08, dated 2026-12-20 with authority course author, relocates all four former A06 applications from 04 into D06-B04/B06. 04 provides general design principles and contains no AI teaching.
 

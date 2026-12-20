@@ -110,7 +110,7 @@ Sources: OWASP-2025; OWASP-INJECTION; OWASP-SUPPLY; OWASP-OUTPUT; OWASP-AGENCY; 
 
 Practical applicability: lecture-only, with no software stack or execution requirement. Direct and indirect injection remain sourced conceptual examples. Illustrative effects are labelled; no attack result is claimed as measured.
 
-Next 07 introduces the signature foundations for provenance. Revisit tool boundaries in 10’s assisted decisions and provenance/evidence in 11. Decisions A01/R01/R05/R08. Produce after the 03 pilot; class-time pacing remains Q15b.
+Next 07 introduces the signature foundations for provenance. Revisit tool boundaries in 10’s assisted decisions and provenance/evidence in 11. Decisions A01/R01/R05/R08. Produce after 01–03 (R16); class-time pacing remains Q15b.
 
 ## 07 — Cryptography (old 06)
 

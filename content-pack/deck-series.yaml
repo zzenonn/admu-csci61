@@ -161,7 +161,7 @@ budgets:
   cost_basis: invocation_and_wall_time_proxy
   provider_spend_cap: null
 review:
-  cadence: Rebuild 03 pilot first, then 06; schedule remaining decks after author review of the pilot; content review before construction; every candidate and required state; author review per deck and after shared look changes
+  cadence: Produce 01–03 first, one deck at a time (R16), then 06; schedule remaining decks after author review of 01–03; content review before construction; every candidate and required state; author review per deck and after shared look changes
   human_evidence: [author approval of profile and calibration, author review of classroom readability and teaching scope, author final deck acceptance]
   residual_p2_eligibility: author_decision_or_unavailable_evidence_only
   clear_fix_policy: repair_in_loop_at_every_severity; mandatory_failures_always_block

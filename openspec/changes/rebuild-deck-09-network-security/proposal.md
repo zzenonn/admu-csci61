@@ -26,4 +26,4 @@ None; no accepted capabilities exist. This change replaces the earlier revision 
 
 Future `slides/09_network_security.bento.html`, `notes/09_network_security.md`, editable content/visual sources and fresh screenshots. BASE-08 remains historical evidence. Shared standards and the exact restructure map apply.
 
-Authority: A09/R03, 2026-12-16, course author. Schedule this rebuild after author review of the 03 pilot; 06 follows the pilot. This pass writes planning only; all production tasks remain unchecked.
+Authority: A09/R03, 2026-12-16, course author. Schedule this rebuild after author review of 01–03 (R16, 2026-12-20, superseding the 03-only pilot); 06 follows them. This pass writes planning only; all production tasks remain unchecked.

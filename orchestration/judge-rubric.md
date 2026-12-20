@@ -4,7 +4,7 @@ Audience: Undergraduate computer security students. Prerequisites: No formal pre
 
 Calibration record: Textual anchors in orchestration/judge-rubric.md; Q12 (2026-12-20) selects the rendered calibration examples at production preflight, before production review.
 
-The following anchors are proposed local conventions. Before the pilot, have the author resolve an acceptable example, an unusual acceptable example, a borderline case and a clear failure. Freeze those examples and the rubric. Judge the stated outcome, allowing alternative compositions that meet it.
+The following anchors are proposed local conventions. At production preflight (Q12), have the author resolve an acceptable example, an unusual acceptable example, a borderline case and a clear failure. Freeze those examples and the rubric. Judge the stated outcome, allowing alternative compositions that meet it.
 
 ## Rating and verdict
 
@@ -77,6 +77,6 @@ R12 (2026-12-20, course author) applies DD-09 to all eleven decks: both judges t
 
 No new acceptance run is implied by this rubric revision. The 09 change and its assignments remain for the separate redesign; the 04 source map records the SSO/PAM handoff.
 
-The 03 rebuild is the pilot, followed by lecture-only 06. Check its complete source-item map and companion before author review; the remaining schedule follows that review. Execution mismatches in 08/11 route to content writer or builder, with paired artifact/notes repairs and full affected-path reruns.
+01–03 are the first production batch (R16), followed by lecture-only 06. Check each complete source-item map and companion before author review; the remaining schedule follows that review. Execution mismatches in 08/11 route to content writer or builder, with paired artifact/notes repairs and full affected-path reruns.
 
 Planning has no candidate, report hash, rating or acceptance verdict. This rubric describes future evaluation only.
