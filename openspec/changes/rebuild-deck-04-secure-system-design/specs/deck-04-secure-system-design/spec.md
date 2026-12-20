@@ -47,8 +47,8 @@ After the access-control models and MFA, the deck SHALL add a short operational 
 
 #### Scenario: Review access through a person's lifecycle
 
-- **WHEN** students follow a person joining, changing responsibilities and leaving
-- **THEN** they can explain approved initial access, removal of obsolete privileges during a move, deprovisioning on departure, and periodic review that revalidates or removes access with an accountable reviewer.
+- **WHEN** the lifecycle example follows a person joining, changing responsibilities and leaving
+- **THEN** the slides and companion explain approved initial access, removal of obsolete privileges during a move, deprovisioning on departure, and periodic review that revalidates or removes access with an accountable reviewer.
 - **AND** the explanation cites NIST-IAM AC-2 and AC-6(7), keeps review frequency organization-defined, and appears before evaluation criteria.
 
 ### Requirement: SSO, privileged access and conceptual federation [D04-07]
@@ -57,7 +57,7 @@ Operational IAM SHALL include SSO and PAM moved from BASE-08/p49–p50 and a con
 
 #### Scenario: Distinguish identity and access assertions
 
-- **WHEN** students compare the three federation-related technologies
+- **WHEN** the comparison of the three federation-related technologies is reviewed
 - **THEN** SAML identity-provider/service-provider roles and authentication/attribute/authorization-decision statements are explained; OAuth's authorization server authenticates the resource owner and obtains authorization for limited resource-server access, without defining end-user authentication for the client; OpenID Connect adds end-user authentication and an ID Token.
 - **AND** SSO reuses authentication while services still apply access policy; PAM manages privileged access under least privilege; an ID Token is distinguished from an access token, and access tokens are not assumed to be JWTs.
 - **AND** the source map retains the moved SSO/PAM identities and later 09 handoff; the explanation links to 05 JWT without adding a protocol implementation practical.
