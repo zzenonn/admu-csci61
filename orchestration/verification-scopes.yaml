@@ -766,16 +766,108 @@ decks:
     - p63
     - p64
     - p65
+    additional_source_items:
+    - BASE-04/p14-p21-defence-in-depth
+    - LAB-01-reference-only
+    - LAB-07-reference-only
     planned_units:
+    - D09-U01
+    - D09-U02
+    - D09-U03
+    - D09-U04
+    - D09-U05
+    - D09-U06
+    - D09-U07
+    - D09-U08
+    - D09-U09
+    - D09-U10
+    - D09-U11
+    - D09-U12
+    - D09-U13
+    - D09-U14
+    - D09-U15
+    - D09-U16
+    - D09-U17
+    - D09-U18
+    - D09-U19
+    - D09-U20
+    - D09-U21
+    - D09-U22
+    - D09-U23
+    - D09-U24
+    - D09-U25
+    - D09-U26
+    - D09-U27
+    - D09-U28
+    - D09-U29
+    - D09-U30
+    - D09-U31
+    - D09-U32
+    - D09-U33
+    - D09-U34
+    - D09-U35
+    - D09-U36
+    - D09-U37
+    - D09-U38
+    - D09-U39
+    - D09-U40
     - D09-source-disposition-map
-    - D09-rebuilt-cover-titles-figures-closing
     - D09-complete-companion
+    content_plan: content-pack/decks/09-network-security.md
+    coverage_map: content-pack/decks/09-coverage-map.md
+    planned_slide_count: {visible: 40, hidden: 0}
+    required_diagrams:
+    - D09-F01
+    - D09-F02
+    - D09-F03
+    - D09-F04
+    - D09-F05
+    - D09-F06
+    - D09-F07
+    - D09-F08
+    - D09-F09
+    - D09-F10
+    - D09-F11
+    claim_ids:
+    - NET-01
+    - NET-02
+    - NET-03
+    - NET-04
+    - NET-05
+    - NET-06
+    - NET-07
+    - NET-08
+    - NET-09
+    - NET-10
+    - NET-11
+    - NET-12
+    - NET-13
+    - NET-14
+    - NET-15
+    - NET-16
+    - NET-17
+    - NET-18
+    - NET-19
+    - NET-20
+    - NET-21
+    - NET-22
+    - NET-23
+    - NET-24
+    - NET-25
+    - NET-26
+    - NET-27
+    - NET-28
+    - NET-29
+    - NET-30
+    - NET-31
+    unresolved_evidence: [NET-18-VLAN-detail, NET-22-majority-prevalence]
+    author_records: [R18, Q34, Q35, Q36]
     notes: notes/09_network_security.md
     mode: rebuild
     change_path: openspec/changes/rebuild-deck-09-network-security
     acceptance_scope: whole deck and companion; applicable shared and deck-specific requirements
     required_execution: false
-    scope_limit: network security only; no AI teaching or AI recap
+    scope_limit: R18 eight-part security story; no AI, software demo, student ask, separate remote-access/cloud section or additional incident story; retailer case retained
   D10:
     baseline_source: BASE-09
     baseline_path: slides/09_security_operations.bento.html
@@ -938,11 +1030,12 @@ decisions:
 planning_revision:
   date: '2026-12-20'
   authority: course author
-  decisions: [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17]
+  decisions: [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18]
   scope: D01-D06 and affected shared planning; of D07-D11 the D08 seatwork removal (R11) and the series-wide
     presentation-only rule (R12, DD-09) are applied; R13 adds D03-09 (third-party and supply-chain risk), R14 keeps
     07 standalone, R15 restates the content-only scope and R16 binds the Q12-Q14/Q18 production answers; R17
-    restructures 07/08 into two integrated rebuilds with a shared coverage map
+    restructures 07/08 into two integrated rebuilds with a shared coverage map; R18 replans D09 with 40 units,
+    65 source dispositions, 11 editable diagrams and NET-01 through NET-31 evidence
   retired_requirements:
     D04-01: outcomes integrated into D06-06 and D06-08 under R08
     D04-02: outcomes integrated into D06-06 and D06-08 under R08
