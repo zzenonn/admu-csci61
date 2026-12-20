@@ -2,28 +2,29 @@
 
 ## Why
 
-This legacy deck was converted from PowerPoint. The course author selected a full rebuild so its preserved teaching content can follow the shared standards in one coherent flow.
+The old 65-slide deck repeats the networking course taken the previous semester. R18 (2026-12-20, course author) replaces that survey with a concept- and protocol-level security story: an untrusted network, authenticated channels, their limits, layered controls, zero trust, public-internet edge protection and the existing retailer case.
 
 ## What Changes
 
-- Rebuild the deck from scratch using BASE-08 (65 source slides) under content-preservation; keep every baseline concept or an explicit author-visible disposition.
-- Retain OSI/TCP-IP layers, protocol encryption and attacks, botnets, networking evolution, multilayer protocols, access/remote/third-party connectivity, the breach example and summary. Use source groups 1–34, 35–46, 47–53 and 54–65 as coverage anchors for the rebuilt flow.
-- Rebuild covers, assertion titles, protocol diagrams and closing to shared standards; verify inherited protocol and breach claims and produce the complete network companion.
-- Preserve the no-AI scope, including the closing and future-use pointers.
-- Produce a complete lecture companion in slide order and fresh whole-deck evidence under the bounded repair policy.
+- Plan 40 visible slides in the approved eight-part order, including a brief layer-control recap, exactly one slide for each of five “network can lie” examples, and the retailer case immediately before the recap.
+- Compare TLS 1.3, IPsec, WireGuard and WPA2/WPA3 with explicit protection endpoints; link back to 08's key exchange/certificates and 04's defence in depth.
+- Explain firewalls/NGFW, DMZ, segmentation/microsegmentation, NAC/802.1X, VLAN hopping, zero trust/ZTNA, then edge threats before rate limiting, provider filtering/scrubbing, anycast, CDNs and WAFs. Cloud appears only as an example.
+- Replace the old preservation sequence with the itemised 65-slide map and cut register in `content-pack/decks/09-coverage-map.md`. Cut networking history, separate remote access and off-outline material; complete the R09 SSO/PAM move to 04.
+- Require editable diagrams, claim-level primary sources, corrected inherited claims and a complete future companion. Unknown claims remain explicitly unverified.
+- Retain Lab 01 SSH and Lab 07 penetration-testing references. No AI, software demo, extra incident story or student ask appears in slides or notes.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `deck-09-network-security`: Preserved Network Security teaching scope, network-only content and rebuild acceptance.
+- `deck-09-network-security`: The approved security sequence, accountable source dispositions, diagrams, evidence and rebuild acceptance.
 
 ### Modified Capabilities
 
-None; no accepted capabilities exist. This change replaces the earlier revision plan for this deck where one existed.
+None; no accepted capabilities exist. This updates the existing unimplemented planning change.
 
 ## Impact
 
-Future `slides/09_network_security.bento.html`, `notes/09_network_security.md`, editable content/visual sources and fresh screenshots. BASE-08 remains historical evidence. Shared standards and the exact restructure map apply.
+Planning updates cover this change, the 09 plan and coverage map, author decisions, outline/lab table, source records and verification assignments. Future production owns `slides/09_network_security.bento.html`, `notes/09_network_security.md` and its evidence. BASE-08 remains unchanged historical source material; the exact restructure path map still applies.
 
-Authority: A09/R03, 2026-12-16, course author. Schedule this rebuild after author review of 01–03 (R16, 2026-12-20, superseding the 03-only pilot); 06 follows them. This pass writes planning only; all production tasks remain unchecked.
+Authority: R18/Q34, 2026-12-20, course author, approved `brief-network-09.md`; supersedes the earlier 09 “preserve all 65 slides” plan while retaining CP-01 traceability. This pass is one writer's planning and local commits only. Production scheduling remains R16; all production tasks stay unchecked.
