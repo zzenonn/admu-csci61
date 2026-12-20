@@ -4,7 +4,7 @@
 
 Rebuild the full risk-analysis and threat-modeling sequence, integrating approved AI examples and a documented payment risk decision explained as lecture material.
 
-A05/R06/R11; sources BASE-03, ATLAS, OWASP-INJECTION, NIST-AML, FBI-SOCIAL, EMV-RP and VISA-BBC-2021. R06 and R11 are dated 2026-12-20, authority course author. R11 retires D03-08 without reusing its ID; the case adds no student activity.
+A05/R06/R11; sources BASE-03, ATLAS, OWASP-INJECTION, NIST-AML, FBI-SOCIAL, EMV-RP and VISA-BBC-2021. R06 and R11 are dated 2026-12-20, authority course author. R11 retires D03-08 without reusing its ID; the case adds no student activity. R12 (same date and authority) applies DD-09 to the whole deck.
 
 Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e. Shared standards apply to the whole rebuilt deck; R03 includes legacy corrections and a complete slide-order companion. This specification plans a future rebuild from scratch and authorizes no teaching-file edits now. Source slide numbers identify coverage anchors, not fixed final positions.
 
@@ -25,7 +25,7 @@ The attack-surface sequence SHALL identify prompts, retrieved documents, tools a
 
 #### Scenario: Trace an LLM application surface
 
-- **WHEN** the learner reviews the attack-surface content beside old slides 19–22
+- **WHEN** the attack-surface content beside old slides 19–22 is reviewed
 - **THEN** all four surfaces are present and labelled, with at least one concrete attacker-controlled input or artifact and a reason the boundary matters.
 
 ### Requirement: Social engineering inside existing content [D03-03]
@@ -76,7 +76,7 @@ The deck SHALL place the Apple Pay Express Transit/Visa case after risk response
 
 ### Requirement: Risk decision and stakeholder costs [D03-07]
 
-The case SHALL explain likelihood × impact, accept/mitigate/transfer/avoid, compensating controls and inherent/residual/acceptable risk as lecture material. It SHALL distinguish source-supported positions from the lecture's analysis and compare organizational financial loss with cardholder costs. It SHALL explain financial transfer without claiming that it removes the vulnerability. It SHALL add no student activity, risk-register exercise, discussion prompt or seatwork.
+The case SHALL explain likelihood × impact, accept/mitigate/transfer/avoid, compensating controls and inherent/residual/acceptable risk as lecture material. It SHALL distinguish source-supported positions from the lecture's analysis and compare organizational financial loss with cardholder costs. It SHALL explain financial transfer without claiming that it removes the vulnerability. It SHALL add no student activity, risk-register exercise, discussion prompt or seatwork (DD-09).
 
 #### Scenario: Assess the risk argument
 
