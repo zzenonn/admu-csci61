@@ -13,7 +13,7 @@ Every teaching slide needs its stable ID, assertion, explanation, diagram relati
 | 05 | Full coding/authentication/JWT sequence; explain injection versus XSS, output consumers and package checks | Preserve JWT Labs 03/04 and connect the application concepts to lecture 06 |
 | 06 | D06-B01–B06 and B08; explain diagrams, risks, mechanisms and limits; apply 04's principles through all four relocated AI examples in B04/B06 | Sourced illustrative request/control traces with least privilege, untrusted context/output and granted/absent/denied human approval; no execution claims |
 | 07 | All crypto theory; explain brief model signing/provenance example and signature limits | Follow the per-topic keep/move map to existing 08 practice |
-| 08 | All code examples, outputs, seatwork and crypto caveats; label model analogy conceptual | Execute the complete notebook and every demo; bind displayed outputs to actual transcripts |
+| 08 | All code examples, outputs and crypto caveats (seatwork removed under R11); label model analogy conceptual | Execute the complete notebook and every demo; bind displayed outputs to actual transcripts |
 | 09 | All existing network content; no AI additions | Preserve SSH and penetration-testing connections |
 | 10 | Existing operations material plus short assisted triage/handling explanation | Preserve RAID lab; illustrative AI example has no claimed performance results |
 | 11 | Full evidence/acquisition/disks/timeline/reporting sequence plus deepfakes, C2PA and agent records | Execute all demos and Lab 08 using The Sleuth Kit and Autopsy; record image integrity, outputs and custody |

@@ -174,6 +174,6 @@ labs:
   mismatch_routing: Content/claim/output interpretation to content writer; runtime/setup/tool failures to builder; mixed findings to content first
   execution_status: NOT_RUN_planning_only
 delivery:
-  rule: "The 2026-12-20 authorization covers one writer's planning revisions for 01–06 and affected shared files, plus local commits. The workflow refresh is complete and its directory is read-only. Changes for 07–11 remain untouched. No subagents, deck, screenshot, notes, lab or notebook edits; no builds, renders, judges, practicals or servers. Supervisor handles push. Future production, publication and archival require their own authority."
+  rule: "The 2026-12-20 authorization covers one writer's planning revisions for 01–06 and affected shared files, plus local commits. The workflow refresh is complete and its directory is read-only. Changes for 07–11 remain untouched. R11 additionally aligns the 08 planning records with the author's seatwork removal in b4159d3. No subagents, deck, screenshot, notes, lab or notebook edits; no builds, renders, judges, practicals or servers. Supervisor handles push. Future production, publication and archival require their own authority."
   evidence_location: Production evidence directory outside this repository remains unbound; planning records live in content-pack and orchestration
   retention: until_author_authorizes_cleanup

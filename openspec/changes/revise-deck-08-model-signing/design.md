@@ -2,7 +2,7 @@
 
 ## Context
 
-BASE-07 has 66 slides at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e` and becomes 08 through the exact restructure map. R04 (2026-12-16, course author) selects revision of the retained deck with execution testing. Prior evaluated candidate and production run: none supplied; existing files are preservation sources.
+BASE-07 had 66 slides at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. The author removed the encrypt-and-sign seatwork slide and its notebook cells on `main` in `b4159d3` (R11, 2026-12-20), leaving 65 slides; `content-pack/baseline-verification.md` records the post-removal identities. The deck becomes 08 through the exact restructure map. R04 (2026-12-16, course author) selects revision of the retained deck with execution testing. Prior evaluated candidate and production run: none supplied; existing files are preservation sources.
 
 ## Goals / Non-Goals
 
@@ -10,9 +10,9 @@ Keep the deck’s teaching structure and practical outcomes, add the approved AI
 
 ## Decisions
 
-Keep the existing signature code and briefly connect it to model-file integrity/provenance beside sign-v/sign. Label the model analogy conceptual and distinguish trusted origin/integrity from safe behavior. Preserve all classical ciphers, XOR/OTP, block modes, hashes/HMAC/passwords, public-key/hybrid examples, key exchange, PKI, key management and seatwork.
+Keep the existing signature code and briefly connect it to model-file integrity/provenance beside sign-v/sign. Label the model analogy conceptual and distinguish trusted origin/integrity from safe behavior. Preserve all classical ciphers, XOR/OTP, block modes, hashes/HMAC/passwords, public-key/hybrid examples, key exchange, PKI and key management. The removed `seatwork` identity has a dated author disposition (R11) and is neither restored nor replaced.
 
-Keep notebook, code, seatwork and practical learning outcomes; execution may require source-backed corrections, which remain visible in the preservation diff. No model download, training or model-specific code exercise is added.
+Keep notebook, code and practical learning outcomes; execution may require source-backed corrections, which remain visible in the preservation diff. No model download, training, model-specific code exercise or other student deliverable is added.
 
 Apply the whole-deck shared standards through scoped revisions to the retained deck. Keep source slide IDs where possible and map all changed content. The full companion is completed during this revision under answered Q8. Use the pinned DISCS theme and course numeric contrast profile; proposed title-bar contrast is 5.039:1. Inherited claims receive the same source checks as new claims.
 

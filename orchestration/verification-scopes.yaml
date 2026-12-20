@@ -447,6 +447,8 @@ decks:
   D08:
     baseline_source: BASE-07
     baseline_path: slides/07_cryptography_hands_on.bento.html
+    author_removed_ids:
+      seatwork: R11; removed with its notebook cells on main in b4159d3; 66 to 65 slides
     baseline_slide_ids:
     - cover
     - agenda
@@ -512,7 +514,6 @@ decks:
     - random
     - kdf
     - upgrade
-    - seatwork
     - end
     planned_units:
     - D08-model-analogy
@@ -731,7 +732,7 @@ planning_revision:
   date: '2026-12-20'
   authority: course author
   decisions: [R06, R07, R08, R09, R10, R11]
-  scope: D01-D06 and affected shared planning; D07-D11 changes and assignments untouched
+  scope: D01-D06 and affected shared planning; of D07-D11 only the D08 seatwork removal (R11) is applied
   retired_requirements:
     D04-01: outcomes integrated into D06-06 and D06-08 under R08
     D04-02: outcomes integrated into D06-06 and D06-08 under R08

@@ -4,7 +4,7 @@ All tasks are future production work and remain unchecked. This pass is planning
 
 ## 1. Prepare the retained-deck revision
 
-- [ ] 1.1 Confirm pilot review, assigned schedule, production authority and applicable Q11–Q14/Q18 answers; verify baseline a747b8a, exact path map and a fresh bounded run with final-P2/handoff reserves (CS-03, CS-08, DR-03).
+- [ ] 1.1 Confirm pilot review, assigned schedule, production authority and applicable Q11–Q14/Q18 answers; verify baseline a747b8a with the R11 seatwork removal (b4159d3, 65 slides), exact path map and a fresh bounded run with final-P2/handoff reserves (CS-03, CS-08, DR-03).
 - [ ] 1.2 Pin the supported tool stack and exclusive environment; verify versions, host/resources, learner context, official downloads/integrity and input identities before documenting results (CA-02, D08-03).
 
 ## 2. Revise content and verify practicals

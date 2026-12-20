@@ -2,7 +2,7 @@
 
 Audience: undergraduate computer security students. Basic Python, HTTP, operating systems and networking are recommended; formal prerequisites were not supplied.
 
-The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R10 (2026-12-20) in `deck-series.yaml`. The current pass covers 01–06 and shared planning; 07–11 changes await their separate redesign.
+The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R11 (2026-12-20) in `deck-series.yaml`. The 2026-12-20 passes cover 01–06 and shared planning; of 07–11, only the 08 seatwork removal (R11) is reflected, and the other changes await their separate redesign.
 
 Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every baseline concept, example, caveat, visual meaning and practical is kept or has an explicit author-visible disposition under CP-01; removals and replacements require recorded author approval. The existing files are source material for the eight rebuilds. Ranges identify source coverage and permit a new slide structure. All 43 hashes were confirmed; see `baseline-verification.md`.
 
@@ -126,11 +126,11 @@ Sources: BASE-06; OWASP-SUPPLY. Existing crypto labs remain: Lab 02 hashes/passw
 
 Purpose: connect executable examples to the guarantees taught in 07.
 
-Preserve: old slides 1–14 setup/classical ciphers/XOR/one-time pad; 15–32 block ciphers and modes; 33–44 hashing/HMAC/passwords; 45–52 public keys/signatures/hybrid encryption; 53–56 key exchange; 57–64 PKI/key management; 65–66 seatwork/closing.
+Preserve: old slides 1–14 setup/classical ciphers/XOR/one-time pad; 15–32 block ciphers and modes; 33–44 hashing/HMAC/passwords; 45–52 public keys/signatures/hybrid encryption; 53–56 key exchange; 57–64 PKI/key management; 65 closing. Old slide 65 seatwork and its notebook cells were removed by the author in b4159d3 (R11): 66 → 65 slides.
 
-Add a brief model-artifact interpretation beside signature slides 49–50 (`sign-v`, `sign`). A changed byte must fail verification in the existing signature example; the model analogy is conceptual unless separately executed. Preserve the meaning of the existing code examples, outputs, seatwork and notebook. Execute the notebook and all demos end to end in a recorded environment before acceptance; compare observed outputs and expected invariants with the slides, repair mismatches, and retain the evidence. No new model download, training or model-specific code exercise.
+Add a brief model-artifact interpretation beside signature slides 49–50 (`sign-v`, `sign`). A changed byte must fail verification in the existing signature example; the model analogy is conceptual unless separately executed. Preserve the meaning of the existing code examples, outputs and notebook; no seatwork is restored. Execute the notebook and all demos end to end in a recorded environment before acceptance; compare observed outputs and expected invariants with the slides, repair mismatches, and retain the evidence. No new model download, training or model-specific code exercise.
 
-Sources: BASE-07; NOTEBOOK-07; OWASP-SUPPLY. Practical: preserve the notebook and existing crypto labs. Next 09 applies controls to communication; revisit the signature caveat in 11. Decision A08/R04; the 07 keep/move map identifies the existing 08 practice destinations. Complete the companion in this revision.
+Sources: BASE-07; NOTEBOOK-07; OWASP-SUPPLY. Practical: preserve the notebook and existing crypto labs. Next 09 applies controls to communication; revisit the signature caveat in 11. Decisions A08/R04/R11; the 07 keep/move map identifies the existing 08 practice destinations. Complete the companion in this revision.
 
 ## 09 — Network Security (old 08)
 

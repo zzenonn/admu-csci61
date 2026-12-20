@@ -6,7 +6,7 @@ Relate the existing signature code to model-file integrity while preserving and 
 
 A08; sources BASE-07, NOTEBOOK-07 and OWASP-SUPPLY; new number 08 follows the restructure map.
 
-Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e. Shared standards apply to the retained deck; R04 requires completed notes and recorded practical execution before acceptance. This specification plans a future revision and authorizes no source edits now.
+Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e with the R11 author removal of the seatwork slide and notebook cells in b4159d3 (2026-12-20). Shared standards apply to the retained deck; R04 requires completed notes and recorded practical execution before acceptance. This specification plans a future revision and authorizes no source edits now.
 
 ## ADDED Requirements
 
@@ -21,13 +21,13 @@ The existing signature slides 49–50 SHALL briefly relate signature verificatio
 
 ### Requirement: Preserved deck and complete companion [D08-02]
 
-The revision SHALL retain BASE-07 and account for every concept, example, qualification, visual and practical in its 66 source slides under CP-01. It SHALL complete the lecture companion in slide order and integrate the approved AI additions. Verified corrections SHALL preserve learning outcomes and be recorded with source support and author-visible dispositions.
+The revision SHALL retain BASE-07 and account for every concept, example, qualification, visual and practical in its 65 source slides under CP-01; the 66th, `seatwork`, was removed by the author (R11). It SHALL complete the lecture companion in slide order and integrate the approved AI additions. Verified corrections SHALL preserve learning outcomes and be recorded with source support and author-visible dispositions.
 
 #### Scenario: Compare the revised deck with its source
 
 - **WHEN** the revised deck is compared with BASE-07 and the approved outline
 - **THEN** every source item has a retained destination or recorded author-approved disposition, and the complete companion agrees with the slides and practical evidence.
-- **AND** Keep notebook, code, seatwork and practical learning outcomes; execution may require source-backed corrections, which remain visible in the preservation diff. No model download, training or model-specific code exercise is added.
+- **AND** the notebook, code demonstrations and practical learning outcomes are kept; execution may require source-backed corrections, which remain visible in the preservation diff. No seatwork is restored and no model download, training, model-specific code exercise or other student deliverable is added.
 
 ### Requirement: Recorded execution before acceptance [D08-03]
 

@@ -7,7 +7,7 @@ The existing signature code provides a concrete analogy for verifying model arti
 ## What Changes
 
 - Briefly relate existing signature slides 49–50 to model-file integrity and provenance.
-- Retain the deck, notebook, code, seatwork and practical outcomes; complete the companion and correct verified mismatches with recorded evidence. Add no model download or training exercise.
+- Retain the deck, notebook, code and practical outcomes; complete the companion and correct verified mismatches with recorded evidence. Add no model download or training exercise.
 
 - Keep and revise the existing deck; execute the full notebook and every demonstration end to end and verify observed outputs against the slides and companion before acceptance.
 
@@ -25,4 +25,4 @@ None. The repository has no accepted OpenSpec capabilities. Existing-deck revisi
 
 Future new 08 after renaming old 07 and its notebook. R04 requires execution of the notebook and every demo before acceptance.
 
-Authority: A08/R04, 2026-12-16, course author. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
+Authority: A08/R04, 2026-12-16, course author. R11 (2026-12-20, course author) records the seatwork slide and notebook cells removed from `main` in b4159d3; the revision preserves no seatwork and adds no student deliverable. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
