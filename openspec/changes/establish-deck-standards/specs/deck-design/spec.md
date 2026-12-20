@@ -167,7 +167,7 @@ Slides, progressive states, speaker notes and lecture companions SHALL present m
 
 The following requirements also apply to every applicable instance of this scenario:
 
-Excluded asks: tasks, questions or prompts addressed to students, activities, exercises, seatwork, quizzes, polls, predictions, reflections, discussion prompts, checks for understanding, assessment items and other deliverables. Kept material: existing labs and their links, the 08 notebook and code demonstrations, worked examples, lecture companions as instructor-facing material, and review and report artifacts. The profile's `presentation_contract` and the baseline inventory in `orchestration/verification-scopes.yaml` resolve this rule for each deck.
+Excluded asks: tasks, questions or prompts addressed to students, activities, exercises, seatwork, quizzes, polls, predictions, reflections, discussion prompts, checks for understanding, assessment items and other deliverables. Kept material: existing labs and their links, the 07 and 08 demonstration notebooks (R17) and code demonstrations, worked examples, lecture companions as instructor-facing material, and review and report artifacts. The profile's `presentation_contract` and the baseline inventory in `orchestration/verification-scopes.yaml` resolve this rule for each deck.
 
 ### Requirement: Consistent theme and language [DD-08]
 
