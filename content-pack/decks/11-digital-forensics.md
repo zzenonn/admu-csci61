@@ -2,7 +2,7 @@
 
 Decision R04, 2026-12-16, authority course author: keep and revise old 10, preserving its 39 source slide identities and evidence, acquisition, disk, timeline and reporting concepts. Use integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Follow the exact 10→11 paths in the restructure map. Schedule this revision after author review of the 03 pilot.
 
-Integrate the approved deepfake, C2PA and agent-log material into the evidence flow. A valid provenance signature does not establish that an event happened, and missing provenance does not prove fabrication. Keep custody, source authentication and corroboration explicit. Complete `notes/11_digital_forensics.md` in slide order.
+Integrate the approved deepfake, C2PA and agent-log material into the evidence flow. A valid provenance signature does not establish that an event happened, and missing provenance does not prove fabrication. Keep custody, source authentication and corroboration explicit. Complete `notes/11_digital_forensics.md` in slide order. Under R12 (2026-12-20, course author; DD-09), slides and notes name Lab 08 and what it covers without assigning its steps. Rewrite the `lab` slide's task list, its Kali note and the `custody` note; the `end` “Questions?” wording waits for Q26.
 
 Before acceptance, execute all deck demonstrations and Lab 08 using The Sleuth Kit and Autopsy. Record the selected platform, versions, dependencies, working directories and image identity. Use the preserved `labs/lab08/rvaldez_usb.dd.gz` bundle and `labs/lab08/rvaldez_usb.dd.sha256` checksum unless the author approves another image. Record compressed and extracted hashes, image size/format, acquisition/custody information and integrity before and after analysis.
 

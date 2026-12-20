@@ -12,7 +12,7 @@ All tasks are future production work and remain unchecked. This pass is planning
 - [ ] 2.1 Integrate the approved A11 examples into the retained deck; verify exact sources, evidence labels and bounded claims against the specification (D11-01, D11-02, CA-01).
 - [ ] 2.2 Execute all demonstrations and the complete Lab 08 The Sleuth Kit and Autopsy on a recorded evidence image; retain literal command/cell/action records, actual outputs, exit outcomes, timestamps and environment/input hashes for every required step (D11-04).
 - [ ] 2.3 Compare all observed outputs with slides and applicable lab instructions; verify nonempty outputs and claimed invariants, route mismatches to content writer or builder, and rerun affected work after repair (include evidence-image integrity before and after analysis; CA-02, D11-04).
-- [ ] 2.4 Complete the companion in slide order from verified evidence; verify explanations, source citations, limitations, setup, cleanup and explicitly unrun branches agree with slides and practicals (CA-03, D11-03).
+- [ ] 2.4 Complete the companion in slide order from verified evidence; verify explanations, source citations, limitations, setup, cleanup and explicitly unrun branches agree with slides and practicals, and that slides, speaker notes and companion ask nothing of students (CA-03, D11-03, DD-09).
 - [ ] 2.5 Complete the preservation/disposition map and scoped standards corrections; verify every source concept, example, practical outcome and approved AI addition remains accounted for (CP-01, D11-03).
 
 ## 3. Evaluate the revised deck

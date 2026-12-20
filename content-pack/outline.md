@@ -26,7 +26,7 @@ Keep and revise 08 and 11, completing their companions and executing the require
 | 08 | Cryptography Hands-On | Execute and explain crypto examples and their limits | 07; basic Python | 09: connect cryptographic controls with network protocols |
 | 09 | Network Security | Analyze layered communication and network controls | 04 and 07/08 | 10: operate and respond within these systems |
 | 10 | Security Operations | Triage, respond, recover and maintain resilient systems | 03, 09; AI context from 06 for the short assisted-triage example | 11: preserve and examine evidence |
-| 11 | Digital Forensics | Acquire, examine, corroborate and report digital evidence | 07 integrity, 10 incident handling | Apply the evidence workflow in Lab 08 |
+| 11 | Digital Forensics | Acquire, examine, corroborate and report digital evidence | 07 integrity, 10 incident handling | Lab 08 applies the evidence workflow (named, not assigned on the slides) |
 
 ## 01 — Foundational Information Security Concepts
 
@@ -164,7 +164,7 @@ Add deepfake limits and C2PA provenance beside evidence/authenticity and limits 
 
 Visual: content → signed provenance → validation → bounded inference; a short illustrative agent-record timeline with source/time caveats. No required AI detector, new collection service or logging curriculum.
 
-Sources: BASE-10; C2PA; FBI-SOCIAL; NIST-FORENSICS. Preserve Lab 08 The Sleuth Kit and Autopsy, its image/checksum bytes and reporting outcomes. Execute all 11 demos and the complete lab on a recorded evidence image before acceptance. Compare observed outputs with slides, lab and companion, and route semantic mismatches to the content writer and runtime/setup failures to the builder. Final action: complete the evidence memo and custody record. Further resource: NIST SP 800-86 and the pinned C2PA specification. Decision A11/R04. Keep this deck and complete its companion within the revision.
+Sources: BASE-10; C2PA; FBI-SOCIAL; NIST-FORENSICS. Preserve Lab 08 The Sleuth Kit and Autopsy, its image/checksum bytes and reporting outcomes. Execute all 11 demos and the complete lab on a recorded evidence image before acceptance. Compare observed outputs with slides, lab and companion, and route semantic mismatches to the content writer and runtime/setup failures to the builder. Closing: the recap names Lab 08, whose own instructions include the evidence memo and custody record, without assigning it on the slide (DD-07/DD-09). Further resource: NIST SP 800-86 and the pinned C2PA specification. Decision A11/R04. Keep this deck and complete its companion within the revision.
 
 ## Lab continuity and pacing
 

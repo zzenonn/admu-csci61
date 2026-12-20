@@ -14,6 +14,8 @@ Keep the current acquisition, evidence/custody, disks, carving, artifacts/timeli
 
 Keep the Sleuth Kit/Autopsy lab outcomes and exact dataset/checksum bytes. Repair verified procedural/output mismatches within scope with attributable evidence; keep deepfake/C2PA/agent examples conceptual unless separately evidenced.
 
+R12 (2026-12-20, course author) applies DD-09. Lab 08 and its instructions are unchanged, but slides and notes name the lab and what it covers rather than assigning its steps. Rewrite the baseline `lab` slide's “What you will do” list as a description of what Lab 08 covers, with its path. Its notes' “Students need their Kali VM…” become the lab's platform requirements, and the `custody` notes' “Lab 08 has you write one” state that Lab 08 includes a custody record. The `end` “Questions?” wording waits for Q26. As the final deck, 11 closes by naming Lab 08 and NIST SP 800-86/the pinned C2PA specification as resources, without an audience action (DD-07). Investigator guidance written in the second person, such as `conduct` and `hash-verify`, is professional-practice content.
+
 Apply the whole-deck shared standards through scoped revisions to the retained deck. Keep source slide IDs where possible and map all changed content. The full companion is completed during this revision under answered Q8. Use the pinned DISCS theme and course numeric contrast profile; proposed title-bar contrast is 5.039:1. Inherited claims receive the same source checks as new claims.
 
 ## Execution evidence contract
