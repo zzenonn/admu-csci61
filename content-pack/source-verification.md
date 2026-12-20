@@ -1,6 +1,6 @@
 # Source verification record
 
-Checked 2026-12-16, with case/IAM/agency and vendor/supply-chain verification added 2026-12-20 through local source reading and bounded public HTTP reads. These are claim-level planning records, not lab or runtime evidence. SHA-256 values identify response bytes or the supplied PDF at the recorded location; source text can change. External documents are depth references for original explanations with citations. No external artwork is approved by these reads. Reverify the exact teaching claims at production freeze.
+Checked 2026-12-16, with case/IAM/agency, vendor/supply-chain and R17 cryptography verification added 2026-12-20 through local source reading and bounded public HTTP reads. These are claim-level planning records, not lab or runtime evidence. SHA-256 values identify response bytes or the supplied PDF at the recorded location; source text can change. External documents are depth references for original explanations with citations. No external artwork is approved by these reads. Reverify the exact teaching claims at production freeze.
 
 The approved brief supplies scope. It does not supply evidence for factual claims. NIST’s publication-specific record is used for AI RMF 1.0 instead of the changing general landing page. ISO and EUR-Lex access gaps remain open under Q11.
 
@@ -381,3 +381,311 @@ Checked 2026-12-20; HTTP `200`. PDF SHA-256: `cf680760d171fc590396c1d98eef184af9
 ### Vendor-risk evidence limits
 
 The illustrations stay general and unnamed. Named incidents that appear in these sources are not taught from them, and no incidence, prevalence or cost figure is taught. Contract and insurance terms vary; no specific clause, SLA value, audit frequency or insurance coverage is presented as standard. NIST's federal-acquisition context (FASCSA, Executive Order 14028) is not taught as a legal duty for other organizations. The lecture's terms for NIST's concepts are its own: vendor for supplier or service provider, fourth party for a sub-tier supplier, right to audit for supplier-audit provisions, and offboarding for the end of the relationship with access revocation and data removal.
+
+## R17 cryptography sources — 07 Classical and Symmetric Cryptography and 08 Asymmetric Cryptography and Cryptographic Implementation
+
+Checked 2026-12-20 through bounded public HTTP reads, for the R17 re-plan of 07 and 08. Each record gives the resolved location, the HTTP result, the SHA-256 of the response bytes and the claims the decks may teach from it. Claim IDs are cited in `orchestration/verification-map.csv` and in the deck addenda (`content-pack/decks/07-classical-symmetric-cryptography.md`, `content-pack/decks/08-asymmetric-cryptography.md`, `content-pack/decks/08-pqc-background.md`). Page numbers are the source's printed pages unless marked “PDF p.”. These are planning reads. Every claim is re-read at production freeze, and every number shown as program output comes from the build-time notebook run (D07-10, D08-03), not from these records.
+
+Status values: `verified_selected_claims` (the listed claims were read in the source); `verified_abstract_only` (only the author's or publisher's abstract page was read); `draft` (the source is a public draft; teach it as a proposal with its date); `unverified` (could not be read; nothing may be taught from it until verified).
+
+### Classical foundations
+
+#### KERCKHOFFS — Kerckhoffs's principle
+
+Source: Auguste Kerckhoffs, “La cryptographie militaire”, *Journal des sciences militaires*, vol. IX, January 1883, pp. 5–38; scan hosted by Fabien Petitcolas, https://www.petitcolas.net/kerckhoffs/crypto_militaire_1.pdf. HTTP `200`; SHA-256 `ffe04e2c1e700993bcd18d1bd8d5a0818792da8be348282ff3c9f14edb15e9fc`. Verification: `verified_selected_claims` (scan of the original French text; the decks give an English paraphrase).
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| KERCK-01 | A cipher system must not need to be kept secret; it must be able to fall into the enemy's hands without harm. Security rests on the key. | Second of six requirements, PDF p. 10 (journal p. 12): « Il faut qu'il n'exige pas le secret, et qu'il puisse sans inconvénient tomber entre les mains de l'ennemi ». The old deck's “Auguste Kerckhoff” is corrected to Kerckhoffs. The slide quotation “secure even if everything about the system, except the key, is public knowledge” is a later paraphrase and is labelled as one. |
+
+#### SHANNON — Communication theory of secrecy systems
+
+Source: C. E. Shannon, “Communication Theory of Secrecy Systems”, *Bell System Technical Journal* 28(4), 656–715, 1949, https://doi.org/10.1002/j.1538-7305.1949.tb00928.x; copy read at https://pages.cs.wisc.edu/~rist/642-spring-2014/shannon-secrecy.pdf. HTTP `200`; SHA-256 `a5d14830f62a4dbfe92d32a86077d7a5ee30c70c76588618f9c7b15505ca8f23`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| SHAN-01 | Shannon assumes “the enemy knows the system being used”: the family of transformations and the key probabilities. | PDF p. 7. The old `p52` wording (“assume the adversary has your ciphertext and knows your algorithm”) is a paraphrase and is labelled as one. |
+| SHAN-02 | Perfect secrecy means the intercepted ciphertext leaves the probabilities of the possible messages unchanged. It is possible but needs at least as many keys as messages, so key must be generated as fast as message. | Introduction summary, PDF p. 4. Supports the one-time pad's security and its key-length cost. |
+| SHAN-03 | Diffusion dissipates the plaintext's statistical structure over long stretches of ciphertext; confusion makes the relation between the key and the ciphertext statistics complex. Both frustrate statistical analysis. | pp. 708–710 (PDF pp. 53–54). The deck explains AES's rounds as a modern use of both ideas; that link is lecture interpretation. |
+
+#### HAC — Handbook of Applied Cryptography
+
+Source: A. J. Menezes, P. C. van Oorschot and S. A. Vanstone, *Handbook of Applied Cryptography*, CRC Press, 1996 (5th printing 2001), chapters released by the authors at https://cacr.uwaterloo.ca/hac/. Chapter 1: HTTP `200`, SHA-256 `5de3d24deb279f5bc7669a90742876d2807200eabc9195bb6e8714b400b0532a`. Chapter 7: HTTP `200`, SHA-256 `d8eb02f9aeb407f9fddf8bc9df00bc556b62b981e05a5fceb3d380eb9c3c6fed`. Chapter 9: HTTP `200`, SHA-256 `f203be51f8ddd0c2272c4a57130ea80f53e5fb8c7610ca879d20f9fe0c4a5c7e`. Depth reference; the chapter files are licensed for personal copies only, so nothing is reproduced. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| HAC-1 | Attack models on encryption: ciphertext-only (only ciphertext is observed), known-plaintext (plaintext–ciphertext pairs are known), chosen-plaintext (the attacker chooses plaintexts and receives their ciphertexts) and chosen-ciphertext (the attacker chooses ciphertexts and receives their plaintexts). A scheme broken by a ciphertext-only attack is completely insecure. | §1.13.1 (ch. 1, PDF p. 42). NIST's glossary has no definition pages for these terms (two returned HTTP `404`; two list only abbreviations). |
+| HAC-7 | Linear cryptanalysis is a known-plaintext attack; differential cryptanalysis is “primarily a chosen-plaintext attack” and one of the most general tools against iterated block ciphers. | Ch. 7, Note 7.91 (PDF p. 37). Resolves the old `p54` diagram's “?” labels (Q6). |
+| HAC-9a | A MAC is a family of functions parameterized by a secret key. | Ch. 9, Definition 9.7 (PDF p. 6). |
+| HAC-9b | Parity bits, checksums and CRCs detect accidental errors. They are non-cryptographic: they use no secret key, and anyone can compute a matching value for altered data (CRCs are linear codes). | Ch. 9, §9.6.4 and Example 9.80, pp. 363–364. Corrects old `p26`, which listed them as MACs. |
+
+### Symmetric ciphers
+
+#### NIST-AES — AES
+
+Source: NIST FIPS 197-upd1, *Advanced Encryption Standard (AES)*, published 26 November 2001, updated 9 May 2023, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf. HTTP `200`; SHA-256 `62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1`. History: NIST AES Development page, https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/archived-crypto-projects/aes-development, HTTP `200`, SHA-256 `cd588d580cabc166d23790bf106aff8ac700658115266d535a04bea101dca59d`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| AES-01 | AES is a block cipher on 128-bit (16-byte) blocks with 128-, 192- or 256-bit keys and 10, 12 or 14 rounds; each round applies SubBytes, ShiftRows, MixColumns and AddRoundKey. | FIPS 197-upd1 §§4–5 (Nr definition, PDF p. 12). Concept level only. |
+| AES-02 | History: NIST announced fifteen candidates in August 1998; the finalists were MARS, RC6, Rijndael, Serpent and Twofish; Rijndael was selected on 2 October 2000 and published as FIPS 197 on 26 November 2001. | AES Development page. This one history line replaces the old `p12` list; Blowfish and RC4/RC5 are not described as AES candidates. |
+
+#### NIST-MODES — Block cipher modes
+
+Source: M. Dworkin, NIST SP 800-38A, *Recommendation for Block Cipher Modes of Operation: Methods and Techniques*, December 2001, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf. HTTP `200`; SHA-256 `66821162de1e7130c5fb5eedb22140d8d6d013ec51af4550bb095c2a9481a00e`. Record https://csrc.nist.gov/pubs/sp/800/38/a/final (SHA-256 `59b5ddc121b81d8bb3b20e6fdc4cf8563fc7f9659ea740187a4b9e2053f022f3`). Draft revision: NIST SP 800-38A Rev. 1 (Initial Public Draft), 9 December 2026, comments due 29 January 2027, https://csrc.nist.gov/pubs/sp/800/38/a/r1/ipd, HTTP `200`, SHA-256 `191bcc46928cb1a3deb4cf5669a89f07f52e037c86dd0314cff3e73711d8be7b`. Verification: `verified_selected_claims`; MODES-04 is `draft`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| MODES-01 | CTR mode requires every counter block to be distinct across all messages encrypted under a key. | §6.5 (PDF p. 22). |
+| MODES-02 | Bit errors: in CTR, a flipped ciphertext bit flips the same plaintext bit and nothing else. In CBC, a flipped bit in a ciphertext block garbles that block's decryption and flips the same bit position in the next block's plaintext. ECB and CTR errors stay within their block. | Appendix D (PDF p. 28). Basis of the CBC bit-flip and CTR malleability demonstrations; a flipped IV bit flips only the same bit of the first plaintext block. |
+| MODES-03 | ECB encrypts each block independently under the same key, so equal plaintext blocks give equal ciphertext blocks. | §6.1. The image demonstration (Q28) shows the consequence. |
+| MODES-04 | Draft (December 2026): Rev. 1 would limit ECB approval to uses that other NIST standards or guidelines specifically allow, clarify IV and counter-block requirements, and add guidance on the importance of authentication. | Rev. 1 ipd announcement. Teach as a proposal with its date; recheck its status at production freeze. SP 800-131A Rev. 3 ipd (NIST-TRANS-03) also proposes retiring ECB for confidentiality. |
+
+#### NIST-GCM — Galois/Counter Mode
+
+Source: M. Dworkin, NIST SP 800-38D, *Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC*, November 2007, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf. HTTP `200`; SHA-256 `d99f3921ccebca049e7522426553aba071dae14ec3d5b6041e8c111a6cb57bba`. Record https://csrc.nist.gov/pubs/sp/800/38/d/final (SHA-256 `5a7730ecbe38b7e2315ddf2983516ec442413b0b990d584019f68485a345c45e`; planning note of 6 March 2024: NIST has decided to revise it). Supporting: A. Joux, “Authentication Failures in NIST version of GCM”, comment to NIST, https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/comments/800-38-series-drafts/gcm/joux_comments.pdf, HTTP `200`, SHA-256 `ec10522f50463213e20fae55ffbab903b3585dc7d1f3dcd4cdf76153124edd0e`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| GCM-01 | GCM's security depends on IVs never repeating under a key; a breach of this requirement “may compromise the security assurance almost entirely”. | §3 and §8, PDF p. 10. |
+| GCM-02 | CTR ciphertext is malleable: flipping ciphertext bits flips the corresponding plaintext bits. GCM adds authentication to stop altered ciphertext from being accepted. | Appendix A. Supports the CTR malleability and GCM tamper demonstrations. |
+| GCM-03 | If a GCM IV repeats under a key, an adversary is likely to recover the hash subkey and can then forge ciphertexts with valid tags; GCM then inherits CTR's malleability. | Appendix A; Joux, abstract. The deck demonstrates only the keystream XOR leak; tag forgery is explained, not coded. |
+
+#### RFC-7465 — RC4 prohibited in TLS
+
+Source: A. Popov, RFC 7465, *Prohibiting RC4 Cipher Suites*, February 2015, https://www.rfc-editor.org/rfc/rfc7465.txt. HTTP `200`; SHA-256 `0c619db38176f199f739dc696a2d3faabbe658ee82d59621c6d040d0b7cce2dd`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| RC4-01 | RC4 has long-known weaknesses; cryptanalysis exploiting biases in its keystream recovers repeatedly encrypted plaintexts. TLS clients and servers must never negotiate RC4 cipher suites. | §1–§2. The RFC's attack figures (2^26 sessions or 13×2^30 encryptions, 2015) may be quoted with that date. Lab 05 implements RC4; the deck does not demonstrate a bias attack. |
+
+#### RFC-8439 — ChaCha20 and Poly1305
+
+Source: Y. Nir and A. Langley, RFC 8439, *ChaCha20 and Poly1305 for IETF Protocols*, June 2018, https://www.rfc-editor.org/rfc/rfc8439.txt. HTTP `200`; SHA-256 `25bef70fbf7a07ff45c2fe4cb7c6ce954eac687413d8610603268b4e4415324c`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| CHACHA-01 | ChaCha20 is a stream cipher producing a keystream from a 256-bit key, a 96-bit nonce and a block counter; ChaCha20-Poly1305 combines it with the Poly1305 MAC as an AEAD. | §2.3–§2.8. |
+| CHACHA-02 | Nonce uniqueness is the most important security consideration. A repeated nonce repeats both the keystream and the one-time Poly1305 key, revealing the XOR of the plaintexts. | §4. |
+| CHACHA-03 | ChaCha20 was designed to be easy to implement in constant time to avoid side-channel vulnerabilities. | §4. |
+
+#### RFC-8446 — TLS 1.3 cipher suites
+
+Source: E. Rescorla, RFC 8446, *The Transport Layer Security (TLS) Protocol Version 1.3*, August 2018, https://www.rfc-editor.org/rfc/rfc8446.txt. HTTP `200`; SHA-256 `47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| TLS13-01 | TLS 1.3 defines only AEAD cipher suites: AES-128-GCM, AES-256-GCM, ChaCha20-Poly1305, AES-128-CCM and AES-128-CCM-8. | Appendix B.4. Supports the “which mode?” table and the 08 handoff to 09. |
+
+#### RFC-5652 — PKCS#7 padding
+
+Source: R. Housley, RFC 5652, *Cryptographic Message Syntax (CMS)*, September 2009, https://www.rfc-editor.org/rfc/rfc5652.txt. HTTP `200`; SHA-256 `dbd209ae7844031f51722c4d9e2d1fa3fff3081319851d581f914f5f0147f918`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| PAD-01 | The input is padded with k − (l mod k) octets, each of that value; an input that already fills a block gains a whole block of padding, so removal is unambiguous. | §6.3, p. 27. Padding-oracle attacks are named in the notes as a consequence of badly checked padding, without a demonstration. |
+
+#### NIST-TRANS — Algorithm transitions
+
+Sources: E. Barker and A. Roginsky, NIST SP 800-131A Rev. 2, *Transitioning the Use of Cryptographic Algorithms and Key Lengths*, March 2019, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf, HTTP `200`, SHA-256 `5c81a1095e0eee35ce0e627b8cc672c1c2239367b0de9bb53d7271c9ab9d7d27`. SP 800-131A Rev. 3 (Initial Public Draft), 21 October 2024, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar3.ipd.pdf, HTTP `200`, SHA-256 `5ffdb907e0e2375901151579422a370b655e131223a2588ea418c5df1dea6e7f`; record https://csrc.nist.gov/pubs/sp/800/131/a/r3/ipd (SHA-256 `be6dce22a99a670bfaa4dc0d08a02e6c869297a8a53b6bb2e2b155c9262c6e8b`) still lists it as a draft on 2026-12-20. FIPS 46-3 record, https://csrc.nist.gov/pubs/fips/46-3/final, HTTP `200`, SHA-256 `2caf258ff2b2115ce2b622fed1b24154c49001e6618eeb8dfd0e335b3a1f0e20`. NIST news, “NIST Retires SHA-1 Cryptographic Algorithm”, 15 December 2022, https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm, HTTP `200`, SHA-256 `77d1005d1837d46169bebadd6abc9f4d16d8a4401f5bb6106237516e1fde724b`. Verification: `verified_selected_claims`; NIST-TRANS-03 is `draft`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| TRANS-01 | DES (FIPS 46-3) was withdrawn on 19 May 2005. Under SP 800-131A Rev. 2, two-key TDEA encryption is disallowed and three-key TDEA encryption is disallowed after 2023; TDEA decryption remains for legacy use. AES-128, -192 and -256 are acceptable. | FIPS 46-3 record; SP 800-131A Rev. 2 §2, Table 1, p. 5 (PDF p. 13). Replaces the old `p12` “DES – 3DES – withdrawn” line and supports the `upgrade` table. |
+| TRANS-02 | NIST announced in December 2022 that SHA-1 should be phased out by 31 December 2030 in favour of SHA-2 and SHA-3. | NIST news item. |
+| TRANS-03 | Draft (October 2024): Rev. 3 would retire ECB for confidentiality and deprecate SHA-1 and 224-bit hashes through 2030, disallowing them afterwards. It states that AES-128, -192 and -256 “will remain secure for the foreseeable future” even with quantum computers. | Rev. 3 ipd, Note to Reviewers; §1, PDF p. 14; §2, footnote 4, PDF p. 15. Teach as a proposal with its date. |
+
+#### SHA1-COLLISION — SHA-1 collision
+
+Source: M. Stevens, E. Bursztein, P. Karpman, A. Albertini and Y. Markov, “The first collision for full SHA-1”, CRYPTO 2017; IACR ePrint 2017/190, https://eprint.iacr.org/2017/190. HTTP `200`; SHA-256 `be5b67c0c81451f590b72a9eb0e55c6d9b25abd38e96c03c6e4c228ebbfb4fd6`. Verification: `verified_abstract_only`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| SHA1-01 | A collision for full SHA-1 was published in 2017. | ePrint title and record. Supports “MD5 and SHA-1 have practical collision attacks” for SHA-1; the MD5 half needs its own source (Wang and Yu, EUROCRYPT 2005), which is `unverified` in this pass. Until then the slide names SHA-1 only, or cites TRANS-02. |
+
+### Hashes, MACs and passwords
+
+#### NIST-SHS — Secure Hash Standard
+
+Source: NIST FIPS 180-4, *Secure Hash Standard (SHS)*, August 2015, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf. HTTP `200`; SHA-256 `0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| SHS-01 | SHA-256 produces a 256-bit digest. The message is padded with a 1 bit, zeros and its 64-bit length, then processed block by block, and the final hash value is the last chaining value. | §§5.1.1, 6.2. The iterated structure is what makes length extension possible (BCK-02). The empty-string digest `e3b0c442…` is checked against the build run. |
+
+#### NIST-HMAC, RFC-2104 and BCK-1996 — HMAC and length extension
+
+Sources: NIST FIPS 198-1, *The Keyed-Hash Message Authentication Code (HMAC)*, July 2008, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf, HTTP `200`, SHA-256 `67661ba1407b391c799ff407471de18f36697af51d78a777e817c067ac30da23`. H. Krawczyk, M. Bellare and R. Canetti, RFC 2104, *HMAC: Keyed-Hashing for Message Authentication*, February 1997, https://www.rfc-editor.org/rfc/rfc2104.txt, HTTP `200`, SHA-256 `64d5245a9101929025336e470e3737f118704001249d503c85a86e19fe9fbb01`. M. Bellare, R. Canetti and H. Krawczyk, “Keying Hash Functions for Message Authentication”, CRYPTO '96, full version at https://cseweb.ucsd.edu/~mihir/papers/kmd5.pdf, HTTP `200`, SHA-256 `69013ff255612c4f18e9ea07a7a9dd46a3ee8b71553650292777d2774c2046ad`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| BCK-01 | HMAC is a MAC that uses a secret key with a hash function; a MAC is the cryptographic checksum this produces. | FIPS 198-1 §2 definitions; RFC 2104 §1–§2. |
+| BCK-02 | In the “prepend-only” construction MAC_k(x) = H(k ∥ x), anyone who knows MAC_k(x) can compute MAC_k on an extension of x by continuing the hash from that value, without knowing k. HMAC's outer hash application prevents this. | BCK-1996 §6, “The extension attack”, pp. 16–17. The demonstration's padding (“glue”) follows SHS-01. |
+
+#### NIST-PBKDF, RFC-7914 and OWASP-PASSWORD — Password storage
+
+Sources: M. Sönmez Turan, E. Barker, W. Burr and L. Chen, NIST SP 800-132, *Recommendation for Password-Based Key Derivation, Part 1*, December 2010, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf, HTTP `200`, SHA-256 `ddeb9007f37f952744f3ce177f1c8cd09f6ad7600786c1713d2bbfc0f2ed6a89`. C. Percival and S. Josefsson, RFC 7914, *The scrypt Password-Based Key Derivation Function*, August 2016, https://www.rfc-editor.org/rfc/rfc7914.txt, HTTP `200`, SHA-256 `df55932f8b6a5d271f36a634d91a25903724e189ba6c120bf7257cd47f10b197`. OWASP, *Password Storage Cheat Sheet*, https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html, HTTP `200`, SHA-256 `5d377e5ee5ebe8b87a0d92424489ba671e2bb11fb40bd0b7db39714c8f03cc33` (living document; recheck at freeze). Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| PW-01 | PBKDF2 uses a salt whose randomly generated part is at least 128 bits, and an iteration count that sets the cost of each guess. | SP 800-132 §5.1–§5.2 (PDF p. 10). |
+| PW-02 | scrypt is a password-based KDF designed to need large amounts of memory, which makes large-scale custom-hardware attacks costly. | RFC 7914, Abstract (“based on memory-hard functions”) and §2. |
+| PW-03 | Current OWASP guidance: Argon2id (19 MiB, 2 iterations, parallelism 1); otherwise scrypt with N = 2^17, r = 8, p = 1; bcrypt cost 10 or more for legacy systems; PBKDF2-HMAC-SHA-256 with 600,000 or more iterations where FIPS-140 compliance is required. | Cheat sheet, summary. The old notebook's scrypt N = 2^14 is a demonstration value and is labelled as below current guidance. |
+
+### Public-key cryptography and key exchange
+
+#### RFC-8017 — RSA (PKCS #1 v2.2)
+
+Source: K. Moriarty, B. Kaliski, J. Jonsson and A. Rusch, RFC 8017, *PKCS #1: RSA Cryptography Specifications Version 2.2*, November 2016, https://www.rfc-editor.org/rfc/rfc8017.txt. HTTP `200`; SHA-256 `1e72dc473d18df3fc5598cdc12795a9f18f36f1aef15abc23a55eb0d58151d11`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| RSA-01 | The RSA encryption primitive is c = m^e mod n. Textbook use of this primitive is deterministic and multiplicative: (m₁^e)(m₂^e) ≡ (m₁m₂)^e (mod n). | §5.1.1 for the primitive; multiplicativity follows from it. The demonstration's invariant (D08-06) is the evidence for the malleability claim. |
+| RSA-02 | RSAES-OAEP is required for new applications; PKCS #1 v1.5 encryption is kept only for compatibility and is open to Bleichenbacher's chosen-ciphertext attack unless countermeasures are taken. OAEP is semantically secure against adaptive chosen-ciphertext attacks under its stated assumptions. | §7, §7.1, §7.2. |
+| RSA-03 | RSASSA-PSS is required in new applications; RSASSA-PKCS1-v1_5 is kept for compatibility, although no attacks on it are known. | §8. Corrects the impression that v1.5 signatures are broken; the `upgrade` row says “prefer PSS”. |
+
+#### NIST-DSS — Digital signatures
+
+Source: NIST FIPS 186-5, *Digital Signature Standard (DSS)*, February 2023, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf. HTTP `200`; SHA-256 `fbb9c7c2ba442f03c57b63b43c888311903c9d0f29f89b06efdebd9b619140c5`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| DSS-01 | Signature generation uses a private key and verification uses the corresponding public key; a hash of the data is usually what the algorithm signs. The standard specifies RSA, ECDSA and EdDSA signatures. | Explanation, item 3, p. ii (PDF p. 4). ECDSA and EdDSA do not encrypt anything, so “signing = encrypting the hash with the private key” describes only RSA's arithmetic and is not a general definition. Corrects old `p31`, `p21` and `p18`. |
+| DSS-02 | A signature lets the recipient show a third party that the claimed signatory generated it, so the signatory “cannot easily repudiate” it later. | Abstract, PDF p. 3. The limits taught beside it (a stolen key signs for anyone; the binding of key to person rests on a certificate and key protection) are lecture interpretation built on DSS-01 and PKI-01. |
+
+#### DH-1976, RFC-7748 and STS-1992 — Key exchange and the man in the middle
+
+Sources: W. Diffie and M. E. Hellman, “New Directions in Cryptography”, *IEEE Transactions on Information Theory* IT-22(6), 644–654, November 1976, https://ee.stanford.edu/~hellman/publications/24.pdf, HTTP `200`, SHA-256 `03fa2f493a1448a309586b9cf9e5c3a4dfd14735e0786cc94674519570b890ff`. A. Langley, M. Hamburg and S. Turner, RFC 7748, *Elliptic Curves for Security*, January 2016, https://www.rfc-editor.org/rfc/rfc7748.txt, HTTP `200`, SHA-256 `279ca0ecc5e92e2962e27b846986aeb74729d9dd34bd4a04a362f80dcb596ad3`. W. Diffie, P. C. van Oorschot and M. J. Wiener, “Authentication and Authenticated Key Exchanges”, *Designs, Codes and Cryptography* 2, 107–125, 1992, https://people.scs.carleton.ca/~paulv/papers/sts-final.pdf, HTTP `200`, SHA-256 `6ed8e0642741ea7e3dfd2b3616f7ce2be731d9dbb31ccff5f2108e7f136f3f17`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| DH-01 | Public key distribution lets two users agree on a key over an open channel without a prior secure channel. | DH-1976, p. 644. |
+| DH-02 | X25519 is Diffie-Hellman on Curve25519 with 32-byte keys and shared secret; the shared secret goes through a KDF, and an all-zero result is rejected. | RFC 7748 §6.1. |
+| DH-03 | Without authentication of the exchanged values, an attacker in the middle substitutes her own values and ends up sharing one key with each party, while the two parties compute different keys. | STS-1992, “classical intruder-in-the-middle attack” (PDF p. 12). Supports the D08-07 MITM demonstration. |
+
+#### PKI — Certificates, validation and revocation
+
+Sources: D. Cooper et al., RFC 5280, *Internet X.509 Public Key Infrastructure Certificate and CRL Profile*, May 2008, https://www.rfc-editor.org/rfc/rfc5280.txt, HTTP `200`, SHA-256 `a2f2628c0a83b873fc4786abd921f9b2c02395954b655d190bf16b831633345d`. S. Santesson et al., RFC 6960, *X.509 Internet PKI Online Certificate Status Protocol – OCSP*, June 2013, https://www.rfc-editor.org/rfc/rfc6960.txt, HTTP `200`, SHA-256 `7e63ffa1ea2ce2737d9aaf895a63776e9105ddbdfc97b8ae4029e3e825b4cdea`. R. Housley, T. Okubo and J. Mandel, RFC 9608, *No Revocation Available for X.509 Public Key Certificates*, June 2024, https://www.rfc-editor.org/rfc/rfc9608.txt, HTTP `200`, SHA-256 `4952984e5b76585753daf6bf7fc83ad891e6fc40488a2df19752fa90c9abb0c5`. P. Saint-Andre and R. Salz, RFC 9525, *Service Identity in TLS*, November 2023, https://www.rfc-editor.org/rfc/rfc9525.txt, HTTP `200`, SHA-256 `ed8116c2435376dffe37ec2ca688c3a8515e36820852b29e0b6cdfbe92abd2c5`. CA/Browser Forum, Ballot SC081v3, *Introduce Schedule of Reducing Validity and Data Reuse Periods*, April 2025, https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/, HTTP `200`, SHA-256 `c1a71f6b22772596ee9540f89a5362cfbc2e5587db7325d7d6844aeb01f1b8cc`. Verification: `verified_selected_claims`; the SC081v3 intermediate steps are `unverified`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| PKI-01 | For each certificate in a path, the relying party checks that the signature verifies with the issuer's public key, the validity period includes the current time, the certificate is not revoked, and the issuer name matches; the path ends at a trust anchor. | RFC 5280 §6.1, §6.1.3(a)(1)–(4). Supports the three failing certificates (expired, untrusted issuer) together with PKI-02. |
+| PKI-02 | A TLS client also checks that the certificate's presented identifiers match the name it intended to reach. | RFC 9525 §6. Supports the wrong-name failure. |
+| PKI-03 | Revocation status comes from CRLs or from OCSP, which gives timely status for identified certificates. | RFC 5280 §3.3, §5; RFC 6960 §2. |
+| PKI-04 | CAs that issue short-lived certificates may publish no revocation information, because the certificate expires before revocation could be detected, reported and distributed; RFC 9608 defines the noRevAvail extension to mark this. | RFC 9608, Abstract and §1. |
+| PKI-05 | CA/Browser Forum Ballot SC081v3 (adopted 2025; certificate issuers 25 yes, 0 no, 5 abstain; consumers 4 yes) phases the maximum public TLS certificate validity down from 398 days to 47 days between March 2026 and March 2029. | Ballot page, summary and voting results. The intermediate steps were not visible in the page text read; do not teach them until verified. |
+
+#### NIST-KM, NIST-SANITIZE and NIST-FIPS140 — Key management
+
+Sources: E. Barker, NIST SP 800-57 Part 1 Rev. 5, *Recommendation for Key Management: Part 1 – General*, May 2020, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf, HTTP `200`, SHA-256 `cc32391022c1382ac7c91490f6bcc8838e0f889925270da23ef4e800e2ecb7ad`; record SHA-256 `1d60a8601d5fdf439d0eccae99cd62defa73deb54ea150628302b31d55b00b52`, no later revision listed. NIST SP 800-88 Rev. 2, *Guidelines for Media Sanitization*, September 2025, record https://csrc.nist.gov/pubs/sp/800/88/r2/final, HTTP `200`, SHA-256 `aaab8944831f85105428b0c76ca3d9979442ba6ce921741e35a825fe3b080827`. NIST FIPS 140-3, *Security Requirements for Cryptographic Modules*, 22 March 2019, record https://csrc.nist.gov/pubs/fips/140-3/final, HTTP `200`, SHA-256 `ebc88194abf46172cdc1ea93a16c554cc29bae89c384f66afd570a534c7e1f04`. H. Krawczyk and P. Eronen, RFC 5869, *HMAC-based Extract-and-Expand Key Derivation Function (HKDF)*, May 2010, https://www.rfc-editor.org/rfc/rfc5869.txt, HTTP `200`, SHA-256 `7a40eb3835b35fc947eb12a2ed614db079d43b26e50dbc537c31fba16397089c`. Verification: `verified_selected_claims` for SP 800-57 and RFC 5869; record level only for SP 800-88 Rev. 2 and FIPS 140-3.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| KM-01 | A key moves through states: pre-activation, active, suspended, deactivated, compromised and destroyed. | SP 800-57 Pt 1 §7. The deck's lifecycle (generation, distribution, storage, rotation, recovery, disposal) maps onto these states. |
+| KM-02 | A cryptoperiod is the time span during which a key is authorized for use. It limits the material available for cryptanalysis, the exposure if a key is compromised and the use of an algorithm beyond its expected lifetime. | §5.3 (PDF p. 47). Corrects the old `p45` claim “the more often a key is used the more vulnerable it becomes” into these stated reasons. |
+| KM-03 | Key recovery retrieves or reconstructs a key from backups or archives for authorized entities. | Glossary (“Key recovery”). The old `p44` “escrow” is taught under this term; SP 800-57 Pt 1 does not define escrow. |
+| KM-04 | Media sanitization guidance (SP 800-88 Rev. 2, September 2025) includes cryptographic erase. | Record keywords only; read the relevant section before teaching details of old `p46`. |
+| KM-05 | FIPS 140-3 sets security requirements for cryptographic modules, the basis for validating HSMs. | Record abstract only. |
+| KM-06 | HKDF follows extract-then-expand: it extracts a fixed-length pseudorandom key from input keying material, then expands it into further keys. | RFC 5869 §1–§2. Supports the X25519 → AES key step and the HKDF demonstration. |
+| KM-07 | DES is a block cipher, not a key-generation method; Diffie-Hellman is key agreement. | TRANS-01 and DH-01. Corrects old `p42` (“Diffie-Hellman / DES” under generation). |
+
+#### PY-DOCS — Python randomness and comparison
+
+Sources: Python 3.15.3 documentation: `random` (https://docs.python.org/3/library/random.html, SHA-256 `87ba6d4b614eaab25126f8b0c2cda7f50bc3a399470bca073543d256a4c72282`), `secrets` (https://docs.python.org/3/library/secrets.html, SHA-256 `34ddf3aa6cf799a74ad939aeabac9bebd41f5cf0cf1be19866243d80ac7f775f`) and `hmac` (https://docs.python.org/3/library/hmac.html, SHA-256 `e72a024cbc13c272d3c89101979708690714c9109c276202515403d258eed221`); all HTTP `200`. Verification: `verified_selected_claims`; the build records the Python version actually used.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| PY-01 | The `random` module's generators “should not be used for security purposes”; use `secrets`. | `random`, Warning. |
+| PY-02 | `secrets` gives cryptographically strong random numbers for passwords, tokens and related secrets, from the most secure source the operating system provides. | `secrets`, introduction. |
+| PY-03 | `hmac.compare_digest` should replace `==` when comparing digests, to reduce exposure to timing attacks. | `hmac`, warnings under `digest()` and `hexdigest()`. |
+
+#### SIDE-CHANNEL — Timing and fault attacks
+
+Sources: P. C. Kocher, “Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems”, CRYPTO '96, https://paulkocher.com/doc/TimingAttacks.pdf, HTTP `200`, SHA-256 `e69002938f296eb2f735aa8f654a33834750103fb257ab04286c77b9fe98ae4c`. D. Boneh, R. A. DeMillo and R. J. Lipton, “On the Importance of Checking Cryptographic Protocols for Faults”, EUROCRYPT '97; *Journal of Cryptology* 14(2), 101–119, 2001; author abstract page https://crypto.stanford.edu/~dabo/pubs/abstracts/faults.html, HTTP `200`, SHA-256 `9e87fccff1195833db43dab234a5d0d20a8d628920d09b36fe156c6f517a1ea3`. The Springer chapter page returned a JavaScript challenge and was not read. Verification: Kocher `verified_selected_claims`; Boneh et al. `verified_abstract_only`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| SIDE-01 | By measuring how long private-key operations take, attackers may find Diffie-Hellman exponents, factor RSA keys and break other systems; against a vulnerable system the attack is computationally cheap. | Kocher, Abstract. |
+| SIDE-02 | Hardware faults can break cryptographic implementations: an RSA implementation based on the Chinese Remainder Theorem can be broken with a single erroneous signature. | Boneh et al., abstract. Concept level only. The old `p62` laser/voltage and PIN bullets are taught as general fault-injection examples without a further source; the DNN bullet waits for Q33. |
+
+### Post-quantum cryptography
+
+#### NIST-PQC-FIPS — ML-KEM, ML-DSA and SLH-DSA
+
+Sources: NIST FIPS 203, *Module-Lattice-Based Key-Encapsulation Mechanism Standard*, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf (SHA-256 `fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac`; record SHA-256 `14332dfd57b60499b809dcf56af9b4d7b8d311fecd98a90424b25ba10a121a54`, planning note of 17 November 2025 on a correction for a future update). NIST FIPS 204, *Module-Lattice-Based Digital Signature Standard*, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf (SHA-256 `57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b`; record SHA-256 `eae72a5d99692f377ba5402d20e90abd07755c585b0d173c5567c9554382901d`, planning note of 31 July 2026 on minor errata). NIST FIPS 205, *Stateless Hash-Based Digital Signature Standard*, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf (SHA-256 `8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d`; record SHA-256 `b61ae2b22da78082d67797b527b71b87052d4a80260865649db0a3d7853850c5`). All published 13 August 2024; all HTTP `200`. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| PQC-01 | FIPS 203 specifies ML-KEM, a key-encapsulation mechanism whose security is related to the Module Learning with Errors problem and which “is believed to be secure, even against adversaries who possess a quantum computer”. Parameter sets ML-KEM-512, -768 and -1024. | FIPS 203 Abstract. |
+| PQC-02 | ML-KEM sizes in bytes (encapsulation key / decapsulation key / ciphertext / shared secret): 512: 800 / 1632 / 768 / 32; 768: 1184 / 2400 / 1088 / 32; 1024: 1568 / 3168 / 1568 / 32. | FIPS 203 §8, Table 3. The D08-11 size demonstration must reproduce the ML-KEM-768 values. |
+| PQC-03 | ML-DSA sizes in bytes (private key / public key / signature): 44: 2560 / 1312 / 2420; 65: 4032 / 1952 / 3309; 87: 4896 / 2592 / 4627. | FIPS 204 §4, Table 2. The demonstration must reproduce the ML-DSA-65 public-key and signature values. |
+| PQC-04 | SLH-DSA's security relies on the presumed difficulty of finding preimages for hash functions and related properties. Public keys and signatures are 32 and 7,856 bytes for the SHA2/SHAKE-128s parameter sets and 32 and 17,088 bytes for 128f. | FIPS 205 §1 and §11, Table 2. |
+
+#### NIST-IR8547 — Transition to post-quantum cryptography (final)
+
+Source: D. Moody, R. Perlner, A. Regenscheid, A. Robinson and D. Cooper, NIST IR 8547, *Transition to Post-Quantum Cryptography Standards*, October 2026, https://doi.org/10.6028/NIST.IR.8547; PDF https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf, HTTP `200`, SHA-256 `3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280`; record https://csrc.nist.gov/pubs/ir/8547/final, HTTP `200`, SHA-256 `6c50219016815e1bde144a5c6bdeabb61ae25e83bc810dddc228b3792fe2060e`. The initial public draft (12 November 2024; PDF SHA-256 `bed27fff9520b6e02e0919d43bbe0942eb567644dd933100fda0b07f6a18a2dc`) was obsoleted on 27 October 2026 and is not cited; its timeline differs from the final's. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| IR-01 | NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow it under NIST standards and guidelines after 2035; the 2030–2035 window accommodates lower-risk and legacy systems. | §4, p. 13. Not the draft's 112-bit/128-bit split. |
+| IR-02 | The report cites Executive Order 14412 and OMB Memorandum M-26-15, which direct U.S. federal agencies to adopt PQC for key establishment in their most sensitive systems by 31 December 2030 and for signatures by 31 December 2031. | §1 (PDF p. 8) and §4, p. 13. Attribute to IR 8547; the executive order and memorandum themselves were not read. Teach as U.S. federal policy, not as a duty on other organizations. |
+| IR-03 | “Harvest now, decrypt later”: adversaries collect encrypted data now to decrypt it once quantum computers mature. Signatures are not exposed to it, but their migration is also urgent because it takes longer and needs more parties. | §1 (PDF p. 8); §3, p. 8. |
+| IR-04 | Mosca's inequality: if X is how long data must stay secure and Y how long the migration takes, migration must start before X + Y exceeds Z, the expected time until a cryptanalytically relevant quantum computer exists. No such computer exists today; past migrations took over a decade. | §3, p. 8. Z is uncertain; the deck gives no arrival date. |
+| IR-05 | Migration starts with cryptographic inventories and planning, and needs long-term crypto-agility. Protocols, software libraries, hardware modules, PKIs and applications all need updates; hardware lead times make vendor PQC support a high priority. | §1, §1.1, §2.2.1–§2.2.5. Business-side claims. |
+| IR-06 | Hybrid key establishment combines a traditional and a PQC shared secret through an approved KDF so the derived key stays secure if either component holds. Hybrids add complexity, cost and risk and are expected to be temporary. | §3.2.1–§3.2.2, p. 10–11. |
+| IR-07 | NIST's symmetric standards are significantly less vulnerable to known quantum attacks; all approved symmetric primitives with at least 128 bits of classical security are believed to meet at least Category 1. AES-128, -192 and -256 are Categories 1, 3 and 5; Category 1 is defined as key search on a 128-bit block cipher. | §4.1.3, Table 6, p. 18; Table 1, p. 15. |
+| IR-08 | HQC was selected as an alternative to ML-KEM and a FIPS for HQC-KEM is under development; NIST is developing a FIPS for a signature algorithm derived from FALCON (FN-DSA). | §2.1.1–§2.1.2, p. 4. |
+
+#### NIST-HQC and NIST-PQC-PROJECT — Fourth-round selection and status
+
+Sources: NIST IR 8545, *Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process*, March 2025, record https://csrc.nist.gov/pubs/ir/8545/final, HTTP `200`, SHA-256 `ebc379cae1a39b329db876d48284105fdeeb48c8b9ad79ec29257b69e72486fe`. NIST news, “NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption”, 11 March 2025, https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption, HTTP `200`, SHA-256 `ff5e8a08ce04858f362922b9aff3d8143cab5db35b89a1a5900a92efd17a7669`. NIST PQC project page, https://csrc.nist.gov/projects/post-quantum-cryptography, HTTP `200`, SHA-256 `cf8552c7f9cbf6fc16bcd2da718f11aba088fc2d41ba75a7a5419999ffc0853d`. The CSRC FIPS list (SHA-256 `28243c34f6d0c382bdffce5903c98d3bff1ad7b468c09875f4ccfc1eaa8ef9e1`) shows FIPS 203–205 final and no FIPS 206; https://csrc.nist.gov/pubs/fips/206/ipd returned HTTP `404`. Verification: `verified_selected_claims`; FN-DSA's draft status is `unverified`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| HQC-01 | NIST selected HQC on 11 March 2025 as a backup to ML-KEM, based on different mathematics, with a draft standard planned about a year later and a final standard expected in 2027. | News item. Whether the HQC draft has appeared is unverified on 2026-12-20; teach the selection and IR-08's “under development”. |
+| HQC-02 | Falcon (FN-DSA) and HQC were selected for ongoing standardization; that process is under way. | Project page. No published FN-DSA draft was located; say “in development” (IR-08), not “FIPS 206 draft”. |
+
+#### TLS-HYBRID and OPENSSL-35 — Hybrid key exchange in practice
+
+Sources: D. Stebila, S. Fluhrer and S. Gueron, RFC 9954, *Hybrid Key Exchange in TLS 1.3*, Informational, July 2026, https://datatracker.ietf.org/doc/rfc9954/ (was draft-ietf-tls-hybrid-design), HTTP `200`, SHA-256 `d4739a17d6418740619c6aa2f19289abdb5af2281444eb8248c32e6a81711970`. K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan and D. Stebila, RFC 10024, *Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3*, Proposed Standard, August 2026, https://datatracker.ietf.org/doc/rfc10024/ (was draft-ietf-tls-ecdhe-mlkem), HTTP `200`, SHA-256 `70a3b155a29c1fa12ead44888560e8affab747c087a98268fbaf1ff2b8771ca1`. OpenSSL 3.5 release notes, https://openssl-library.org/news/openssl-3.5-notes/, HTTP `200`, SHA-256 `4071cc54e3f98458c859010d1f2e505721f68eb6cf8def7ad53d39ec3ee19e60`; manual pages EVP_PKEY-ML-KEM (SHA-256 `f3f0e42d897b26360128f2ec11218d4cc3a8a1d15f059b98d2472f52dce71e47`) and EVP_PKEY-ML-DSA (SHA-256 `4b98be2de1203232598cd4ccb0fac22b6e76e2da1c0d9c6bd0d5cdc15ce79082`). Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| HYB-01 | RFC 10024 defines X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 for TLS 1.3. With X25519MLKEM768 the client share is 1,216 bytes (1,184 ML-KEM + 32 X25519) and the server share 1,120 bytes (1,088 + 32). | RFC 10024 Abstract, §4.1–§4.2. Compare with 32 bytes for X25519 alone (DH-02). |
+| HYB-02 | The combined secret is meant to stay secure as long as at least one component key exchange is unbroken. | RFC 9954 §6 (“hybrid” property); RFC 10024 applies RFC 9954's framework. |
+| HYB-03 | OpenSSL 3.5 adds ML-KEM, ML-DSA and SLH-DSA, and its default TLS key shares offer X25519MLKEM768 and X25519. | Release notes. The build environment needs OpenSSL 3.5 or later (or another verified implementation); the planning host has 3.0.13. |
+
+#### QUANTUM — Shor, Grover and resource estimates
+
+Sources (arXiv abstract pages unless noted; all HTTP `200`):
+- P. W. Shor, “Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer”, *SIAM Journal on Computing* 26(5), 1484–1509, 1997, https://doi.org/10.1137/S0097539795293172; arXiv quant-ph/9508027 (abstract SHA-256 `c72a23f71bb39fab8c25138a58d4b2275d80057b2d9917be9821aa5a17fac33e`; full text SHA-256 `96ba03bbfa27ea6a9ab5f1795cb62166948a6de4d8da84f9f43044bb5ab58838`).
+- L. K. Grover, “A fast quantum mechanical algorithm for database search”, STOC 1996, pp. 212–219; arXiv quant-ph/9605043 (SHA-256 `731c6fe969fa6fb97d6f01ed34405170b2b71021bba19e6a1df2b123e2e173e1`).
+- C. Zalka, “Grover's quantum searching algorithm is optimal”, *Physical Review A* 60, 2746–2751, 1999; arXiv quant-ph/9711070 (SHA-256 `2e83f5421267a77509e748427a3de512f1f9b999c9de9514a057c657ae87dd12`).
+- C. Gidney and M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits”, *Quantum* 5, 433, 2021 (arXiv May 2019); arXiv 1905.09749 (SHA-256 `9cf02a4059f69918323420c83f480718e40851d5c898c4b43e5abfea19dfb128`).
+- C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits”, arXiv 2505.15917, May 2025 (SHA-256 `2314b37de3c8fd5a977228b5e9b262b8a061f0b3d45ee6b7828a99376731e52b`); preprint.
+- M. Roetteler, M. Naehrig, K. M. Svore and K. Lauter, “Quantum resource estimates for computing elliptic curve discrete logarithms”, ASIACRYPT 2017; arXiv 1706.06752 (SHA-256 `610e777316ed736992637b9a89d0fc0469a973305a0525d42a0278660e2e8da5`).
+- R. Babbush, A. Zalcman, C. Gidney et al., “Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations”, arXiv 2603.28846, March 2026, revised April 2026 (SHA-256 `19a451c9dc0fc178cf1aa497cafe33103546c7173d85e45b939c0040d80aa9df`); whitepaper preprint.
+- O. Regev, “Quantum Computation and Lattice Problems”, *SIAM Journal on Computing* 33(3), 2004 (FOCS 2002); arXiv cs/0304005 (SHA-256 `06c9280ab96270c8883e33f0a97e3f4bcd9245b4062b0d2bded86459376c7cb0`).
+
+Verification: `verified_selected_claims` from the abstracts, and from the full text for Shor.
+
+| Claim ID | Permitted teaching claim | Evidence and qualification |
+|---|---|---|
+| Q-01 | Shor gives polynomial-time quantum algorithms for factoring and discrete logarithms, problems believed hard classically and underlying RSA and Diffie-Hellman. | Shor, Abstract. |
+| Q-02 | Factoring reduces to finding the order r of a random x mod n (Miller 1976): if r is even and x^(r/2) ≢ −1 (mod n), gcd(x^(r/2) − 1, n) is a non-trivial factor. The quantum part uses reversible modular exponentiation and a quantum Fourier transform; a continued-fraction expansion of the measured value c/q recovers r. | Shor §§3–5, pp. 13–19 of the arXiv version. Worked example N = 15, a = 7: powers 7, 4, 13, 1, so r = 4; gcd(48, 15) = 3 and gcd(50, 15) = 5 (arithmetic checked 2026-12-20). |
+| Q-03 | Grover searches N unstructured items in O(√N) steps; about (π/4)√N oracle queries for near-certain success, and this is optimal. | Grover, Abstract; Zalka, Abstract. |
+| Q-04 | Quantum search cannot be parallelized better than by splitting the search space among independent quantum computers. | Zalka, Abstract. With IR-07 this explains why AES-128 is not treated as broken: a √N attack needs about 2^64 sequential Grover iterations, and splitting the work over many machines saves only the square root of the machine count. The 2^64 figure is lecture arithmetic. |
+| Q-05 | Gidney and Ekerå (2019) estimated that 2048-bit RSA could be factored in about 8 hours with 20 million noisy qubits, under stated assumptions (planar grid, 10^-3 gate error, 1 µs surface-code cycle, 10 µs reaction time); their abstract circuit uses about 3n + 0.002 n lg n logical qubits for n-bit RSA. | GE2019 title and Abstract. |
+| Q-06 | Gidney (2025) estimated, under the same assumptions, that 2048-bit RSA could be factored in less than a week with fewer than a million noisy qubits. | G2025 Abstract. A preprint; present both estimates as dated and attributed, showing that estimates have fallen, not as a prediction of when such a machine will exist. |
+| Q-07 | Elliptic-curve discrete logarithms over an n-bit prime field need at most about 9n + 2⌈log₂ n⌉ + 10 qubits, and for current parameters at comparable classical security they need fewer qubits than attacking RSA. | RNSL2017 Abstract. With Q-05 (about 6,100 logical qubits for RSA-2048), this supports “ECC is expected to fall before RSA”. |
+| Q-08 | A 2026 estimate puts Shor's algorithm for 256-bit ECDLP at under 1,200 logical qubits and 90 million Toffoli gates (or under 1,450 and 70 million), running in minutes on fewer than half a million physical qubits under stated superconducting assumptions. | BZG2026 Abstract. A whitepaper preprint whose circuits are validated by a zero-knowledge proof rather than disclosed; label it as such. |
+| Q-09 | Regev connected lattice problems to the hidden subgroup problem on the dihedral group, for which no efficient quantum algorithm is known. Shor-style period finding solves the abelian case. | Regev, Abstract. “Lattice and hash-based schemes expose no known hidden period” is lecture interpretation from Q-02, Q-09, PQC-01 and PQC-04; it says no efficient quantum attack is known, not that none can exist. |
+
+### R17 evidence limits
+
+- 07 does not refer to the Apple Pay/Visa case (R14, R17).
+- Illustrations stay general; no incident is named on a slide unless a verified source supports it.
+- Numbers shown as program output (digests, timings, sizes, certificate dates) come from the build-time notebook run and the recorded environment, never from these planning reads or the old deck's screenshots.
+- The ateneo.edu certificate chain (old `pki-v`/`openssl`, captured 21 October 2026) is re-captured at build. The old dates are not taught.
+- Unverified in this pass, and not taught until verified: the MD5 collision source (Wang and Yu, 2005); the SC081v3 intermediate validity steps; whether drafts of the HQC and FN-DSA FIPS have been published; the full text of Boneh, DeMillo and Lipton beyond its abstract; the text of EO 14412 and OMB M-26-15 beyond IR 8547's account.
+- Drafts (SP 800-38A Rev. 1, SP 800-131A Rev. 3) are taught as dated proposals and rechecked at freeze.
