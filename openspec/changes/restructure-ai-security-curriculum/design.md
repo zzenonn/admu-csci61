@@ -38,8 +38,8 @@ CS-01–CS-08 and the shared standards map to `orchestration/verification-map.cs
 
 Future runs repair every clear finding within scope, including P2s with P0/P1s. Pair slide/speaker/lecture corrections and check neighbouring claims. Count each underlying defect once across judges, keep all affected IDs and route missing observations to the assigned verifier. Record only author decisions in questions; unfinished clear repairs retain owners and stopping bounds.
 
-Freeze the profile’s final P2 allowance inside the totals: proposed six invocations/ten minutes plus one invocation/five minutes for goldfish/reporting within 32 invocations/60 minutes. Follow `final_p2_pass` after acceptance, retain the accepted candidate unless all keep conditions pass, and record the selected deliverable before report-only goldfish. Missing required evidence and mandatory failures block acceptance at every severity.
+Freeze the profile’s final P2 allowance inside the totals: six invocations/ten minutes plus one invocation/five minutes for goldfish/reporting within the approved 48 invocations/90 minutes (Q14). Follow `final_p2_pass` after acceptance, retain the accepted candidate unless all keep conditions pass, and record the selected deliverable before report-only goldfish. Missing required evidence and mandatory failures block acceptance at every severity.
 
 ## Open Questions
 
-Q10–Q14, Q15b, Q18 and Q20 remain open in the question register. Rebuild/revise modes, source baseline, companion ownership, pilot order and the R06/R08–R10 content decisions are already decided. The author’s planning approval does not launch production.
+Q10, Q11, Q15b, Q26, Q28 and Q29 remain open in the question register; R13–R16 (2026-12-20) answered Q12–Q14, Q18 and Q20 and superseded Q15. Rebuild/revise modes, source baseline, companion ownership, pilot order and the R06/R08–R10 content decisions are already decided. The author’s planning approval does not launch production.

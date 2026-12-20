@@ -44,6 +44,6 @@ The pilot review includes the source-item map, content flow, full slides and com
 
 Apply the shared CP/DR requirements and `orchestration/termination-policy.yaml`. Repair clear P2s with P0/P1s, synchronize slide/speaker/lecture notes, check neighbouring claims and count each underlying defect once across judges. Mandatory failures always block.
 
-Bind the proposed final-pass reserve of six invocations/ten minutes and the handoff reserve of one invocation/five minutes inside 32/60 totals under Q14. After ACCEPTED, one final P2 pass may replace the accepted candidate only after all required checks and targeted fresh reviews pass without a preservation regression. Otherwise retain the accepted candidate and all evidence, record the stopping bound, close repairs without retry and complete report-only goldfish.
+Bind the final-pass reserve of six invocations/ten minutes and the handoff reserve of one invocation/five minutes inside the approved 48/90 totals (Q14). After ACCEPTED, one final P2 pass may replace the accepted candidate only after all required checks and targeted fresh reviews pass without a preservation regression. Otherwise retain the accepted candidate and all evidence, record the stopping bound, close repairs without retry and complete report-only goldfish.
 
 Production status: NOT RUN. The pilot plan is ready for later authorization; the current task permits planning and local commits only.

@@ -8,6 +8,6 @@ Before acceptance, execute `notebooks/08_cryptography_hands_on.ipynb` from a cle
 
 Use the installed labs-and-notes evidence contract. Route factual/output interpretation mismatches to the content writer and runtime/setup defects to the builder, with content first for mixed findings. Update the notebook, slides and companion together in future production. Unexecuted material remains UNKNOWN and blocks acceptance under D08-03.
 
-Within the revised scope, repair every clear finding, including P2s with P0/P1s; inspect neighbours and deduplicate underlying defects. Follow the policy's one final P2 pass after ACCEPTED using the proposed six-invocation/ten-minute reserve inside 32/60 totals, retaining one invocation/five minutes for handoff. Keep the accepted candidate unless all final-pass checks, targeted fresh reviews and preservation conditions pass. Close repairs without retry, then complete report-only goldfish.
+Within the revised scope, repair every clear finding, including P2s with P0/P1s; inspect neighbours and deduplicate underlying defects. Follow the policy's one final P2 pass after ACCEPTED using the six-invocation/ten-minute reserve inside the approved 48/90 totals (Q14), retaining one invocation/five minutes for handoff. Keep the accepted candidate unless all final-pass checks, targeted fresh reviews and preservation conditions pass. Close repairs without retry, then complete report-only goldfish.
 
 Execution status: NOT RUN. This planning pass edits no notebook, slide, lab or notes file.

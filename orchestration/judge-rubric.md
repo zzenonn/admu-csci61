@@ -2,7 +2,7 @@
 
 Audience: Undergraduate computer security students. Prerequisites: No formal prerequisites were supplied; recommend basic Python, HTTP, operating systems and networking. Deck 06 uses concepts from 03, 04 and 05.
 
-Calibration record: Proposed textual anchors in orchestration/judge-rubric.md; author selects rendered examples under Q12 before production review.
+Calibration record: Textual anchors in orchestration/judge-rubric.md; Q12 (2026-12-20) selects the rendered calibration examples at production preflight, before production review.
 
 The following anchors are proposed local conventions. Before the pilot, have the author resolve an acceptable example, an unusual acceptable example, a borderline case and a clear failure. Freeze those examples and the rubric. Judge the stated outcome, allowing alternative compositions that meet it.
 

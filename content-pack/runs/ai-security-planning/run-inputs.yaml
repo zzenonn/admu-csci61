@@ -5,7 +5,9 @@ run:
     plus local commits. The package refresh is complete and read-only. No subagents, deck construction, rendering,
     judges, labs, servers or existing teaching-file edits. Changes for 07–11 remain untouched.
     R11 additionally aligns the 08 planning records with the author''s seatwork removal in b4159d3. R12 applies the
-    presentation-only rule (DD-09) across all thirteen changes, including 07–11, and records 16f73e2.'
+    presentation-only rule (DD-09) across all thirteen changes, including 07–11, and records 16f73e2.
+    The R13–R16 brief (2026-12-20) adds vendor and supply-chain risk to 03 (D03-09), records the standalone 07,
+    the current content-only scope and the Q12–Q14/Q18 production answers; planning and local commits only.'
   worktree: /home/hermes/projects/admu-csci61-ai-spec
   branch: spec/ai-security-curriculum
   base_commit: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e
@@ -36,7 +38,7 @@ run:
   build_command: not applicable to this planning run; no build command authorized
   render_command: not applicable to this planning run; no render or checker invocation authorized
   validation_command: openspec validate --all --strict
-  lab_binding: not_applicable_to_03_pilot; 08/11 production environments must be recorded under Q13
+  lab_binding: not_applicable_to_01_03; 08/11 production environments must be recorded under Q29
   status_path: content-pack/PLANNING-SUMMARY.md
   package_refresh:
     source_commit: 5e51a4d1e88c5a6c1cc6a1411873ca08e4194837
@@ -114,9 +116,10 @@ restructure:
   validation: Eleven unique deck numbers; eight existing lab identities; eight rebuilds/two revisions/one new lecture;
     preserved hashes and complete disposition maps; strict validation
   production_order:
-    pilot: '03'
+    pilot: '03' # historical R05 pilot; superseded by R16
+    first_production_batch: ['01', '02', '03'] # R16/Q15; one deck at a time on the Hermes host
     next: '06'
-    remaining: schedule after author reviews pilot
+    remaining: schedule after author reviews 01–03
     pacing: open Q15b
 notes:
   explanations: Every rebuild produces its companion; each revise-only deck completes its companion in the revision;
@@ -135,18 +138,20 @@ future_practicals:
     lab_path: null
   D08:
     required: true
-    environment: unbound_Q13
+    environment: unbound_Q29
     contract: D08-03; notebook and all demos end to end; observed outputs match slides
   D11:
     required: true
-    environment: unbound_Q13
+    environment: unbound_Q29
     contract: D11-04; all demos and Lab 08 on a recorded evidence image; observed outputs match slides and lab
 production_budget_binding:
   profile: content-pack/deck-series.yaml
   policy: orchestration/termination-policy.yaml
-  status: proposed_under_Q14
-  invocations: 32
-  wall_minutes: 60
+  status: approved_Q14_2026-12-20
+  invocations: 48
+  repair_rounds: 5
+  wall_minutes: 90
+  action_minutes: 10
   final_p2_invocations: 6
   final_p2_minutes: 10
   goldfish_invocations: 1
