@@ -21,13 +21,13 @@ The existing signature slides 49–50 SHALL briefly relate signature verificatio
 
 ### Requirement: Preserved deck and complete companion [D08-02]
 
-The revision SHALL retain BASE-07 and account for every concept, example, qualification, visual and practical in its 65 source slides under CP-01; the 66th, `seatwork`, was removed by the author (R11). The notebook's image exercise was also removed (16f73e2); `ecb-image` keeps its pre-rendered ECB/CBC images as a demonstration. It SHALL complete the lecture companion in slide order and integrate the approved AI additions. Verified corrections SHALL preserve learning outcomes and be recorded with source support and author-visible dispositions.
+The revision SHALL retain BASE-07 and account for every concept, example, qualification, visual and practical in its 65 source slides under CP-01; the 66th, `seatwork`, was removed by the author (R11). It SHALL complete the lecture companion in slide order and integrate the approved AI additions. Verified corrections SHALL preserve learning outcomes and be recorded with source support and author-visible dispositions.
 
 #### Scenario: Compare the revised deck with its source
 
 - **WHEN** the revised deck is compared with BASE-07 and the approved outline
 - **THEN** every source item has a retained destination or recorded author-approved disposition, and the complete companion agrees with the slides and practical evidence.
-- **AND** the notebook, code demonstrations and practical learning outcomes are kept; execution may require source-backed corrections, which remain visible in the preservation diff. No seatwork or notebook exercise is restored and no model download, training, model-specific code exercise or other student deliverable is added; remaining baseline wording that directs students is rewritten under R12 (DD-09).
+- **AND** the notebook, code demonstrations and practical learning outcomes are kept; execution may require source-backed corrections, which remain visible in the preservation diff. No seatwork or notebook exercise is restored (R11; 16f73e2 removed the notebook's image exercise, while `ecb-image` keeps its pre-rendered ECB/CBC images as a demonstration), and no model download, training, model-specific code exercise or other student deliverable is added; remaining baseline wording that directs students is rewritten under R12 (DD-09).
 
 ### Requirement: Recorded execution before acceptance [D08-03]
 
