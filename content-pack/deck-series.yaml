@@ -13,7 +13,7 @@ series:
     - {id: A03, date: "2026-12-16", decision: "01 adds CIA examples: training-data leakage, data poisoning, model denial of service and runaway cost.", authority: Approved planning brief}
     - {id: A04, date: "2026-12-16", decision: "02 adds NIST AI RMF, ISO/IEC 42001, EU AI Act and AI acceptable-use policy beside existing frameworks and document types.", authority: Approved planning brief}
     - {id: A05, date: "2026-12-16", decision: "03 adds MITRE ATLAS, prompts/documents/tools/model files as attack surfaces, and AI phishing, voice/video deepfakes and impersonation within existing threat-agent and attack-vector content. No new social engineering section.", authority: Approved planning brief}
-    - {id: A06, date: "2026-12-16", decision: "04 adds agent least privilege, zero trust for model output, human approval for risky actions and untrusted context as a trust zone.", authority: Approved planning brief}
+    - {id: A06, date: "2026-12-16", decision: "Originally assigned agent least privilege, zero trust for model output, human approval and untrusted context to 04. Placement superseded by R08: all four applications belong in 06; 04 has no AI content.", authority: Approved planning brief}
     - {id: A07, date: "2026-12-16", decision: "05 adds prompt injection beside input validation/XSS, unchecked output beside output sanitation, OWASP LLM Top 10 and nonexistent package suggestions from AI coding tools.", authority: Approved planning brief}
     - {id: A08, date: "2026-12-16", decision: "New 07/08 briefly connect model signing and provenance to existing digital signatures.", authority: Approved planning brief}
     - {id: A09, date: "2026-12-16", decision: "New 09 Network Security gains no AI content.", authority: Approved planning brief}
@@ -25,6 +25,11 @@ series:
     - {id: R03, date: "2026-12-16", authority: course author, decision: "Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch to shared standards. Preserve every baseline concept or record an explicit author-visible disposition. Integrate approved additions into the flow; resolve covers, placeholders, inherited claims and standards within each rebuild; produce its slide-order companion. 07 keeps crypto concepts and directs practice to 08 with per-topic dispositions. 09 has no AI content; 10 adds assisted triage/handling only."}
     - {id: R04, date: "2026-12-16", authority: course author, decision: "Keep and revise 08 and 11 with the approved AI additions and completed companions. Before acceptance, execute 08 notebook/demos end to end and 11 demos plus Lab 08 on a recorded evidence image; observed outputs must match slides and lab. Route mismatches to content writer or builder."}
     - {id: R05, date: "2026-12-16", authority: course author, decision: "Pilot the rebuild of 03 first; 06 follows. Schedule the rest after author review of the pilot. Class-time pacing remains Q15b."}
+    - {id: R06, date: "2026-12-20", authority: course author, decision: "Add the Apple Pay Express Transit/Visa risk-decision case after 03 risk responses and residual/acceptable risk. Use Practical EMV Relay Protection for technical/disclosure facts and labelled 2021 secondary reporting only for public statements. Close with Visa/cardholder risk-register rows. Technical depth stays at the abstract/introduction level; no protocol fields, message contents or attack steps."}
+    - {id: R07, date: "2026-12-20", authority: course author, decision: "Record vendor assessment, contracts and ongoing monitoring as moving out of Network Security with destination undecided: 03 recommended beside the case, or 02 Governance. Q20 records the choice; add no teaching requirement yet."}
+    - {id: R08, date: "2026-12-20", authority: course author, decision: "04 has no AI content. Move all A06 applications to 06 retrieval/tool boundaries and layered defences, with backward references to 04 design principles. Retire planned D04-01/D04-02 in favour of D06-06/D06-08."}
+    - {id: R09, date: "2026-12-20", authority: course author, decision: "Move SSO and privileged access management from BASE-08 old Network Security slides 49–50 into 04 operational IAM. Record the later 09 removal in the 04 design; leave the 09 change untouched in this pass."}
+    - {id: R10, date: "2026-12-20", authority: course author, decision: "After 04 Secure Access models, add joiner/mover/leaver provisioning and deprovisioning, periodic access reviews and recertification, and conceptual SAML/OAuth 2.0/OpenID Connect federation with a forward link to 05 JWT. Preserve all existing models and MFA; correct p49's MFA title and consolidate duplicated p50/p39 meaning."}
 production_plan:
   integrated_baseline: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e
   baseline_check: content-pack/baseline-verification.md
@@ -141,7 +146,7 @@ review:
   clear_fix_policy: repair_in_loop_at_every_severity; mandatory_failures_always_block
   max_p2_per_deck: 3
   max_p2_per_slide: 1
-  rubric_version: csci61-deck-rubric-v2
+  rubric_version: csci61-deck-rubric-v3
   calibration_record: Proposed textual anchors in orchestration/judge-rubric.md; author selects rendered examples under Q12 before production review
 runtime:
   environment: "Proposed Bento Slides 1.3.2 shell, 1280×720 presentation canvas, Chromium via Playwright. Host, browser and Playwright versions remain unbound under Q13; no runtime executed."
@@ -168,6 +173,6 @@ labs:
   mismatch_routing: Content/claim/output interpretation to content writer; runtime/setup/tool failures to builder; mixed findings to content first
   execution_status: NOT_RUN_planning_only
 delivery:
-  rule: "This authorization covers planning revisions and local commits only; the intact workflow refresh is the sole allowed package edit. No deck, screenshot, notes, lab or notebook edits; no builds, renders, judges or servers. Supervisor handles push and draft PR. Future production, publication and archival require their own authority."
+  rule: "The 2026-12-20 authorization covers one writer's planning revisions for 01–06 and affected shared files, plus local commits. The workflow refresh is complete and its directory is read-only. Changes for 07–11 remain untouched. No subagents, deck, screenshot, notes, lab or notebook edits; no builds, renders, judges, practicals or servers. Supervisor handles push. Future production, publication and archival require their own authority."
   evidence_location: Production evidence directory outside this repository remains unbound; planning records live in content-pack and orchestration
   retention: until_author_authorizes_cleanup

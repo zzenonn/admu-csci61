@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16. The original content decisions apply with the dated rebuild decisions in the revised brief. Answered entries below record the course author’s 2026-12-16 decisions. Recommendations and original options are historical where an answer supersedes them. Open entries concern production choices. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R10 in `deck-series.yaml`. Q19 and Q21–Q23 record the approved 2026-12-20 refinements; Q20 records the undecided vendor-risk destination. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -286,3 +286,80 @@ Affected requirements: CP-01, CP-02, VE-01–VE-03, DD-06.
 
 [Answer]:
 Answer date / authority:
+
+## Q19 — Apple Pay Express Transit and Visa risk case
+
+Decision: Add the case to the 03 pilot after risk responses and residual/acceptable risk?
+
+Why it matters: It gives students a documented decision to evaluate using likelihood × impact, response choices, compensating controls, risk transfer and stakeholder costs.
+
+Options: Add the applied case to 03; defer it to a later curriculum pass.
+
+Recommendation: Use the paper for technical and disclosure facts, clearly attributed 2021 public statements, and a two-perspective risk-register discussion.
+
+Affected requirements: D03-06–D03-08, CA-01–CA-04, CP-01.
+
+[Answer]: Add the case under R06. Keep technical depth at the paper's abstract/introduction level, with no protocol fields, message contents or attack steps. Distinguish company positions, researchers' observations and classroom risk analysis. Include mitigation feasibility, uncertain likelihood, financial transfer and remaining cardholder costs. Students complete a risk-register row from Visa's view and another from a cardholder's view and justify a response. Post-paper status stays unverified without primary evidence. Preserve exact attribution: Section IV-E reports positions, not a verbatim transcript; BBC attributes its zero-liability quotation to Apple describing Visa's policy.
+Answer date / authority: 2026-12-20 / course author (R06; source-attribution qualifications documented in source-verification.md)
+
+## Q20 — Home for third-party and vendor risk management
+
+Decision: Place vendor assessment, contracts and ongoing monitoring in 03 Risk and Threat Modeling or 02 Security Governance?
+
+Why it matters: This material is moving out of Network Security; its destination determines prerequisites, ownership and pacing.
+
+Options: 03 beside the Visa case; 02 beside governance responsibilities.
+
+Recommendation: 03, where the case gives a concrete example of shared responsibility and risk ownership.
+
+Affected requirements: CS-04, CP-01; future 02/03 content requirements and the separately redesigned 09 scope.
+
+[Answer]:
+Answer date / authority:
+
+Record date / authority: 2026-12-20 / course author (R07). Destination remains undecided. This entry creates no teaching assignment and no edit to the 09 change.
+
+## Q21 — AI applications of design principles
+
+Decision: Move the four A06 applications from 04 into 06?
+
+Why it matters: 04 teaches general design principles; 06 applies them to its retrieval and tool boundaries.
+
+Options: Integrate all four applications into 06; retain their earlier placement in 04.
+
+Recommendation: Integrate them into D06-B04/B06 with a backward reference to 04.
+
+Affected requirements: former planned D04-01/D04-02; D06-06, D06-08, D06-09, CS-06.
+
+[Answer]: 04 has no AI content. Move least privilege for agent tools, zero trust for model output, human approval before risky actions and untrusted context as a trust zone into 06 retrieval/tool-boundary and layered-defence explanations. Retire the two unimplemented D04 requirements without reusing their IDs; retain their meaning in D06-06/D06-08 and their lineage in planning records.
+Answer date / authority: 2026-12-20 / course author (R08)
+
+## Q22 — SSO and privileged access management
+
+Decision: Move SSO and PAM from old Network Security slides 49–50 into 04 IAM?
+
+Why it matters: Identity operations belong beside access models; source lineage prevents duplication or lost networking content during the later 09 redesign.
+
+Options: Move the two topics to 04; retain their earlier Network Security placement.
+
+Recommendation: Include them in the short operational IAM part.
+
+Affected requirements: D04-07, D04-03, CP-01, CS-04.
+
+[Answer]: Move SSO and PAM into 04. The 04 design records BASE-08/p49 SSO and BASE-08/p50 PAM and the later removal from 09. Preserve the other source-slide topics for their network owner. Do not edit the 09 change in this pass.
+Answer date / authority: 2026-12-20 / course author (R09)
+
+## Q23 — Operational IAM and Secure Access corrections
+
+Decision: Extend the preserved Secure Access sequence with identity operations and conceptual federation?
+
+Why it matters: Students need to connect access models to maintaining identities and to the JWT material in 05.
+
+Options: Add a short part after the access-control models; keep the earlier model-only scope.
+
+Recommendation: Explain lifecycle events, access recertification and federation through a small organisational example.
+
+Affected requirements: D04-05–D04-07, D04-03, CA-01, CP-01.
+
+[Answer]: Preserve the reference monitor, Bell-LaPadula, Biba, Brewer-Nash, HRU, Graham-Denning, access matrix, MAC/DAC/NDAC/RBAC/rule/attribute models and MFA. Follow them with joiner/mover/leaver provisioning and deprovisioning, periodic access reviews and recertification, and SAML/OAuth 2.0/OpenID Connect roles and assertions at conceptual depth. Link forward to 05 JWT. Correct old p49's wrong MFA title and consolidate p50's duplicate of p39 while mapping both source identities to the preserved meaning.
+Answer date / authority: 2026-12-20 / course author (R10)

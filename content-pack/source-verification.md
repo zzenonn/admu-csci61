@@ -1,6 +1,6 @@
 # Source verification record
 
-Checked 2026-12-16 through bounded public HTTP reads. These are claim-level planning records, not lab or runtime evidence. SHA-256 values identify response bytes at the recorded URL; source text can change. External documents are depth references for original explanations with citations. No external artwork is approved by these reads. Reverify the exact teaching claims at production freeze.
+Checked 2026-12-16, with case/IAM/agency verification added 2026-12-20 through local source reading and bounded public HTTP reads. These are claim-level planning records, not lab or runtime evidence. SHA-256 values identify response bytes or the supplied PDF at the recorded location; source text can change. External documents are depth references for original explanations with citations. No external artwork is approved by these reads. Reverify the exact teaching claims at production freeze.
 
 The approved brief supplies scope. It does not supply evidence for factual claims. NIST’s publication-specific record is used for AI RMF 1.0 instead of the changing general landing page. ISO and EUR-Lex access gaps remain open under Q11.
 
@@ -249,3 +249,89 @@ Evidence excerpts (ellipses indicate selected surrounding text):
 - C2PA supports tamper-evident provenance assertions and signer validation. It does not establish the truth of depicted events. Missing credentials do not prove fabrication.
 - AI triage is a proposed assisted workflow with human verification. No speed, accuracy or autonomous containment claim is made.
 - Agent logs are records to preserve, authenticate and corroborate. A log records what the system reports; it is not proof of a human actor’s identity or intent. NIST SP 800-86 supports the general evidence process, not a claim that it defines AI-specific log schemas.
+
+## EMV-RP — Practical EMV Relay Protection
+
+Primary source: A.-I. Radu, T. Chothia, C. J. P. Newton, I. Boureanu and L. Chen, “Practical EMV Relay Protection,” 2022 IEEE Symposium on Security and Privacy (SP), pp. 1737–1756, DOI https://doi.org/10.1109/SP46214.2022.9833642.
+
+Accepted version supplied at `/home/hermes/.hermes/cache/scratch/csci61-ai-spec/practical_emv_rp.pdf`. Project URL: https://practical_emv.gitlab.io/. Checked 2026-12-20. PDF SHA-256: `3067a2ef42962b9e93853e09a3b46a3f653b08eea65e020492387ba5fceceb6b`. The supplied PDF was readable; the project site's HTTPS certificate did not validate in this environment. The DOI registration at https://api.crossref.org/works/10.1109/SP46214.2022.9833642 confirmed authors, title, venue, May 2022 publication and pages. Sections I, all of IV (including IV-B, IV-D and IV-E), and IX Conclusions were read in full. Verification: `verified_selected_claims`.
+
+| Claim ID | Permitted teaching claim | Primary evidence and qualification |
+|---|---|---|
+| EMV-01 | Express Transit permits payments at transport barriers without unlocking the iPhone. | I; IV opening. Describe the convenience and user-authentication boundary only. |
+| EMV-02 | With a Visa card selected for transit, researchers made large ordinary contactless payments from a locked iPhone. | I; IV-B. The paper reports tests up to £1,000; use “large amount” unless the amount helps the risk discussion. This is a reported research observation, not a course measurement or a real-world incidence estimate. |
+| EMV-03 | The researchers used their own cards. | IV-B, “Disclaimer”: “we used our own personal cards”. |
+| EMV-04 | The paper rates the issue High severity. | IV-B: “Severity Score of 7.1 and a High Severity rating” using CVSS v3.1. Severity does not establish likelihood at scale. |
+| EMV-05 | Mastercard on iPhone and Visa on Samsung Pay were not affected by the same ordinary-payment issue. | I; IV-B Mastercard comparison; IV-C Samsung comparison; IX. This supports technically feasible mitigation for the case, not immunity to every possible payment attack. |
+| EMV-06 | Apple regarded the issue as serious and assigned responsibility for the fix to Visa. | IV-E reports a “serious security issue” and says Apple believed Visa “would be responsible”. These are exact excerpts of the researchers' reported speech, not a verbatim company transcript. |
+| EMV-07 | Visa pointed to Apple Pay and suggested Apple was best placed to fix it. Its fraud-check argument was conditional. | IV-E: Visa “suggested Apple were best placed to fix the issues”; the paper reports checks applied when needed and a claim that fraud would eventually be stopped if it raised alerts. Do not strengthen this into guaranteed detection. |
+| EMV-08 | Repeated large-value test payments were not blocked or flagged. | IV-E: “we were never blocked and flagged for fraud.” Attribute the observation to the researchers; it does not prove that detection never works elsewhere. |
+| EMV-09 | Neither party had deployed a fix when the paper was written. | I: “At the time of writing neither side has implemented a fix”. The source establishes that historical status only. |
+| EMV-10 | The paper supports feasible fixes on either side and formally evaluates them. | I; IV-D; IV-G. I states either proposed solution would limit relaying's impact; IV-G supports countermeasures for the ordinary-payment issue. State the result and scope, with no protocol fields, message contents, proof details or attack steps. |
+| EMV-11 | The paper advises iPhone owners to disable transit mode for Visa cards. | IV-E final sentence. Present as the paper's advice at the time, with later status unverified. |
+
+The case uses this primary source for every technical and disclosure fact. The classroom interpretation of acceptance, mitigation, transfer and avoidance is not a claim that the paper reproduces either company's internal risk register or motives.
+
+## VISA-BBC-2021 — Reported public risk argument
+
+Secondary source: BBC, “Researchers find Apple Pay, Visa contactless hack,” 30 September 2021, https://www.bbc.com/news/technology-58719891. Checked 2026-12-20; HTTP `200`; SHA-256: `7cc93c43df9458df74e2eafb14ee0cb6ecf77b16244aa4a6ce179b778f5d6e16`. Verification: `verified_selected_claims`. Destination: D03 public statements only. Technical/disclosure facts use EMV-RP.
+
+- VISA-01: BBC quotes Visa: “Variations of contactless fraud schemes have been studied in laboratory settings for more than a decade and have proven to be impractical to execute at scale in the real world”. Label this Visa's public assessment, as reported by BBC on that date, rather than an independently established probability.
+- VISA-02: BBC attributes the following to **Apple**: “In the unlikely event that an unauthorised payment does occur, Visa has made it clear that their cardholders are protected by Visa's zero liability policy”. This supports a reported protection argument, not a direct Visa quotation or verified policy terms. Preserve that attribution in slides and companion.
+- University of Birmingham/Surrey 2021 release corroboration was not obtained: attempted public release paths returned 404 and search access did not identify a readable canonical release. No unavailable release is represented as a verified source or cited for a claim. BBC supplies the verified secondary statements above.
+
+### Case evidence limits
+
+Post-paper vulnerability/fix status is `unverified`; do not describe the issue as currently live or fixed. Section IV-E supplies reported positions rather than verbatim company quotations. Direct Visa confirmation of the quoted zero-liability wording was not obtained. No source here establishes a numerical likelihood, actual fraud payout, universal reimbursement conditions or specific chargeback allocation.
+
+Fraud detection is a reported control claim, with the researchers' test observations stated alongside it. Dispute handling and remote lock remain **classroom control candidates**: their operation and effectiveness for this issue are not verified by the permitted case evidence. Zero-liability/chargebacks illustrate financial transfer, not elimination of the vulnerability or every cardholder loss. Time, stress, disputed charges, changing likelihood and divided ownership are analytical considerations, not measured outcomes or inferred motives. These limitations bound the content; they do not require a new production decision. Q11 continues to cover source evidence needed for any stronger future claim.
+
+## NIST-IAM — Account and privilege management
+
+Source: NIST SP 800-53 Revision 5, *Security and Privacy Controls for Information Systems and Organizations*, https://doi.org/10.6028/NIST.SP.800-53r5; PDF https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf.
+
+Checked 2026-12-20; HTTP `200`; SHA-256: `fc63bcd61715d0181dd8e85998b1e6201ae3515fc6626102101cab1841e11ec6`. Verification: `verified_selected_claims`. Cite Revision 5 and the identified controls; no claim that this is the latest release.
+
+- AC-2 (printed p. 19): requires creating, enabling, modifying, disabling and removing accounts under policy; notifications for termination, transfer and changed need-to-know; account review at an organization-defined frequency; alignment with personnel termination and transfer. Supports the joiner/mover/leaver explanation, provisioning/deprovisioning and periodic access reviews.
+- AC-6 and AC-6(1), (2), (5) (pp. 36–37): least privilege, approved access to security functions, ordinary accounts for nonsecurity functions and restricted privileged accounts. Supports conceptual PAM and continuing access authorization, not a particular vendor product.
+- AC-6(7) (p. 38): “validate the need for such privileges” and “Reassign or remove privileges, if necessary”. Supports access recertification and removal when continued need cannot be established. Review intervals are organization-defined; no universal cadence is taught.
+
+## SAML-CORE — SAML 2.0 assertions and roles
+
+Source: OASIS, *Assertions and Protocols for the OASIS Security Assertion Markup Language (SAML) V2.0*, OASIS Standard, 15 March 2005, https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf.
+
+Checked 2026-12-20; HTTP `200`; SHA-256: `dc0890f88bfe862c9b39672bed76e2dcb0bedb03491cc41c161aea472b0468ab`. Verification: `verified_selected_claims`.
+
+Section 2, “SAML Assertions,” explains an asserting identity provider and relying service providers using assertions to control access. It identifies authentication statements (method/time), attribute statements and authorization-decision statements (grant/deny for a resource). This supports the conceptual role/assertion comparison in D04-07. The application still applies its access policy; the deck does not imply every SAML deployment uses every statement type.
+
+## OAUTH2 — OAuth 2.0 authorization
+
+Source: D. Hardt (ed.), RFC 6749, *The OAuth 2.0 Authorization Framework*, October 2012, https://www.rfc-editor.org/rfc/rfc6749.txt.
+
+Checked 2026-12-20; HTTP `200`; SHA-256: `f204fc8661d6c92d2ec6e0b54808f961a9ad26e792f57f312d9528335519bd71`. Verification: `verified_selected_claims`.
+
+Sections 1 and 1.1 define limited delegated access, resource owner, client, authorization server and resource server. Section 1.4 calls an access token a representation of authorization with particular scopes/durations, enforced by the resource and authorization servers; its format can vary and is usually opaque to the client. These sections support D04's role comparison and the caveat that an access token need not be a JWT. OAuth alone does not specify end-user authentication for the client; OIDC-CORE supplies that added layer. This is a conceptual reference, not an implementation prescription for every flow in the 2012 RFC.
+
+## OIDC-CORE — OpenID Connect authentication
+
+Source: OpenID Foundation, *OpenID Connect Core 1.0 incorporating errata set 2*, 15 December 2023, https://openid.net/specs/openid-connect-core-1_0.html.
+
+Checked 2026-12-20; HTTP `200`; SHA-256: `4d016752a645e8a3c259baa4173b5a90cb6c82898ce868fc8444adde262a5aed`. Verification: `verified_selected_claims`.
+
+Abstract and Sections 1.2–1.3 distinguish the OpenID Provider that authenticates the end user and the relying-party client that consumes authentication/identity claims. Section 2 defines the ID Token as a JWT containing claims about authentication and possibly other requested claims. Section 3.1.2.1 permits use of existing authentication under stated conditions, supporting the conceptual SSO explanation. An ID Token is not interchangeable with an access token or a grant of every application permission. Link the JWT representation forward to 05.
+
+## OWASP-AGENCY — Relocated agent permissions and approval
+
+Source: OWASP LLM06:2025 Excessive Agency, https://genai.owasp.org/llmrisk/llm062025-excessive-agency/.
+
+Checked 2026-12-20; HTTP `200`; SHA-256: `6e5d658a91141b96e225bf9ea70edaf96eeb1ac3b7fa65a7b9332ac1b61ecbc7`. The page is labelled 2025; newer navigation is not an edition claim. Verification: `verified_selected_claims`.
+
+“Prevention and Mitigation Strategies” items 1–4 limit extensions, functionality and permissions; item 6 requires human approval before high-impact actions; item 7 places authorization in downstream systems under complete mediation. These support D06-B04/B06 and D06-06/D06-08. OWASP-INJECTION additionally supports separating untrusted external content, and OWASP-OUTPUT supports validating/encoding model output before use. Apply 04's zero-trust principle by checking model output independently; do not call context labels or prompt wording an enforceable boundary.
+
+R08 moves the existing D04 OWASP source occurrences to the corresponding D06 occurrences. 04 has no AI source assignment; the four outcomes remain in 06 with their backward reference. The source's additional recommendations do not add new course topics.
+
+## BASE-04 / BASE-08 — IAM source dispositions
+
+Static Bento JSON text was checked 2026-12-20 without rendering. BASE-04/p36 begins “Secure Access”; p38 covers the reference monitor; p41–p48 identify the preserved security/access models; p49's text concerns SFA/MFA but is titled “Classification Levels — Objects”; p50 repeats p39's subject/privilege text. BASE-08/p49 includes SSO among remote-access topics and p50 includes PAM beside VPNs. Their baseline hashes remain those in `baseline-inventory.csv`. This verifies the location and wording of source content, not inherited factual correctness.
+
+R09/R10 authorize the SSO/PAM move to 04, the MFA title correction and consolidation of duplicate meaning. Keep both p39/p50 identities in the preservation map. Retain other networking topics for the future 09 owner; its change is untouched.
