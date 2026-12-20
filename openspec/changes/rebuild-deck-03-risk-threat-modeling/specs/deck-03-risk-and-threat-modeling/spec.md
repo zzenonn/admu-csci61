@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Rebuild the full risk-analysis and threat-modeling sequence, integrating approved AI examples and a documented payment risk decision explained as lecture material.
+Rebuild the full risk-analysis and threat-modeling sequence, integrating approved AI examples, a documented payment risk decision and third-party and supply-chain risk, all explained as lecture material.
 
-A05/R06/R11; sources BASE-03, ATLAS, OWASP-INJECTION, NIST-AML, FBI-SOCIAL, EMV-RP and VISA-BBC-2021. R06 and R11 are dated 2026-12-20, authority course author. R11 retires D03-08 without reusing its ID; the case adds no student activity. R12 (same date and authority) applies DD-09 to the whole deck.
+A05/R06/R11/R13; sources BASE-03, ATLAS, OWASP-INJECTION, NIST-AML, FBI-SOCIAL, EMV-RP, VISA-BBC-2021, NIST-CSCRM, NIST-SSC and NIST-RISK. R06 and R11 are dated 2026-12-20, authority course author. R11 retires D03-08 without reusing its ID; the case adds no student activity. R12 (same date and authority) applies DD-09 to the whole deck. R13 (same date and authority) adds D03-09 and answers Q20.
 
 Baseline preservation uses content-pack/baseline-inventory.csv at a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e. Shared standards apply to the whole rebuilt deck; R03 includes legacy corrections and a complete slide-order companion. This specification plans a future rebuild from scratch and authorizes no teaching-file edits now. Source slide numbers identify coverage anchors, not fixed final positions.
 
@@ -85,3 +85,20 @@ The case SHALL explain likelihood × impact, accept/mitigate/transfer/avoid, com
 - **AND** zero-liability and chargebacks are explained as financial transfer with unverified conditions/allocation explicitly bounded; cardholder time, stress and disputed charges remain part of the analysis, with no invented payout or universal coverage claim.
 - **AND** the explanation addresses likelihood changing as attacks become cheaper or better known, divided ownership leaving a risk unresolved, and the technically feasible mitigation shown by the comparisons; no unsupported motives or real-world incidence figures are asserted.
 - **AND** the slides, speaker notes and companion contain no student activity, risk-register exercise, discussion prompt or seatwork for the case.
+
+### Requirement: Third-party and supply-chain risk [D03-09]
+
+The deck SHALL present vendors, suppliers, service providers and software dependencies as threat sources and attack surface within the threat-agent and attack-surface sequence. It SHALL explain their risk treatment after the Apple Pay/Visa case, before the recap. Illustrations SHALL be general and unnamed, cited to NIST-CSCRM, NIST-SSC and NIST-RISK. The part SHALL add no student activity, exercise or discussion prompt (DD-09). Authority: R13, 2026-12-20, course author.
+
+#### Scenario: Trace third-party threats and surfaces
+
+- **WHEN** the threat-agent and attack-surface sequence and its companion entries are reviewed
+- **THEN** vendors, suppliers, service providers and software dependencies appear both as threat sources and as attack surface, including access granted to third parties and risk from fourth parties, the suppliers' own sub-tier suppliers (SCRM-01–SCRM-04).
+- **AND** software supply-chain attacks are explained in general terms: compromised updates, dependencies and build pipelines (SSC-01–SSC-04). Forward links point to package verification in 05 and the AI model and data supply chain in 06. No incident is named, no prevalence or cost figure is given and no attack procedure is described.
+
+#### Scenario: Treat vendor risk across the relationship
+
+- **WHEN** the treatment part after the case and its companion entries are reviewed
+- **THEN** vendor assessment before onboarding, contracts and SLAs, the right to audit, ongoing monitoring and offboarding are explained as one lifecycle (SCRM-05–SCRM-08); no contract clause, SLA value or audit frequency is presented as standard.
+- **AND** transfer through contracts or insurance is explained as moving cost, not accountability. The acquirer stays accountable for outsourced services (SCRM-09), and transfer reduces neither likelihood nor harm (RISK-01). The explanation connects to the transfer limits taught in the case (D03-07) and is labelled as the lecture's interpretation.
+- **AND** the slides, speaker notes and companion for this part contain no student activity, exercise or discussion prompt.

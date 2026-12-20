@@ -1,6 +1,6 @@
 # Deck 03 — Risk and Threat Modeling pilot
 
-Decision R03/R05, 2026-12-16, authority course author: rebuild this deck first. The author reviews this pilot before the remaining schedule is set; lecture-only 06 follows. This is a planning addendum. No slides or companion are produced in this pass.
+Decision R03/R05, 2026-12-16, authority course author: rebuild this deck first. R16 (2026-12-20, course author) supersedes that order: 01–03 are released for production together and run one deck at a time. The author reviews them before the remaining schedule is set; lecture-only 06 follows. Each run still needs its own go. This is a planning addendum. No slides or companion are produced in this pass.
 
 ## Source and content plan
 
@@ -8,7 +8,7 @@ Use BASE-03 at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`: `
 
 Preserve the complete risk-management and threat-modeling sequence, risk-analysis methods, examples, threat actors and vectors. Integrate ATLAS into the methods discussion. Use a labelled application sketch to explain prompt, retrieval, tool and model-artifact surfaces. Place AI-enabled phishing and deepfake examples within the existing actor/vector structure, including the RASQ vector example. Keep a human actor, a tool and an attack technique conceptually distinct.
 
-Use ATLAS, OWASP injection, NIST adversarial-ML and FBI social-engineering source records for the exact claims. Label application examples illustrative. Preserve existing risk-analysis examples and the Lab 07 connection.
+Use ATLAS, OWASP injection, NIST adversarial-ML and FBI social-engineering source records for the exact claims. Label application examples illustrative. Preserve existing risk-analysis examples and the Lab 07 connection. Under R15, labs and student activities are planned later by the author; the existing lab link stays.
 
 ## Applied case: Apple Pay Express Transit and Visa
 
@@ -34,11 +34,42 @@ Present low assessed likelihood and an acceptable residual risk as an interpreta
 
 Explain that likelihood can change as attacks become cheaper and better known, that organizational fraud costs may not account for a cardholder's time and stress, and that responsibilities split between two organizations can leave a risk unresolved. Compare technically feasible mitigation with acceptance, transfer and avoiding the affected feature, without assigning unsupported motives. Keep the analysis qualitative unless a cited source supports a number. The companion explains why High severity is not a probability estimate and why the two stakeholders can reach different responses.
 
+## Third-party and supply-chain risk
+
+R13, 2026-12-20, authority course author (“This vendor risks supply chain attacks. I think it can go into number 3”), answers Q20 and adds D03-09. The part is split between the threat side and the treatment side; the design records why each half sits where it does.
+
+| Planned unit | Placement | Required explanation and takeaway | Sources / requirements |
+|---|---|---|---|
+| D03-VENDOR-surface | After the attack-surface sequence (source slides 19–22, including the four LLM surfaces and RASQ), before risk management at source slide 23 | Vendors, suppliers, service providers and software dependencies are threat sources and attack surface. The access an organization grants them is part of that surface. Fourth parties, the suppliers' own suppliers, add risk the organization cannot see directly. Software supply-chain attacks, in general terms, compromise an update, a dependency or a build pipeline and reach the organization through a trusted channel. Model files (D03-02) are one such artifact. Forward links: package verification in 05; the AI model and data supply chain in 06. | NIST-CSCRM SCRM-01–SCRM-04; NIST-SSC SSC-01–SSC-04; D03-09/S01 |
+| D03-VENDOR-treatment | After the Apple Pay/Visa case, before the recap | The vendor lifecycle: assess before onboarding, contracts and SLAs, right to audit, ongoing monitoring and offboarding with access revocation and data removal. Transfer through contracts or insurance moves cost, not accountability. The acquirer remains accountable for outsourced services, and transfer reduces neither likelihood nor harm. This extends the case, where financial transfer left the vulnerability and the cardholder's costs in place and divided ownership left the risk unresolved. | NIST-CSCRM SCRM-05–SCRM-10; NIST-RISK RISK-01; D03-07 link; D03-09/S02 |
+
+Use general, unnamed illustrations, such as a vendor whose remote access becomes the path into a network, a library update that carries malicious code, or a build server whose signing credentials are stolen. The author shares specific incidents in class. Teach no named incident, prevalence, incidence or cost figure. Present no contract clause, SLA value, audit frequency or insurance term as standard. Label the cost-not-accountability statement as the lecture's interpretation of SCRM-09 and RISK-01. Federal-acquisition duties in NIST SP 800-161r1-upd1 are not taught as general law. Visuals are native editable Bento flows: a supply-chain surface flow from supplier, dependency, build and update to the organization, and the vendor lifecycle loop. Neither reuses an old-deck image (Q18).
+
+The part is material only (DD-09, R15): no student activity, exercise, discussion prompt or seatwork. BASE-03 has no vendor slide; p42's “risk transference (sharing)” is the preserved anchor the treatment half extends. Old Network Security p51 “Third Party Connectivity” remains a 09 connectivity topic.
+
+## Planning slide budget
+
+This is the first slide budget recorded for 03. It is a planning estimate for pacing (Q15b) and production budgeting, not a target that overrides CP-01. The rebuild may split or combine source slides while preserving every concept.
+
+| Part | Planned slides |
+|---|---|
+| Preserved BASE-03 sequence (47 source slides, including the p47 summary rebuilt as the recap) | 47 |
+| ATLAS beside the methodologies (D03-01) | +1 |
+| Four LLM application surfaces (D03-02) | +2 |
+| AI-enabled social-engineering examples within existing agent/vector slides (D03-03) | +1 |
+| Third-party threats and supply-chain attack surface (D03-VENDOR-surface) | +2 |
+| Apple Pay/Visa case: context, positions and risk decision (D03-06/D03-07) | +5 |
+| Vendor risk treatment and transfer limits (D03-VENDOR-treatment) | +2 |
+| End slide (absent from BASE-03; DD-07) | +1 |
+| **Estimated total** | **61, expected range 58–64** |
+
+The vendor and supply-chain part is four slides and should not exceed five. Exceeding the range needs an author-visible reason in the content plan.
+
 ## Deliverables and author review
 
 Future owned paths are the 03 deck, `notes/03_risk_and_threat_modeling.md`, its content plan and evidence fragment. Produce the complete companion in slide order, covering every baseline and added concept. Resolve the cover, placeholder titles, inherited claims and shared design/runtime/accessibility standards within this rebuild. Use numeric contrast requirements from the profile.
 
-The pilot review includes the source-item map, content flow, full slides and companion, readability at approved sizes, all applicable verification results and remaining findings. The closing connects risk analysis to Secure System Design (04) and revisits the application boundaries in AI Security (06). Q15b retains class-time pacing; Q11–Q14 and Q18 govern applicable source, presentation, environment, budget and permission choices.
+The pilot review includes the source-item map, content flow, full slides and companion, readability at approved sizes, all applicable verification results and remaining findings. The closing connects risk analysis to Secure System Design (04) and revisits the application boundaries in AI Security (06). Q15b retains class-time pacing and Q11 source editions. Q12–Q14 and Q18 are answered (R16): approved theme adaptations, routes and Hermes host, 48/5/90/10 budgets and no old-deck image reuse.
 
 ## Future repair and completion
 

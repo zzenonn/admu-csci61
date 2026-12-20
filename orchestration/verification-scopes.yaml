@@ -198,6 +198,8 @@ decks:
     - D03-VISA-context
     - D03-VISA-positions
     - D03-VISA-risk
+    - D03-VENDOR-surface
+    - D03-VENDOR-treatment
     - D03-source-disposition-map
     - D03-rebuilt-cover-titles-figures-closing
     - D03-complete-companion
@@ -765,9 +767,10 @@ decisions:
 planning_revision:
   date: '2026-12-20'
   authority: course author
-  decisions: [R06, R07, R08, R09, R10, R11, R12]
+  decisions: [R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16]
   scope: D01-D06 and affected shared planning; of D07-D11 the D08 seatwork removal (R11) and the series-wide
-    presentation-only rule (R12, DD-09) are applied
+    presentation-only rule (R12, DD-09) are applied; R13 adds D03-09 (third-party and supply-chain risk), R14 keeps
+    07 standalone, R15 restates the content-only scope and R16 binds the Q12-Q14/Q18 production answers
   retired_requirements:
     D04-01: outcomes integrated into D06-06 and D06-08 under R08
     D04-02: outcomes integrated into D06-06 and D06-08 under R08
@@ -776,6 +779,8 @@ planning_revision:
     D03-VISA-context: D03-06/S01
     D03-VISA-positions: D03-06/S02
     D03-VISA-risk: D03-07/S01
+    D03-VENDOR-surface: D03-09/S01
+    D03-VENDOR-treatment: D03-09/S02
     D04-preserved-access-models-and-MFA: D04-05/S01
     D04-MFA-title-and-duplicate-correction: D04-05/S01
     D04-identity-lifecycle: D04-06/S01

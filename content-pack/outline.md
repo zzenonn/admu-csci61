@@ -2,7 +2,7 @@
 
 Audience: undergraduate computer security students. Basic Python, HTTP, operating systems and networking are recommended; formal prerequisites were not supplied.
 
-The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R11 (2026-12-20) in `deck-series.yaml`. The 2026-12-20 passes cover 01–06 and shared planning; of 07–11, the 08 seatwork and image-exercise removals (R11, b4159d3/16f73e2) and the series-wide presentation-only rule (R12, DD-09) are reflected, and the other changes await their separate redesign. Under R12, slides, speaker notes and companions present material and ask nothing of students; the learning purposes below describe what each deck explains, not tasks.
+The course moves from security goals and governance to risk analysis, design and implementation. AI Security applies those foundations to an LLM application. Cryptography, networks, operations and forensics then develop the remaining security practices. A01 and A03–A11 with R01–R05 (2026-12-16) are refined by R06–R16 (2026-12-20) in `deck-series.yaml`. The 2026-12-20 passes cover 01–06 and shared planning; of 07–11, the 08 seatwork and image-exercise removals (R11, b4159d3/16f73e2) and the series-wide presentation-only rule (R12, DD-09) are reflected, and the other changes await their separate redesign. Under R12, slides, speaker notes and companions present material and ask nothing of students; the learning purposes below describe what each deck explains, not tasks.
 
 Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers below refer to the current files, before insertions. Stable source IDs and hashes are in `baseline-inventory.csv`. Every baseline concept, example, caveat, visual meaning and practical is kept or has an explicit author-visible disposition under CP-01; removals and replacements require recorded author approval. The existing files are source material for the eight rebuilds. Ranges identify source coverage and permit a new slide structure. All 43 hashes were confirmed; see `baseline-verification.md`.
 
@@ -10,7 +10,7 @@ Baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. Baseline slide numbers bel
 
 Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch to the shared standards, integrating approved additions into the teaching flow. Resolve covers, placeholder titles, inherited claims, visual clarity and recap–End closings in each rebuild. Each rebuild produces its companion in slide order. Preserve source IDs in the coverage map while assigning stable new slide/state IDs.
 
-Keep and revise 08 and 11, completing their companions and executing the required practical material before acceptance. Build new 06 as a lecture deck with a companion. The production pilot is the 03 rebuild; 06 follows. Schedule the rest after the author reviews the pilot. Production itself remains outside this planning authorization. Class-time pacing is Q15b.
+Keep and revise 08 and 11, completing their companions and executing the required practical material before acceptance. Build new 06 as a lecture deck with a companion. R16 releases 01–03 for production together, superseding the 03-first pilot (R05); runs execute one deck at a time, and 06 follows. Schedule the rest after the author reviews 01–03. Each run still needs its own go; production itself remains outside this planning authorization. Class-time pacing is Q15b.
 
 ## Ordered inventory
 
@@ -56,7 +56,7 @@ Sources: BASE-02; NIST-RMF; ISO-AIMS; EU-ACT. No new lab. Next 03 applies govern
 
 ## 03 — Risk and Threat Modeling
 
-Purpose: apply the risk process to threat models and explain a documented risk decision from different stakeholders' views.
+Purpose: apply the risk process to threat models, explain a documented risk decision from different stakeholders' views, and extend both to third-party and supply-chain risk.
 
 Preserve: slides 1–12 risk/assets/threat modeling; 13–16 threat agents; 17–22 aggregation, impact and attack surface; 23–41 assessment and registers; 42–47 response, controls and residual risk.
 
@@ -70,9 +70,11 @@ Use exact, attributed excerpts from Section IV-E as the paper's report of compan
 
 Map likelihood × impact, accept/mitigate/transfer/avoid, compensating controls, and inherent/residual/acceptable risk. Explain how cheaper or better-known attacks can change likelihood, how financial payouts differ from cardholders' time, stress and disputed charges, and how divided responsibility can leave a risk without a clear owner. Mastercard's comparison shows mitigation was technically feasible. The case is lecture material only (R11/R12): no student activity, risk-register exercise or discussion prompt, and no question addressed to students (DD-09).
 
-Visual: a labelled four-surface LLM application sketch, short actor/vector examples, and an editable stakeholder/control comparison. Detailed case sequence and evidence limits are in `decks/03-risk-threat-modeling.md`.
+Add third-party, vendor and supply-chain risk (R13, answers Q20; D03-09) in two short halves. Threat side, after the attack-surface sequence at slides 19–22: vendors, suppliers, service providers and software dependencies as threat sources and attack surface; access granted to third parties; fourth parties; software supply-chain attacks in general terms (compromised updates, dependencies and build pipelines), with forward links to package verification in 05 and the AI model and data supply chain in 06. Treatment side, after the case and before the recap: assessment before onboarding, contracts and SLAs, right to audit, ongoing monitoring and offboarding. Transfer through contracts or insurance moves cost, not accountability, extending the transfer limits the case has just shown. Illustrations are general and unnamed; the author shares specific incidents in class. Material only: no student activity, exercise or discussion prompt. Planning slide budget: about 61 slides (58–64), of which the vendor part is four (`decks/03-risk-threat-modeling.md`).
 
-Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL; EMV-RP (primary, Sections I, IV-B–E, IV-G and IX); VISA-BBC-2021 (public statements only, secondary). No new lab. Next 04 places controls on these boundaries; revisit the application map in 06. Decisions A05/R03/R05/R06/R11. This remains the first rebuild pilot; its full companion and preservation map are part of author review.
+Visual: a labelled four-surface LLM application sketch, short actor/vector examples, an editable stakeholder/control comparison, a native supply-chain surface flow and a vendor lifecycle flow. Detailed case sequence and evidence limits are in `decks/03-risk-threat-modeling.md`.
+
+Sources: BASE-03; ATLAS; OWASP-INJECTION; NIST-AML; FBI-SOCIAL; EMV-RP (primary, Sections I, IV-B–E, IV-G and IX); VISA-BBC-2021 (public statements only, secondary); NIST-CSCRM (SP 800-161r1-upd1); NIST-SSC (SP 800-204D); NIST-RISK (SP 800-39). No new lab. Next 04 places controls on these boundaries; revisit the application map and model supply chain in 06. Decisions A05/R03/R05/R06/R11/R13. Released for production with 01 and 02 (R16); its full companion and preservation map are part of author review.
 
 ## 04 — Secure System Design
 
@@ -112,7 +114,7 @@ Next 07 introduces the signature foundations for provenance. Revisit tool bounda
 
 ## 07 — Cryptography (old 06)
 
-Purpose: explain cryptographic primitives, their guarantees and their limits.
+Purpose: explain cryptographic primitives, their guarantees and their limits. 07 stands on its own and does not refer back to the 03 Apple Pay/Visa case (R14).
 
 Preserve: old slides 1–8 terminology/XOR/IV; 9–14 symmetric algorithms; 15–23 asymmetric/hybrid systems; 24–32 integrity, MAC/HMAC and signatures; 33–48 implementations, PKI and key management; 49–66 cryptanalysis and attacks.
 

@@ -11,6 +11,7 @@ This legacy deck was converted from PowerPoint. The course author selected a ful
 - Resolve the duplicate cover heading; preserve accidental, structural and environmental threat agents and the existing RASQ social-engineering vector.
 - Add the Apple Pay Express Transit/Visa risk-decision case after responses and residual/acceptable risk. Use the published paper for technical/disclosure facts and labelled 2021 secondary reporting for public statements; keep the explanation at consequence level.
 - Explain stakeholder costs, compensating controls, financial transfer and mitigation feasibility as lecture material; the case adds no student activity, exercise or discussion prompt.
+- Add third-party, vendor and supply-chain risk (D03-09). Vendors, suppliers, service providers and software dependencies join the threat-agent and attack-surface sequence, with general supply-chain attacks. Vendor risk treatment and the limits of transfer follow the case. Illustrations are general and unnamed, and the part is material only.
 - Produce a complete lecture companion in slide order and fresh whole-deck evidence under the bounded repair policy.
 
 ## Capabilities
@@ -29,4 +30,4 @@ Future `slides/03_risk_and_threat_modeling.bento.html`, `notes/03_risk_and_threa
 
 Authority: A05/R03, 2026-12-16, course author. R05 selects this rebuild as the first pilot. This pass writes planning only; all production tasks remain unchecked.
 
-R06, 2026-12-20, authority course author, adds the case within that pilot; R11, same date and authority, removes its risk-register activity and retires D03-08. Its source and content boundaries are in `content-pack/decks/03-risk-threat-modeling.md` and `content-pack/source-verification.md`.
+R06, 2026-12-20, authority course author, adds the case within that pilot; R11, same date and authority, removes its risk-register activity and retires D03-08. R13, same date and authority, places third-party and supply-chain risk in 03 (Q20) as D03-09. R16 releases 01–03 for production together; each run still needs its own go. Its source and content boundaries are in `content-pack/decks/03-risk-threat-modeling.md` and `content-pack/source-verification.md`.
