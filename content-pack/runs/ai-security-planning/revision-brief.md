@@ -14,7 +14,7 @@ R06–R10, dated 2026-12-20 with authority course author, refine 01–06 and sha
 
 Keep every baseline concept, example, caveat, visual meaning and practical outcome, or record its explicit author-visible disposition under CP-01. Rebuild 01, 02, 03, 04, 05, 07, 09 and 10 from scratch, using the existing decks as sources. Keep and revise 08 and 11. Produce complete slide-order companions in every rebuild and complete them in the two revisions.
 
-Remove: no blanket removal authority. The 07 design maps theory topics to retained explanations and existing 08 practice. A clear factual correction records its evidence under R03; a removal or replacement needs a dated author disposition.
+Remove: no blanket removal authority. The 07 design maps theory topics to retained explanations and existing 08 code demonstrations. A clear factual correction records its evidence under R03; a removal or replacement needs a dated author disposition.
 
 Add: integrate the approved AI additions into each content plan, resolve inherited covers/titles/claims and apply the shared standards throughout each rebuild. Keep 09 free of AI additions and 10 limited to assisted triage and handling. New 06 is a lecture deck. Pilot 03 first, then 06; schedule the rest after author review of the pilot. Q15b retains pacing.
 
@@ -26,7 +26,7 @@ Reusable evidence is limited to verified source identities, hashes and source re
 
 08 must execute the whole notebook and all demonstrations end to end. 11 must execute every demonstration and Lab 08 using The Sleuth Kit and Autopsy on a recorded evidence image. Follow `references/labs-and-notes.md` in the installed package: record versions, environment, input hashes, literal steps, outputs, failures, repairs and cleanup. Match observed outputs to slides, companions and the lab. Route explanation/output mismatches to the content writer and runtime/setup failures to the builder. Missing required execution blocks acceptance.
 
-Keep the approved theme and closing conventions. Bridges follow the outline: 03 → 04, with later application in 06; 07 concepts → 08 practice; 10 incident response → 11 evidence.
+Keep the approved theme and closing conventions. Bridges follow the outline: 03 → 04, with later application in 06; 07 concepts → 08 code demonstrations; 10 incident response → 11 evidence.
 
 ## Boundaries and completion
 

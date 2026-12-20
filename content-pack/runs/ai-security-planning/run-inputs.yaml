@@ -107,7 +107,7 @@ restructure:
   mapping: content-pack/restructure-map.md
   ownership: Sole planning writer now; supervisor later owns exact renames/indexes; deck runs own their content
     and row fragments
-  handoffs: 03 threat modeling → 04 boundaries → 05 input/output → 06 lecture; 07 concepts → 08 practice; 09 no
+  handoffs: 03 threat modeling → 04 boundaries → 05 input/output → 06 lecture; 07 concepts → 08 code demonstrations; 09 no
     AI; 10 assisted triage/handling; 11 evidence
   validation: Eleven unique deck numbers; eight existing lab identities; eight rebuilds/two revisions/one new lecture;
     preserved hashes and complete disposition maps; strict validation

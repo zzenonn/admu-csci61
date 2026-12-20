@@ -120,7 +120,7 @@ Add only a brief model-file signing/provenance application beside old slides 30�
 
 Visual: reuse signature relationships with “model artifact” as a short example. No model deployment demonstration or new signing lab.
 
-Sources: BASE-06; OWASP-SUPPLY. Existing crypto labs remain: Lab 02 hashes/passwords, Lab 04 JWT ECDSA and Lab 05 RC4. Next 08 exercises signatures; revisit model provenance in 11. Decision A08/R03. The rebuild resolves the placeholder/title issue and keeps crypto concepts in 07 while directing practice to 08. Its design records keep/move decisions per topic for author review.
+Sources: BASE-06; OWASP-SUPPLY. Existing crypto labs remain: Lab 02 hashes/passwords, Lab 04 JWT ECDSA and Lab 05 RC4. Next 08 demonstrates signatures in code; revisit model provenance in 11. Decision A08/R03. The rebuild resolves the placeholder/title issue and keeps crypto concepts in 07 while directing code demonstrations to 08. Its design records keep/move decisions per topic for author review.
 
 ## 08 — Cryptography Hands-On (old 07)
 
@@ -130,7 +130,7 @@ Preserve: old slides 1–14 setup/classical ciphers/XOR/one-time pad; 15–32 bl
 
 Add a brief model-artifact interpretation beside signature slides 49–50 (`sign-v`, `sign`). A changed byte must fail verification in the existing signature example; the model analogy is conceptual unless separately executed. Preserve the meaning of the existing code examples, outputs and notebook; no seatwork is restored. Execute the notebook and all demos end to end in a recorded environment before acceptance; compare observed outputs and expected invariants with the slides, repair mismatches, and retain the evidence. No new model download, training or model-specific code exercise.
 
-Sources: BASE-07; NOTEBOOK-07; OWASP-SUPPLY. Practical: preserve the notebook and existing crypto labs. Next 09 applies controls to communication; revisit the signature caveat in 11. Decisions A08/R04/R11; the 07 keep/move map identifies the existing 08 practice destinations. Complete the companion in this revision.
+Sources: BASE-07; NOTEBOOK-07; OWASP-SUPPLY. Practical: preserve the notebook and existing crypto labs. Next 09 applies controls to communication; revisit the signature caveat in 11. Decisions A08/R04/R11; the 07 keep/move map identifies the existing 08 demonstration destinations. Complete the companion in this revision.
 
 ## 09 — Network Security (old 08)
 

@@ -18,7 +18,7 @@ One writer owns affected content-pack, 03/04/06 and shared restructure planning,
 
 ## Teaching connections
 
-03 threat models → 04 trust boundaries → 05 input/output → 06 application lecture → 07 crypto concepts → 08 practice → 09 networks → 10 operations → 11 evidence. Preserve 09’s network-only scope and 10’s assisted-triage/handling-only AI additions. The 07 design records per-topic keep/move decisions and every rebuild supplies its slide-order companion.
+03 threat models → 04 trust boundaries → 05 input/output → 06 application lecture → 07 crypto concepts → 08 code demonstrations → 09 networks → 10 operations → 11 evidence. Preserve 09’s network-only scope and 10’s assisted-triage/handling-only AI additions. The 07 design records per-topic keep/move decisions and every rebuild supplies its slide-order companion.
 
 Apply upward renumbering from old 10 down to 06 before new 06. Review metadata, visible and speaker text, notes, notebook markdown, indexes and handoffs through exact references. Keep historical source/evidence identities and account for every source concept or approved disposition.
 

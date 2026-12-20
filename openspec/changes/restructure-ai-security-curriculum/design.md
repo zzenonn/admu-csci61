@@ -14,7 +14,7 @@ Use the exact table in `content-pack/restructure-map.md` as the single canonical
 
 The supervisor owns the later rename transaction and shared indexes. Rename old 10→11 down through 06→07 before new 06 occupies its path; the crypto notebook shifts 07→08. Labs 01–08 and the Lab 08 evidence bundle keep their paths. No global numeric replacement is used.
 
-Eight converted decks are rebuilt from scratch: 01, 02, 03, 04, 05, 07, 09 and 10. Each integrates its approved additions and completes a companion; every baseline concept is retained or explicitly disposed under CP-01. Standards, cover/title and inherited-claim repairs are part of each rebuild. 07 records the per-topic keep/move allocation to existing 08 practice. Network remains free of AI content and Security Operations adds assisted triage/handling only.
+Eight converted decks are rebuilt from scratch: 01, 02, 03, 04, 05, 07, 09 and 10. Each integrates its approved additions and completes a companion; every baseline concept is retained or explicitly disposed under CP-01. Standards, cover/title and inherited-claim repairs are part of each rebuild. 07 records the per-topic keep/move allocation to existing 08 code demonstrations. Network remains free of AI content and Security Operations adds assisted triage/handling only.
 
 Keep 08 and 11 for revision, with full companions and recorded execution. 08 executes the notebook and every demo end to end; 11 executes all demos and Lab 08 on a recorded evidence image. The package’s labs-and-notes contract governs actual outputs and environments. Deck 06 is lecture-only.
 

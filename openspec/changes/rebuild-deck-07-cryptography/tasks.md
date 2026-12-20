@@ -13,8 +13,8 @@ These are future production tasks. The approved pass is planning only; all tasks
 - [ ] 2.2 Write a new canonical slide plan with stable IDs, assertions, kickers, editable visual intent, sources and speaker notes; verify approved concepts and additions form a connected flow (DD-01–DD-03, D07-03).
 - [ ] 2.3 Integrate the brief model-signature example beside old 30–31; verify trusted-key integrity/origin and the explicit safe-behavior limitation. (D07-01; content writer and academic review).
 - [ ] 2.4 Resolve the p54 title/diagram-label issue and source-backed signature corrections, including the inherited encrypt-the-hash generalization. Preserve cryptanalysis meaning. Verify the correction record, authoritative source support and preserved meaning in the plan and companion (CA-01, CP-01).
-- [ ] 2.5 Complete the per-topic 07/08 keep/move map with item-level destinations; verify concepts remain in 07 and named practice destinations exist in 08 without a silent omission or new exercise (D07-04).
-- [ ] 2.6 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer (CA-03, DD-07).
+- [ ] 2.5 Complete the per-topic 07/08 keep/move map with item-level destinations; verify concepts remain in 07 and named demonstration destinations exist in 08 without a silent omission, new demonstration or student exercise (D07-04).
+- [ ] 2.6 Produce the full lecture companion in slide order and recap–End closing; verify every planned slide has explanations, caveats, sources and the correct next/revisit pointer, and that slides, speaker notes and companion ask nothing of students (CA-03, DD-07, DD-09).
 
 ## 3. Construct and evaluate the rebuilt deck
 
