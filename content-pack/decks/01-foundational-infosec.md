@@ -20,30 +20,30 @@ Course framing -> CIA triad -> confidentiality (with training-data leakage) -> i
 | 8 | `conf-covert-channels` | Confidentiality | Covert channels move information through features not meant for communication. | yes |
 | 9 | `conf-display-protection` | Confidentiality | Displayed and printed data needs protection too. |  |
 | 10 | `conf-breach-effects` | Confidentiality | Confidentiality breaches can cause legal, financial and reputational harm. |  |
-| 11 | `conf-policy-access` | Confidentiality | Confidentiality starts with policy and access control. |  |
+| 11 | `conf-policy-access` | Confidentiality | Confidentiality starts with policy and access control. | yes |
 | 12 | `conf-hiding-methods` | Confidentiality | Encryption, masking, obfuscation and tokenization hide data differently. |  |
 | 13 | `conf-tokenization-flow` | Confidentiality | Tokenization lets a merchant keep a token instead of the card number. | yes |
 | 14 | `conf-ai-leakage-intro` | Confidentiality: AI example | AI models can expose sensitive data from their training. |  |
 | 15 | `conf-ai-leakage-flow` | Confidentiality: AI example | Training-data leakage is a confidentiality loss through model output. | yes |
 | 16 | `conf-key-points` | Confidentiality | Confidentiality is one part of an interrelated triad and begins with policy. |  |
-| 17 | `int-definition` | Integrity | Integrity keeps information and its processing accurate and trustworthy. |  |
-| 18 | `int-authenticity-reliability` | Integrity | Integrity supports authentic and reliable records. |  |
+| 17 | `int-definition` | Integrity | Integrity keeps information and its processing accurate and trustworthy. | yes |
+| 18 | `int-authenticity-reliability` | Integrity | Integrity supports authentic and reliable records. | yes |
 | 19 | `int-breach-types` | Integrity | Unauthorized changes come from intent, accident or transmission errors. |  |
 | 20 | `int-breach-effects` | Integrity | Integrity breaches can endanger lives, equipment and contracts. |  |
-| 21 | `int-separation-of-duties` | Integrity | Separation of duties prevents one person completing a sensitive task alone. |  |
-| 22 | `int-check-values` | Integrity | Integrity checks add a computed value that reveals change. |  |
+| 21 | `int-separation-of-duties` | Integrity | Separation of duties prevents one person completing a sensitive task alone. | yes |
+| 22 | `int-check-values` | Integrity | Integrity checks add a computed value that reveals change. | yes |
 | 23 | `int-error-checks-table` | Integrity | Four simple checks detect accidental changes to data. | yes |
 | 24 | `int-hash-function` | Integrity | A cryptographic hash function turns any input into a fixed-length digest. | yes |
 | 25 | `int-password-storage` | Integrity | Salted password hashing protects stored password records. |  |
 | 26 | `int-password-flow` | Integrity | Login recomputes the salted hash and compares it with the stored value. | yes |
-| 27 | `int-signature-concept` | Integrity | A digital signature binds a document to the signer's private key. |  |
+| 27 | `int-signature-concept` | Integrity | A digital signature binds a document to the signer's private key. | yes |
 | 28 | `int-signature-flow` | Integrity | Verification checks a document against the signer's public key. | yes |
-| 29 | `int-code-signing` | Integrity | Code signing lets a system verify a patch before installing it. |  |
+| 29 | `int-code-signing` | Integrity | Code signing lets a system verify a patch before installing it. | yes |
 | 30 | `int-ai-poisoning-intro` | Integrity: AI example | Poisoned training data corrupts what a model learns. |  |
 | 31 | `int-ai-poisoning-flow` | Integrity: AI example | Data poisoning is an integrity loss in the training data and the model. | yes |
 | 32 | `int-enforcement-controls` | Integrity | Policy, access control, validation, audit and WORM storage enforce integrity. |  |
 | 33 | `int-key-points` | Integrity | Integrity protects information and processing in storage and in transit. |  |
-| 34 | `avail-definition` | Availability | Availability means resources are accessible when they are needed. |  |
+| 34 | `avail-definition` | Availability | Availability means resources are accessible when they are needed. | yes |
 | 35 | `avail-intentional-causes` | Availability | Deliberate attacks and sabotage interrupt availability. |  |
 | 36 | `avail-other-causes` | Availability | Mistakes, failures and natural events also interrupt availability. |  |
 | 37 | `avail-loss-effects` | Availability | Lost availability can threaten lives, operations and contracts. |  |
@@ -56,7 +56,7 @@ Course framing -> CIA triad -> confidentiality (with training-data leakage) -> i
 | 44 | `cia-ai-map` | CIA triad | Each AI example maps to the same property as a familiar one. | yes |
 | 45 | `nr-definition` | Non-repudiation | Non-repudiation links an action to a specific identity with proof. |  |
 | 46 | `nr-breaches-effects` | Non-repudiation | Non-repudiation fails when the identity link is missing or false. |  |
-| 47 | `nr-evidence-chain` | Non-repudiation | Non-repudiation needs an unbroken chain from identity to protected evidence. | yes |
+| 47 | `nr-evidence-chain` | Non-repudiation | Certificate-based non-repudiation needs an unbroken evidence chain. | yes |
 | 48 | `nr-ensuring-controls` | Non-repudiation | Unique IDs, signatures, protected logs and PKI provide the evidence. |  |
 | 49 | `nr-limits` | Non-repudiation | Signatures and blockchains prove which key acted, not who held it. |  |
 | 50 | `nr-key-points` | Non-repudiation | Non-repudiation protects every party to an electronic transaction. |  |
@@ -176,7 +176,7 @@ Verification details, exact passages and limits: `/home/hermes/work/csci61/d01/r
 |---|---|
 | D01-01 | Four AI units above, each in its CIA section with asset, property, effect and controls; consolidated in `cia-ai-map`. |
 | D01-02 | All 47 baseline identities mapped item by item in the preservation JSON; every pNN appears in a slide's `baseline_ids`. |
-| D01-03 | Unique cover title; assertion titles with kickers; 14 native figures and tables each introduced on the preceding slide; recap with three takeaways, exact `Next: security governance principles` and `Revisited later: AI security (06)`; End 'Thank you'. Companion drafted after construction from these notes. |
+| D01-03 | Unique cover title; assertion titles with kickers; 22 native figures and tables each introduced on the preceding slide; recap with three takeaways, exact `Next: security governance principles` and `Revisited later: AI security (06)`; End 'Thank you'. Companion drafted after construction from these notes. |
 | CA-01, CA-04 | Every claim cited in notes by source ID and section; no provenance wording in teaching text. |
 | CA-02 | Examples labelled hypothetical or illustrative; no measured results claimed. |
 | DD-01-DD-03, VE-01 | One message per slide; titles read as an argument; figure introductions; native editable diagrams with label/line-style encodings. |
@@ -194,6 +194,10 @@ Applied wording and sequence repairs: hedged leakage conditions and AI defined v
 - `int-error-checks-table` speaker notes: check-digit claim now 'helps detect typing errors' with GS1-CHECK; source_ids add GS1-CHECK. Visible text unchanged.
 - `avail-enforcement` speaker notes: cross-training supported by SP800-34R1 §3.4.6 (alternate trained teams); source_ids add SP800-34R1. Visible text unchanged.
 - SP800-63B4 edition date recorded as July 2025 (NIST CSRC publication record).
+
+## Candidate-1 repairs (2026-12-20)
+
+Figure previews added before conf-policy-access, int-definition, int-authenticity-reliability, int-separation-of-duties, int-check-values, int-signature-concept, int-code-signing and avail-definition; covert-channel label, tokenization legend, check-match meaning, salt expectation, password-flow arrows, poisoning legend, signature transition, repudiation effects, PKI-scoped evidence chain and identity-binding wording repaired. See run-1/content-repair-2.md.
 
 ## Open source items
 
