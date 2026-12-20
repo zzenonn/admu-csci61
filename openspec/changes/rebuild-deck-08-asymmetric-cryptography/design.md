@@ -1,47 +1,59 @@
-# Design: Revise 08 Cryptography Hands-On
+# Design: Rebuild 08 Asymmetric Cryptography and Cryptographic Implementation
 
 ## Context
 
-BASE-07 had 66 slides at integrated baseline `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e`. The author removed the encrypt-and-sign seatwork slide and its notebook cells on `main` in `b4159d3` (R11, 2026-12-20), leaving 65 slides. The author's `16f73e2` on `main` (same date) then removed the notebook's “Exercise: encrypt an image with ECB and CBC” cells (zero-based 21–22; 68 → 66 cells), the `ecb-image` note pointing to that exercise and the `openssl` note's “Try -showcerts” instruction. `content-pack/baseline-verification.md` records the post-removal identities; the revision starts from `16f73e2`. The deck becomes 08 through the exact restructure map. R04 (2026-12-16, course author) selects revision of the retained deck with execution testing. Prior evaluated candidate and production run: none supplied; existing files are preservation sources.
+R17 (2026-12-20, course author; Q30) replaces the planned revision of the hands-on deck with a rebuild. 08 draws on BASE-06 (66 slides, `a747b8a`), BASE-07 (65 slides at `16f73e2`) and NOTEBOOK-07 (66 cells at `16f73e2`). The author's `b4159d3` removed the seatwork slide and cells (R11). `16f73e2` removed the image exercise and student-directed notes; it is on `main` and not merged here. Production reads the `16f73e2` identities in `content-pack/baseline-verification.md`. Prior evaluated candidate and production run: none.
 
 ## Goals / Non-Goals
 
-Keep the deck’s teaching structure and practical outcomes, add the approved AI examples and complete the companion. Acceptance requires observed practical evidence. This pass is planning only: no notebook, demonstration, lab, renderer, judge or server is run.
+Goal: a fresh deck that teaches public-key cryptography, key exchange, PKI, key management, implementation and post-quantum cryptography with code and breaks in the flow; a brief model-signing application; a complete companion; a recorded demonstration notebook.
+
+Non-goals: classical and symmetric material (07); seatwork, exercises or prompts (R17, DD-09); pass-the-hash, Kerberos and ransomware (R17); model downloads or training (A08); any prediction of when a large quantum computer will exist.
+
+This authorization is planning only: one writer, no subagents, construction, rendering, judges, notebooks or servers.
 
 ## Decisions
 
-Keep the existing signature code and briefly connect it to model-file integrity/provenance beside sign-v/sign. Label the model analogy conceptual and distinguish trusted origin/integrity from safe behavior. Preserve all classical ciphers, XOR/OTP, block modes, hashes/HMAC/passwords, public-key/hybrid examples, key exchange, PKI and key management. The removed `seatwork` identity has a dated author disposition (R11) and is neither restored nor replaced. The `ecb-image` slide keeps its pre-rendered ECB/CBC images as a demonstration; the removed notebook exercise is not restored.
+**Content plan.** `content-pack/decks/08-asymmetric-cryptography.md` defines units D08-U01–U58 and hidden slides D08-H1–H7, each with sources, claim IDs and its demonstration invariant. Production turns units into stable slide IDs and keeps the mapping.
 
-R12 (2026-12-20, course author) applies DD-09. Slides and notes present code with captured output and name the notebook path; they do not ask students to run code. Rewrite the remaining baseline wording: `agenda` notes “code students run in the notebook” describe the notebook code; `speed-code` notes “Run it in the notebook; your numbers will differ” state that timings vary by machine; the `end` “Questions?” wording waits for Q26.
+**Coverage.** The shared `07-08-coverage-map.md` assigns every source item to 07 or 08 or records its disposition; D08-02 checks the 08 half.
 
-Keep notebook, code and practical learning outcomes; execution may require source-backed corrections, which remain visible in the preservation diff. No model download, training, model-specific code exercise or other student deliverable is added.
+**Topic pattern.** As in 07 (D08-05). Shell demonstrations are recorded cells with command, version, exit status, output and capture time.
 
-Apply the whole-deck shared standards through scoped revisions to the retained deck. Keep source slide IDs where possible and map all changed content. The full companion is completed during this revision under answered Q8. Use the pinned DISCS theme and course numeric contrast profile; proposed title-bar contrast is 5.039:1. Inherited claims receive the same source checks as new claims.
+**Attack demonstrations.** Each break has an invariant asserted in the notebook: textbook RSA is deterministic and `c · 2^e` decrypts to 2m; OAEP randomizes and rejects the modified ciphertext; PSS rejects a changed document and a flipped signature bit; the man in the middle shares a different key with each party, and signing the shares stops it; expired, wrong-name and untrusted-issuer certificates fail validation with their reasons; an early-exit comparison reveals the matching prefix length, which `compare_digest` does not; a changed artifact byte or an untrusted key fails model-signature verification.
+
+**Corrections.** Old p16/p18 (key-pair rule per scheme), p21/p30/p31/`sign-v` (signing is not encrypting a hash in general; Q16), p37 (non-repudiation limits), p42 (DES under generation), p45 (cryptoperiod reasons), p34 (rewritten as a statement under R12) and the `upgrade` rows, each with its claim in the coverage map.
+
+**PQC.** The visible slides answer the author's learning goals: what post-quantum cryptography is, why it matters and what makes it difficult, technically and for a business. The mechanics are on hidden slides (`"hidden": true`) reached by element links and linked back to their originating slides. Because PDF export drops hidden slides, the linking slides' notes and companion entries carry the same explanation (`08-pqc-background.md` §7). Timeline facts come from the final NIST IR 8547 (October 2026), not its 2024 draft. Resource estimates are dated and attributed. The size comparison is measured with real tooling at build: OpenSSL 3.5 or later or another verified implementation, with commands verified at preflight; the planning host's OpenSSL 3.0.13 cannot run it. The N = 15 Fourier distribution is a labelled classical simulation.
+
+**Certificates.** The ateneo.edu chain is re-captured at build, and its dates and issuers come from that capture. Failing-certificate cases use a trust store built in the notebook, so no external CA misbehaviour is needed.
+
+**Model signing.** A brief application after PQC: a signature over a small generated artifact file verifies; a changed byte and an untrusted key both fail. The limit is stated: verification shows which key signed these bytes, not that the model behaves safely. Forward link to 11.
+
+**Notebook and labs.** One demonstration notebook, `notebooks/08_asymmetric_cryptography.ipynb`, in slide order (Q31 default), with an instructor-facing header. Lab 04 is named with its path and coverage.
+
+**Budget.** 64 visible slides (60–68) plus 7 hidden: about two 50–60 minute sessions or one 90-minute block, with the hidden slides optional depth. Pacing stays Q15b.
+
+**Theme.** Pinned DISCS theme `273a19dfb8c749415a5aeb84ad8e5ffc51cc7c39`. Hidden slides and links are native Bento features; `check.py` reports broken links and RT-03 covers link navigation.
 
 ## Execution evidence contract
 
-Follow `.agents/skills/spec-driven-decks/references/labs-and-notes.md`. Bind an exclusive environment and record OS/release, architecture/CPU features, vCPU/RAM/disk, exact software versions, privileges, working directories, network needs, input hashes and inherited state. Check official stack compatibility and download availability/integrity. Run documented learner steps in order as the documented user; draft observed notes from retained transcripts. Record failures and only the fixes actually verified. A remote guest does not establish a local installer or hypervisor test.
-
-Run `notebooks/08_cryptography_hands_on.ipynb` (source identity NOTEBOOK-07) from a clean kernel in cell order, including its imports/setup and all teaching cells, then execute every demo presented on the slides or in notes that the notebook does not cover. Record Python/Jupyter, cryptographic library and command-line tool versions and the exact dependencies used. Bind each cell/demo to its slide IDs and claim.
-
-Retain code/input hashes, all commands and cell outputs, stdout/stderr, exit status and timestamps. Check expected nonempty outputs and cryptographic invariants: round trips, mode/tamper effects, hash/HMAC comparisons and signature changed-byte rejection. Record random values and generated keys/IVs as variable; specific displayed excerpts must come from retained observations, and the claimed relationship must match the slides. Timings remain observations of the recorded environment. Repair stale or incorrect outputs with their code, slide and companion explanations, then rerun affected steps and the full notebook from a clean kernel before acceptance.
-
-Compare actual observations with the slide/lab/companion claims. Route factual, semantic and output-interpretation mismatches to the content writer; runtime/setup/tool failures to the builder; mixed findings to content first. Update slides, speaker notes, companion and practical instructions together, check neighbouring claims and rerun affected execution. Missing required execution is UNKNOWN; demonstrated mismatches are findings. Both prevent acceptance until resolved under the frozen policy. No execution evidence exists from this planning pass.
+Follow `.agents/skills/spec-driven-decks/references/labs-and-notes.md`. Bind an exclusive environment and record OS/release, architecture, CPU, RAM, Python/Jupyter, pyca/cryptography and OpenSSL versions, network use, input hashes and working directory. Run NB08 from a clean kernel in slide order, assert every invariant, retain cell outputs, stdout/stderr, exit states and timestamps, and bind each result to its slide and companion entry. Label random values as varying and compare displayed excerpts with the retained run. Repair mismatches together with slides, notes and companion, then rerun the affected cells and the whole notebook. Missing execution is UNKNOWN and blocks acceptance. No execution evidence exists from this planning pass.
 
 ## Risks / Trade-offs
 
-Stale outputs or assumed environments → execute the entire required procedure and map every result. Nondeterministic values → label variable fields and verify claimed invariants against retained observations. Unsupported tools or unavailable evidence → the assigned verifier investigates within budget and escalates version/tool or unavailable-evidence decisions under Q13. Required evidence remains mandatory at every severity.
+Tool availability for PQC → require OpenSSL 3.5 or later or another verified implementation, and stop with an author question if none is available (Q29). Live-site drift → capture at build with its date. Fast-moving PQC sources → recheck IR 8547, the HQC and FN-DSA status and the drafts at freeze. Hidden content lost in PDF → notes and companion carry it, and judges check both. Oversized deck → keep hidden slides optional and visible units within 60–68.
 
 ## Migration Plan
 
-Schedule after author review of 01–03, which R16 (2026-12-20) released together in place of the 03-only pilot; 06 follows them. The supervisor applies the exact old/new path map once before this revision. The deck run owns `slides/08_cryptography_hands_on.bento.html`, `notes/08_cryptography_hands_on.md`, its plan/assets/screenshots, practical repairs and D08 rows. The notebook becomes notebooks/08_cryptography_hands_on.ipynb. Bind a fresh production branch/worktree, evidence directory and budget before launch; retain prior source and execution records. Only source hashes are reusable now; any later transcript reuse needs identical commands, inputs, versions, environment and claims.
+Schedule after the author reviews 01–03 (R16); 06 follows. The series renumbering moves old crypto files to interim paths; rebuilt 08 takes its new slug, and retiring the old files is Q32 (`content-pack/restructure-map.md`). The run owns its deck, notes, notebook, assets, screenshots and D08 rows. The production branch, worktree, evidence directory and budget are bound before launch; only source hashes are reusable now.
 
 ## Review and completion
 
-Freeze expanded scopes, editions, environment, rubric and policy. Run all deterministic checks and fresh visual/academic review of the exact candidate and complete companion, including execution transcripts. Repair every clear finding within scope, including P2s with P0/P1s; deduplicate underlying defects across judges while keeping every affected ID and source reference.
+All six shared capabilities and D08-01–D08-12 apply. Expand `orchestration/verification-scopes.yaml` to actual visible and hidden slide IDs, link pairs, claims, notebook cells and companion entries. Run all deterministic checks and fresh visual/academic review of the exact candidate, companion, coverage map and execution record. Repair every clear finding within scope, including P2s with P0/P1s; deduplicate underlying defects and keep every affected ID.
 
-Follow `orchestration/termination-policy.yaml` and its one `final_p2_pass` after acceptance. The approved Q14 48-invocation/90-minute budget includes six invocations/ten minutes for that pass and one invocation/five minutes for goldfish/reporting. Freeze Q14-approved values; execution preparation may require a separately authorized bounded allowance. Keep the accepted candidate unless all final-pass checks, targeted fresh reviews and preservation conditions pass. Record the selected deliverable, unfinished clear fixes and stopping bounds. Goldfish follows repairs and remains report-only. Only author decisions enter `content-pack/questions.md`.
+Follow `orchestration/termination-policy.yaml` and its one `final_p2_pass` after acceptance: the approved 48 invocations and 90 minutes include six invocations/ten minutes for that pass and one invocation/five minutes for goldfish/reporting (Q14). Execution preparation may need a separately authorized allowance. Only author decisions enter `content-pack/questions.md`.
 
 ## Open Questions
 
-Q11 source editions, Q15b pacing, Q28 demonstration images and Q29 execution environments remain open where applicable; Q12–Q14 and Q18 were answered on 2026-12-20 (R16). Q10 remains a separate lab-index decision. Revision mode, completed notes and mandatory execution are already decided; production authority is still separate. Planning validation: `openspec validate --all --strict`.
+Q26 (End wording), Q29 (environment, including OpenSSL 3.5+), Q31 (notebook split, default planned), Q32 (retiring old files), Q33 (p62 DNN bullet), Q11 and Q15b remain open where applicable. Planning validation: `openspec validate --all --strict`.

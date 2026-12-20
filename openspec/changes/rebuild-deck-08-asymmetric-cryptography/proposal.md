@@ -1,28 +1,31 @@
-# Proposal: Revise 08 Cryptography Hands-On with execution evidence
+# Proposal: Rebuild 08 Asymmetric Cryptography and Cryptographic Implementation
 
 ## Why
 
-The existing signature code provides a concrete analogy for verifying model artifacts.
+R17 (2026-12-20, course author; Q30) integrates theory and code: “Instead of talking about it theoretically and then hands-on, we integrate the theory and hands-on together.” The old hands-on deck stops being a separate practice deck. 08 becomes Asymmetric Cryptography and Cryptographic Implementation and is rebuilt from scratch instead of revised. This change was `revise-deck-08-model-signing`; it is renamed to keep its history.
 
 ## What Changes
 
-- Briefly relate existing signature slides 49–50 to model-file integrity and provenance.
-- Retain the deck, notebook, code and practical outcomes; complete the companion and correct verified mismatches with recorded evidence. Add no model download or training exercise.
-
-- Keep and revise the existing deck; execute the full notebook and every demonstration end to end and verify observed outputs against the slides and companion before acceptance.
+- **BREAKING**: retitle 08 and rebuild it from BASE-06, BASE-07 and NOTEBOOK-07 through `content-pack/decks/07-08-coverage-map.md`, replacing the R04 revision plan.
+- Follow concept → diagram → code with real captured output → the attack that breaks the naive version → takeaway for each topic.
+- Public key (RSA by hand, textbook-RSA malleability and OAEP, signatures described correctly, PSS, hybrid encryption, non-repudiation limits); key exchange with a man-in-the-middle demonstration; PKI with a build-time chain capture, revocation and failing certificates (Lab 04 link); key management, randomness and key derivation; implementation attacks and current practice.
+- Post-quantum cryptography: visible slides on what changes, Shor and Grover at concept level, harvest now/decrypt later, the NIST standards and the final IR 8547 timeline, hybrid TLS, a measured size comparison and the business case; seven hidden slides for the mechanics, linked both ways, with the explanation repeated in the notes because PDF export drops hidden slides. Background: `content-pack/decks/08-pqc-background.md`.
+- Model signing and provenance as a brief application (A08), moved here from 07, with a forward link to 11.
+- A recap with the handoff to 09, a demonstration notebook executed at build and a full companion.
+- Remove pass-the-hash, Kerberos attacks and ransomware (R17).
 
 ## Capabilities
 
 ### New Capabilities
 
-- `deck-08-cryptography-hands-on`: 08 Model artifact signature interpretation.
+- `deck-08-asymmetric-cryptography-and-implementation`: the rebuilt 08 scope, its demonstrations and acceptance. Renamed from the unaccepted `deck-08-cryptography-hands-on` plan.
 
 ### Modified Capabilities
 
-None. The repository has no accepted OpenSpec capabilities. Existing-deck revisions introduce specifications for preserved baseline content plus the approved additions; ADDED requirements do not imply that the old decks are new.
+None; no accepted capabilities exist.
 
 ## Impact
 
-Future new 08 after renaming old 07 and its notebook. R04 requires execution of the notebook and every demo before acceptance.
+Future `slides/08_asymmetric_cryptography.bento.html`, `notes/08_asymmetric_cryptography.md`, `notebooks/08_asymmetric_cryptography.ipynb` (Q31), editable visual sources and fresh screenshots of visible and hidden slides. The build environment needs OpenSSL 3.5 or later (or another verified implementation) and network access for the chain capture (Q29). Old files' retirement is Q32. Lab 04 keeps its path.
 
-Authority: A08/R04, 2026-12-16, course author. R11 (2026-12-20, course author) records the seatwork slide and notebook cells removed from `main` in b4159d3; the revision preserves no seatwork and adds no student deliverable. 16f73e2 (same date and authority) removed the notebook's image exercise and student-directed notes wording; R12 applies DD-09 so slides and notes ask nothing of students. This change contains planning artifacts only. Implementation tasks remain unchecked; production choices are in `content-pack/questions.md`. Shared standards, the profile, outline, source inventory and verification map apply.
+Authority: R17 (2026-12-20, course author), superseding R04 for 08 and moving A08's model-signing example from 07 to 08. Schedule after the author reviews 01–03 (R16). This change contains planning artifacts only; all tasks remain unchecked.
