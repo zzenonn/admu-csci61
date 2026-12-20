@@ -568,7 +568,7 @@
       ],
       "disposition": "keep",
       "reason": "All four kept in a native table with the explicit limit that attackers can recompute them.",
-      "source_evidence": "SP800-12R1 §§7.3.3.2, 9.1.2, glossary; SP800-53R5 SI-7; IRS-P1220 Part B §7 (control totals). Check digit: no primary source retrieved (gap).",
+      "source_evidence": "SP800-12R1 §§7.3.3.2, 9.1.2, glossary; SP800-53R5 SI-7; IRS-P1220 Part B §7 (control totals); GS1-CHECK (check digit helps confirm barcode-number integrity).",
       "destination_slide_ids": [
         "int-check-values",
         "int-error-checks-table"
@@ -909,8 +909,8 @@
         }
       ],
       "disposition": "keep",
-      "reason": "All kept; cross-training explained as practice (no primary quotation).",
-      "source_evidence": "SP800-53R5 CP-2, CP-8(2), AC-6; SP800-12R1 §7.2.2.2.",
+      "reason": "All kept; cross-training explained as preparing more than one person for each critical task, supported by NIST guidance on alternate trained teams.",
+      "source_evidence": "SP800-53R5 CP-2, CP-8(2), AC-6; SP800-12R1 §7.2.2.2; SP800-34R1 §3.4.6.",
       "destination_slide_ids": [
         "avail-enforcement"
       ],

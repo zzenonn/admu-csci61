@@ -155,7 +155,7 @@ p47's audience-directed sentence is rewritten as presented material under R12. L
 | SP800-12R1 | NIST SP 800-12 Rev. 1, An Introduction to Information Security, June 2017 |
 | SP800-53R5 | NIST SP 800-53 Rev. 5, Security and Privacy Controls (OSCAL catalog release 5.2.0) |
 | NIST-GLOSSARY | NIST CSRC Glossary entries (covert channel, covert timing/storage channel, need-to-know, separation of duty, salt, hash function, digital signature, non-repudiation, public key infrastructure, denial of service, failover, fault tolerance) |
-| SP800-63B4 | NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (2025), §3.1.1.2 |
+| SP800-63B4 | NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management, July 2025, §3.1.1.2 |
 | FIPS-186-5 | NIST FIPS 186-5, Digital Signature Standard, February 2023 |
 | FIPS-180-4 | NIST FIPS 180-4, Secure Hash Standard, August 2015 |
 | NIST-AML | NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations, March 2025 |
@@ -165,6 +165,8 @@ p47's audience-directed sentence is rewritten as presented material under R12. L
 | LII-WEX | Legal Information Institute, Cornell Law School, Wex: due care, due diligence, negligence, reasonable person (reviewed 2025) |
 | PH-CIVIL-CODE | Republic Act No. 386, Civil Code of the Philippines (1949), Articles 1173 and 2176 |
 | IRS-P1220 | IRS Publication 1220 (Rev. 5-2026), Specifications for Electronic Filing of Forms 1097, 1098, 1099, 3921, 3922, 5498 and W-2G |
+| GS1-CHECK | GS1 US, Check Digit Calculator (web page, retrieved 2026-12-20) |
+| SP800-34R1 | NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, May 2010, §3.4.6 |
 
 Verification details, exact passages and limits: `/home/hermes/work/csci61/d01/run-1/sources/content-source-register.md`.
 
@@ -187,9 +189,16 @@ Verification details, exact passages and limits: `/home/hermes/work/csci61/d01/r
 
 Applied wording and sequence repairs: hedged leakage conditions and AI defined visibly; qualified FIPS 199 public-content example; authenticity defined and non-repudiation deferred to its section; cryptographic hash with trusted reference digest; salted hashing as recommended practice; publisher identity via trusted certificate; poisoning stated as possible, data origin in plain words; availability causes split into intentional and other causes with visible definitions of DoS, DDoS, malware and ransomware; rate limits, quotas, continuity and recovery defined; replication illustration hedged; PKI spelled out and blockchain defined before its limits; detectable changes to signed transactions; due diligence anchored to NIST SP 800-12 Rev. 1; negligence liability depends on applicable law, anchored to the Philippine Civil Code; leadership accountable for oversight; all bullets declarative.
 
+## Source reconciliation (companion stage, 2026-12-20)
+
+- `int-error-checks-table` speaker notes: check-digit claim now 'helps detect typing errors' with GS1-CHECK; source_ids add GS1-CHECK. Visible text unchanged.
+- `avail-enforcement` speaker notes: cross-training supported by SP800-34R1 §3.4.6 (alternate trained teams); source_ids add SP800-34R1. Visible text unchanged.
+- SP800-63B4 edition date recorded as July 2025 (NIST CSRC publication record).
+
 ## Open source items
 
-- Check digits: no primary source retrieved (GS1 and ISO/IEC 7812 pages returned 403); explanation kept basic and hedged ('most common typing mistakes').
-- Cross-training: explained as practice; no NIST control text quoted.
 - Life safety first: course principle; FIPS 199 supports only the severity ranking.
-- SP 800-53 Rev. 5 cited from the OSCAL catalog release 5.2.0; control text is identical in substance to the published Rev. 5 PDF but the PDF itself was not re-read.
+- Replication propagating deletions or corruption: reasoning from SP 800-53 CP-9(6) mirroring, hedged as 'may'.
+- OWASP 2025 list: edition label verified, exact release date not established.
+- SP 800-53 Rev. 5 cited from the OSCAL catalog release 5.2.0.
+- Philippine Civil Code Arts. 1173 and 2176: Lawphil statutory reproduction; official hosts (Supreme Court e-library, Official Gazette) could not be verified.

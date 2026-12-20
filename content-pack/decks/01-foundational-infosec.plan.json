@@ -30,7 +30,7 @@
     },
     {
       "id": "SP800-63B4",
-      "citation": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (2025), §3.1.1.2",
+      "citation": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management, July 2025, §3.1.1.2",
       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
       "use": "Salted password hashing, cost factor, salt length"
     },
@@ -87,6 +87,18 @@
       "citation": "IRS Publication 1220 (Rev. 5-2026), Specifications for Electronic Filing of Forms 1097, 1098, 1099, 3921, 3922, 5498 and W-2G",
       "url": "https://www.irs.gov/pub/irs-pdf/p1220.pdf",
       "use": "Example of header/trailer records with control totals"
+    },
+    {
+      "id": "GS1-CHECK",
+      "citation": "GS1 US, Check Digit Calculator (web page, retrieved 2026-12-20)",
+      "url": "https://www.gs1us.org/tools/check-digit-calculator",
+      "use": "Check digit calculated from the other digits; helps confirm barcode-number integrity"
+    },
+    {
+      "id": "SP800-34R1",
+      "citation": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, May 2010, §3.4.6",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "use": "Trained recovery teams; alternate team members; cross-team familiarity (supports cross-training)"
     }
   ],
   "slides": [
@@ -831,10 +843,11 @@
       ],
       "visual_intent": "Native table, 28px: header row (Check | How it works | Typical use) in #FFFFFF on #0077A3; four rows. Below the table a 32px limit statement; 24px caption introduces the hash figure.",
       "layout_hint": "table",
-      "speaker_notes": "A parity bit is one extra bit chosen so that the number of 1-bits is even or odd; a single flipped bit then breaks the rule. A checksum is a value computed from the contents and kept with the data for detecting changes [SP800-12R1 glossary]. A check digit is a final digit computed from the other digits of an identifier such as an account number or barcode, so that most common typing mistakes produce an invalid number. Header and trailer records mark the start and end of a batch file and carry counts and totals that must match the records in between; electronic tax-filing formats, for example, reject files whose summary totals disagree with the detail records [IRS-P1220 Part B §7]. All four detect unintentional change. NIST notes that anyone who modifies a message can also replace its error-detection code [SP800-12R1 §9.1.2]. Transition: the next figure shows a cryptographic hash function, a digest function designed for integrity checking.",
+      "speaker_notes": "A parity bit is one extra bit chosen so that the number of 1-bits is even or odd; a single flipped bit then breaks the rule. A checksum is a value computed from the contents and kept with the data for detecting changes [SP800-12R1 glossary]. A check digit is a final digit calculated from the other digits of an identifier such as a barcode number; the standards body for barcodes describes it as helping to confirm the integrity of the number, so it helps detect typing errors [GS1-CHECK]. Header and trailer records mark the start and end of a batch file and carry counts and totals that must match the records in between; electronic tax-filing formats, for example, reject files whose summary totals disagree with the detail records [IRS-P1220 Part B §7]. All four detect unintentional change. NIST notes that anyone who modifies a message can also replace its error-detection code [SP800-12R1 §9.1.2]. Transition: the next figure shows a cryptographic hash function, a digest function designed for integrity checking.",
       "source_ids": [
         "SP800-12R1",
         "SP800-53R5",
+        "GS1-CHECK",
         "IRS-P1220"
       ],
       "requirement_ids": [
@@ -1482,10 +1495,11 @@
       ],
       "visual_intent": "Four labelled rows; text-only.",
       "layout_hint": "title-definitions",
-      "speaker_notes": "A contingency plan identifies essential functions, recovery objectives and restoration priorities [SP800-53R5 CP-2]. Architecture and design remove single points of failure, components whose failure stops the whole service [SP800-53R5 CP-8(2)]; NIST notes that some architectures are intrinsically more reliable, using fault tolerance, redundancy or RAID disk arrays [SP800-12R1 §7.2.2.2]. Least privilege protects availability too: a user with read-only access cannot delete or misconfigure the resource [SP800-53R5 AC-6]. People are a resource as well; cross-training means more than one person can run each critical task, so an absence does not stop operations. Cross-training is a widely used practice explained here rather than a quoted control. Transition: a summary of availability.",
+      "speaker_notes": "A contingency plan identifies essential functions, recovery objectives and restoration priorities [SP800-53R5 CP-2]. Architecture and design remove single points of failure, components whose failure stops the whole service [SP800-53R5 CP-8(2)]; NIST notes that some architectures are intrinsically more reliable, using fault tolerance, redundancy or RAID disk arrays [SP800-12R1 §7.2.2.2]. Least privilege protects availability too: a user with read-only access cannot delete or misconfigure the resource [SP800-53R5 AC-6]. People are a resource as well. Cross-training means preparing more than one person to perform each critical task, so an absence does not stop operations. NIST's contingency planning guide applies the same idea to recovery teams: teams should be large enough to remain viable if some members are unavailable, members should know other teams' goals and procedures, and other personnel can be trained as an alternate team [SP800-34R1 §3.4.6]. Transition: a summary of availability.",
       "source_ids": [
         "SP800-53R5",
-        "SP800-12R1"
+        "SP800-12R1",
+        "SP800-34R1"
       ],
       "requirement_ids": [
         "D01-02",
