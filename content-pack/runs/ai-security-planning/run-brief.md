@@ -6,7 +6,7 @@ Use the installed spec-driven-decks curriculum-restructure and revision-run proc
 
 Worktree: `/home/hermes/projects/admu-csci61-ai-spec`. Branch: `spec/ai-security-curriculum`. Integrated source baseline: `a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e` after PRs #4/#5/#7. The 43 source hashes and all ten deck byte comparisons are confirmed in `content-pack/baseline-verification.md`.
 
-This pass starts at planning commit `8877f66`. Own affected content-pack, 03/04/06 and shared restructure planning artifacts, and orchestration. Changes for 07–11 (except the R11 alignment of 08 planning records with the seatwork removal in `b4159d3`), existing teaching materials, AGENTS, the refreshed package and reference checkouts are read-only. The future supervisor owns exact renames and indexes; each deck run owns its content, companion, practical evidence and assigned rows. No other writer is active.
+This pass starts at planning commit `8877f66`. Own affected content-pack, 03/04/06 and shared restructure planning artifacts, and orchestration. Changes for 07–11 (except the R11 alignment of 08 planning records with the seatwork removal in `b4159d3` and the R12 presentation-only pass across all changes, which also records `16f73e2`), existing teaching materials, AGENTS, the refreshed package and reference checkouts are read-only. The future supervisor owns exact renames and indexes; each deck run owns its content, companion, practical evidence and assigned rows. No other writer is active.
 
 Read `run-inputs.yaml`, the profile, outline, restructure map, 03/06 addenda, revision brief, questions, source/theme records and orchestration contracts. Report planning in `content-pack/PLANNING-SUMMARY.md`. Validation command: `openspec validate --all --strict`. Build and render commands remain unbound.
 
@@ -18,7 +18,7 @@ Keep and revise 08 and 11. Complete their companions in the revisions. Execute 0
 
 Pilot the rebuild of 03 first; 06 follows as a lecture deck. Schedule the rest after author review of the pilot. Labs 01–08 retain their numbers and paths. Q15b retains class-time pacing.
 
-R06–R10 refine 01–06: add the documented Apple Pay/Visa risk case after 03 responses and residual/acceptable risk; 04 has no AI teaching and adds operational IAM after its preserved access models; move the four former 04 AI applications into 06 B04/B06 with backward references. The 04 design records SSO/PAM's later removal from 09 without editing that change. Q20 alone retains the undecided vendor-risk home.
+R06–R10 refine 01–06: add the documented Apple Pay/Visa risk case after 03 responses and residual/acceptable risk; 04 has no AI teaching and adds operational IAM after its preserved access models; move the four former 04 AI applications into 06 B04/B06 with backward references. The 04 design records SSO/PAM's later removal from 09 without editing that change. Q20 alone retains the undecided vendor-risk home. R12 makes every deck's slides, speaker notes and companion present material without student asks (DD-09); Q26 holds the End-slide wording.
 
 ## Planning order
 

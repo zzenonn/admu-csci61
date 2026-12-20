@@ -2,12 +2,12 @@
 
 This is a planning scaffold in content-pack. It does not replace or edit any existing notes file. Future companions use `notes/NN_<slug>.md`, including the pilot and Network Security.
 
-Every teaching slide needs its stable ID, assertion, explanation, diagram relationships, example/caveat, transition and sources. Cover and divider entries explain their narrative role. Preserve slide order and source meaning when an insertion shifts display numbers. Rebuilt decks allocate new stable IDs and map every baseline item to its destination or explicit disposition before freeze. Retained decks preserve their source IDs where possible.
+Every teaching slide needs its stable ID, assertion, explanation, diagram relationships, example/caveat, transition and sources. Cover and divider entries explain their narrative role. Under R12/DD-09 every entry presents material for the instructor to explain; no entry poses a task, question or prompt to students, and labs or the notebook are named with their paths rather than assigned. Preserve slide order and source meaning when an insertion shifts display numbers. Rebuilt decks allocate new stable IDs and map every baseline item to its destination or explicit disposition before freeze. Retained decks preserve their source IDs where possible.
 
 | Deck | Companion explanation scope | Practical / application scope |
 |---|---|---|
-| 01 | All CIA, non-repudiation, due-care and diligence material; explain the four AI examples and their asset/property mapping | Concept classification; reference the preserved hashes/passwords lab |
-| 02 | Governance, roles, frameworks and documents; distinguish the three AI instruments and acceptable-use policy | Compare a policy statement and implementation procedure |
+| 01 | All CIA, non-repudiation, due-care and diligence material; explain the four AI examples and their asset/property mapping | Worked CIA classifications explained in the companion; reference the preserved hashes/passwords lab |
+| 02 | Governance, roles, frameworks and documents; distinguish the three AI instruments and acceptable-use policy | Worked comparison of a policy statement and its implementation procedure, explained in the companion |
 | 03 | Full risk sequence; ATLAS, four LLM surfaces, embedded social-engineering examples and the documented Apple Pay/Visa case | Explain the case after responses and residual/acceptable risk; distinguish facts, reported positions and analysis; no student activity or risk-register exercise (R11) |
 | 04 | Full general principles and Secure Access models/MFA; lifecycle, access reviews, SSO/PAM and conceptual federation; no AI teaching | Worked joiner/mover/leaver access trace and SAML/OAuth/OIDC role and assertion comparison, explained in the companion; link forward to 05 JWT |
 | 05 | Full coding/authentication/JWT sequence; explain injection versus XSS, output consumers and package checks | Preserve JWT Labs 03/04 and connect the application concepts to lecture 06 |
@@ -20,7 +20,7 @@ Every teaching slide needs its stable ID, assertion, explanation, diagram relati
 
 ## Pilot explanation outline
 
-The 03 rebuild is the pilot. Explain the complete risk process and the preserved analysis examples; place ATLAS within threat-modeling methods, trace four LLM application surfaces, and integrate phishing/deepfake examples into the existing actor/vector structure. Each source concept receives a destination or explicit author-visible disposition. After responses and residual/acceptable risk, explain the Apple Pay/Visa case using section-cited paper facts and attributed secondary public statements. Compare financial transfer, mitigation and remaining user costs from Visa's and a cardholder's positions. Preserve the case's historical and evidential limits. End with the 04 design bridge and later 06 application.
+The 03 rebuild is the pilot. Explain the complete risk process and the preserved analysis examples; place ATLAS within threat-modeling methods, trace four LLM application surfaces, and integrate phishing/deepfake examples into the existing actor/vector structure. Each source concept receives a destination or explicit author-visible disposition. After responses and residual/acceptable risk, explain the Apple Pay/Visa case using section-cited paper facts and attributed secondary public statements. Explain how financial transfer, mitigation and remaining user costs differ from Visa's and a cardholder's positions. Preserve the case's historical and evidential limits. End with the 04 design bridge and later 06 application.
 
 The following 06 companion explains context assembly and permission enforcement, all ten pinned risk categories, direct/indirect entry, retrieval trust, tool permissions, poisoned data, model artifacts, layered controls and residual limits. Label its request/control traces illustrative and connect origin/integrity to 07 and later evidence interpretation to 11.
 

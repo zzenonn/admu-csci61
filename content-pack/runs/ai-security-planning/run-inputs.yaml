@@ -4,7 +4,8 @@ run:
   authorization: 'Brief dated 2026-12-20, course author: sole writer; 01–06 planning and affected shared files,
     plus local commits. The package refresh is complete and read-only. No subagents, deck construction, rendering,
     judges, labs, servers or existing teaching-file edits. Changes for 07–11 remain untouched.
-    R11 additionally aligns the 08 planning records with the author''s seatwork removal in b4159d3.'
+    R11 additionally aligns the 08 planning records with the author''s seatwork removal in b4159d3. R12 applies the
+    presentation-only rule (DD-09) across all thirteen changes, including 07–11, and records 16f73e2.'
   worktree: /home/hermes/projects/admu-csci61-ai-spec
   branch: spec/ai-security-curriculum
   base_commit: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e
@@ -79,6 +80,7 @@ deck:
   - R05
   - R06
   - R11
+  - R12
   acceptance_example: Every source concept is mapped or explicitly disposed; AI examples belong in the existing
     methodology, surface and actor/vector flow; the payment case follows responses/residual risk with sourced
     positions and lecture-only risk analysis; a learner can follow the risk process and companion
@@ -92,13 +94,13 @@ outline:
 revision:
   prior_run: not applicable; no prior evaluated production run supplied
   baseline: a747b8a2ffa75e776f6004d0a3cefe7ebe88af0e; source artifacts only, no prior evaluated candidate
-  decision: R01–R05 (2026-12-16) refined by R06–R10 (2026-12-20), course author; planning approval only
+  decision: R01–R05 (2026-12-16) refined by R06–R12 (2026-12-20), course author; planning approval only
   keep: Every baseline concept/example/caveat/visual meaning/practical outcome or explicit author-visible disposition
     under CP-01
   remove: No blanket removal authority; topic-level keep/move/correct decisions in the 07 design; removals/replacements
     need a dated author disposition
   add: Applied payment risk case in 03; operational IAM in 04; former 04 AI applications in 06;
-    earlier companion and standards requirements remain
+    earlier companion and standards requirements remain; DD-09 presentation-only slides and notes in every deck (R12)
   renames: content-pack/restructure-map.md; future action only
   reusable_evidence: Confirmed source identities and hashes only; no inherited execution, rendering or judge pass
   brief: content-pack/runs/ai-security-planning/revision-brief.md

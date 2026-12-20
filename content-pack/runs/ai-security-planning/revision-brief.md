@@ -8,7 +8,7 @@ Prior run: no evaluated production run supplied. Integrated source baseline: `a7
 
 R01–R05, dated 2026-12-16 with authority course author, authorize these planning revisions. The current worktree and branch are `/home/hermes/projects/admu-csci61-ai-spec` and `spec/ai-security-curriculum`; planning records are in `content-pack/runs/ai-security-planning/`. Before any future production run, bind its separate worktree/branch, evidence directory, tools, ownership and approved budget. No production worktree or process is created in this pass.
 
-R06–R10, dated 2026-12-20 with authority course author, refine 01–06 and shared planning from `8877f66`: the 03 payment risk case, operational IAM and general design only in 04, and relocation of its four AI applications to 06. The 04 design carries the later SSO/PAM handoff; changes for 07–11 remain read-only in this pass.
+R06–R10, dated 2026-12-20 with authority course author, refine 01–06 and shared planning from `8877f66`: the 03 payment risk case, operational IAM and general design only in 04, and relocation of its four AI applications to 06. The 04 design carries the later SSO/PAM handoff; changes for 07–11 remained read-only in that pass. R12, same date and authority, applies DD-09 to all eleven decks: slides, speaker notes and companions ask nothing of students, and baseline asks receive a rewrite or R12 disposition.
 
 ## Required changes
 
