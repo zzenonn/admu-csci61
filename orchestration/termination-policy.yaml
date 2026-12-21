@@ -71,10 +71,10 @@ limits:
   model_harness_invocations_all_roles: 48
   repair_rounds: 5 # main loop; final_p2_pass has its own single pass
   wall_minutes_including_handoff: 90
-  single_action_minutes: 10
+  single_action_minutes: 20 # raised 2026-12-21 after 01 run-1 timeouts; author "try again"
   no_progress_completed_cycles: 2
   targeted_repairs_per_defect: 2
-  evidence_retries_per_scope: 1
+  evidence_retries_per_scope: 2 # raised 2026-12-21 after 01 run-1 judge timeout
   adjudication_passes: 1
 reserve_within_totals:
   goldfish_invocations: 1

@@ -59,7 +59,7 @@ The PQC mechanics live on hidden slides (`"hidden": true` in Bento). Presentatio
 | D08-U37 | **Part 5 — Cryptographic implementation** | section | 1 | p33 | — |
 | D08-U38 | Attack vectors beyond the algorithm: message, user, device, key; side channels (timing, power) | diagram | 1 | p50, p58; SIDE-01 | — |
 | D08-U39 | Break: an early-exit comparison leaks how much of a tag matched; `hmac.compare_digest` does not | code + attack | 1 | hmac notes; PY-03, SIDE-01 | an instrumented naive comparison examines k + 1 bytes for a guess with k correct leading bytes; `compare_digest` gives the same result for equal and unequal inputs without the early exit; any timing shown is a labelled measurement |
-| D08-U40 | Fault injection at concept level: physical access, voltage and laser; one faulty RSA-CRT signature can reveal the key | content | 1 | p62 (DNN bullet pending Q33); SIDE-02 | — |
+| D08-U40 | Fault injection at concept level: physical access, voltage and laser; one faulty RSA-CRT signature can reveal the key | content | 1 | p62 (DNN bullet Q33 answered (R19): dropped); SIDE-02 | — |
 | D08-U41 | Common implementation mistakes: reused nonces and IVs, weak randomness, poor key storage, old algorithms, insecure APIs, untrained users | content | 1 | p47, p63 | — |
 | D08-U42 | Old habits and what to use instead | table | 1 | upgrade, p66; TRANS-01–03, MD5-01, SHA1-01, RSA-02, RSA-03, PW-03, PY-01, PY-03 | — |
 | D08-U43 | **Part 6 — Post-quantum cryptography** | section | 1 | — | — |

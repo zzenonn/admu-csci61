@@ -59,7 +59,7 @@ The deck SHALL be rebuilt from scratch to the shared design, accuracy, visual, r
 
 ### Requirement: Documented Apple Pay and Visa case [D03-06]
 
-The deck SHALL place the Apple Pay Express Transit/Visa case after risk responses and inherent/residual/acceptable risk. Technical and disclosure facts SHALL cite EMV-RP sections. Public statements SHALL identify their speaker and 2021 secondary source. Technical depth SHALL remain at abstract/introduction level, without protocol fields, message contents or attack steps.
+The deck SHALL place the Apple Pay Express Transit/Visa case after risk responses and inherent/residual/acceptable risk. Technical and disclosure facts SHALL cite EMV-RP sections. Public statements SHALL identify their speaker and 2021 secondary source. Its attack mechanics SHALL be taught by D03-10 (R19). The transit magic-bytes value SHALL NOT appear.
 
 #### Scenario: Check the case facts and limits
 
@@ -73,6 +73,24 @@ The deck SHALL place the Apple Pay Express Transit/Visa case after risk response
 - **THEN** Section IV-E's report that Apple considered it serious but assigned the fix to Visa, Visa's Apple-side position and conditional fraud-check argument, and the researchers' repeated unflagged tests are distinguished and cited.
 - **AND** the companies' positions use the source's wording with attribution as reported speech; Visa's “impractical to execute at scale in the real world” statement is labelled secondary BBC reporting, 30 September 2021; BBC's zero-liability quotation is attributed to Apple describing Visa's policy.
 - **AND** the absence of a deployed fix is explicitly limited to the paper's writing (I), disabling Express Transit for Visa cards is identified as the paper's advice (IV-E), and post-paper status remains unverified without primary evidence.
+
+### Requirement: Apple Pay and Visa attack mechanics [D03-10]
+
+The deck SHALL explain the attack mechanics after the case context (D03-06/S01) and before the reported positions, covering in order the five units of `content-pack/decks/03-visa-mechanics.md`, with EMV-RP as authority and two native editable diagrams. It SHALL withhold the transit magic-bytes value and add no student activity (DD-09). Authority: R19, 2026-12-20, course author.
+
+#### Scenario: Trace the mechanics to the paper
+
+- **WHEN** the mechanics slides, speaker notes and companion entries are checked against EMV-RP
+- **THEN** every technical sentence matches its cited section (II-A, II-B, IV, IV-A, IV-B, IV-D, IV-E, IV-F or IV-G), the five units appear in order, and the Visa/Mastercard difference is attributed to which fields are authenticated and which values the issuer back end checks.
+- **AND** the units are EMV contactless basics; unlocking and relaying; in-flight modifications; why Visa's checks missed the attack while Mastercard's did not; and the verified fixes, closing with “a MAC protects only the fields it covers, and only if the verifier checks them”.
+- **AND** the magic-bytes value, any CTQ “CDCVM performed” bit position (the paper is inconsistent, II-A versus IV-B) and Tamarin rule or lemma code are absent, and Visa cryptogram coverage of the TTQ is marked unresolved (II-B text versus Fig. 2).
+
+#### Scenario: Read the two mechanics diagrams
+
+- **WHEN** the relay-chain and field-and-check diagrams are reviewed in the rendered deck
+- **THEN** the relay chain shows victim phone, reader emulator, relay server, card emulator and shop reader; the field-and-check diagram shows which fields the cryptogram covers and which values each scheme checks.
+- **AND** each is a native editable Bento diagram that reads in one pass, names every device, message and field in text, and carries meaning with labels, line styles and position rather than colour alone.
+- **AND** each diagram is introduced by its own slide's title or the slide before it, and no old-deck image is used.
 
 ### Requirement: Risk decision and stakeholder costs [D03-07]
 

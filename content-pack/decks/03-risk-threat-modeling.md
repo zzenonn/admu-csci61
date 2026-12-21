@@ -17,6 +17,7 @@ R06, 2026-12-20, authority course author, adds this case within the pilot. Place
 | Planned unit | Required explanation and takeaway | Sources / requirements |
 |---|---|---|
 | D03-VISA-context | Express Transit permits transport payments on a locked iPhone. The researchers made large ordinary contactless payments with a Visa transit card using their own cards; the paper rates the issue High. Mastercard on iPhone and Visa on Samsung Pay were not affected in the same way. This comparison establishes mitigation feasibility for this issue. | EMV-RP I, IV-B/C, IX; D03-06 |
+| D03-VISA-mechanics | The attack mechanics, from `03-visa-mechanics.md` in five units: EMV contactless basics; unlocking and relaying; in-flight modifications; why Visa's checks missed it while Mastercard's did not; the verified fixes and the MAC lesson. Two native diagrams: relay chain and field-and-check. The magic-bytes value stays withheld; no CTQ bit position; TTQ coverage marked unresolved. | EMV-RP II-A, II-B, IV-A–G; D03-10; R19 |
 | D03-VISA-positions | Distinguish Apple's and Visa's reported positions, the researchers' repeated unflagged tests, and Visa's public argument about practicality at scale. Date the absence of a fix to the paper's writing. Explain that the paper supports fixes on either side and advises disabling Express Transit for Visa cards. | EMV-RP I, IV-D/E/G; VISA-BBC-2021, 2021-09-30, secondary public statements only; D03-06 |
 | D03-VISA-risk | Apply likelihood × impact and all four response options. Compare inherent risk, controls, residual risk and the stakeholder's acceptable threshold. Financial transfer through zero-liability and chargebacks does not remove the vulnerability or every user cost. Explain how likelihood can change and how shared ownership can leave the risk unresolved. | Source facts above; explicitly labelled lecture analysis; D03-07 |
 
@@ -59,9 +60,10 @@ This is the first slide budget recorded for 03. It is a planning estimate for pa
 | AI-enabled social-engineering examples within existing agent/vector slides (D03-03) | +1 |
 | Third-party threats and supply-chain attack surface (D03-VENDOR-surface) | +2 |
 | Apple Pay/Visa case: context, positions and risk decision (D03-06/D03-07) | +5 |
+| Apple Pay/Visa attack mechanics (D03-10, R19) | +5 |
 | Vendor risk treatment and transfer limits (D03-VENDOR-treatment) | +2 |
 | End slide (absent from BASE-03; DD-07) | +1 |
-| **Estimated total** | **61, expected range 58–64** |
+| **Estimated total** | **66, expected range 63–69** |
 
 The vendor and supply-chain part is four slides and should not exceed five. Exceeding the range needs an author-visible reason in the content plan.
 

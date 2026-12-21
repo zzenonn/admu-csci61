@@ -196,6 +196,7 @@ decks:
     - D03-AI-agent-examples
     - D03-AI-RASQ-vector
     - D03-VISA-context
+    - D03-VISA-mechanics
     - D03-VISA-positions
     - D03-VISA-risk
     - D03-VENDOR-surface
@@ -1044,6 +1045,7 @@ planning_revision:
     D07-04: theory/hands-on keep/move allocation retired under R17; the coverage map replaces it
   unit_mapping:
     D03-VISA-context: D03-06/S01
+    D03-VISA-mechanics: D03-10/S01
     D03-VISA-positions: D03-06/S02
     D03-VISA-risk: D03-07/S01
     D03-VENDOR-surface: D03-09/S01

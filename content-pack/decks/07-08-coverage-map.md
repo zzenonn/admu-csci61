@@ -79,7 +79,7 @@ No image or embedded asset from either old deck is reused (Q18/R16). Every diagr
 | p59 | Divider “Other Attacks” | structural | none; its slides are placed by topic |
 | p60 | Brute force: try all values; captured password file; dictionary | kept | D07-U11 (key search) and D07-U42/U43 (password guessing) |
 | p61 | Man in the middle diagram | kept | D08-U17 |
-| p62 | Fault injection: DNN attacks; inserting faults (physical access, laser, voltage); key recovery; PIN compromise | kept except the DNN bullet | D08-U40; DNN bullet **pending Q33** |
+| p62 | Fault injection: DNN attacks; inserting faults (physical access, laser, voltage); key recovery; PIN compromise | kept except the DNN bullet | D08-U40; DNN bullet **Q33 answered (R19): dropped** |
 | p63 | Implementation attacks: lack of randomization, IV misuse, lack of training, poor key security, old algorithms, insecure APIs | kept | D08-U41 |
 | p64 | Kerberos exploitation | **removed (R17)** | — |
 | p65 | Ransomware attacks | **removed (R17)** | — |
@@ -110,7 +110,7 @@ All code moves into the planned notebooks (section C). Displayed outputs come fr
 | aes-code | One AES block (ECB used only to show a raw block) | kept | D07-U25 |
 | ecb | ECB diagram, repeated block | kept | D07-U27 |
 | ecb-code | ECB repeat code | kept | D07-U27 |
-| ecb-image | Plain/ECB/CBC images | kept; images regenerated from the 07 notebook run, **pending Q28** | D07-U27 |
+| ecb-image | Plain/ECB/CBC images | kept; images regenerated from the 07 notebook run, Q28 answered (R19) | D07-U27 |
 | cbc | CBC diagram | kept | D07-U28 |
 | cbc-code | CBC code | kept | D07-U28 |
 | padding | PKCS#7 padding diagram; padding-oracle note | kept (PAD-01) | D07-U29 |

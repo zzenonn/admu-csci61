@@ -1,6 +1,6 @@
 # Author question register
 
-Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R18 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements. R13–R16 (same date, course author) answer Q12–Q14, Q18 and Q20, supersede Q15 and close the 07 case reference (Q27). R17 (same date, course author) restructures 07/08 into two integrated decks and is recorded as Q30. Q26 (End-slide wording), Q28 (ECB/CBC demonstration images under Q18, now in 07), Q29 (routes and practical environments the Q13 answer leaves unnamed), Q31 (demonstration notebooks), Q32 (retiring the superseded crypto files) and Q33 (the fault-injection neural-network bullet) are open. R18/Q34 records the approved 09 security-story rewrite; Q35 holds its evidence gaps and Q36 its itemised cut sign-off. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
+Recorded 2026-12-16; updated 2026-12-20. Original decisions apply with R01–R19 in `deck-series.yaml`. Q19 and Q21–Q25 record the approved 2026-12-20 refinements. R13–R16 (same date, course author) answer Q12–Q14, Q18 and Q20, supersede Q15 and close the 07 case reference (Q27). R17 (same date, course author) restructures 07/08 into two integrated decks and is recorded as Q30. Q26 (End-slide wording), Q29 (routes and practical environments the Q13 answer leaves unnamed), Q31 (demonstration notebooks), Q32 (retiring the superseded crypto files) are open. R19 answers Q28 and Q33 and supersedes Q19's abstract-depth limit on the 03 case. R18/Q34 records the approved 09 security-story rewrite; Q35 holds its evidence gaps and Q36 its itemised cut sign-off. Recommendations and original options are historical where an answer supersedes them. Continue independent planning. Do not treat a blank answer as approval. Each answer needs its date and authority.
 
 ## Q1 — Lab number and scheduling
 
@@ -312,6 +312,9 @@ Answer date / authority: 2026-12-20 / course author (R06; source-attribution qua
 
 Superseded in part: Q24/R11 removes the risk-register activity and retires D03-08. Q25/R12 makes the whole case presented material: the lecture explains the decision and its analysis; students are not asked to evaluate it.
 
+
+R19 (2026-12-20, course author) supersedes this answer's depth limit: the case now teaches the attack mechanics (D03-10, `decks/03-visa-mechanics.md`); the magic-bytes value stays withheld.
+
 ## Q20 — Home for third-party and vendor risk management
 
 Decision: Place vendor assessment, contracts and ongoing monitoring in 03 Risk and Threat Modeling or 02 Security Governance?
@@ -454,8 +457,8 @@ Recommendation: Regenerate them from the recorded notebook execution, which D08-
 
 Affected requirements: D08-02, D08-03, CP-01, CP-02, VE-01.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Regenerate the three images from the recorded build-time notebook run (“That is fine for Q28. I think it is meant to be encryption output anyway”). They are new captured output, not reuse.
+Answer date / authority: 2026-12-20 / course author (R19).
 
 Until answered, the inventory marks these images as not reused and pending Q28.
 
@@ -539,8 +542,8 @@ Recommendation: Drop it. 08 teaches fault injection against cryptographic implem
 
 Affected requirements: D08-02, D08-10, CP-01.
 
-[Answer]:
-Answer date / authority:
+[Answer]: Drop the bullet (“I don't think it belongs there”).
+Answer date / authority: 2026-12-20 / course author (R19).
 
 Until answered, the coverage map marks this bullet “pending Q33”; it is neither silently removed nor planned onto a slide.
 
