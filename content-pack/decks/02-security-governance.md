@@ -351,7 +351,7 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04;
 
 Visual: Three term rows. Layout: `title-term-rows`. Figure: False.
 
-Notes: A security control framework is a structured set of controls or practices for running a security programme. A suitable framework offers three potential benefits. It is authoritative because recognized bodies write it, so leadership and outside parties accept it. It is auditable because practice can be checked against a written reference. A broad framework is holistic because it covers the whole programme, which makes gaps harder to miss. These benefits depend on scope: narrow guidance, such as a list of web application risks, covers only its own topic and is not a whole-programme framework. Transition: those benefits explain why organizations use frameworks.
+Notes: A security control framework is a structured set of controls or practices for running a security programme. A suitable framework offers three potential benefits. Recognized authorship can support acceptance by leadership and outside parties. It is auditable because practice can be checked against a written reference. A broad framework is holistic because it covers the whole programme, which makes gaps harder to miss. These benefits depend on scope: narrow guidance, such as a list of web application risks, covers only its own topic and is not a whole-programme framework. Transition: those benefits explain why organizations use frameworks.
 
 Takeaway: Suitable frameworks give a recognized, checkable reference whose coverage depends on scope.
 Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04; baseline: p20; units: p20
