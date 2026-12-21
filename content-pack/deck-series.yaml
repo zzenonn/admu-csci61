@@ -156,10 +156,10 @@ budgets:
   invocations: 48
   repair_rounds: 5 # main loop; one separate final P2 pass
   wall_minutes: 90
-  action_minutes: 10
+  action_minutes: 20
   no_progress_cycles: 2
   repairs_per_defect: 2
-  evidence_retries_per_scope: 1
+  evidence_retries_per_scope: 2
   adjudication_passes: 1
   final_p2_invocations: 6 # reserved inside the 48-invocation total
   final_p2_minutes: 10 # reserved inside the 90-minute total
