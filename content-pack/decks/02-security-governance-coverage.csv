@@ -38,7 +38,7 @@ BASE-02,p23,ISO27005 Risk Management,keep,Kept; edition and purpose cited from I
 BASE-02,p23,ISO27037 Digital Evidence,keep,Kept; edition and purpose cited from IEC catalogue record,iso-27000,29,notes/02_security_governance_principles.md#iso-27000,R03; IEC catalogue evidence
 BASE-02,p23,ISO27050 Electronic Discovery (family),keep,Kept; edition and purpose cited from IEC catalogue record,iso-27000,29,notes/02_security_governance_principles.md#iso-27000,R03; IEC catalogue evidence
 BASE-02,p24,PCI-DSS protects cardholder data,keep,Verified against PCI SSC page,pci,30,notes/02_security_governance_principles.md#pci,R03
-BASE-02,p24,PA-DSS as current standard,correct,PCI SSC lists PA-DSS as Retired; taught as historical; Software Security Framework named; retirement date unverified so not stated,pci,30,notes/02_security_governance_principles.md#pci,R03 (PCI-PADSS)
+BASE-02,p24,PA-DSS as current standard,correct,PCI SSC lists PA-DSS as Retired; taught as historical; Secure Software and Secure SLC standards under the Software Security Framework cited from PCI SSC body passages; no date stated,pci,30,notes/02_security_governance_principles.md#pci,"R03 (PCI-PADSS, PCI-SECSW, PCI-SLC, PCI-SSFA)"
 BASE-02,p25,OWASP standards for web applications,keep,ASVS cited,owasp,32,notes/02_security_governance_principles.md#owasp,R03
 BASE-02,p25,OWASP mobile threats,keep,MASVS and Mobile Top 10 cited,owasp,32,notes/02_security_governance_principles.md#owasp,R03
 BASE-02,p25,OWASP expansion,correct,Open Worldwide Application Security Project per OWASP about page,framework-examples; owasp,28;32,notes/02_security_governance_principles.md#framework-examples;notes/02_security_governance_principles.md#owasp,R03

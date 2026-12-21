@@ -2,7 +2,7 @@
  "deck_title": "Security Governance Principles",
  "deck": "02",
  "course": "CSCI 61",
- "status": "content plan revision 4 (IEC catalogue citations for ISO/IEC 27000 family); not approved for construction; not judge-accepted",
+ "status": "content plan revision 5 (candidate-0 repair batch 1); not judge-accepted",
  "checked_date": "2026-12-21",
  "notes": {
   "type_sizes": "title 50px (two lines allowed), body 32px, kicker 24px, diagram labels >=24px, tables 28px, 1280x720",
@@ -94,13 +94,6 @@
    "status": "verified_selected_claims"
   },
   {
-   "id": "PCI-SSF",
-   "citation": "PCI SSC Software Security Framework at a glance (resolved doc-library page)",
-   "url": "https://www.pcisecuritystandards.org/standards/software-security-framework/",
-   "use": "Current PCI software security programme named on PCI SSC site",
-   "status": "verified_page_identity_only"
-  },
-  {
    "id": "OWASP-ASVS",
    "citation": "OWASP Application Security Verification Standard project",
    "url": "https://owasp.org/www-project-application-security-verification-standard/",
@@ -155,6 +148,27 @@
    "url": "https://owasp.org/about/",
    "use": "Name expansion",
    "status": "verified_selected_claims"
+  },
+  {
+   "id": "PCI-SECSW",
+   "citation": "PCI SSC, Secure Software Standard page",
+   "url": "https://www.pcisecuritystandards.org/standards/secure-software/",
+   "use": "Purpose and audience of the Secure Software Standard",
+   "status": "verified_selected_claims"
+  },
+  {
+   "id": "PCI-SLC",
+   "citation": "PCI SSC, Secure Software Lifecycle (Secure SLC) page",
+   "url": "https://www.pcisecuritystandards.org/standards/secure-software-lifecycle-secure-slc/",
+   "use": "Purpose and audience of the Secure SLC Standard",
+   "status": "verified_selected_claims"
+  },
+  {
+   "id": "PCI-SSFA",
+   "citation": "PCI SSC, Software Security Framework Assessors page",
+   "url": "https://www.pcisecuritystandards.org/assessors_and_solutions/software_security_framework_assessors/",
+   "use": "SSF assessor qualification and maintained programme",
+   "status": "verified_selected_claims"
   }
  ],
  "slides": [
@@ -200,10 +214,8 @@
    ],
    "visual_intent": "Numbered three-item list; item 2 marked 'this lecture' in bold text, not colour alone.",
    "layout_hint": "title-numbered-list",
-   "speaker_notes": "The module has three topic areas. Security concepts gave the shared vocabulary of confidentiality, integrity and availability. Security governance, this lecture, decides who directs the security programme, who is accountable, and which frameworks and documents guide it. Risk management, next, decides which threats matter most. Governance sits between them because it turns concepts into assigned responsibilities [SP800-12R1]. Transition: governance starts from the business it serves.",
-   "source_ids": [
-    "SP800-12R1"
-   ],
+   "speaker_notes": "The module has three topic areas. Security concepts gave the shared vocabulary of confidentiality, integrity and availability. Security governance, this lecture, decides who directs the security programme, who is accountable, and which frameworks and documents guide it. Risk management, next, decides which threats matter most. This is the course's sequence: governance sits between the two because it turns concepts into assigned responsibilities. Transition: governance starts from the business it serves.",
+   "source_ids": [],
    "requirement_ids": [
     "DD-01",
     "DD-02",
@@ -257,7 +269,7 @@
    ],
    "visual_intent": "Three short statements; the third marked as the consequence with a leading 'So'.",
    "layout_hint": "title-bullets",
-   "speaker_notes": "The role of information security is to support business operations; it is not to move the business toward goals the security team sets for itself. A control that stops the business from functioning has failed its purpose even if it is technically strong. NIST states this as a principle: 'Information security supports the mission of the organization' [SP800-12R1 §2.1]. For that reason a security professional first needs to understand the business strategy: what the organization offers, whom it serves and what it must keep running. Transition: governance is how leadership keeps security aligned with that strategy.",
+   "speaker_notes": "The role of information security is to support business operations; it is not to move the business toward goals the security team sets for itself. A control that unnecessarily prevents legitimate operations has failed its purpose, even if it is technically strong; a deliberate, risk-managed suspension of an operation can still be justified. NIST states this as a principle: 'Information security supports the mission of the organization' [SP800-12R1 §2.1]. For that reason a security professional first needs to understand the business strategy: what the organization offers, whom it serves and what it must keep running. Transition: governance is how leadership keeps security aligned with that strategy.",
    "source_ids": [
     "SP800-12R1"
    ],
@@ -864,9 +876,9 @@
     "Those systems support both Sales and Finance",
     "Information owners still decide access to their information"
    ],
-   "visual_intent": "Same native chart with info-owner tags; a 'System owner' bracket spanning the IT systems beneath Sales and Finance on the shared IT box; dashed lines from the bracket to each info-owner tag labelled 'applies access rules'.",
+   "visual_intent": "Same native chart (four units, shared Information Technology box beneath them, Information Security side box reporting to CEO) with info-owner tags on Finance (CFO) and Sales. A distinct 'System owner' node is attached directly to the shared Information Technology box by a solid line labelled 'accountable for'. Separate labelled links: from each information-owner tag to the shared IT box, dashed, labelled 'decides data access rules'; and a label on the shared IT box, 'implements the rules'. No bracket over Sales or Finance and no merged arrowheads; the system owner is not attached to either business unit. Exact connector routing is builder work.",
    "layout_hint": "diagram-org-chart",
-   "speaker_notes": "Adding the system owner completes the example. The system owner is accountable for the operation of the shared IT systems that support both Sales and Finance; the bracket spans both units' systems on the shared platform. This makes the shared system distinct from the business information it holds: the two information owners still decide the access rules for their own information, and the system owner ensures the system applies them, consistent with NIST's description of the system owner as responsible for 'ensuring compliance with information security requirements' [SP800-12R1 §3.10]. Neither business unit becomes the system owner, and the system owner does not decide alone who may see sales or finance data. The placement is this example's choice.",
+   "speaker_notes": "Adding the system owner completes the example. The system owner is accountable for operating the shared IT systems, the platform beneath all four business units that also holds Sales and Finance information. Three relationships are distinct. The system owner is accountable for the shared system. The information owners, the CFO for Finance information and the head of Sales for Sales information, decide the access rules for their own information. The shared system implements those rules, and the system owner is accountable for ensuring that it does, consistent with NIST's description of the system owner as responsible for 'ensuring compliance with information security requirements' [SP800-12R1 §3.10]. Neither business unit becomes the system owner, and the system owner does not decide alone who may see sales or finance data. The placement is this example's choice.",
    "source_ids": [
     "SP800-12R1"
    ],
@@ -892,27 +904,31 @@
      "Finance": "Info owner (CFO)",
      "Sales": "Info owner"
     },
-    "span_tag": {
-     "label": "System owner",
-     "spans": [
-      "Information Technology:Sales",
-      "Information Technology:Finance"
-     ]
-    },
+    "nodes": [
+     {
+      "id": "System owner",
+      "attached_to": "Information Technology",
+      "edge_label": "accountable for",
+      "style": "solid"
+     }
+    ],
     "edges": [
      [
-      "System owner",
-      "Finance",
-      "applies access rules",
+      "Info owner (CFO)",
+      "Information Technology",
+      "decides data access rules",
       "dashed"
      ],
      [
-      "System owner",
-      "Sales",
-      "applies access rules",
+      "Info owner",
+      "Information Technology",
+      "decides data access rules",
       "dashed"
      ]
     ],
+    "annotations": {
+     "Information Technology": "implements the rules"
+    },
     "min_label_px": 24
    },
    "order": 19
@@ -1017,11 +1033,11 @@
     "Authoritative: written by recognized bodies",
     "Auditable: practice can be checked against them",
     "Holistic: broad frameworks cover a whole programme",
-    "Narrow lists and standards cover only their topic"
+    "Narrow guidance covers only its own topic"
    ],
    "visual_intent": "Three term rows.",
    "layout_hint": "title-term-rows",
-   "speaker_notes": "A security control framework is a structured set of controls or practices for running a security programme. A suitable framework offers three potential benefits. It is authoritative because recognized bodies write it, so leadership and outside parties accept it. It is auditable because practice can be checked against a written reference. A broad framework is holistic because it covers the whole programme, which makes gaps harder to miss. These benefits depend on scope: a narrow standard, such as a list of web application risks, covers only its own topic and is not a whole-programme framework. Transition: those benefits explain why organizations use frameworks.",
+   "speaker_notes": "A security control framework is a structured set of controls or practices for running a security programme. A suitable framework offers three potential benefits. It is authoritative because recognized bodies write it, so leadership and outside parties accept it. It is auditable because practice can be checked against a written reference. A broad framework is holistic because it covers the whole programme, which makes gaps harder to miss. These benefits depend on scope: narrow guidance, such as a list of web application risks, covers only its own topic and is not a whole-programme framework. Transition: those benefits explain why organizations use frameworks.",
    "source_ids": [],
    "requirement_ids": [
     "DD-01",
@@ -1035,7 +1051,7 @@
    "units": [
     "p20"
    ],
-   "intended_takeaway": "Frameworks give a recognized, checkable and complete reference.",
+   "intended_takeaway": "Suitable frameworks give a recognized, checkable reference whose coverage depends on scope.",
    "figure": false,
    "order": 23
   },
@@ -1173,6 +1189,8 @@
    "visual_intent": "Text slide.",
    "layout_hint": "title-term-rows",
    "source_ids": [
+    "ISO-27001",
+    "ISO-27002",
     "ISO-AIMS"
    ],
    "requirement_ids": [
@@ -1189,16 +1207,16 @@
     "D02-rebuilt-cover-titles-figures-closing"
    ],
    "figure": false,
-   "intended_takeaway": "ISO/IEC standards centre on the information security management system.",
+   "intended_takeaway": "The ISO/IEC 27000 family centres on the information security management system (ISMS).",
    "kicker": "Framework terms",
-   "title": "ISO/IEC standards define how an organization manages security.",
+   "title": "ISO/IEC 27000-family standards define how organizations manage security.",
    "visible_text": [
     "ISO: International Organization for Standardization",
     "IEC: International Electrotechnical Commission",
     "ISMS: information security management system",
     "Next: five framework families, starting with ISO/IEC"
    ],
-   "speaker_notes": "ISO is the International Organization for Standardization and IEC is the International Electrotechnical Commission; they publish joint standards under the ISO/IEC label. An information security management system, or ISMS, is the set of policies, roles and processes an organization uses to manage security on an ongoing basis. The ISO/IEC 27000 family centres on the ISMS idea, and the AI management-system standard later in this part follows the same pattern for AI. Transition: the next slide lists five framework families, beginning with the ISO/IEC 27000 family.",
+   "speaker_notes": "ISO is the International Organization for Standardization and IEC is the International Electrotechnical Commission; they publish joint standards under the ISO/IEC label. An information security management system, or ISMS, is the set of policies, roles and processes an organization uses to manage security on an ongoing basis. ISO/IEC 27001:2022 'specifies the requirements for establishing, implementing, maintaining and continually improving an information security management system' [ISO-27001], and ISO/IEC 27002:2022 provides controls 'designed to be used by organizations … within the context of an information security management system (ISMS) based on ISO/IEC 27001' [ISO-27002]. The 27000 family therefore centres on the ISMS idea. By analogy, ISO/IEC 42001:2023 later in this part specifies requirements for an AI management system [ISO-AIMS]. Transition: the next slide lists five framework families, beginning with the ISO/IEC 27000 family.",
    "order": 27
   },
   {
@@ -1317,15 +1335,17 @@
    "visible_text": [
     "PCI DSS: for entities that store, process or transmit card data",
     "PA-DSS (Payment Application Data Security Standard): retired",
-    "Software Security Framework: current PCI software programme"
+    "Secure Software and Secure Software Lifecycle: payment software standards"
    ],
    "visual_intent": "Three term rows; PA-DSS row labelled 'retired' in text.",
    "layout_hint": "title-term-rows",
-   "speaker_notes": "The PCI Security Standards Council, or PCI SSC, states that PCI DSS 'provides a baseline of technical and operational requirements designed to protect payment account data', and its intended audience is entities that store, process or transmit cardholder data [PCI-DSS]. The Payment Application Data Security Standard, PA-DSS, once covered payment applications. It is no longer current: the council lists it as 'Payment Application Data Security Standard (PA-DSS) – Retired' [PCI-PADSS], and it now publishes a Software Security Framework for payment software [PCI-SSF]. The retirement date is not stated because it could not be confirmed from an official source. PCI DSS is an industry standard issued by the council, not a law. Transition: NIST and COBIT approach governance more broadly.",
+   "speaker_notes": "The PCI Security Standards Council, or PCI SSC, states that PCI DSS 'provides a baseline of technical and operational requirements designed to protect payment account data', and its intended audience is entities that store, process or transmit cardholder data [PCI-DSS]. The Payment Application Data Security Standard, PA-DSS, once covered payment applications; the council now lists it as 'Payment Application Data Security Standard (PA-DSS) – Retired' [PCI-PADSS]. For payment software the council publishes two standards. The Secure Software Standard 'is designed for software vendors and developers to facilitate the security of software products and their underlying sensitive assets within the payments ecosystem' [PCI-SECSW]. The Secure Software Lifecycle (Secure SLC) Standard 'offers security requirements for software vendors and developers to ensure security is integrated throughout the entire software lifecycle' [PCI-SLC]. Both are assessed under the council's Software Security Framework (SSF): SSF Assessor companies are 'qualified by the PCI Security Standards Council to validate a vendor's payment software and/or to evaluate a vendor's software lifecycle', and the council 'maintains an in-depth program' for qualifying them [PCI-SSFA]. No retirement or transition date is stated here. PCI standards are issued by the council; they are industry standards, not laws. Transition: NIST and COBIT approach governance more broadly.",
    "source_ids": [
     "PCI-DSS",
     "PCI-PADSS",
-    "PCI-SSF"
+    "PCI-SECSW",
+    "PCI-SLC",
+    "PCI-SSFA"
    ],
    "requirement_ids": [
     "DD-01",
@@ -1340,7 +1360,7 @@
    "units": [
     "p24"
    ],
-   "intended_takeaway": "PCI DSS remains current; PA-DSS is historical and retired.",
+   "intended_takeaway": "PCI DSS protects payment account data; PA-DSS is retired, and payment software is covered by the Secure Software and Secure Software Lifecycle standards.",
    "figure": false,
    "order": 30
   },
@@ -1463,7 +1483,7 @@
    ],
    "visual_intent": "Native three-row table: Instrument | Type | Issuer | Reach. Reach cells: 'voluntary, any sector'; 'organizations choosing to adopt'; 'where EU law applies, risk-based'. Header white on #0077A3.",
    "layout_hint": "table",
-   "speaker_notes": "NIST AI 100-1, the AI Risk Management Framework 1.0, was published on 26 January 2023; NIST states that it 'is intended to be voluntary, rights-preserving, non-sector specific, and use-case agnostic' [NIST-RMF]. It sits beside the NIST CSF as voluntary guidance. ISO/IEC 42001:2023, edition 1.0, published 18 December 2023, 'specifies the requirements and provides guidance for establishing, implementing, maintaining and continually improving an AI (artificial intelligence) management system' [ISO-AIMS, IEC catalogue record]; it plays for AI the role ISO/IEC 27001 plays for security. The EU AI Act is law. The European Commission identifies it as 'Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence' and states that it 'sets out a risk-based rules for AI developers and deployers regarding specific uses of AI' [EU-COMM]. Its articles, obligations and application dates are outside this lecture, and the Commission reports later amendments, so its current requirements are found in the official legal text. The Act applies within the scope its text defines, not to every organization everywhere, and the three instruments do not impose the same obligations. AI policy returns in deck 06.",
+   "speaker_notes": "NIST AI 100-1, the AI Risk Management Framework 1.0, was published on 26 January 2023; NIST states that it 'is intended to be voluntary, rights-preserving, non-sector specific, and use-case agnostic' [NIST-RMF]. It sits beside the NIST CSF as voluntary guidance. ISO/IEC 42001:2023, edition 1.0, published 18 December 2023, 'specifies the requirements and provides guidance for establishing, implementing, maintaining and continually improving an AI (artificial intelligence) management system' [ISO-AIMS, IEC catalogue record]; it plays for AI the role ISO/IEC 27001 plays for security. The EU AI Act is law. The European Commission identifies it as 'Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence' and states that it 'sets out a risk-based rules for AI developers and deployers regarding specific uses of AI' [EU-COMM]. Its articles, obligations and application dates are outside this lecture; its requirements are set by the official legal text. The Act applies within the scope its text defines, not to every organization everywhere, and the three instruments do not impose the same obligations. AI policy returns in deck 06.",
    "source_ids": [
     "NIST-RMF",
     "ISO-AIMS",
@@ -1485,7 +1505,7 @@
     "approved-addition-D02-01",
     "p22"
    ],
-   "intended_takeaway": "The three AI instruments are a voluntary framework, a certifiable management-system standard and a law with defined scope.",
+   "intended_takeaway": "The three AI instruments are a voluntary framework, an AI management-system standard and a law with defined scope.",
    "figure": true,
    "diagram": {
     "type": "table",
@@ -1588,7 +1608,7 @@
    ],
    "visual_intent": "Three bullets.",
    "layout_hint": "title-bullets",
-   "speaker_notes": "Documentation provides a framework for people to work together in achieving organizational goals. Written expectations mean each person does not have to invent their own rules. Lack of documentation creates organizational chaos: inconsistent decisions, disputes about who was supposed to do what, and controls that cannot be audited.",
+   "speaker_notes": "Documentation provides a framework for people to work together in achieving organizational goals. Written expectations mean each person does not have to invent their own rules. Lack of documentation creates organizational chaos: inconsistent decisions, disputes about who was supposed to do what, and controls that are harder to implement consistently and harder to audit.",
    "source_ids": [],
    "requirement_ids": [
     "DD-01",
@@ -1602,7 +1622,7 @@
    "units": [
     "p28"
    ],
-   "intended_takeaway": "Documentation coordinates people; its absence causes chaos.",
+   "intended_takeaway": "Documentation coordinates people; without it, consistent implementation and auditing become harder.",
    "figure": false,
    "order": 37
   },
@@ -1871,7 +1891,7 @@
     "Policy: only public or approved non-sensitive data enters approved AI tools",
     "Standard: only tools on the approved AI list may be used",
     "Procedure: the steps for requesting approval of a new tool",
-    "Next: all document types in one illustrative model, AI example included"
+    "Next: all document types in one illustrative model"
    ],
    "visual_intent": "Native three-level stack: Policy → Standard → Procedure, solid arrows labelled 'implemented by'.",
    "layout_hint": "diagram-stack",
@@ -1931,7 +1951,7 @@
    ],
    "visual_intent": "Native layered diagram labelled 'Illustrative model': top 'Laws, regulations, contracts and business goals' above Policies (with types); tactical row Standards and Guidelines; operational row Procedures and Baselines side by side. Right-side brackets label Strategic / Tactical / Operational by position.",
    "layout_hint": "diagram-layers",
-   "speaker_notes": "This illustrative model relates every document type. At the top are organizational requirements: laws, regulations and contracts, and also the organization's own business goals; policy is not driven by legislation alone. NIST CSF 2.0 likewise bases policy on 'organizational context, cybersecurity strategy, and priorities', where context includes 'mission, stakeholder expectations, dependencies, and legal, regulatory, and contractual requirements' [NIST-CSF GV.PO-01, GV.OC]. Policies, the statement of management intentions, are strategic and come in advisory, informative and regulatory types in the teaching taxonomy. Standards (mandatory implementation) and guidelines (recommended actions) are tactical: they translate intent into specific requirements and advice. Procedures (step-by-step instructions) and baselines (consistent comparison points) are operational: they are applied to individual systems and tasks, as the SSH baseline was. The AI acceptable-use example fits within this model: its policy is strategic, its approved-tool standard tactical and its approval procedure operational. The brackets on the right mark the levels by position, not colour. This is a teaching model; sources arrange these documents in different ways.",
+   "speaker_notes": "This illustrative model relates every document type. At the top are organizational requirements: laws, regulations and contracts, and also the organization's own business goals; policy is not driven by legislation alone. NIST CSF 2.0 likewise bases policy on 'organizational context, cybersecurity strategy, and priorities', where context includes 'mission, stakeholder expectations, dependencies, and legal, regulatory, and contractual requirements' [NIST-CSF GV.PO-01, GV.OC]. Policies, the statement of management intentions, are strategic and come in advisory, informative and regulatory types in the teaching taxonomy. Standards (mandatory implementation) and guidelines (recommended actions) are tactical: they translate intent into specific requirements and advice. Procedures (step-by-step instructions) and baselines (consistent comparison points) are operational: they are applied to individual systems and tasks, as the SSH baseline was. The brackets on the right mark the levels by position, not colour. This is a teaching model; sources arrange these documents in different ways.",
    "source_ids": [
     "NIST-CSF"
    ],
