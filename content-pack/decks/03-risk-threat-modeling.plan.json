@@ -67,21 +67,21 @@
   },
   {
    "id": "ISO-31000",
-   "title": "ISO 31000 Risk management — Guidelines",
-   "url": "https://www.iso.org/standard/65694.html",
-   "edition_date": "not verified",
+   "title": "ISO 31000:2018 Risk management — Guidelines (BS ISO 31000:2018 public preview)",
+   "url": "https://knowledge.bsigroup.com/products/risk-management-guidelines",
+   "edition_date": "2018",
    "checked_date": "2026-12-21",
-   "evidence": "retrieval failed: HTTP 403",
-   "limits": "Name and general scope only; no edition or clause taught."
+   "evidence": "source-evidence/production-source-followup.md iso31000-bsi (SHA-256 9b763e42…c7521a9), public Scope preview: “This document provides guidelines on managing risk faced by organizations. The application of these guidelines can be customized to any organization and its context.”",
+   "limits": "Public preview only; no clause detail taught. ISO.org route returned 403."
   },
   {
    "id": "ISO-27005",
-   "title": "ISO/IEC 27005 Information security risk management guidance",
-   "url": "https://www.iso.org/standard/80585.html",
-   "edition_date": "not verified",
+   "title": "ISO/IEC 27005:2022 Information security, cybersecurity and privacy protection — Guidance on managing information security risks (BS ISO/IEC 27005:2022 public preview)",
+   "url": "https://knowledge.bsigroup.com/products/information-security-cybersecurity-and-privacy-protection-guidance-on-managing-information-security-risks",
+   "edition_date": "2022",
    "checked_date": "2026-12-21",
-   "evidence": "retrieval failed: HTTP 403",
-   "limits": "Name and general scope only."
+   "evidence": "source-evidence/production-source-followup.md iso27005-bsi (SHA-256 c4493065…c0560484), public Introduction preview: supports “implementation of the information security risk requirements specified in ISO/IEC 27001”",
+   "limits": "Public preview only; no clause detail taught."
   },
   {
    "id": "ATLAS",
@@ -190,6 +190,24 @@
    "checked_date": "2026-12-21",
    "evidence": "file contains only its title",
    "limits": "Coverage described only as penetration testing."
+  },
+  {
+   "id": "PYTORCH-SECURITY",
+   "title": "PyTorch, SECURITY.md (Using PyTorch Securely; Untrusted models; TorchScript models)",
+   "url": "https://raw.githubusercontent.com/pytorch/pytorch/main/SECURITY.md",
+   "edition_date": "main branch as retrieved 2026-12-21",
+   "checked_date": "2026-12-21",
+   "evidence": "source-evidence/production-source-followup.md pytorch-security (SHA-256 7caf7d62…f88c93a7c49fd1): “PyTorch models are programs”",
+   "limits": "Project-owned policy for one framework; supports conditional host risk from unsafe or code-capable model loading, not that every weight file executes code."
+  },
+  {
+   "id": "FIPS-65",
+   "title": "FIPS PUB 65, Guideline for Automatic Data Processing Risk Analysis",
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub65.pdf",
+   "edition_date": "1979-08-01 (historical, withdrawn guideline)",
+   "checked_date": "2026-12-21",
+   "evidence": "primary-followup/fips-65-1979.pdf (SHA-256 d417886c…ab8e1cc8b); rawtext: annual loss exposure “ALE… is the product of estimated impact in dollars (I) and estimated frequency of occurrence per year (F)”; §6.2 “ALE Reduction vs Cost”",
+   "limits": "Historical source for ALE as impact × annual frequency and ALE-reduction-versus-cost; does not define ARO, EF, AV or SLE abbreviations."
   }
  ],
  "slides": [
@@ -270,7 +288,7 @@
     "Monitor",
     "Cycle based on NIST SP 800-39 risk management components"
    ],
-   "visual_intent": "Native editable diagram: Context box in the centre; Assess (top), Treatment (bottom right), Monitor (bottom left) around it. Two-headed arrows connect Context to each activity and each outer activity to its neighbours. Labels in text; arrows solid; no colour-only meaning.",
+   "visual_intent": "Native editable diagram: Context box in the center; Assess (top), Treatment (bottom right), Monitor (bottom left) around it. Two-headed arrows connect Context to each activity and each outer activity to its neighbours. Labels in text; arrows solid; no colour-only meaning.",
    "diagram": {
     "type": "cycle",
     "nodes": [
@@ -312,7 +330,7 @@
      ]
     ]
    },
-   "speaker_notes": "This cycle has four activities. Context, or framing, sets the assumptions, constraints, risk tolerance and priorities. Assessment identifies and estimates risk. Treatment, also called response, chooses and implements an action. Monitoring checks whether risks and controls change over time. NIST SP 800-39 names the same four components: frame, assess, respond and monitor. Every arrow is two-way because each activity informs the others: monitoring can reveal a new threat that triggers reassessment, and a treatment decision can change the context, for example a new appetite after an incident. Context sits in the centre because every other activity depends on it. Transition: assessment needs three inputs, which come next.",
+   "speaker_notes": "This cycle has four activities. Context, or framing, sets the assumptions, constraints, risk tolerance and priorities. Assessment identifies and estimates risk. Treatment, also called response, chooses and implements an action. Monitoring checks whether risks and controls change over time. NIST SP 800-39 names the same four components: frame, assess, respond and monitor. Every arrow is two-way because each activity informs the others: monitoring can reveal a new threat that triggers reassessment, and a treatment decision can change the context, for example a new appetite after an incident. Context sits in the center because every other activity depends on it. Transition: assessment needs three inputs, which come next.",
    "sources": [
     "NIST-800-39 §2.1",
     "BASE-03 p04"
@@ -413,9 +431,10 @@
    ],
    "visual_intent": "Three ordered steps and one consequence line.",
    "diagram": null,
-   "speaker_notes": "An organization cannot protect what it has not listed, so identification comes first: hardware, software, data, services and the people who operate them. Valuation follows, because protection should be proportionate to value; spending more on a control than the asset is worth is rarely justified. Ownership closes the loop: the owner is accountable for the asset and decides how much risk to it is acceptable. Ownerless assets are a common gap, because nobody is accountable for their risk; the same gap returns in the payment case, where responsibility was split between two companies. Transition: with assets known, the next part examines what threatens them.",
+   "speaker_notes": "Identification comes first: hardware, software, data, services and the people who operate them. An asset missing from the inventory may still be covered by general controls, but it is hard to protect systematically, include in risk assessments or assign to anyone accountable. Valuation follows, because protection should be proportionate to what is at stake. Value is broader than purchase price: it includes the wider consequences of loss or disruption, legal and contractual obligations attached to the asset, and the organization’s risk tolerance, which NIST SP 800-39 places in the risk frame. A control that costs more than everything at stake is hard to justify, but a cheap asset can still need strong protection. Ownership closes the loop: the owner is accountable for the asset and decides how much risk to it is acceptable. When accountability is unclear, risk decisions can stall. The payment case later shows a related pattern in reported statements, where each company said the other was responsible for the fix. Transition: with assets known, the next part examines what threatens them.",
    "sources": [
-    "BASE-03 p07"
+    "BASE-03 p07",
+    "NIST-39 §2.1 (risk tolerance in risk framing)"
    ],
    "requirement_ids": [
     "DD-01",
@@ -469,7 +488,7 @@
    ],
    "visual_intent": "Prose lines.",
    "diagram": null,
-   "speaker_notes": "NIST SP 800-30 Rev. 1 says threat events are caused by threat sources. A source can be hostile, as with an attacker, or accidental, as with a mistake, an equipment failure or a flood. The terms threat actor and threat agent are used for the same idea, especially for human sources. The four categories are NIST’s taxonomy and organize the agent slides that follow. One event can have several sources: a server can be taken offline by a denial-of-service attack, a malicious administrator, an administrative error, a hardware fault or a power failure. Threat modeling begins from the actual operating environment, because the relevant sources differ between, for example, a bank and a hospital. Transition: for adversarial sources, three characteristics matter most.",
+   "speaker_notes": "NIST SP 800-30 Rev. 1 says threat events are caused by threat sources. A source can be hostile, as with an attacker, or non-adversarial, as with a mistake (accidental), an equipment failure (structural) or a flood (environmental). The terms threat actor and threat agent are used for the same idea, especially for human sources. The four categories are NIST’s taxonomy and organize the agent slides that follow. One event can have several sources: a server can be taken offline by a denial-of-service attack, a malicious administrator, an administrative error, a hardware fault or a power failure. Threat modeling begins from the actual operating environment, because the relevant sources differ between, for example, a bank and a hospital. Transition: for adversarial sources, three characteristics matter most.",
    "sources": [
     "NIST-800-30 Ch. 2 (R30-02), Table D-2 (R30-06)"
    ],
@@ -503,7 +522,7 @@
    ],
    "visual_intent": "Prose lines; final line introduces the figure.",
    "diagram": null,
-   "speaker_notes": "Motivation explains why an actor would target this organization at all, and therefore which assets attract attention. Capability explains what the actor can do: a casual attacker reuses public tools, while a well-funded group can develop new ones. Persistence explains how long the actor continues after initial failure; persistent actors return and adapt. NIST SP 800-30 Rev. 1 records the same ideas as capability, intent and targeting in its adversarial risk template, which appears later. These characteristics feed likelihood: a capable, motivated and persistent actor makes an attack more likely to start and to succeed. Transition: the next figure places the actor on the path to an asset.",
+   "speaker_notes": "Motivation explains why an actor would target this organization at all, and therefore which assets attract attention. Capability explains what the actor can do: a casual attacker reuses public tools, while a well-funded group can develop new ones. Persistence explains how long the actor continues after initial failure; persistent actors return and adapt. NIST SP 800-30 Rev. 1 uses related characteristics, capability, intent and targeting, in its adversarial risk template, which appears later. They overlap with these three but are not the same: targeting describes how specifically an actor aims at this organization, whereas persistence describes how long the actor keeps trying. These characteristics feed likelihood: a capable, motivated and persistent actor makes an attack more likely to start and to succeed. Transition: the next figure places the actor on the path to an asset.",
    "sources": [
     "NIST-800-30 Table D-2, Tables I-4/I-5 (R30-06, R30-08)"
    ],
@@ -587,17 +606,17 @@
    "visible_text": [
     "HTRA: Canada’s Harmonized Threat and Risk Assessment methodology (TRA-1)",
     "NIST SP 800-30 Rev. 1: guide for conducting risk assessments (2012)",
-    "ISO 31000: general risk-management guidelines for any organization",
-    "ISO/IEC 27005: guidance on information security risk management"
+    "ISO 31000:2018: general risk-management guidelines for any organization",
+    "ISO/IEC 27005:2022: guidance on information security risk management"
    ],
    "visual_intent": "Four labelled lines; standard names in bold.",
    "diagram": null,
-   "speaker_notes": "Four methodologies appear here. HTRA, the Harmonized Threat and Risk Assessment methodology from the Canadian government, is described by the Canadian Centre for Cyber Security as a set of tools addressing all assets, employees and services at risk, ready to integrate with project management and system development life cycles. NIST SP 800-30 Rev. 1, published September 2012, is the guide this lecture uses most: it supplies the threat-source taxonomy, the risk matrix and the assessment template. ISO 31000 provides general risk-management principles and guidelines applicable to any organization and any type of risk; it is an ISO standard, not an ISO/IEC one. ISO/IEC 27005 gives guidance specific to information security risk management and is used alongside ISO/IEC 27001. The ISO descriptions are kept at the level of each standard’s stated scope; their edition details are not taught here. Transition: AI systems need a further, specialized resource.",
+   "speaker_notes": "Four methodologies appear here. HTRA, the Harmonized Threat and Risk Assessment methodology from the Canadian government, is described by the Canadian Centre for Cyber Security as a set of tools addressing all assets, employees and services at risk, ready to integrate with project management and system development life cycles. NIST SP 800-30 Rev. 1, published September 2012, is the guide this lecture uses most: it supplies the threat-source taxonomy, the risk matrix and the assessment template. ISO 31000:2018 provides guidelines on managing risk that can be customized to any organization and its context; it is an ISO standard, not an ISO/IEC one. ISO/IEC 27005:2022 gives guidance on managing information security risks, including implementing the information security risk requirements of ISO/IEC 27001. Both descriptions come from the publisher’s public previews; clause detail is not taught here. Transition: AI systems need a further, specialized resource.",
    "sources": [
     "CCCS-HTRA",
     "NIST-800-30 record",
-    "ISO-31000 (scope only)",
-    "ISO-27005 (scope only)"
+    "ISO-31000 (BSI public Scope preview)",
+    "ISO-27005 (BSI public Introduction preview)"
    ],
    "requirement_ids": [
     "DD-01",
@@ -665,7 +684,7 @@
    ],
    "visual_intent": "Native table, 28px, four rows grouped by motivation; no ordering arrow or ranking; caption at 24px.",
    "diagram": null,
-   "speaker_notes": "The table groups adversarial agents by why they act. Nuisance and curiosity drive insiders testing limits, spammers and script kiddies, who reuse others’ tools; typical patterns are advance-fee email scams and self-spreading worms. Monetary gain drives organized crime, which runs banking trojans, botnets and exploit kits sold as services. Notoriety, activism and defamation drive hacktivists, who leak data or deface sites for a cause. National security and economic espionage drive nation-state actors and advanced persistent threats, or APTs: groups that stay hidden in a network for long periods, including long-running espionage and sabotage of industrial control systems. The rows are not a sophistication ladder. NIST SP 800-30 rates capability, intent and targeting as separate characteristics, so a criminal group can be more capable than a state-linked one, and an insider can be highly skilled. What holds across groups is that attacks continue as perpetrators sharpen their skills. Transition: generative AI raises capability further without changing motive.",
+   "speaker_notes": "The table groups adversarial agents by why they act. Nuisance and curiosity drive insiders testing limits, spammers and script kiddies, who reuse others’ tools; typical patterns are defacing a website for bragging rights and releasing self-spreading worms to see how far they travel. Monetary gain drives organized crime, from advance-fee email scams that promise a reward for an up-front payment to banking trojans, botnets and exploit kits sold as services. An actor type can have more than one motive: an insider might act from curiosity or for money. Notoriety, activism and defamation drive hacktivists, who leak data or deface sites for a cause. National security and economic espionage drive nation-state actors and advanced persistent threats, or APTs: groups that stay hidden in a network for long periods, including long-running espionage and sabotage of industrial control systems. The rows are not a sophistication ladder. NIST SP 800-30 rates capability, intent and targeting as separate characteristics, so a criminal group can be more capable than a state-linked one, and an insider can be highly skilled. What holds across groups is that attacks continue as perpetrators sharpen their skills. Transition: generative AI raises capability further without changing motive.",
    "sources": [
     "BASE-03 p13",
     "NIST-800-30 Table D-2"
@@ -698,12 +717,12 @@
      [
       "Nuisance, curiosity",
       "Insiders, spammers, script kiddies",
-      "Advance-fee email scams; self-spreading worms"
+      "Website defacement for bragging rights; self-spreading worms"
      ],
      [
       "Monetary gain",
       "Organized crime",
-      "Banking trojans, botnets, exploit kits for hire"
+      "Advance-fee email scams; banking trojans, botnets, exploit kits for hire"
      ],
      [
       "Notoriety, activism, defamation",
@@ -1124,7 +1143,7 @@
     "Illustrative architecture",
     "Next table: what an attacker controls at each surface and what it puts at risk"
    ],
-   "visual_intent": "Native editable diagram. Centre: “Application” box connected to “LLM” box. Left: “User” → (1) Prompt → Application. Top: “Web pages, email, files” → (2) Retrieved documents → Application. Right: Application → (3) Tool calls → “Email, database, code runner”. Bottom: “Model supplier or repository” → (4) Model file → LLM. Dashed lines labelled “Trust boundary” separate the application zone from each external zone. Surfaces numbered 1–4 in text; label “Illustrative architecture”. Introduction line as caption.",
+   "visual_intent": "Native editable diagram. Center: “Application” box connected to “LLM” box. Left: “User” → (1) Prompt → Application. Top: “Web pages, email, files” → (2) Retrieved documents → Application. Right: Application → (3) Tool calls → “Email, database, code runner”. Bottom: “Model supplier or repository” → (4) Model file → LLM. Dashed lines labelled “Trust boundary” separate the application zone from each external zone. Surfaces numbered 1–4 in text; label “Illustrative architecture”. Introduction line as caption.",
    "diagram": {
     "type": "architecture",
     "nodes": [
@@ -1166,7 +1185,7 @@
      "dashed line around Application and LLM labelled Trust boundary"
     ]
    },
-   "speaker_notes": "The figure is an illustrative design, not a specific product. Everything inside the dashed boundary is the organization’s application and model runtime; everything outside is less trusted. Surface 1, the prompt, carries user input across the user boundary. Surface 2, retrieved documents, brings external content into the prompt, so whoever controls a web page or file can influence the model. Surface 3, tool calls, goes the other way: the model’s output becomes an action on other systems. Surface 4, the model file, enters from a supplier and becomes the component that interprets everything else. OWASP notes that retrieval and fine-tuning do not fully prevent prompt injection, so every boundary needs its own controls. Transition: the next table states what an attacker controls at each point.",
+   "speaker_notes": "The figure is an illustrative design, not a specific product. Everything inside the dashed boundary is the organization’s application and model runtime. Each connection across the boundary carries different trust and authority assumptions: user input and external documents are usually untrusted, while a tool destination such as a database may hold more authority than the application itself. Surface 1, the prompt, carries user input across the user boundary. Surface 2, retrieved documents, brings external content into the prompt, so whoever controls a web page or file can influence the model. Surface 3, tool calls, goes the other way: the model’s output becomes an action on other systems. Surface 4, the model file, enters from a supplier and becomes the component that interprets everything else. OWASP notes that retrieval and fine-tuning do not fully prevent prompt injection, so every boundary needs its own controls. Transition: the next table states what an attacker controls at each point.",
    "sources": [
     "OWASP-INJECTION",
     "NIST-AML"
@@ -1202,10 +1221,11 @@
    ],
    "visual_intent": "Native table, 28px, four rows.",
    "diagram": null,
-   "speaker_notes": "At the prompt, an attacker types instructions meant to override the application’s own; OWASP calls this direct prompt injection, and it puts the system instructions and other users’ data at risk. In retrieved documents, the attacker plants instructions in a web page, email or file that the application later fetches; this is indirect prompt injection, and the user may never see the content. At tools, injected instructions can cause the model to call a function with real effects, so the systems and data the tool can change are at risk; OWASP recommends least privilege and human approval for high-risk actions. At the model file, a tampered or malicious artifact compromises the model’s behavior and possibly the host that loads it; NIST’s adversarial machine learning taxonomy covers such poisoning and supply-chain attacks. The examples are illustrative and connect each surface to attacker access and an asset. Transition: finding such surfaces needs both a mindset and tools.",
+   "speaker_notes": "At the prompt, an attacker types instructions meant to override the application’s own; OWASP calls this direct prompt injection, and it puts the system instructions and other users’ data at risk. In retrieved documents, the attacker plants instructions in a web page, email or file that the application later fetches; this is indirect prompt injection, and the user may never see the content. At tools, injected instructions can cause the model to call a function with real effects, so the systems and data the tool can change are at risk; OWASP recommends least privilege and human approval for high-risk actions. At the model file, a tampered or malicious artifact can change the model’s behavior. It can also threaten the host that loads it when the loading path is unsafe or the artifact can carry code: PyTorch’s own security policy warns that “PyTorch models are programs” and that running untrusted models can run untrusted code. That host risk does not apply to every inert weight file loaded safely; NIST’s adversarial machine learning taxonomy covers such poisoning and supply-chain attacks. The examples are illustrative and connect each surface to attacker access and an asset. Transition: finding such surfaces needs both a mindset and tools.",
    "sources": [
     "OWASP-INJECTION (LLM01:2025)",
-    "NIST-AML (AI 100-2 E2025)"
+    "NIST-AML (AI 100-2 E2025)",
+    "PYTORCH-SECURITY"
    ],
    "requirement_ids": [
     "DD-01",
@@ -1248,7 +1268,7 @@
      [
       "Model file",
       "Tampered or malicious model artifact",
-      "Model behavior; the host that loads it"
+      "Model behavior; loader host with unsafe loading"
      ]
     ]
    }
@@ -1267,7 +1287,7 @@
    ],
    "visual_intent": "Two groups: one mindset line, three technical-tool lines.",
    "diagram": null,
-   "speaker_notes": "Defenders find the attack surface the way an attacker would. Creativity means imagining uses of a system its designers did not intend. Persistence means not stopping at the first obvious path. Method and structure mean covering every component and vector systematically, which frameworks such as STRIDE support. The technical side supplies evidence. Vulnerability assessment tools scan hosts and applications for known weaknesses. Log analysis shows which services are reached and probed. A honeypot is a system or resource designed to attract intruders; a honeynet is a network of them. Activity there is suspicious by definition, so it reveals what attackers look for. Transition: a defined surface still needs validation.",
+   "speaker_notes": "Defenders find the attack surface the way an attacker would. Creativity means imagining uses of a system its designers did not intend. Persistence means not stopping at the first obvious path. Method and structure mean covering every component and vector systematically, which frameworks such as STRIDE support. The technical side supplies evidence. Vulnerability assessment tools scan hosts and applications for known weaknesses. Log analysis shows which services are reached and probed. A honeypot is a system or resource designed to attract intruders; a honeynet is a network of them. Because a decoy has no legitimate users, unexpected or unsolicited activity there is suspicious, apart from the owner’s own administration, monitoring and authorized tests, so it reveals what attackers look for. Transition: a defined surface still needs validation.",
    "sources": [
     "BASE-03 p21",
     "NIST-GLOSSARY honeypot"
@@ -1329,13 +1349,13 @@
    "visible_text": [
     "Vendors, suppliers, service providers and software dependencies: NIST lists a supplier as an adversarial organization type",
     "Attack surface: the access granted to them, such as remote support and integrations",
-    "Fourth parties: the suppliers’ own suppliers, which the organization cannot see",
+    "Fourth parties: the suppliers’ own suppliers, into which the organization may have limited visibility",
     "Pattern: a vendor’s remote access becomes the path into the network",
     "Next figure: how a compromise travels from supplier to organization"
    ],
    "visual_intent": "Prose lines; final line introduces the figure.",
    "diagram": null,
-   "speaker_notes": "Organizations depend on vendors, suppliers, service providers and software dependencies. NIST SP 800-161 Rev. 1 Update 1 describes supply-chain risk as potential harm arising from suppliers, their supply chains and their products or services, and NIST SP 800-30 lists suppliers among adversarial organization types. Vendors can also cause accidental harm. They are attack surface because of the access granted to them: developers often hold privileged access, and outsourcing reduces the acquirer’s visibility and control. Fourth party is the lecture’s name for NIST’s sub-tier suppliers; a disruption several tiers down can still reach the organization. A general pattern NIST describes is a breach tied to a service vendor whose access to the network became the entry point. Specific incidents are discussed in class rather than on slides. Transition: the next figure follows a software supply chain.",
+   "speaker_notes": "Organizations depend on vendors, suppliers, service providers and software dependencies. NIST SP 800-161 Rev. 1 Update 1 describes supply-chain risk as potential harm arising from suppliers, their supply chains and their products or services, and NIST SP 800-30 lists suppliers among adversarial organization types. Vendors can also cause accidental harm. They are attack surface because of the access granted to them: developers often hold privileged access, and outsourcing reduces the acquirer’s visibility and control. Fourth party is the lecture’s name for NIST’s sub-tier suppliers. The organization may have limited visibility into them, which supplier disclosures and audits can improve, and a disruption several tiers down can still reach the organization. A general pattern NIST describes is a breach tied to a service vendor whose access to the network became the entry point. Specific incidents are discussed in class rather than on slides. Transition: the next figure follows a software supply chain.",
    "sources": [
     "NIST-CSCRM SCRM-01–SCRM-04",
     "NIST-800-30 Table D-2"
@@ -1439,9 +1459,9 @@
    "title": "Risk Management",
    "visible_text": [
     "Risk Management",
-    "Treating risk within acceptable limits"
+    "Next figure: identifying and treating risk, then monitoring it within acceptable limits"
    ],
-   "visual_intent": "Theme section divider.",
+   "visual_intent": "Theme section divider; subtitle introduces the identify-and-treat → monitor figure on the next slide.",
    "diagram": null,
    "speaker_notes": "This part defines risk management precisely, explains why it is difficult, and sets out the risk context that frames every assessment.",
    "sources": [],
@@ -1466,8 +1486,21 @@
     "Identify and treat each risk",
     "Monitor so the level of risk stays within acceptable limits"
    ],
-   "visual_intent": "Three prose lines.",
-   "diagram": null,
+   "visual_intent": "Definition line for risk, then a native editable two-step flow: “Identify and treat each risk” → “Monitor so the level of risk stays within acceptable limits”, with a return arrow from Monitor to Identify labelled by text only if the builder needs it; meaning carried by labels.",
+   "diagram": {
+    "type": "flow",
+    "nodes": [
+     "Identify and treat each risk",
+     "Monitor so the level of risk stays within acceptable limits"
+    ],
+    "edges": [
+     [
+      "Identify and treat each risk",
+      "Monitor so the level of risk stays within acceptable limits",
+      "then"
+     ]
+    ]
+   },
    "speaker_notes": "Risk is the combination of how likely an adverse event is and how much it would affect business goals. Both parts are needed: a probability alone says nothing about consequence, and impact alone ignores how often the event occurs. NIST SP 800-30 states that organizations assess risk as a combination of likelihood and impact. Risk management then identifies each risk, treats it with one of the responses taught later, and monitors it, because threats, assets and controls change. Monitoring closes the cycle from the opening figure. Transition: to work, the process needs three qualities.",
    "sources": [
     "NIST-800-30 Task 2-6 (R30-04)"
@@ -1486,7 +1519,7 @@
     "p24"
    ],
    "takeaway": "Risk management treats and monitors risk defined by likelihood and impact.",
-   "figure_introduced_by": null
+   "figure_introduced_by": "d03-section-risk-management"
   },
   {
    "id": "d03-risk-management-qualities",
@@ -1501,7 +1534,7 @@
    ],
    "visual_intent": "Three labelled lines.",
    "diagram": null,
-   "speaker_notes": "A structured process uses the same steps and scales each time, so two assessments can be compared and trends tracked. A thorough process covers everything in scope; an omitted asset or vector is an unmanaged risk. A timely process delivers results while they can still inform a decision: an assessment completed after a system goes live, or after an attacker has used a weakness, has lost most of its value. The three qualities trade off against each other, which is why scope and depth are set by management. Transition: even a good process works with imprecise information.",
+   "speaker_notes": "A structured process uses the same steps and scales each time, so two assessments can be compared and trends tracked. A thorough process covers everything in scope; an omitted asset or vector is an unmanaged risk. A timely process delivers results while they can still inform the decision they support: an assessment meant to decide whether a system should go live is of little use for that decision once the system is live. Assessments after deployment remain valuable for ongoing operational decisions, such as changes, monitoring priorities and renewals. The three qualities trade off against each other, which is why scope and depth are set by management. Transition: even a good process works with imprecise information.",
    "sources": [
     "BASE-03 p25"
    ],
@@ -1563,9 +1596,9 @@
     "Market forces, such as competitors and customer expectations",
     "Scope: which systems, processes and sites are assessed"
    ],
-   "visual_intent": "Four prose lines; context recalled as the centre of the risk-management cycle in notes.",
+   "visual_intent": "Four prose lines; context recalled as the center of the risk-management cycle in notes.",
    "diagram": null,
-   "speaker_notes": "Context is the centre of the risk-management cycle shown at the start: every other activity depends on it. Laws and regulations impose requirements that are not optional, such as data privacy obligations. Risk appetite is how much risk management is willing to take in pursuit of its goals; it determines the acceptable levels of risk against which residual risk is later compared. Market forces matter because competitors, customers and partners shape what the business must do and what failures would cost. Scope fixes what is in and out of the assessment. Changing any of these can change which risks are acceptable. Transition: the next part performs the assessment itself.",
+   "speaker_notes": "Context is the center of the risk-management cycle shown at the start: every other activity depends on it. Laws and regulations impose requirements that are not optional, such as data privacy obligations. Risk appetite is how much risk management is willing to take in pursuit of its goals; it determines the acceptable levels of risk against which residual risk is later compared. Market forces matter because competitors, customers and partners shape what the business must do and what failures would cost. Scope fixes what is in and out of the assessment. Changing any of these can change which risks are acceptable. Transition: the next part performs the assessment itself.",
    "sources": [
     "NIST-800-39 §2.1",
     "BASE-03 p27–p28"
@@ -1654,7 +1687,7 @@
     "Assessment of each risk’s likelihood and impact",
     "Risk assessment report for decision makers"
    ],
-   "visual_intent": "Prose lines in process order.",
+   "visual_intent": "Exactly three numbered stages: 1 “Identification of risk, through threat modeling”, with the line “Threat identification examines threat sources and the organization’s vulnerabilities” as an unnumbered, indented elaboration under stage 1 (no badge); 2 “Assessment of each risk’s likelihood and impact”; 3 “Risk assessment report for decision makers”.",
    "diagram": null,
    "speaker_notes": "The assessment has three stages. Identification uses threat modeling: it examines the threat sources and events that could cause harm, and the organization’s own vulnerabilities and assets. Both halves are needed; a perfect threat list is useless without knowing which weaknesses it can use. Assessment then estimates the likelihood and impact of each identified risk, by the methods on the coming slides. The report communicates results to decision makers, who choose responses. Transition: vulnerabilities are found from several sources.",
    "sources": [
@@ -1845,7 +1878,7 @@
    ],
    "visual_intent": "Prose lines; final line introduces the table.",
    "diagram": null,
-   "speaker_notes": "People often write risk as likelihood times impact. For qualitative ratings this is shorthand for a combination, not arithmetic: “high” is not a number, and the gap between moderate and high need not equal the gap between low and moderate. Assigning 1 to 5 and multiplying would give misleading precision and would not reproduce NIST’s table. NIST notes that the risk level is typically not higher than the impact level and that likelihood can reduce risk below it, which is why the very-low row stays low even at very high impact. Organizations adjust the table to their tolerance. Actual multiplication is valid only when both factors are measured quantities, which is the quantitative method. Transition: the next table defines the quantitative terms.",
+   "speaker_notes": "People often write risk as likelihood times impact. For qualitative ratings this is shorthand for a combination, not arithmetic: “high” is not a number, and the gap between moderate and high need not equal the gap between low and moderate. Assigning 1 to 5 and multiplying would give misleading precision and would not reproduce NIST’s table. NIST notes that the risk level is typically not higher than the impact level and that likelihood can reduce risk below it, which is why the very-low row stays low even at very high impact. Organizations adjust the table to their tolerance. Actual multiplication is valid only when both factors are appropriately defined numerical estimates, such as a rate per year and a money amount, which is the quantitative method. Transition: the next table defines the quantitative terms.",
    "sources": [
     "NIST-800-30 Task 2-6 (R30-05)"
    ],
@@ -1879,9 +1912,10 @@
    ],
    "visual_intent": "Native table, 28px, four rows; introduction line as caption at 24px.",
    "diagram": null,
-   "speaker_notes": "Quantitative assessment can use many measured quantities; the model used here, annualized loss expectancy, is a common financial example with four linked terms. Likelihood is the annualized rate of occurrence, ARO: how many times the event is expected per year, estimated from the number of events over a number of years. Exposure is the exposure factor, EF: the fraction of the asset value, AV, lost in one event. Impact is the single loss expectancy, SLE: the money lost in one event, EF times AV. Risk is the annualized loss expectancy, ALE: expected loss per year, ARO times SLE. Here multiplication is valid because each term is a measured or estimated quantity. ALE gives a ceiling for sensible annual spending on a control against that risk. Transition: a worked example follows.",
+   "speaker_notes": "Quantitative assessment can use many measured quantities; the model used here, annualized loss expectancy, is a common financial example with four linked terms. Likelihood is the annualized rate of occurrence, ARO: how many times the event is expected per year, estimated from the number of events over a number of years. Exposure is the exposure factor, EF: the fraction of the asset value, AV, lost in one event. Impact is the single loss expectancy, SLE: the money lost in one event, EF times AV. Risk is the annualized loss expectancy, ALE: expected loss per year, ARO times SLE. Here multiplication is valid because each term is a measured or estimated quantity. Within this limited monetary model, a control’s annual cost can be compared with the expected annual loss it would avoid; that avoided loss depends on how effective the control is, so it can be smaller than the full ALE. ALE is not a universal spending ceiling: wider consequences such as safety, reputation or service disruption, and mandatory legal or contractual obligations, can justify a control regardless of this comparison. Transition: a worked example follows.",
    "sources": [
-    "BASE-03 p36"
+    "BASE-03 p36",
+    "FIPS-65 (abstract; ALE = I × F; §6.2)"
    ],
    "requirement_ids": [
     "DD-01",
@@ -1944,7 +1978,7 @@
    ],
    "visual_intent": "Native table, 28px, four rows; two caption lines at 24px.",
    "diagram": null,
-   "speaker_notes": "This is a hypothetical example. An organization has a fleet of ten laptops and experiences three screen failures a year across the fleet. Fleet ARO is therefore 3 per year; per laptop it would be 0.3, so the 3 must not be read as each laptop failing three times. Each laptop’s asset value is US$2,000, and replacing a screen costs US$500, so the exposure factor is 500 divided by 2,000, or 25 percent. SLE is 25 percent of US$2,000, which is US$500 per failure. ALE is 3 times US$500, US$1,500 per year for the fleet. A screen-protection plan costing more than US$1,500 a year would cost more than the loss it prevents. Transition: NIST’s template records a qualitative assessment in similar steps.",
+   "speaker_notes": "This is a hypothetical example. An organization has a fleet of ten laptops and experiences three screen failures a year across the fleet. Fleet ARO is therefore 3 per year; per laptop it would be 0.3, so the 3 must not be read as each laptop failing three times. Each laptop’s asset value is US$2,000, and replacing a screen costs US$500, so the exposure factor is 500 divided by 2,000, or 25 percent. SLE is 25 percent of US$2,000, which is US$500 per failure. ALE is 3 times US$500, US$1,500 per year for the fleet. Considering only these assumed screen-replacement losses, a protection plan’s annual cost would be compared with the share of that US$1,500 it actually avoids, which depends on its effectiveness; a plan that prevented every failure would avoid at most US$1,500 a year. Transition: NIST’s template records a qualitative assessment in similar steps.",
    "sources": [
     "BASE-03 p37 (corrected framing)"
    ],
@@ -2087,7 +2121,7 @@
    ],
    "visual_intent": "Native table, 28px, seven rows; caption at 24px.",
    "diagram": null,
-   "speaker_notes": "Column 7 estimates the likelihood that a source initiates the event, from capability, intent and targeting. Column 8 records the vulnerabilities and predisposing conditions it could use, and column 9 their severity and pervasiveness. Column 10 estimates the likelihood that an initiated attack succeeds and causes harm. Column 11 combines initiation and success into overall likelihood. Column 12 is the level of impact. Column 13 is the risk, combining overall likelihood and impact with the matrix shown earlier. The template therefore makes visible each judgment behind a risk level, so others can check it. Transition: results are communicated in a report.",
+   "speaker_notes": "Column 7 estimates the likelihood that a source initiates the event, from capability, intent and targeting. Column 8 records two related things: vulnerabilities, the weaknesses a source could exploit, and predisposing conditions, features of the organization or its environment, such as a single data center location or a widely used technology, that make adverse impact more likely. Column 9 rates their severity and pervasiveness. Column 10 estimates the likelihood that an initiated attack succeeds and causes harm. Column 11 combines initiation and success into overall likelihood. Column 12 is the level of impact. Column 13 is the risk, combining overall likelihood and impact with the matrix shown earlier. The template therefore makes visible each judgment behind a risk level, so others can check it. Transition: results are communicated in a report.",
    "sources": [
     "NIST-800-30 Tables I-4/I-5 (R30-08)"
    ],
@@ -2124,7 +2158,7 @@
      [
       "8",
       "Vulnerabilities and predisposing conditions",
-      "Weaknesses it could use"
+      "Weaknesses, and conditions raising harm likelihood"
      ],
      [
       "9",
@@ -2301,7 +2335,7 @@
    ],
    "visual_intent": "Four labelled lines.",
    "diagram": null,
-   "speaker_notes": "Avoidance removes the risk by not doing the activity, for example retiring a service; the cost is the lost benefit. Mitigation applies controls to reduce likelihood, impact or both. Transference shares consequences with another party, typically through insurance or contracts; NIST SP 800-39 notes that transfer shifts responsibility or liability but reduces neither the likelihood of harmful events nor the harm itself, a limit that returns twice later. Acceptance retains the risk deliberately because it is within appetite or treatment costs more than the loss; it should be documented and owned, not accidental. Responses can combine. Transition: mitigation works through controls.",
+   "speaker_notes": "Avoidance removes the risk by not doing the activity, for example retiring a service; the cost is the lost benefit. Mitigation applies controls to reduce likelihood, impact or both. Transference shares consequences with another party, typically through insurance or contracts; NIST SP 800-39 notes that transfer shifts responsibility or liability but reduces neither the likelihood of harmful events nor the harm itself, a limit that returns twice later. Acceptance retains the risk deliberately because it is within the risk appetite. A comparison of treatment cost with expected loss can inform that decision, but acceptance also needs authorization by someone entitled to accept the risk and must respect applicable legal and contractual obligations; it should be documented and owned, not accidental. Responses can combine. Transition: mitigation works through controls.",
    "sources": [
     "NIST-RISK RISK-01",
     "NIST-CSCRM SCRM-10"
@@ -2605,7 +2639,7 @@
     "Apple: a “serious security issue” for which Visa “would be responsible”",
     "Visa: “suggested Apple were best placed to fix the issues”",
     "The paper proposes fixes either company could make and checks them formally",
-    "At the paper’s writing, neither side had implemented a fix; later status is not verified here"
+    "At the paper’s writing, neither side had a fix; later status is unverified"
    ],
    "visual_intent": "Attributed quotation lines; caption at 24px: “Reported speech in Radu et al., Sections I, IV-E, IV-G; not a company transcript.”",
    "diagram": null,
@@ -2679,7 +2713,7 @@
    ],
    "visual_intent": "Attributed quotation lines; line 3 starts with the label “Lecture interpretation”; caption at 24px: “BBC News, 30 September 2021, secondary reporting.”",
    "diagram": null,
-   "speaker_notes": "BBC News reported on 30 September 2021 that Visa said variations of contactless fraud schemes “have proven to be impractical to execute at scale in the real world.” In the same article Apple, not Visa, is quoted describing Visa’s policy: in the unlikely event of an unauthorised payment, cardholders “are protected by Visa’s zero liability policy.” BBC is secondary reporting. The lecture’s interpretation is that, in risk vocabulary, the first statement resembles a low likelihood estimate and the second points to financial transfer away from the cardholder; together they form an argument for accepting the risk. This is our reading of two public statements. It is not a disclosed internal assessment, an accepted threshold or a stated company decision, and it says nothing about who finally bears any loss or about motives. Transition: the next table sets out all four responses.",
+   "speaker_notes": "BBC News reported on 30 September 2021 that Visa said variations of contactless fraud schemes “have proven to be impractical to execute at scale in the real world.” In the same article Apple, not Visa, is quoted describing Visa’s policy: in the unlikely event of an unauthorized payment, cardholders “are protected by Visa’s zero liability policy.” BBC is secondary reporting. The lecture’s interpretation is that, in risk vocabulary, the first statement resembles a low likelihood estimate and the second points to financial transfer away from the cardholder; together they form an argument for accepting the risk. This is our reading of two public statements. It is not a disclosed internal assessment, an accepted threshold or a stated company decision, and it says nothing about who finally bears any loss or about motives. Transition: the next table sets out all four responses.",
    "sources": [
     "VISA-BBC-2021 (VISA-01, VISA-02)"
    ],
@@ -2886,7 +2920,7 @@
    ],
    "visual_intent": "Prose lines; final line introduces the figure.",
    "diagram": null,
-   "speaker_notes": "Likelihood is not fixed. Tools can become cheaper, techniques can be published and attackers can learn, so a risk accepted as unlikely needs periodic reassessment; the lead researcher told BBC that complex lab attacks can end up being used by criminals, a view rather than a measurement. The comparisons show that mitigation was technically feasible. Yet at the time the paper was written, each company had placed the fix with the other and neither had implemented one, so the risk had no single owner who resolved it; that is the gap asset and risk ownership is meant to close. Later status is not verified here. Financial transfer, through zero-liability protection or chargebacks, is an option with limits: even where it applies, it would not remove the weakness and would not cover a cardholder’s non-financial costs. Transition: the same transfer and ownership questions arise with every vendor.",
+   "speaker_notes": "Likelihood is not fixed. Tools can become cheaper, techniques can be published and attackers can learn, so a risk accepted as unlikely needs periodic reassessment; the lead researcher told BBC that complex lab attacks can end up being used by criminals, a view rather than a measurement. The comparisons show that mitigation was technically feasible. Yet at the time the paper was written, as the researchers report, each company had placed the fix with the other and neither had implemented one. The public positions do not show how either organization assigned ownership internally or recorded its decision. The lecture’s lesson is that when a risk spans two organizations, each needs to coordinate responsibility for the fix explicitly, so that a feasible mitigation is not left waiting on the other. Later status is not verified here. Financial transfer, through zero-liability protection or chargebacks, is an option with limits: even where it applies, it would not remove the weakness and would not cover a cardholder’s non-financial costs. Transition: the same transfer and ownership questions arise with every vendor.",
    "sources": [
     "EMV-RP I, IV-B, IV-C, IV-E",
     "VISA-BBC-2021 (BBC-04)"
@@ -2984,7 +3018,7 @@
    "visible_text": [
     "The acquirer remains “ultimately responsible and accountable” for outsourced services",
     "Transfer “reduces neither the likelihood of harmful events occurring nor the consequences in terms of harm”",
-    "As in the case, a transfer option would leave the weakness and non-financial costs in place",
+    "As in the case, transfer would leave the weakness and non-financial costs",
     "Lecture interpretation: transfer changes who pays, not who must manage the risk"
    ],
    "visual_intent": "Two attributed quotation lines, one link to the case, and a labelled interpretation line; caption at 24px: “NIST SP 800-161r1-upd1, App. A.1.1.1; NIST SP 800-39, §3.3.”",
@@ -3019,14 +3053,14 @@
    "title": "Managing risk means rating likelihood and impact and giving every response an owner.",
    "visible_text": [
     "Assets, threats and vulnerabilities define risk; threat models and attack surfaces make them concrete",
-    "Assessment combines likelihood and impact; controls bring residual risk within acceptable limits",
+    "Assessment combines likelihood and impact; effective, sufficient controls can bring residual risk within acceptable limits",
     "Transfer moves cost, not accountability, as the payment case and vendor risk illustrate",
     "Next: secure system design",
     "Revisited later: AI security"
    ],
    "visual_intent": "Three takeaways, then the Next line and the Revisited line in separate rows.",
    "diagram": null,
-   "speaker_notes": "Three takeaways. First, risk starts from assets, threats and vulnerabilities; threat modeling, STRIDE, ATLAS and the attack surface, including AI applications and suppliers, make them concrete. Second, assessment combines likelihood and impact, qualitatively through a defined matrix or quantitatively through ARO, SLE and ALE, and controls of six functions bring residual risk within the acceptable level. Third, a response is only as good as its owner: transfer moves cost but not accountability, as the payment case and vendor risk both illustrate. Next, secure system design places controls on the boundaries identified here. AI security later revisits the LLM application surfaces and the model supply chain.",
+   "speaker_notes": "Three takeaways. First, risk starts from assets, threats and vulnerabilities; threat modeling, STRIDE, ATLAS and the attack surface, including AI applications and suppliers, make them concrete. Second, assessment combines likelihood and impact, qualitatively through a defined matrix or quantitatively through ARO, SLE and ALE, and effective, sufficient controls of six functions can bring residual risk within the acceptable level. Third, a response is only as good as its owner: transfer moves cost but not accountability, as the payment case and vendor risk both illustrate. Next, secure system design places controls on the boundaries identified here. AI security later revisits the LLM application surfaces and the model supply chain.",
    "sources": [],
    "requirement_ids": [
     "DD-07",

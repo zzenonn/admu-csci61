@@ -497,7 +497,7 @@
       "notes/03_risk_and_threat_modeling.md#d03-adversarial-agents"
      ],
      "disposition": "replace",
-     "reason": "Rewritten as unnamed patterns (advance-fee scams, worms, banking trojans/botnets/exploit kits, hacktivist leaks and defacement, espionage and ICS sabotage) while keeping actor categories.",
+     "reason": "Rewritten as unnamed patterns (advance-fee scams, worms, banking trojans/botnets/exploit kits, hacktivist leaks and defacement, espionage and ICS sabotage) while keeping actor categories. Advance-fee email scams (formerly “Nigerian 419 Scams” in the nuisance/curiosity row) are moved to the monetary-gain row because their motive is financial; the nuisance/curiosity row now uses website defacement for bragging rights and self-spreading worms.",
      "source_support": "BASE-03",
      "authority": "Current run brief 2026-12-21: no named incidents beyond the Visa case; R13 (author shares incidents in class)"
     },
@@ -542,6 +542,20 @@
      "reason": "Native table.",
      "source_support": "BASE-03",
      "authority": "Q18/R16"
+    },
+    {
+     "type": "correction",
+     "item": "Advance-fee fraud listed under nuisance/curiosity",
+     "destinations": [
+      "d03-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-adversarial-agents"
+     ],
+     "disposition": "correct",
+     "reason": "Moved to monetary gain; motive of advance-fee fraud is financial; actor types can have several motives.",
+     "source_support": "FBI-SOCIAL (fraud schemes elicit payments); NIST-800-30 Table D-2 (intent as a separate characteristic)",
+     "authority": "R03 (2026-12-16) source-backed correction"
     }
    ]
   },
@@ -1042,6 +1056,20 @@
      "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
      "source_support": "n/a",
      "authority": "Q18/R16 (2026-12-20)"
+    },
+    {
+     "type": "caveat",
+     "item": "Timely: relative to the supported decision",
+     "destinations": [
+      "d03-risk-management-qualities"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-management-qualities"
+     ],
+     "disposition": "correct",
+     "reason": "Post-deployment assessments remain valuable for operational decisions.",
+     "source_support": "NIST-800-30 (assessments at all life-cycle stages)",
+     "authority": "R03 (2026-12-16)"
     }
    ]
   },
@@ -1246,6 +1274,20 @@
      "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
      "source_support": "n/a",
      "authority": "Q18/R16 (2026-12-20)"
+    },
+    {
+     "type": "wording",
+     "item": "Three-stage structure with identification elaboration",
+     "destinations": [
+      "d03-assessment-process"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-process"
+     ],
+     "disposition": "keep",
+     "reason": "Threat-source/vulnerability line is an unnumbered elaboration of stage 1; exactly three stages.",
+     "source_support": "BASE-03 p31–p32",
+     "authority": "R03; R12"
     }
    ]
   },
@@ -1542,6 +1584,20 @@
      "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
      "source_support": "n/a",
      "authority": "Q18/R16 (2026-12-20)"
+    },
+    {
+     "type": "correction",
+     "item": "Field 8 summarized as weaknesses only",
+     "destinations": [
+      "d03-nist-template-risk"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-nist-template-risk"
+     ],
+     "disposition": "correct",
+     "reason": "Cell and notes distinguish vulnerabilities (exploitable weaknesses) from predisposing conditions that raise adverse-impact likelihood.",
+     "source_support": "NIST-800-30 Tables I-4/I-5 (R30-08)",
+     "authority": "R03 (2026-12-16)"
     }
    ]
   },

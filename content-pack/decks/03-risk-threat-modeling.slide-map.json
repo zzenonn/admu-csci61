@@ -1007,5 +1007,28 @@
    "status": "NOT_IN_RUN: separate mechanics pass",
    "slides": []
   }
- ]
+ ],
+ "figure_introductions": {
+  "d03-risk-cycle": "d03-risk-goal",
+  "d03-actor-path": "d03-actor-characteristics",
+  "d03-adversarial-agents": "d03-atlas",
+  "d03-non-adversarial-agents": "d03-ai-techniques",
+  "d03-stride": "d03-non-adversarial-agents",
+  "d03-dread": "d03-stride",
+  "d03-llm-surfaces": "d03-llm-terms",
+  "d03-llm-surface-stakes": "d03-llm-surfaces",
+  "d03-supply-chain-flow": "d03-vendor-threat-sources",
+  "d03-risk-management-defined": "d03-section-risk-management",
+  "d03-qualitative-matrix": "d03-analysis-approaches",
+  "d03-quantitative-terms": "d03-matrix-combination",
+  "d03-laptop-example": "d03-quantitative-terms",
+  "d03-nist-template-source": "d03-laptop-example",
+  "d03-nist-template-risk": "d03-nist-template-source",
+  "d03-risk-register-sources": "d03-assessment-report",
+  "d03-controls-before": "d03-mitigation-controls",
+  "d03-controls-after": "d03-controls-before",
+  "d03-visa-responses": "d03-visa-risk-likelihood",
+  "d03-visa-stakeholders": "d03-visa-controls",
+  "d03-vendor-lifecycle": "d03-visa-lessons"
+ }
 }

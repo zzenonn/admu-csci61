@@ -5,7 +5,7 @@ CSCI 61, Security and Risk Management. This companion follows the slides in orde
 <a id="d03-cover"></a>
 ## 1. Risk and Threat Modeling (`d03-cover`)
 
-Risk and Threat Modeling is the third part of the Security and Risk Management module. The first part set out security concepts such as confidentiality, integrity and availability; the second covered governance, meaning who directs the security programme and who is accountable. This lecture supplies the information accountable people need to decide what to protect and how much effort to spend. It moves through five parts: what risk is; threat modeling and threat agents; the attack surface, including applications built on large language models and third-party suppliers; risk assessment methods; and risk responses and controls, followed by a documented payment case and vendor risk treatment.
+Risk and Threat Modeling is the third part of the Security and Risk Management module. The first part set out security concepts such as confidentiality, integrity and availability; the second covered governance, meaning who directs the security program and who is accountable. This lecture supplies the information accountable people need to decide what to protect and how much effort to spend. It moves through five parts: what risk is; threat modeling and threat agents; the attack surface, including applications built on large language models and third-party suppliers; risk assessment methods; and risk responses and controls, followed by a documented payment case and vendor risk treatment.
 
 <a id="d03-risk-goal"></a>
 ## 2. Risk management keeps risk at a level the risk owner accepts; it does not eliminate risk. (`d03-risk-goal`)
@@ -45,9 +45,9 @@ Value depends on the owner: the same dataset can be routine for one organization
 <a id="d03-asset-management"></a>
 ## 6. Asset management identifies each asset, its value and its owner. (`d03-asset-management`)
 
-Asset management has three steps, in this order. First, **identify the assets**: hardware, software, data, services and the people who operate them, since nothing unlisted can be protected. Second, **identify each asset's value**, so that protection is proportionate; spending more on a control than the asset is worth is rarely justified. Third, **identify each asset's owner**, who is accountable for it and decides how much risk to it is acceptable.
+Asset management has three steps, in this order. First, **identify the assets**: hardware, software, data, services and the people who operate them. An asset missing from the inventory may still benefit from general controls, but the omission makes systematic protection, risk assessment and clear accountability harder. Second, **identify each asset's value**, so that protection is proportionate to what is at stake. Value is more than purchase price: it includes the wider consequences of loss or disruption, legal and contractual obligations, and the organization's risk tolerance, which NIST SP 800-39 (March 2011, §2.1) places in the risk frame. A control costing more than everything at stake is hard to justify, yet a cheap asset can still need strong protection. Third, **identify each asset's owner**, who is accountable for it and decides how much risk to it is acceptable.
 
-Assets without an owner are a common gap, because nobody is accountable for their risk. The same gap appears in the payment case, where responsibility was divided between two companies.
+When accountability for an asset is unclear, risk decisions can stall. The payment case later shows a related pattern in reported statements: each company said the other was responsible for the fix.
 
 <a id="d03-section-threat-modeling"></a>
 ## 7. Threat Modeling (`d03-section-threat-modeling`)
@@ -57,7 +57,7 @@ This part covers who or what can harm the assets: threat sources and events, act
 <a id="d03-threat-modeling-overview"></a>
 ## 8. Threat modeling identifies threat sources and the events they cause. (`d03-threat-modeling-overview`)
 
-Threat modeling analyses the threats in the organization's actual operating environment. Two terms are central. A **threat source** is the actor or circumstance that causes harm; for people it is also called a threat actor or threat agent. A **threat event** is the event or situation the source initiates or causes. NIST SP 800-30 Rev. 1 states that threat events are caused by threat sources.
+Threat modeling analyzes the threats in the organization's actual operating environment. Two terms are central. A **threat source** is the actor or circumstance that causes harm; for people it is also called a threat actor or threat agent. A **threat event** is the event or situation the source initiates or causes. NIST SP 800-30 Rev. 1 states that threat events are caused by threat sources.
 
 NIST's taxonomy (Table D-2) has four types of source: **adversarial**, **accidental**, **structural** and **environmental**. These organize the agent slides that follow. One event can have several sources: NIST's example is a server taken offline by a denial-of-service attack, a malicious administrator, an administrative error, a hardware fault or a power failure. The analysis starts from the operating environment because a bank, a hospital and a school face different sources.
 
@@ -70,7 +70,7 @@ Three characteristics describe an adversarial actor.
 - **Capabilities** are the skills, tools and resources the actor can apply. A casual attacker reuses public tools; a well-resourced group can build new ones.
 - **Persistence** is how long and how hard the actor keeps trying after an initial failure.
 
-NIST SP 800-30 Rev. 1 records related characteristics as capability, intent and targeting, which reappear as columns in its assessment template. These characteristics feed likelihood: a capable, motivated and persistent actor is more likely both to start and to succeed in an attack. The slide ends by introducing the actor-path figure.
+NIST SP 800-30 Rev. 1 uses related but different characteristics, capability, intent and targeting, which reappear as columns in its assessment template. Targeting describes how specifically an actor aims at this organization; persistence describes how long the actor keeps trying, so the two are not equivalent. These characteristics feed likelihood: a capable, motivated and persistent actor is more likely both to start and to succeed in an attack. The slide ends by introducing the actor-path figure.
 
 <a id="d03-actor-path"></a>
 ## 10. A threat actor exploits a vulnerability to harm an asset; likelihood and impact describe that path. (`d03-actor-path`)
@@ -88,10 +88,10 @@ Methodologies make the analysis repeatable.
 
 - **HTRA**, the Harmonized Threat and Risk Assessment Methodology (TRA-1), is published by the Canadian government. The Canadian Centre for Cyber Security describes it as a set of tools addressing all assets, employees and services at risk, ready to integrate with project management and system development life cycles (page modified 15 May 2022).
 - **NIST SP 800-30 Rev. 1**, *Guide for Conducting Risk Assessments* (September 2012), is the methodology this lecture uses most. It supplies the threat-source taxonomy, the qualitative risk matrix and the adversarial risk template.
-- **ISO 31000** provides general risk-management guidelines for any organization and any type of risk. It is an ISO standard, not a joint ISO/IEC one.
-- **ISO/IEC 27005** gives guidance specific to information security risk management and is used alongside ISO/IEC 27001.
+- **ISO 31000:2018** provides guidelines on managing risk that "can be customized to any organization and its context" (BSI public Scope preview, checked 21 Dec 2026). It is an ISO standard, not a joint ISO/IEC one.
+- **ISO/IEC 27005:2022** gives guidance on managing information security risks, including the "implementation of the information security risk requirements specified in ISO/IEC 27001" (BSI public Introduction preview, checked 21 Dec 2026).
 
-The ISO descriptions stay at the level of each standard's stated scope; edition details are not taught here.
+The ISO descriptions stay at the level of the publisher's public previews; clause detail is not taught here.
 
 <a id="d03-atlas"></a>
 ## 12. MITRE ATLAS adds artificial intelligence (AI) adversary techniques to a threat model. (`d03-atlas`)
@@ -100,7 +100,7 @@ MITRE ATLAS, the *Adversarial Threat Landscape for AI Systems* (AI meaning artif
 
 ATLAS has a supporting role. During threat identification it helps list plausible AI-specific threat events, and NIST SP 800-30 explicitly allows threat events to be described in terms of tactics, techniques and procedures. Likelihood, impact and response still come from the chosen methodology, so ATLAS does not replace the risk process.
 
-ATLAS is also different from the OWASP Top 10 for applications built on large language models. That list ranks categories of application risk, such as prompt injection, whereas ATLAS catalogues adversary behaviour.
+ATLAS is also different from the OWASP Top 10 for applications built on large language models. That list ranks categories of application risk, such as prompt injection, whereas ATLAS catalogues adversary behavior.
 
 This lecture cites ATLAS data release 2026.11 (atlas-data commit `1d789c0`, 27 November 2026). No individual technique identifier is taught. The slide ends by introducing the adversarial-agent table.
 
@@ -111,14 +111,14 @@ The table groups adversarial agents by **motivation**, with typical agents and u
 
 | Motivation | Typical agents | Example pattern |
 |---|---|---|
-| Nuisance, curiosity | Insiders, spammers, script kiddies | Advance-fee email scams; self-spreading worms |
-| Monetary gain | Organized crime | Banking trojans, botnets, exploit kits for hire |
+| Nuisance, curiosity | Insiders, spammers, script kiddies | Website defacement for bragging rights; self-spreading worms |
+| Monetary gain | Organized crime | Advance-fee email scams; banking trojans, botnets, exploit kits for hire |
 | Notoriety, activism, defamation | Hacktivists | Data leaks and defacement for a cause |
 | National security, economic espionage | Nation-state actors, APTs | Long-running espionage; sabotage of industrial control systems |
 
 An **APT** (advanced persistent threat) is a group that stays hidden inside a network for a long time.
 
-The rows are not a sophistication ladder. NIST SP 800-30 treats capability, intent and targeting as separate characteristics. A criminal group can be more capable than a state-linked one, and an insider can be highly skilled. One point holds across all groups: attacks continue as perpetrators sharpen their skills, so an actor's capability is not fixed. Specific named incidents are discussed in class rather than in these notes.
+Advance-fee scams, which promise a reward in exchange for an up-front payment, belong under monetary gain. An actor type can have more than one motive: an insider might act from curiosity or for money. The rows are not a sophistication ladder. NIST SP 800-30 treats capability, intent and targeting as separate characteristics. A criminal group can be more capable than a state-linked one, and an insider can be highly skilled. One point holds across all groups: attacks continue as perpetrators sharpen their skills, so an actor's capability is not fixed. Specific named incidents are discussed in class rather than in these notes.
 
 <a id="d03-ai-techniques"></a>
 ## 14. Generative AI is a tool that changes an agent’s technique, not its motive or category. (`d03-ai-techniques`)
@@ -216,7 +216,7 @@ Each of the four elements crosses such a boundary. The slide ends by introducing
 <a id="d03-llm-surfaces"></a>
 ## 22. Prompts, retrieved documents, tools and model files each cross a trust boundary. (`d03-llm-surfaces`)
 
-The figure is an **illustrative architecture**, not a specific product. The **Application** and **LLM** sit inside a dashed trust boundary. Four numbered surfaces cross into it:
+The figure is an **illustrative architecture**, not a specific product. The **Application** and **LLM** sit inside a dashed trust boundary. Each connection across it carries different trust and authority assumptions: user input and external documents are usually untrusted, while a tool destination such as a database may hold more authority than the application. Four numbered surfaces cross the boundary:
 
 1. **Prompt**: user input enters from *User*.
 2. **Retrieved documents**: external content from web pages, email or files enters the prompt.
@@ -235,9 +235,9 @@ Each surface links attacker-controlled input to something at risk:
 | Prompt | Instructions typed to override the application | System instructions; other users' data |
 | Retrieved documents | Hidden instructions in a web page, email or file | The model's answers and actions |
 | Tools | Injected request to call a tool | Systems and data the tool can change |
-| Model file | Tampered or malicious model artifact | Model behaviour; the host that loads it |
+| Model file | Tampered or malicious model artifact | Model behavior; loader host with unsafe loading |
 
-OWASP LLM01:2025 calls the first *direct* and the second *indirect* prompt injection. OWASP's mitigations include least privilege and human approval for high-risk actions, and separating and marking untrusted content. NIST AI 100-2 E2025 (24 March 2025) provides the wider taxonomy of adversarial machine learning, including attacks on models across the life cycle. The examples are illustrative; secure design (04) places controls on these boundaries, and AI Security (06) revisits them.
+OWASP LLM01:2025 calls the first *direct* and the second *indirect* prompt injection. OWASP's mitigations include least privilege and human approval for high-risk actions, and separating and marking untrusted content. The host risk at the model file is conditional: PyTorch's security policy (SECURITY.md, checked 21 Dec 2026) states that "PyTorch models are programs" and warns that running untrusted models can run untrusted code. Loading an inert weight file through a safe path does not carry that host risk. NIST AI 100-2 E2025 (24 March 2025) provides the wider taxonomy of adversarial machine learning, including attacks on models across the life cycle. The examples are illustrative; secure design (04) places controls on these boundaries, and AI Security (06) revisits them.
 
 <a id="d03-defining-attack-surface"></a>
 ## 24. Defining the attack surface takes an attacker’s mindset and technical tools. (`d03-defining-attack-surface`)
@@ -254,7 +254,7 @@ Defenders find the attack surface in two ways.
 
 - *vulnerability assessment tools* scan for known weaknesses;
 - *log analysis* shows which services are reached and probed;
-- *honeypots* and *honeynets* are decoys. NIST's glossary defines a honeypot as a system or resource designed to be attractive to intruders, and a honeynet is a network of them. Activity there is suspicious by definition, so it reveals what attackers look for.
+- *honeypots* and *honeynets* are decoys. NIST's glossary defines a honeypot as a system or resource designed to be attractive to intruders, and a honeynet is a network of them. Because a decoy has no legitimate users, unexpected or unsolicited activity there is suspicious, apart from the owner's own administration, monitoring and authorized tests, so it reveals what attackers look for.
 
 <a id="d03-validating-attack-surface"></a>
 ## 25. Penetration testing and SIEM check whether the defined attack surface matches reality. (`d03-validating-attack-surface`)
@@ -275,7 +275,7 @@ Testing shows what is possible; monitoring shows what is happening. The course l
 
 **As attack surface.** The access an organization grants third parties, such as remote support accounts, data feeds and integrations, is part of its surface. Developers often hold privileged access, and outsourcing reduces the acquirer's visibility and control.
 
-**Fourth parties** is this lecture's term for NIST's *sub-tier* suppliers, the suppliers' own suppliers. A disruption several tiers down can still reach the organization, which cannot see those parties directly. A general pattern NIST describes is a breach that entered through a service vendor's network access. Specific incidents are discussed in class. The slide ends by introducing the supply-chain flow.
+**Fourth parties** is this lecture's term for NIST's *sub-tier* suppliers, the suppliers' own suppliers. The organization may have limited visibility into those parties, which supplier disclosures and audits can improve, and a disruption several tiers down can still reach it. A general pattern NIST describes is a breach that entered through a service vendor's network access. Specific incidents are discussed in class. The slide ends by introducing the supply-chain flow.
 
 <a id="d03-supply-chain-flow"></a>
 ## 27. Supply-chain attacks enter through trusted dependencies, builds and updates. (`d03-supply-chain-flow`)
@@ -293,12 +293,12 @@ Model files from the LLM figure are one such artifact. Package verification is c
 <a id="d03-section-risk-management"></a>
 ## 28. Risk Management (`d03-section-risk-management`)
 
-This part defines risk management precisely, explains why it is difficult, and sets out the risk context that frames every assessment.
+This part defines risk management precisely, explains why it is difficult, and sets out the risk context that frames every assessment. Its subtitle introduces the figure on the next slide: risk is first identified and treated, then monitored so that it stays within acceptable limits.
 
 <a id="d03-risk-management-defined"></a>
 ## 29. Risk management identifies and treats risk, then monitors it within acceptable limits. (`d03-risk-management-defined`)
 
-Risk management identifies each risk, treats it with one of the responses described later, and monitors it so the level of risk stays within acceptable limits. Here **risk** means the likelihood of an adverse event combined with its impact on business goals. NIST SP 800-30 Rev. 1 (Task 2-6) states that organizations assess risk as a combination of likelihood and impact.
+Risk management identifies each risk, treats it with one of the responses described later, and monitors it so the level of risk stays within acceptable limits. The figure shows this as a two-step flow, from *identify and treat* to *monitor*. Here **risk** means the likelihood of an adverse event combined with its impact on business goals. NIST SP 800-30 Rev. 1 (Task 2-6) states that organizations assess risk as a combination of likelihood and impact.
 
 Probability alone is not risk. A probability says nothing about consequence, and impact alone ignores how often an event happens. Monitoring closes the cycle introduced at the start, because threats, assets and controls all change over time.
 
@@ -309,7 +309,7 @@ Risk management needs three qualities.
 
 - **Structured**: it uses the same steps and scales each time, so assessments can be compared and trends tracked.
 - **Thorough**: it covers everything in scope, because an omitted asset or vector is an unmanaged risk.
-- **Timely**: it delivers results while they can still inform a decision. An assessment finished after a system goes live, or after an attacker has used a weakness, has lost most of its value.
+- **Timely**: it delivers results while they can still inform the decision they support. An assessment meant to decide whether a system should go live is of little use for that decision once the system is live; assessments after deployment remain valuable for ongoing operational decisions such as changes, monitoring priorities and renewals.
 
 The three qualities pull against each other, which is why management sets the scope and depth of an assessment.
 
@@ -335,7 +335,7 @@ A change in any of these can change which risks are acceptable.
 <a id="d03-section-risk-assessment"></a>
 ## 33. Risk Assessment (`d03-section-risk-assessment`)
 
-This part covers where assessment starts and how risks are identified. It then presents three ways to analyse them, including a worked example, followed by NIST's assessment template and the report and register that record the results.
+This part covers where assessment starts and how risks are identified. It then presents three ways to analyze them, including a worked example, followed by NIST's assessment template and the report and register that record the results.
 
 <a id="d03-assessment-scope"></a>
 ## 34. Assessments start with high-risk areas, at the depth management prescribes. (`d03-assessment-scope`)
@@ -347,7 +347,7 @@ No organization can assess everything at once, so assessment starts where risk i
 
 A risk assessment has three stages.
 
-1. **Identification of risk** through threat modeling. Threat identification examines two sides: the threat sources and events that could cause harm (the adversary's side), and the organization's own vulnerabilities and assets (its own side). Both are needed, because a threat list is of little use without knowing which weaknesses the threats can exploit.
+1. **Identification of risk** through threat modeling. As an elaboration of this first stage, not a separate one, threat identification examines two sides: the threat sources and events that could cause harm (the adversary's side), and the organization's own vulnerabilities and assets (its own side). Both are needed, because a threat list is of little use without knowing which weaknesses the threats can exploit.
 2. **Assessment** of each identified risk's likelihood and impact, using the methods that follow.
 3. **Reporting** to decision makers, who then choose responses.
 
@@ -367,7 +367,7 @@ Using several sources together gives a more complete picture than any single one
 <a id="d03-analysis-approaches"></a>
 ## 37. Risk can be analyzed qualitatively, quantitatively or semi-quantitatively. (`d03-analysis-approaches`)
 
-Risk can be analysed in three ways.
+Risk can be analyzed in three ways.
 
 - **Qualitative**: a level of risk for each stakeholder on an ordered scale from very low to very high. It is fast and works when data is scarce, but the levels are judgments.
 - **Quantitative**: numerical estimates of likelihood and impact, such as event frequencies, downtime or money. The example used in this lecture models annual financial loss. Quantitative analysis supports cost-benefit comparison but needs reliable data.
@@ -395,7 +395,7 @@ Two readings show the pattern: moderate likelihood with high impact gives modera
 
 "Likelihood × impact" is shorthand for a **combination**, not arithmetic on labels. Very low to very high are *ordinal* categories: they have an order but no fixed numeric gaps. Assigning the values 1 to 5 and multiplying would create false precision and would not reproduce NIST's table.
 
-NIST notes that the risk level is typically not higher than the impact level, and that likelihood can reduce risk below it. That is why the very-low row stays low even at very high impact. Each organization adapts the table to its own risk tolerance. Real multiplication is valid only when both factors are numerical estimates, as in the quantitative model on the next slide.
+NIST notes that the risk level is typically not higher than the impact level, and that likelihood can reduce risk below it. That is why the very-low row stays low even at very high impact. Each organization adapts the table to its own risk tolerance. Real multiplication is valid only when both factors are appropriately defined numerical estimates, such as a rate per year and a money amount, as in the quantitative model on the next slide.
 
 <a id="d03-quantitative-terms"></a>
 ## 40. One quantitative model expresses likelihood and impact as expected annual financial loss. (`d03-quantitative-terms`)
@@ -409,7 +409,7 @@ Quantitative assessment can use many numerical estimates. The model used here, a
 | Impact | SLE, single loss expectancy | EF × AV |
 | Risk | ALE, annualized loss expectancy | ARO × SLE |
 
-Multiplication is valid here because each term is a numerical estimate. ALE gives an upper bound on what is sensible to spend each year on a control against that risk.
+The model has a long history: FIPS PUB 65, *Guideline for Automatic Data Processing Risk Analysis* (1 August 1979), computed ALE as "the product of estimated impact in dollars (I) and estimated frequency of occurrence per year (F)" and selected safeguards by comparing ALE reduction with cost. The ARO, EF, AV and SLE breakdown used here is a common teaching decomposition of that product. Multiplication is valid here because each term is a numerical estimate. Within this limited monetary model, a control's annual cost can be compared with the expected annual loss it would avoid. That avoided loss depends on the control's effectiveness, so it can be less than the full ALE. ALE is not a universal spending ceiling: wider consequences such as safety, reputation or service disruption, and mandatory legal or contractual obligations, can justify a control regardless of this comparison.
 
 <a id="d03-laptop-example"></a>
 ## 41. A fleet of ten laptops with three screen failures a year expects US$1,500 of loss annually. (`d03-laptop-example`)
@@ -421,7 +421,7 @@ This is a **hypothetical** example. An organization has a fleet of ten laptops, 
 - **Impact**: SLE = 25% × US$2,000 = US$500 per failure.
 - **Risk**: ALE = 3 × US$500 = US$1,500 per year for the fleet.
 
-A screen-protection plan costing more than US$1,500 a year would cost more than the loss it prevents. The figures are illustrative, not measured.
+Considering only these assumed screen-replacement losses, a protection plan's annual cost would be compared with the share of the US$1,500 it actually avoids, which depends on its effectiveness. A plan that prevented every failure would avoid at most US$1,500 a year. The figures are illustrative, not measured.
 
 <a id="d03-nist-template-source"></a>
 ## 42. NIST’s adversarial risk template first describes the threat event, its source and its relevance. (`d03-nist-template-source`)
@@ -443,7 +443,7 @@ Non-adversarial events use a separate 11-column template, Table I-7.
 Columns 7–13 build the risk level:
 
 7. **Likelihood of attack initiation**, judged from capability, intent and targeting.
-8. **Vulnerabilities and predisposing conditions** the attack could use.
+8. **Vulnerabilities and predisposing conditions**: the weaknesses a source could exploit, and features of the organization or its environment (such as a single data center location or a widely used technology) that make adverse impact more likely.
 9. **Severity and pervasiveness** of those conditions.
 10. **Likelihood that an initiated attack succeeds** and causes adverse impact.
 11. **Overall likelihood**, combining columns 7 and 10.
@@ -485,7 +485,7 @@ A risk can be treated in four ways.
 - **Avoidance**: stop the activity that creates the risk, for example retire a service. The cost is the lost benefit.
 - **Mitigation (reduction)**: apply controls that lower likelihood, impact or both.
 - **Transference (sharing)**: move financial consequences to another party, typically through insurance or a contract. NIST SP 800-39 (§3.3) notes that transfer shifts responsibility or liability, but reduces neither the likelihood of harmful events nor the harm.
-- **Acceptance**: knowingly retain a risk that is within appetite, or that would cost more to treat than the loss it causes. Acceptance should be documented and owned.
+- **Acceptance**: knowingly retain a risk that is within the risk appetite. A comparison of treatment cost with expected loss can inform the decision, but acceptance also needs authorization by someone entitled to accept the risk and must respect legal and contractual obligations. Acceptance should be documented and owned.
 
 Responses can be combined. NIST SP 800-161r1-upd1 (Appendix G) applies the same set of responses to supply-chain risk.
 
@@ -509,7 +509,7 @@ A **compensating control** is used in place of a recommended control and provide
 | Deterrent | Disciplinary action | Notification of monitoring | "Beware of dog" sign |
 | Preventive | Separation of duties | Password | Fence; mantrap |
 
-- **Directive** controls state expected behaviour. **Security awareness** belongs here, and it also serves a preventive purpose: NIST SP 800-50, as cited in the NIST glossary, describes awareness as focusing attention on security so people recognize and respond to concerns.
+- **Directive** controls state expected behavior. **Security awareness** belongs here, and it also serves a preventive purpose: NIST SP 800-50, as cited in the NIST glossary, describes awareness as focusing attention on security so people recognize and respond to concerns.
 - **Deterrent** controls raise an attacker's expected cost.
 - **Preventive** controls stop the event. Separation of duties means no single person can complete a sensitive task alone.
 - A **mantrap**, which NIST SP 800-53 Rev. 5 now calls an *access control vestibule* (PE-3(8)), is two interlocking doors. It is designed to *prevent* an unauthorized person from following an authorized one inside, so it is a preventive physical control, not a corrective one.
@@ -619,7 +619,7 @@ The weakness itself is not the risk; the inherent risk is the possible adverse o
 
 - **Likelihood can change.** As tools become cheaper and techniques better known, a risk accepted as unlikely needs periodic reassessment. The lead researcher told BBC (30 September 2021) that complex lab attacks can end up being used by criminals; that is a view, not a measurement.
 - **Mitigation was feasible**, as the Mastercard and Samsung Pay comparisons show.
-- **Divided ownership.** At the paper's writing, each company placed the fix with the other and neither had implemented one. The risk had no single owner who resolved it, which is the gap that asset and risk ownership is meant to close. Later status is not verified.
+- **Divided responsibility.** At the paper's writing, as the researchers report, each company placed the fix with the other and neither had implemented one. The public positions do not show how either organization assigned ownership internally or recorded its decision. *Lecture lesson:* when a risk spans two organizations, responsibility for the fix needs to be coordinated explicitly, so that a feasible mitigation is not left waiting on the other. Later status is not verified.
 - **Limits of transfer.** Financial transfer, as an option, would not remove the weakness and would not cover a cardholder's non-financial costs.
 
 The slide ends by introducing the vendor lifecycle.
@@ -651,7 +651,7 @@ A contract can make a vendor pay for a failure, and insurance can cover some los
 Three takeaways:
 
 1. **Assets, threats and vulnerabilities define risk.** Threat modeling (sources, STRIDE, ATLAS) and the attack surface, including applications built on large language models and suppliers, make them concrete.
-2. **Assessment combines likelihood and impact.** It does so qualitatively through a defined matrix, or quantitatively, as in the ARO/SLE/ALE example. Controls with six functions bring residual risk within acceptable limits, to the extent they are shown to be effective.
+2. **Assessment combines likelihood and impact.** It does so qualitatively through a defined matrix, or quantitatively, as in the ARO/SLE/ALE example. Effective, sufficient controls with six functions can bring residual risk within acceptable limits.
 3. **Transfer moves cost, not accountability**, as the payment case and vendor risk illustrate. Every response needs an owner.
 
 **Next: secure system design**, which places controls on the boundaries identified here. **Revisited later: AI security**, which returns to the LLM application surfaces and the model supply chain.
@@ -671,7 +671,10 @@ End of the lecture.
 - NIST AI 100-2 E2025, *Adversarial Machine Learning*, 24 March 2025, https://doi.org/10.6028/NIST.AI.100-2e2025.
 - NIST CSRC Glossary (attack surface, awareness, compensating security control, contingency plan, honeypot, IDS, penetration testing, SIEM tool, SLA), https://csrc.nist.gov/glossary (checked 21 Dec 2026).
 - Canadian Centre for Cyber Security, *Harmonized TRA Methodology (TRA-1)*, page modified 15 May 2022, https://www.cyber.gc.ca/en/tools-services/harmonized-tra-methodology.
-- ISO 31000 and ISO/IEC 27005: named by scope only; edition not verified.
+- ISO 31000:2018, *Risk management — Guidelines*, BSI public preview, https://knowledge.bsigroup.com/products/risk-management-guidelines (checked 21 Dec 2026).
+- ISO/IEC 27005:2022, *Guidance on managing information security risks*, BSI public preview, https://knowledge.bsigroup.com/products/information-security-cybersecurity-and-privacy-protection-guidance-on-managing-information-security-risks (checked 21 Dec 2026).
+- FIPS PUB 65, *Guideline for Automatic Data Processing Risk Analysis*, 1 August 1979, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub65.pdf (historical; checked 21 Dec 2026).
+- PyTorch, SECURITY.md, https://raw.githubusercontent.com/pytorch/pytorch/main/SECURITY.md (checked 21 Dec 2026).
 - MITRE ATLAS data, release 2026.11, commit 1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e (27 Nov 2026), https://github.com/mitre-atlas/atlas-data.
 - OWASP, LLM01:2025 Prompt Injection, https://genai.owasp.org/llmrisk/llm01-prompt-injection/.
 - FBI IC3, PSA I-120324-PSA, 3 December 2024, https://www.ic3.gov/PSA/2024/PSA241203.
