@@ -248,7 +248,7 @@ The slide's caption previews the next figure: authenticity and reliability side 
 
 **Authenticity** is assurance that a file, a piece of evidence or a log is genuine and comes from its claimed source. A **log** is a time-stamped record of events on a system, such as logins and changes.
 
-The bridging line on the slide carries the key relationship. Integrity on its own shows only that a record was not altered. It cannot show where the record came from, or that its content is true. A forged document that was never changed after forgery still has perfect integrity. Integrity controls therefore work together with **authentication** controls, which establish the source. Digital signatures, later in this section, provide both [SP800-12R1 §9.1.3.2]. FIPS 199's definition of integrity includes ensuring authenticity for this reason [FIPS-199 p. 2].
+The bridging line on the slide carries the key relationship. Integrity protects against unauthorized changes; authorized updates, made under policy, preserve it. Compared with a specified trusted reference, a record can be shown to be unaltered relative to that reference. Integrity cannot show where the record came from, or that its content is true. A forged document that receives no unauthorized change after forgery still passes every integrity check. Integrity controls therefore work together with **authentication** controls, which establish the source. Digital signatures, later in this section, provide both [SP800-12R1 §9.1.3.2]. FIPS 199's definition of integrity includes ensuring authenticity for this reason [FIPS-199 p. 2].
 
 **Reliability** means the information remains useful for its purpose. A report built on altered data can look correct and still mislead a decision. Reliability is the practical value that integrity protects.
 
@@ -393,7 +393,7 @@ The slide's caption introduces the next figure: signing a document, then verifyi
 - **Sender's lane:** the document is hashed, and the signing algorithm combines the digest with the sender's private key to produce the signature. The document and signature cross the line together.
 - **Recipient's lane:** the verification algorithm takes three inputs: the document, the signature and the sender's public key. The output is either Valid (solid border) or Invalid (dashed border).
 
-**What a valid result shows.** The data has not been modified since signing, and it was signed with the private key matching that public key [SP800-12R1 §9.1.3.2; FIPS-186-5 Abstract]. If anything in the document changed, verification fails. A digital signature therefore provides origin authentication, data integrity and support for signer non-repudiation [NIST-GLOSSARY digital signature, FIPS 186-5]. Non-repudiation here means evidence that makes it hard for the signer to falsely deny having signed; the lecture gives it its own section later.
+**What a valid result shows.** The data has not been modified since signing, and it was signed with the private key matching that public key [SP800-12R1 §9.1.3.2; FIPS-186-5 Abstract]. A changed document is expected to fail verification. A digital signature therefore provides origin authentication, data integrity and support for signer non-repudiation [NIST-GLOSSARY digital signature, FIPS 186-5]. Non-repudiation here means evidence that makes it hard for the signer to falsely deny having signed; the lecture gives it its own section later.
 
 **Limit.** A signature does not provide confidentiality. The document is still readable by anyone who receives it [NIST-GLOSSARY digital signature, SP 800-63-4].
 
@@ -421,7 +421,7 @@ A signature without a trusted certificate shows only that some key signed. Verif
 Integrity also applies to the data an AI model learns from, which is the next example.
 
 <a id="int-ai-poisoning-intro"></a>
-## 30 — int-ai-poisoning-intro — Poisoned training data corrupts what a model learns
+## 30 — int-ai-poisoning-intro — Poisoned training data can corrupt what a model learns
 
 **Training data as an asset.** A model learns its behaviour from its training data, so the integrity of that data affects the integrity of the model. Training data is therefore an integrity asset in its own right.
 
@@ -662,7 +662,7 @@ The slide's caption introduces the next figure. Before leaving the triad, it gat
 - poisoning can, but does not always, change behaviour;
 - runaway cost is an availability loss through budget.
 
-The 06 lecture on AI security develops these examples further. The triad does not record who performed an action, and that gap leads to non-repudiation.
+The 06 lecture on AI security develops these examples further. A closer look at attribution evidence, which supports integrity and accountability by showing who performed an action, leads to non-repudiation.
 
 <a id="nr-definition"></a>
 ## 45 — nr-definition — Non-repudiation links an action to a specific identity with proof
@@ -733,9 +733,9 @@ Each mechanism has limits that must be stated precisely, including those of a re
 
 **Signatures.** A signature verifies against a public key, so it proves that the matching private key was used. Binding that key to a person depends on two things: a trustworthy identity-binding process, of which a certificate is one method, and how well the key is protected. If a private key is stolen, the thief has full use of it [NISTIR-8202 §3.4.1]. A signature therefore shows which key acted, not who held it at the time [FIPS-186-5 Applications].
 
-**Blockchains.** A blockchain is a shared digital ledger of linked, signed records. Many participants keep it, usually without a central authority [NISTIR-8202 Executive Summary]. Two limits apply:
+**Blockchains.** A blockchain is a shared digital ledger of linked records. Many participants keep it, usually without a central authority [NISTIR-8202 Executive Summary]. In the example considered here, transactions are signed by their submitters. Two limits apply:
 - **Immutability.** Blockchains are tamper-evident, meaning changes show, and tamper-resistant, meaning changes are hard to make. NIST notes that they are often described as immutable but that this is not strictly true, because there are situations in which a blockchain can be modified [NISTIR-8202 §7.1].
-- **Identity.** A blockchain's signature checks link transactions to the owners of private keys, but provide no facility for associating real-world identities with those owners. That association needs processes outside the blockchain [NISTIR-8202 §7.10].
+- **Identity.** Where a blockchain checks transaction signatures, those checks link transactions to the owners of private keys, but provide no facility for associating real-world identities with those owners. That association needs processes outside the blockchain [NISTIR-8202 §7.10].
 
 **Summary of limits.** Cryptographic evidence binds actions to keys. Binding keys to people depends on trustworthy identity processes, such as certificates, and on key protection.
 

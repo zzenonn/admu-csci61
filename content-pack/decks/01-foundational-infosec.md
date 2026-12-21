@@ -39,7 +39,7 @@ Course framing -> CIA triad -> confidentiality (with training-data leakage) -> i
 | 27 | `int-signature-concept` | Integrity | A digital signature binds a document to the signer's private key. | yes |
 | 28 | `int-signature-flow` | Integrity | Verification checks a document against the signer's public key. | yes |
 | 29 | `int-code-signing` | Integrity | Code signing lets a system verify a patch before installing it. | yes |
-| 30 | `int-ai-poisoning-intro` | Integrity: AI example | Poisoned training data corrupts what a model learns. |  |
+| 30 | `int-ai-poisoning-intro` | Integrity: AI example | Poisoned training data can corrupt what a model learns. |  |
 | 31 | `int-ai-poisoning-flow` | Integrity: AI example | Data poisoning is an integrity loss in the training data and the model. | yes |
 | 32 | `int-enforcement-controls` | Integrity | Policy, access control, validation, audit and WORM storage enforce integrity. |  |
 | 33 | `int-key-points` | Integrity | Integrity protects information and processing in storage and in transit. |  |
@@ -214,6 +214,10 @@ Continuation from run-1 candidate-2. The eight figure previews and the other can
 - `closing-recap` notes and companion: general identity-to-protected-evidence takeaway; the certificate chain is scoped as one example.
 
 See `/home/hermes/work/csci61/d01/run-2/content-repair-0.md`.
+
+## Final P2 pass (2026-12-21)
+
+int-ai-poisoning-intro title hedged ('can corrupt'); int-authenticity-reliability bridge 'Integrity protects against unauthorized changes'; int-signature-flow 'A changed document is expected to fail verification'; cia-ai-map transition introduces attribution evidence; nr-limits blockchain definition no longer universal about signing. See `/home/hermes/work/csci61/d01/run-2/final-p2-content.md`.
 
 ## Open source items
 
