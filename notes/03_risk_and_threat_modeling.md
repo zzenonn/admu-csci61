@@ -340,7 +340,7 @@ This part covers where assessment starts and how risks are identified. It then p
 <a id="d03-assessment-scope"></a>
 ## 34. Assessments start with high-risk areas, at the depth management prescribes. (`d03-assessment-scope`)
 
-No organization can assess everything at once, so assessment starts where risk is likely to be highest. **Financial systems** attract fraud and theft. **New or recently changed systems** have had the least scrutiny and the most opportunity for configuration errors. **Areas management identifies**, for example after an incident, an audit finding or an acquisition, are added to the list. Management also prescribes the **level of assessment**, balancing thoroughness against cost and time.
+Assessment resources are usually limited, so assessment typically starts where risk is likely to be highest; a small scope may allow everything to be assessed at once. **Financial systems** attract fraud and theft. **New or recently changed systems** can introduce weaknesses that have not yet been recognized, such as configuration errors, so they merit reassessment, even though some new systems are tested extensively before release. **Areas management identifies**, for example after an incident, an audit finding or an acquisition, are added to the list. Management also prescribes the **level of assessment**, balancing thoroughness against cost and time.
 
 <a id="d03-assessment-process"></a>
 ## 35. A risk assessment identifies risk, analyzes it and reports the result. (`d03-assessment-process`)
@@ -565,7 +565,7 @@ The paper proposes countermeasures that either side could deploy and evaluates t
 <a id="d03-visa-positions-fraud-checks"></a>
 ## 55. Visa’s fraud-check claim was conditional; the tests were never flagged. (`d03-visa-positions-fraud-checks`)
 
-**Reported position (IV-E).** Visa stated that back-end anti-fraud checks were generally applied when needed, so if such payments raised fraud alerts they would eventually be stopped. The claim is *conditional*: it depends on alerts being raised.
+**Reported position (IV-E).** As the paper reports, Visa stated that back-end anti-fraud checks were generally applied when needed, so if such payments raised fraud alerts they would eventually be stopped. The claim is *conditional*: it depends on alerts being raised.
 
 **Observed tests (IV-E).** The researchers report making the payments multiple times, on large values, from the same card, and that they were "never blocked and flagged for fraud." This observation covers their own tests only. It does not show how detection performs for other cards or spending patterns.
 

@@ -1530,7 +1530,7 @@
    "visible_text": [
     "Structured: a repeatable process, so results can be compared",
     "Thorough: covers all assets, threats and vulnerabilities in scope",
-    "Timely: decisions arrive before the risk changes or materializes"
+    "Timely: results arrive in time to inform the decision they support"
    ],
    "visual_intent": "Three labelled lines.",
    "diagram": null,
@@ -1656,7 +1656,7 @@
    ],
    "visual_intent": "Four prose lines.",
    "diagram": null,
-   "speaker_notes": "No organization can assess everything at once, so assessment starts where risk is likely to be highest. Financial systems are obvious targets for fraud and theft. New or recently changed systems have had the least scrutiny and the most opportunity for configuration errors. Management may also point to areas of concern, for example after an incident, an audit finding or a planned acquisition. Management prescribes the depth of assessment, balancing thoroughness against cost and time, the trade-off between the three qualities described earlier. Transition: an assessment then follows three stages.",
+   "speaker_notes": "Assessment resources are usually limited, so assessment typically starts where risk is likely to be highest; a small scope may allow everything to be assessed at once. Financial systems are obvious targets for fraud and theft. New or recently changed systems can introduce weaknesses that have not yet been recognized, such as configuration errors, so they merit reassessment, even though some new systems are tested extensively before release. Management may also point to areas of concern, for example after an incident, an audit finding or a planned acquisition. Management prescribes the depth of assessment, balancing thoroughness against cost and time, the trade-off between the three qualities described earlier. Transition: an assessment then follows three stages.",
    "sources": [
     "BASE-03 p30"
    ],
@@ -1689,7 +1689,7 @@
    ],
    "visual_intent": "Exactly three numbered stages: 1 “Identification of risk, through threat modeling”, with the line “Threat identification examines threat sources and the organization’s vulnerabilities” as an unnumbered, indented elaboration under stage 1 (no badge); 2 “Assessment of each risk’s likelihood and impact”; 3 “Risk assessment report for decision makers”.",
    "diagram": null,
-   "speaker_notes": "The assessment has three stages. Identification uses threat modeling: it examines the threat sources and events that could cause harm, and the organization’s own vulnerabilities and assets. Both halves are needed; a perfect threat list is useless without knowing which weaknesses it can use. Assessment then estimates the likelihood and impact of each identified risk, by the methods on the coming slides. The report communicates results to decision makers, who choose responses. Transition: vulnerabilities are found from several sources.",
+   "speaker_notes": "The assessment has three stages. Identification uses threat modeling: it examines the threat sources and events that could cause harm, and the organization’s own vulnerabilities and assets. Both halves are needed; a threat list is of limited use without knowing which weaknesses the threats could exploit. Assessment then estimates the likelihood and impact of each identified risk, by the methods on the coming slides. The report communicates results to decision makers, who choose responses. Transition: vulnerabilities are found from several sources.",
    "sources": [
     "BASE-03 p31–p32",
     "NIST-800-30 Ch. 3"
@@ -2572,7 +2572,7 @@
    ],
    "visual_intent": "Prose lines; caption at 24px: “A.-I. Radu et al., ‘Practical EMV Relay Protection,’ IEEE S&P 2022, Sections I, IV-B.”",
    "diagram": null,
-   "speaker_notes": "The case applies the lecture’s vocabulary to a documented decision. Express Transit is an Apple Pay feature that lets an iPhone pay at transport barriers without the owner unlocking it, so commuters pass quickly. That convenience removes a user-authentication step for transit. Researchers from the Universities of Birmingham and Surrey, publishing at the 2022 IEEE Symposium on Security and Privacy, reported that with a Visa card set up for Express Transit they could make large ordinary contactless payments, not only transit fares, from a locked iPhone. They report tests up to a large value and state that they used their own personal cards. These are published research observations, not a measurement of real-world fraud. How the payments were achieved is outside this lecture. Transition: the paper also rated severity and compared other combinations.",
+   "speaker_notes": "The case applies the lecture’s vocabulary to a documented case. Express Transit is an Apple Pay feature that lets an iPhone pay at transport barriers without the owner unlocking it, so commuters pass quickly. That convenience removes a user-authentication step for transit. Researchers from the Universities of Birmingham and Surrey, publishing at the 2022 IEEE Symposium on Security and Privacy, reported that with a Visa card set up for Express Transit they could make large ordinary contactless payments, not only transit fares, from a locked iPhone. They report tests up to a large value and state that they used their own personal cards. These are published research observations, not a measurement of real-world fraud. How the payments were achieved is outside this lecture. Transition: the paper also rated severity and compared other combinations.",
    "sources": [
     "EMV-RP I, IV-B (EMV-01–EMV-03)"
    ],
@@ -2639,7 +2639,7 @@
     "Apple: a “serious security issue” for which Visa “would be responsible”",
     "Visa: “suggested Apple were best placed to fix the issues”",
     "The paper proposes fixes either company could make and checks them formally",
-    "At the paper’s writing, neither side had a fix; later status is unverified"
+    "At paper time, neither had deployed a fix; later status is unverified"
    ],
    "visual_intent": "Attributed quotation lines; caption at 24px: “Reported speech in Radu et al., Sections I, IV-E, IV-G; not a company transcript.”",
    "diagram": null,
@@ -2672,13 +2672,13 @@
    "title": "Visa’s fraud-check claim was conditional; the tests were never flagged.",
    "visible_text": [
     "Visa, as reported: back-end anti-fraud checks are applied “when needed”",
-    "Payments that raised fraud alerts would “eventually” be stopped",
+    "Visa, as reported: payments that raised fraud alerts would “eventually” be stopped",
     "Researchers: repeated large payments from one card were “never blocked and flagged for fraud”",
     "Paper’s advice: disable Express Transit for Visa cards until a fix"
    ],
    "visual_intent": "Attributed lines; caption at 24px: “Radu et al., Section IV-E. These tests do not show how detection performs elsewhere.”",
    "diagram": null,
-   "speaker_notes": "The paper reports Visa’s position that back-end anti-fraud checks were generally applied when needed, so if such payments raised fraud alerts they would eventually be stopped. That is a conditional claim: it depends on alerts being raised. The researchers report that they made the payments multiple times, on large values, from the same card, and were never blocked or flagged for fraud. Their observation concerns their own tests; it does not show how detection performs for other cards or patterns. Until either company implemented a fix, the paper recommended that iPhone owners disable transit mode for Visa cards. That was the paper’s advice at the time. Transition: Visa and Apple also made public statements.",
+   "speaker_notes": "As the paper reports, Visa’s position was that back-end anti-fraud checks were generally applied when needed, so if such payments raised fraud alerts they would eventually be stopped. That is a conditional claim: it depends on alerts being raised. The researchers report that they made the payments multiple times, on large values, from the same card, and were never blocked or flagged for fraud. Their observation concerns their own tests; it does not show how detection performs for other cards or patterns. Until either company implemented a fix, the paper recommended that iPhone owners disable transit mode for Visa cards. That was the paper’s advice at the time. Transition: Visa and Apple also made public statements.",
    "sources": [
     "EMV-RP IV-E (EMV-07, EMV-08, EMV-11)"
    ],
