@@ -103,6 +103,8 @@ A **covert channel** is an unintended or unauthorized channel within a system. I
 - **Timing lane:** the sender varies its own use of a shared resource, and the receiver observes changes in the system's response time [NIST-GLOSSARY covert timing channel].
 - **Storage lane:** the sender writes a storage location, directly or indirectly, and the receiver later reads it [NIST-GLOSSARY covert storage channel].
 
+**A note on the timing lane.** The shared resource is the thing both entities use, such as a processor or a disk; response time is what the receiver observes, not the resource itself.
+
 **Why it matters.** Ordinary access control checks whether each action is permitted. Here every action is permitted, so access control alone cannot see the flow. For systems where information must not cross security domains, developers carry out covert channel analysis to identify such channels and estimate their capacity [SP800-53R5 SC-31].
 
 The treatment stays at the level of definitions, which is all this lecture needs. Disclosure can also happen through something far simpler: what is shown on screens and paper.
@@ -129,6 +131,8 @@ The slide groups the consequences of disclosure into three kinds:
 - **Reputational.** Customers and partners trust the organization less. NIST notes that disclosure of sensitive information by employees can destroy an organization's reputation or cripple it financially [SP800-12R1 §10.16].
 
 The wording is "can cause": the size of each effect depends on what was disclosed, to whom, and on the jurisdiction. These effects explain why confidentiality needs deliberate controls, and those controls begin with policy and access control.
+
+The slide's caption previews the next figure: policy above two access principles, need-to-know and least privilege, that put it into effect.
 
 <a id="conf-policy-access"></a>
 ## 11 — conf-policy-access — Confidentiality starts with policy and access control
@@ -159,7 +163,7 @@ The slide's caption introduces the next figure: tokenization during a card payme
 <a id="conf-tokenization-flow"></a>
 ## 13 — conf-tokenization-flow — Tokenization lets a merchant keep a token instead of the card number
 
-**How to read the figure.** Five boxes run left to right: driver, payment card, fuel pump, bank or payment processor, fuel merchant. A solid arrow carries the card number up to the processor. A dashed arrow carries the token from the processor to the merchant, and the legend explains the two line styles.
+**How to read the figure.** Five boxes run left to right: driver, payment card, fuel pump, bank or payment processor, fuel merchant. The driver-to-card link is a plain connector: presenting the card is an action, not a data transfer. Data arrows start at the pump. A solid arrow carries the card number from the pump to the processor, and a dashed arrow carries the token from the processor to the merchant. The legend states all three line meanings.
 
 The flow is a hypothetical illustration. It is based on the example process in the PCI Security Standards Council's 2011 tokenization guidance [PCI-TOKEN §2.2]:
 1. The driver presents a card, and the pump reads the card number for authorization.
@@ -219,6 +223,8 @@ Whatever the weighting, controls follow from policy, which records management's 
 
 The next property is integrity: whether information is accurate and can be trusted.
 
+The slide's caption previews the next figure: integrity covers both information and the system processing that uses it.
+
 <a id="int-definition"></a>
 ## 17 — int-definition — Integrity keeps information and its processing accurate and trustworthy
 
@@ -234,6 +240,8 @@ The statement at the bottom of the slide shows information and system processing
 A correct record processed by a manipulated program still produces a wrong result, so both kinds matter. FIPS 199 defines integrity as guarding against improper modification or destruction [FIPS-199 p. 2].
 
 The next slide shows what integrity makes possible: records that are authentic and reliable.
+
+The slide's caption previews the next figure: authenticity and reliability side by side, linked by integrity working with authentication.
 
 <a id="int-authenticity-reliability"></a>
 ## 18 — int-authenticity-reliability — Integrity supports authentic and reliable records
@@ -254,7 +262,7 @@ A breach of integrity is an unauthorized modification. The three columns separat
 - **Accidental:** a mistyped value, or the right file saved over by the wrong one.
 - **Transmission errors:** noise on a communication link alters bits in transit, with no person involved.
 
-The example line shows why small changes matter. NIST notes that a person scanning data may not notice that "do" became "do not", or that $1,000 became $10,000, and may not know what the correct value should be [SP800-12R1 §9.1.2]. One added word or one added zero reverses the meaning or multiplies the value. Automated means of detecting change are therefore needed for both intentional and unintentional modification [SP800-12R1 §9.1.2]. NIST's integrity controls likewise note that unauthorized changes can come from errors or from malicious activity [SP800-53R5 SI-7].
+The example line, "A small change can matter", shows why. NIST notes that a person scanning data may not notice that "do" became "do not", or that $1,000 became $10,000, and may not know what the correct value should be [SP800-12R1 §9.1.2]. One added word or one added zero reverses the meaning or multiplies the value. Automated means of detecting change are therefore needed for both intentional and unintentional modification [SP800-12R1 §9.1.2]. NIST's integrity controls likewise note that unauthorized changes can come from errors or from malicious activity [SP800-53R5 SI-7].
 
 The three causes call for different controls. Before the controls, the next slide shows what is at stake.
 
@@ -271,6 +279,8 @@ These effects follow the FIPS 199 impact scale. It runs from limited adverse eff
 
 The first group of controls targets a specific risk: one person able to make an unauthorized change alone.
 
+The slide's caption previews the next figure: three ways to divide duties: split tasks, exclusive roles and dual control.
+
 <a id="int-separation-of-duties"></a>
 ## 21 — int-separation-of-duties — Separation of duties prevents one person completing a sensitive task alone
 
@@ -286,13 +296,15 @@ These controls both prevent and detect fraud and errors, because the second pers
 
 The next controls are computations rather than people: values that reveal change.
 
+The slide's caption previews the next figure: the three steps integrity checks share: compute, attach, then recompute and compare.
+
 <a id="int-check-values"></a>
 ## 22 — int-check-values — Integrity checks add a computed value that reveals change
 
 Many integrity controls share one three-step pattern, shown as a row of steps on the slide:
 1. A function computes a value that depends on the contents of the data.
 2. The value is stored or transmitted together with the data.
-3. Verification recomputes the value and compares it with the one kept. Equal values indicate the data is unchanged; a mismatch reveals that something changed.
+3. Verification recomputes the value and compares it with the one kept. A mismatch reveals that something changed. A match means only that this check detected no change; it is not proof that the data is unchanged, because a check can miss some changes.
 
 NIST's definition of a checksum describes exactly this: a value computed by a function that depends on the content of a data object, stored or transmitted with it, for detecting changes [SP800-12R1 glossary]. NIST's description of automated integrity tools follows the same steps [SP800-12R1 §7.3.3.2].
 
@@ -310,7 +322,7 @@ The slide's caption introduces the next table: four simple checks and what each 
 - **Check digit:** a final digit calculated from the other digits of an identifier such as a barcode number. The barcode standards body describes it as helping to confirm the integrity of the number [GS1-CHECK], so it helps detect typing errors.
 - **Header and trailer records:** records that mark the start and end of a batch file and carry counts and totals, which must match the records in between. Electronic tax-filing formats, for example, compare summary totals with the detail records and reject files where they disagree [IRS-P1220 Part B §7].
 
-**The limit, stated below the table.** All four detect unintentional change, but anyone who modifies the data can also recompute the check. NIST makes the point for error-detection codes in communications: an attacker who intercepts and modifies a message can also replace its code [SP800-12R1 §9.1.2]. NIST's integrity controls list parity checks beside cryptographic hashes as mechanisms for monitoring integrity [SP800-53R5 SI-7].
+**The limit, stated below the table.** All four detect many unintentional changes, and a matching value means only that the check found no change. Moreover, anyone who modifies the data can also recompute the check. NIST makes the point for error-detection codes in communications: an attacker who intercepts and modifies a message can also replace its code [SP800-12R1 §9.1.2]. NIST's integrity controls list parity checks beside cryptographic hashes as mechanisms for monitoring integrity [SP800-53R5 SI-7].
 
 The slide's caption introduces the next figure: a cryptographic hash function, which computes a fixed-length digest designed for integrity checking.
 
@@ -327,18 +339,20 @@ The slide's caption introduces the next figure: a cryptographic hash function, w
 - A reference digest stored beside the file can be replaced along with it. References are therefore kept separately, or signed.
 - A match does not show who produced the data.
 
-Signatures address both limits shortly. First, hashes protect stored passwords.
+Signatures address both limits shortly. First, the next slide applies hashing for a different purpose: protecting stored passwords.
 
 <a id="int-password-storage"></a>
-## 25 — int-password-storage — Salted password hashing protects stored password records
+## 25 — int-password-storage — Salted password hashing protects stored passwords against disclosure
 
 The slide presents a recommended protective practice. It does not describe every system in use. A system that checks passwords does not need to keep the passwords themselves.
 
+**A different purpose.** The slide's first line states it. This application of hashing supports password verification, checking a claimed password without storing it, and protection against disclosure, so that a stolen password file does not readily reveal the passwords. That differs from the integrity checks on the previous slides, which reveal unauthorized changes to records. Salted password hashing is not used here to detect whether a record was modified. It sits in the integrity section because it uses the same kind of function.
+
 **The practice.** NIST requires verifiers, meaning the systems that check a claimed password, to store passwords in a form resistant to offline attack. Each password is salted and hashed using a password hashing scheme that takes three inputs: the password, a salt and a cost factor [SP800-63B4 §3.1.1.2].
-- **Salt:** a non-secret random value of at least 32 bits, stored with each hash. Because of the salt, two accounts with the same password do not have the same stored value [SP800-63B4 §3.1.1.2; NIST-GLOSSARY salt].
+- **Salt:** a non-secret random value of at least 32 bits, generated independently for each password and stored with its hash. Because the salts are independent, two accounts with the same password are expected to have different stored values [SP800-63B4 §3.1.1.2; NIST-GLOSSARY salt].
 - **Cost factor:** a setting that makes each computation deliberately slower. Anyone who obtains the stored hashes must then spend far more effort per guess. NIST says the cost factor should be as high as practical without hurting the verifier's performance, and increased over time [SP800-63B4 §3.1.1.2].
 
-**Why it matters.** Together, salt and cost factor change what a stolen password file reveals: not passwords, and not even which accounts share one.
+**Why it matters.** Together, salt and cost factor change what a stolen password file reveals: not the passwords, and, as expected with independent salts, not which accounts share one.
 
 The slide's caption introduces the next figure: the two moments when the scheme runs, enrolment and login.
 
@@ -347,13 +361,15 @@ The slide's caption introduces the next figure: the two moments when the scheme 
 
 **How to read the figure.** The two lanes are labelled Enrolment and Login.
 - **Enrolment** ends in a stored record. The system generates a new random salt and runs the password, salt and cost factor through the hashing scheme. It stores the salt, a reference to the scheme and cost, and the resulting hash [SP800-63B4 §3.1.1.2]. The password itself is discarded.
-- **Login** receives the entered password. A dashed arrow brings the stored salt and cost from the enrolment record. The same scheme runs, and the compare box checks the result against the stored hash. Equal values lead to accept (solid line); otherwise the login is rejected (dotted line).
+- **Login:** the input box names the entered password together with the stored salt and cost. The same scheme runs. A dashed arrow from the stored record supplies the stored hash to the compare box, which checks the new result against it. Equal values mean the password is verified and lead to accept (solid line); otherwise the login is rejected (dotted line).
 
-**What the figure shows.** The comparison is between two hashes, never between two passwords. Because each account has its own salt, identical passwords produce different stored hashes. That is why storing the salt and cost is part of the record.
+**What the figure shows.** The figure shows verification: the comparison is between two hashes, never between two passwords, and its result is whether the entered password is correct, not whether a record has changed. Because each account's salt is generated independently, identical passwords are expected to produce different stored hashes. That is why storing the salt and cost is part of the record.
 
 **Related lab.** Lab 02, in `labs/lab02_hashes_and_passwords.md`, covers this verification process using salted password entries in the Linux shadow-file format.
 
-Hashes show that data is unchanged. The next control adds evidence of who produced it.
+Returning to protection against unauthorized change: a hash compared with a trusted reference shows that data is unchanged, and the next control adds evidence of who produced it.
+
+The slide's caption previews the next figure: a key pair, a private key kept secret and a matching public key shared openly.
 
 <a id="int-signature-concept"></a>
 ## 27 — int-signature-concept — A digital signature binds a document to the signer's private key
@@ -368,7 +384,7 @@ Hashes show that data is unchanged. The next control adds evidence of who produc
 
 **What a signature adds to a hash.** A hash shows the data is unchanged. A signature also shows which private key signed, and it cannot be recomputed by someone who lacks that key.
 
-The slide's caption introduces the next figure: signing on one side, verification on the other.
+The slide's caption introduces the next figure: signing a document, then verifying it.
 
 <a id="int-signature-flow"></a>
 ## 28 — int-signature-flow — Verification checks a document against the signer's public key
@@ -377,13 +393,15 @@ The slide's caption introduces the next figure: signing on one side, verificatio
 - **Sender's lane:** the document is hashed, and the signing algorithm combines the digest with the sender's private key to produce the signature. The document and signature cross the line together.
 - **Recipient's lane:** the verification algorithm takes three inputs: the document, the signature and the sender's public key. The output is either Valid (solid border) or Invalid (dashed border).
 
-**What a valid result shows.** The data has not been modified since signing, and it was signed with the private key matching that public key [SP800-12R1 §9.1.3.2; FIPS-186-5 Abstract]. If anything in the document changed, verification fails. A digital signature therefore provides origin authentication, data integrity and support for signer non-repudiation [NIST-GLOSSARY digital signature, FIPS 186-5].
+**What a valid result shows.** The data has not been modified since signing, and it was signed with the private key matching that public key [SP800-12R1 §9.1.3.2; FIPS-186-5 Abstract]. If anything in the document changed, verification fails. A digital signature therefore provides origin authentication, data integrity and support for signer non-repudiation [NIST-GLOSSARY digital signature, FIPS 186-5]. Non-repudiation here means evidence that makes it hard for the signer to falsely deny having signed; the lecture gives it its own section later.
 
 **Limit.** A signature does not provide confidentiality. The document is still readable by anyone who receives it [NIST-GLOSSARY digital signature, SP 800-63-4].
 
 **Why the verification half matters.** Without it, the signature is only an attachment. The verification step is what gives the recipient, or any third party, the evidence.
 
-The most common everyday use of signatures is signing software.
+One everyday use of signatures is signing software.
+
+The slide's caption previews the next figure: a vendor signs a patch and the system verifies it before installing.
 
 <a id="int-code-signing"></a>
 ## 29 — int-code-signing — Code signing lets a system verify a patch before installing it
@@ -420,7 +438,7 @@ The slide's caption introduces the next figure: where poisoning enters, and whic
 <a id="int-ai-poisoning-flow"></a>
 ## 31 — int-ai-poisoning-flow — Data poisoning is an integrity loss in the training data and the model
 
-**How to read the figure.** A horizontal pipeline runs: data sources, training data, training, model, outputs. A separate "Altered records" box joins the training data through a dashed arrow, which marks the unauthorized change. Both the training data and the model carry an "Integrity" label. The control bar beneath links by dotted lines to those two assets.
+**How to read the figure.** A horizontal pipeline runs: data sources, training data, training, model, outputs. A separate "Altered records" box joins the training data through a dashed arrow. Both the training data and the model carry an "Integrity" label. Two control boxes sit beneath the flow, each joined by one dotted connector to the asset it protects: the training-data controls box connects to the training data, and the model and output controls box connects to the model. The legend fixes the line meanings: a dashed arrow means an unauthorized change, and a dotted connector means a control applied. A control box drawn with a dashed border is still a legitimate safeguard.
 
 **What the figure shows.** It applies the integrity definition, unauthorized modification, at two points:
 - the training data, where altered records enter;
@@ -428,11 +446,17 @@ The slide's caption introduces the next figure: where poisoning enters, and whic
 
 If the altered records take effect, outputs are wrong for some inputs. Users or downstream systems that trust those outputs inherit the error [NIST-AML §§2.1.1, 3.2.1].
 
-**The controls** echo the familiar integrity controls [OWASP-2025 LLM04]:
-- records of where each dataset came from and how it was changed;
-- versioned datasets, so that manipulation can be detected;
-- validation of data and outputs against trusted sources;
-- restricted rights to change training data.
+**The controls** echo the familiar integrity controls, grouped by the asset they protect.
+
+Training-data controls, connected to the training data:
+- records of where each dataset came from and how it was changed [OWASP-2025 LLM04];
+- versioned datasets, so that manipulation can be detected [OWASP-2025 LLM04];
+- validation, verifying data before it is used [OWASP-2025 LLM04];
+- restricted write access, so that only authorized changes occur. This is the access control introduced for records [SP800-53R5 AC-3].
+
+Model and output controls, connected to the model:
+- validation of model outputs against trusted sources;
+- monitoring of model behaviour for signs of poisoning [OWASP-2025 LLM04].
 
 **Limit.** Poisoning can also be used to degrade availability [NIST-AML §2.1.2]. This example deliberately shows the integrity effect.
 
@@ -459,7 +483,7 @@ Integrity is essential to protect both information and the processing that uses 
 - separation of duties and dual control for people;
 - parity bits, checksums, check digits and header and trailer records for accidental change;
 - cryptographic hashes, compared against trusted reference digests, for detecting change;
-- salted password hashing for stored password records;
+- salted password hashing, a related use of hashing whose purpose is password verification and protection against disclosure rather than detecting changes to records;
 - digital signatures and code signing for change and origin;
 - policy, access control, validation, audit and write-once storage around all of them.
 
@@ -468,6 +492,8 @@ NIST's definition of data integrity covers data in storage, during processing an
 The training-data example belongs to the same picture: altered records are an unauthorized modification, met with records of origin, versioning and validation.
 
 The third property, availability, asks whether resources are there when needed.
+
+The slide's caption previews the next figure: five kinds of resource that availability covers: data, network, system, process and people.
 
 <a id="avail-definition"></a>
 ## 34 — avail-definition — Availability means resources are accessible when they are needed
@@ -508,7 +534,7 @@ The three columns cover causes without an attacker:
 
 NIST lists power outages, hardware failure, fire and storms as contingencies with the potential to disrupt system operations and, through them, critical mission and business functions [SP800-12R1 §10.6].
 
-**Why the slide matters.** Accidental and natural causes are often more frequent than attacks, and they shape the controls just as much:
+**Why the slide matters.** Accidental and natural causes shape the controls as much as attacks do:
 - A site-wide flood is why backups and alternate sites are geographically separate.
 - A mistaken deletion is why replication alone is not enough, as a later figure shows.
 
@@ -519,7 +545,7 @@ The next slide shows the effects of losing availability, which range from inconv
 
 The examples are hypothetical:
 - **Life safety.** If clinical or emergency systems cannot respond, people can be harmed. Life safety again comes first.
-- **Business interruption.** More commonly, an outage stops work and sales: staff cannot work and customers cannot buy.
+- **Business interruption.** An outage can also stop work and sales: staff cannot work and customers cannot buy.
 - **Regulatory violations.** Regulated organizations may miss required services or reports while systems are down.
 - **Breach of contract.** Cloud and network providers commit to availability levels in their contracts, so an outage can be a breach of contract.
 
@@ -569,10 +595,10 @@ The four methods give spare capacity or automatic switching:
 - **Clustering** runs one service on several servers, so the loss of one leaves the others serving.
 - **Scalability** lets capacity grow with demand. NIST notes that increased capacity, combined with service redundancy, reduces susceptibility to denial-of-service events [SP800-53R5 SC-5].
 - **Resiliency** covers two related terms:
-  - **failover**, the capability to switch over automatically to a redundant or standby system when the active system fails [NIST-GLOSSARY failover];
-  - **fault tolerance**, the ability of a system to continue running when one or more components fail [NIST-GLOSSARY fault tolerance].
+  - **fault tolerance**, the ability of a system to continue running when one or more components fail [NIST-GLOSSARY fault tolerance];
+  - **failover**, the capability to switch over automatically to a redundant or standby system when the active system fails [NIST-GLOSSARY failover].
 
-**The difference between the two.** Failover involves a switch to a standby. Fault tolerance keeps running without a visible switch.
+**How the two relate.** They are not alternatives. Fault tolerance is a capability: continued operation despite component failure. Failover is one mechanism that can contribute to it, by switching to a standby when the active system fails. Redundant components are another.
 
 The slide's caption introduces the next figure: replication compared with backups, two ways of keeping copies of data that behave very differently.
 
@@ -663,26 +689,28 @@ A breach of non-repudiation is an inability to link an activity to an identified
 
 **Invalid link: fake certificates.** A fake or wrongly issued certificate binds a public key to the wrong identity. A perfectly valid signature then points at the wrong party.
 
-The invalid link is the more dangerous of the two. A missing link at least looks like missing evidence, whereas a false link looks like proof.
+The two failures differ in kind. A missing link leaves evidence absent. A false link can be misleading, because it attributes the action to the wrong identity while appearing to be valid evidence.
 
 **Effects.** Both failures lead to the same three effects:
 - a loss of trust between parties;
-- contracts that cannot be enforced, because neither side can prove what was agreed;
+- agreements that can be harder to prove or enforce, depending on the applicable law and the other evidence available;
 - a lack of evidence when a dispute or investigation needs it.
 
-The slide's caption introduces the next figure: the full chain of links from identity to protected evidence, with what breaks each one.
+The slide's caption introduces the next figure: a certificate-based example of the chain of links from identity to protected evidence, with what breaks each one.
 
 <a id="nr-evidence-chain"></a>
-## 47 — nr-evidence-chain — Non-repudiation needs an unbroken chain from identity to protected evidence
+## 47 — nr-evidence-chain — Certificate-based non-repudiation needs an unbroken evidence chain
 
-**How to read the figure.** Five solid-bordered boxes form a chain. Under the first four sit dashed "break" boxes naming what breaks each link. Each link must hold for the chain to provide evidence:
+**Scope.** The figure shows one implementation, a certificate-based approach in which certificates are issued through a public key infrastructure. Certificates and signatures are not prerequisites for every form of non-repudiation; other approaches, such as protected logs of uniquely identified actions, rely on different evidence.
+
+**How to read the figure.** Five solid-bordered boxes form a chain. Under the first four sit dashed "break" boxes naming what breaks each link. In this approach, each link must hold for the chain to provide evidence:
 1. **Unique identity.** Users are uniquely identified and authenticated [SP800-53R5 IA-2]. A shared ID breaks this link.
 2. **Key bound by certificate.** The user's public key is bound to that identity by a certificate. Public key infrastructure, the framework that issues, maintains and revokes certificates, supports that binding [NIST-GLOSSARY public key infrastructure]. A fake certificate breaks this link.
 3. **Signed action.** The action is signed with the private key. If the key is stolen, the signature no longer shows who acted.
 4. **Protected record.** The record of the action is protected from unauthorized access, modification and deletion [SP800-53R5 AU-9]. An altered or deleted log breaks this link.
 5. **Third-party verification.** A third party can confirm that the claimed signatory generated the signature. That is why the signatory "cannot easily repudiate" it [FIPS-186-5 Applications].
 
-**The structure is the lesson.** Non-repudiation is a property of the whole chain, not of any single control. The controls that build each link come next.
+**The structure is the lesson.** In this certificate-based approach, non-repudiation is a property of the whole chain, not of any single control. The controls that build each link come next.
 
 <a id="nr-ensuring-controls"></a>
 ## 48 — nr-ensuring-controls — Unique IDs, signatures, protected logs and PKI provide the evidence
@@ -703,13 +731,13 @@ Each mechanism has limits that must be stated precisely, including those of a re
 <a id="nr-limits"></a>
 ## 49 — nr-limits — Signatures and blockchains prove which key acted, not who held it
 
-**Signatures.** A signature verifies against a public key, so it proves that the matching private key was used. Binding that key to a person depends on two things: the certificate, and how well the key is protected. If a private key is stolen, the thief has full use of it [NISTIR-8202 §3.4.1]. A signature therefore shows which key acted, not who held it at the time [FIPS-186-5 Applications].
+**Signatures.** A signature verifies against a public key, so it proves that the matching private key was used. Binding that key to a person depends on two things: a trustworthy identity-binding process, of which a certificate is one method, and how well the key is protected. If a private key is stolen, the thief has full use of it [NISTIR-8202 §3.4.1]. A signature therefore shows which key acted, not who held it at the time [FIPS-186-5 Applications].
 
 **Blockchains.** A blockchain is a shared digital ledger of linked, signed records. Many participants keep it, usually without a central authority [NISTIR-8202 Executive Summary]. Two limits apply:
 - **Immutability.** Blockchains are tamper-evident, meaning changes show, and tamper-resistant, meaning changes are hard to make. NIST notes that they are often described as immutable but that this is not strictly true, because there are situations in which a blockchain can be modified [NISTIR-8202 §7.1].
 - **Identity.** A blockchain's signature checks link transactions to the owners of private keys, but provide no facility for associating real-world identities with those owners. That association needs processes outside the blockchain [NISTIR-8202 §7.10].
 
-**Summary of limits.** Cryptographic evidence binds actions to keys. Binding keys to people depends on certificates, identity processes and key protection.
+**Summary of limits.** Cryptographic evidence binds actions to keys. Binding keys to people depends on trustworthy identity processes, such as certificates, and on key protection.
 
 <a id="nr-key-points"></a>
 ## 50 — nr-key-points — Non-repudiation protects every party to an electronic transaction
@@ -756,7 +784,7 @@ The slide's caption introduces the next figure, which relates due care, due dili
 <a id="care-negligence-relationship"></a>
 ## 53 — care-negligence-relationship — Failing due care or due diligence can amount to negligence
 
-**How to read the figure.** Due care and due diligence sit in two boxes joined by a two-way arrow: diligence keeps care in force. A dashed "failure" arrow leads from both to a box labelled "Possible negligence claim". Beneath it, four small boxes sit under a bracket labelled "liability depends on": applicable law, duty owed, harm and causation.
+**How to read the figure.** Due care sits in a box above due diligence. One solid arrow points upward from due diligence to due care, labelled "diligence keeps care in force": diligence verifies and maintains the precautions taken under due care. Two dashed arrows labelled "failure", one from each box, lead to a box labelled "Possible negligence claim". Beneath it, the liability line is followed by four small boxes inside one dashed outline: applicable law, duty owed, harm and causation.
 
 **What negligence is.** Negligence names a failure of care. The Civil Code of the Philippines defines it as the omission of the diligence required by the nature of the obligation, corresponding with the circumstances of the persons, the time and the place [PH-CIVIL-CODE Art. 1173]. The Code makes whoever causes damage to another through fault or negligence obliged to pay for the damage [PH-CIVIL-CODE Art. 2176].
 
@@ -784,7 +812,7 @@ The closing summary follows.
 
 The concepts in this lecture run through the rest of the course. Each has a role in designing, implementing and managing an effective information security programme. Three takeaways summarize them:
 1. **Confidentiality, integrity and availability each prevent a distinct loss**: unauthorized disclosure; unauthorized modification or destruction; and disruption of access [FIPS-199 p. 2]. AI systems fit the same properties: training-data leakage, data poisoning, model resource exhaustion and runaway cost.
-2. **Non-repudiation needs an unbroken chain from identity to protected evidence.** That chain runs through unique identities, certificates, signatures and protected logs, and its limits are stated precisely.
+2. **Non-repudiation needs an unbroken chain from identity to protected evidence.** An action must be tied to a unique identity, and the record of it must be protected. The certificate-based example showed one way to build that chain, with certificates and signatures; other approaches use different evidence. Its limits are stated precisely: a signature shows which key acted, not who held it.
 3. **Due care and due diligence define the accountability leaders carry.** Reasonable precautions must be taken and verified, and liability depends on the applicable law [SP800-12R1 §§2.1, 3.1–3.2].
 
 **Next: security governance principles.** Governance assigns responsibility for these goals.

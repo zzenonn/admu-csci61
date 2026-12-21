@@ -342,7 +342,7 @@
         "Both break the security policy without exceeding either party's access rights",
         "Definitions: NIST glossary (CNSSI 4009-2022; SP 800-53 Rev. 5)"
       ],
-      "visual_intent": "Two stacked lanes. Each lane: 'Sender' box -> middle box ('Shared resource' with clock label for timing; 'Shared storage location' for storage) -> 'Receiver' box, with solid arrows. A dashed outline around both lanes labelled 'Allowed access only'. Lanes are distinguished by their text labels and icons drawn from rect/text, not colour.",
+      "visual_intent": "Two stacked lanes. Each lane: 'Sender' box -> middle box ('Shared resource' for timing, with the receiver's observation labelled 'response time'; 'Shared storage location' for storage) -> 'Receiver' box, with solid arrows. A dashed outline around both lanes labelled 'Allowed access only'. Lanes are distinguished by their text labels and icons drawn from rect/text, not colour.",
       "layout_hint": "diagram-two-lane",
       "speaker_notes": "A covert channel is an unintended or unauthorized channel that lets two cooperating entities transfer information in a way that violates the security policy but does not exceed their access authorizations [NIST-GLOSSARY covert channel]. In a timing channel, one entity signals by modulating its own use of a system resource so that the response time seen by the other changes. In a storage channel, one entity writes a storage location, directly or indirectly, that the other later reads [NIST-GLOSSARY covert timing channel, covert storage channel]. The figure stays at this level: the point is that ordinary access controls do not see these flows. Systems handling highly sensitive data use covert channel analysis during development to find and limit them [SP800-53R5 SC-31]. Transition: disclosure can also happen through what is displayed.",
       "source_ids": [
@@ -405,7 +405,8 @@
       "visible_text": [
         "Legal: privacy-law penalties, and liability where reasonable care was not taken",
         "Financial: lost revenue and missed opportunities",
-        "Reputational: lost trust of customers and partners"
+        "Reputational: lost trust of customers and partners",
+        "Next figure: policy above two access principles, need-to-know and least privilege, that put it into effect"
       ],
       "visual_intent": "Three labelled rows (Legal, Financial, Reputational), each with its examples.",
       "layout_hint": "title-bullets",
@@ -458,7 +459,7 @@
         "p10"
       ],
       "intended_takeaway": "Policy defines access; need-to-know and least privilege restrict it.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "conf-hiding-methods",
@@ -505,11 +506,12 @@
         "Fuel pump reads the card number",
         "Bank or payment processor stores the number in a protected vault and returns a token",
         "Fuel merchant keeps only the token for records and refunds",
+        "Legend: solid arrow = card number sent; dashed arrow = token returned; the driver only presents the card",
         "Hypothetical illustration. Based on PCI SSC Tokenization Guidelines (2011), §§1.3, 2.2"
       ],
-      "visual_intent": "Left-to-right native flow of five boxes: Driver -> Payment card -> Fuel pump -> Bank or payment processor (with an attached box 'Card data vault') -> Fuel merchant. Arrow labels: 'card number' (solid) up to the processor; 'token' (dashed) from the processor to the merchant, legend explains solid = card number, dashed = token. 24px caption.",
+      "visual_intent": "Left-to-right native flow of five boxes: Driver -> Payment card -> Fuel pump -> Bank or payment processor (with an attached box 'Card data vault') -> Fuel merchant. The Driver-to-card link is a plain connector labelled 'presents card' (an action, not a data transfer). Data arrows start at the fuel pump: 'card number' (solid) from pump to processor; 'token' (dashed) from processor to merchant. Legend: solid arrow = card number sent; dashed arrow = token returned; plain connector = presentation only. 24px caption.",
       "layout_hint": "diagram-flow-horizontal",
-      "speaker_notes": "This hypothetical flow follows one fuel purchase. The driver presents a card; the pump reads the card number and sends it for authorization. The bank or payment processor runs the tokenization system: it stores the card number in a protected card data vault and returns a token to the merchant [PCI-TOKEN §2.2]. The fuel merchant stores only the token for receipts, refunds and reporting. Because a token by itself cannot feasibly be turned back into the card number, a breach of the merchant's records exposes tokens rather than card numbers [PCI-TOKEN §1.3]. Caveat: tokenization moves the protection problem to the vault and the tokenization system, which still need strong controls, and it does not remove the merchant's other compliance duties [PCI-TOKEN §1.3]. Transition: the same confidentiality question arises in AI systems.",
+      "speaker_notes": "This hypothetical flow follows one fuel purchase. The driver presents a card, which is an action rather than a data transfer; the data flow starts when the pump reads the card number and sends it for authorization, shown by the solid arrow. The bank or payment processor runs the tokenization system: it stores the card number in a protected card data vault and returns a token to the merchant, shown by the dashed arrow [PCI-TOKEN §2.2]. The fuel merchant stores only the token for receipts, refunds and reporting. Because a token by itself cannot feasibly be turned back into the card number, a breach of the merchant's records exposes tokens rather than card numbers [PCI-TOKEN §1.3]. Caveat: tokenization moves the protection problem to the vault and the tokenization system, which still need strong controls, and it does not remove the merchant's other compliance duties [PCI-TOKEN §1.3]. Transition: the same confidentiality question arises in AI systems.",
       "source_ids": [
         "PCI-TOKEN"
       ],
@@ -611,7 +613,7 @@
         "Publicly released web content normally prioritizes integrity and availability",
         "Credentials and unreleased records behind that content still need confidentiality",
         "All security functions begin with policy",
-        "Next: integrity"
+        "Next figure: integrity covers both information and the system processing that uses it"
       ],
       "visual_intent": "Summary statements; the FIPS 199 example indented beneath the first statement.",
       "layout_hint": "title-bullets",
@@ -643,7 +645,8 @@
         "Accuracy: values are correct",
         "Precision: values keep the exactness required",
         "Trustworthiness: data and results can be relied on",
-        "Applies to information and to the systems that process it"
+        "Applies to information and to the systems that process it",
+        "Next figure: authenticity and reliability side by side, linked by integrity working with authentication"
       ],
       "visual_intent": "Three property rows, then a bordered statement spanning the slide: 'information' and 'system processing' as two labelled boxes side by side.",
       "layout_hint": "title-bullets-with-statement",
@@ -666,7 +669,7 @@
         "p15"
       ],
       "intended_takeaway": "Integrity covers both data and the processing that uses it.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "int-authenticity-reliability",
@@ -698,7 +701,7 @@
         "p16"
       ],
       "intended_takeaway": "Integrity and authentication together make records authentic and reliable.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "int-breach-types",
@@ -709,7 +712,7 @@
         "Intentional: fraud, tampering or malicious software",
         "Accidental: a mistyped value or an overwritten file",
         "Transmission errors: bits altered by noise in transit",
-        "A changed character can matter: 'do' becomes 'do not', $1,000 becomes $10,000"
+        "A small change can matter: 'do' becomes 'do not', $1,000 becomes $10,000"
       ],
       "visual_intent": "Three labelled columns (Intentional, Accidental, Transmission error); example line spans beneath.",
       "layout_hint": "three-column",
@@ -741,7 +744,8 @@
         "Life safety: a wrong value in a pharmaceutical formulation or dosage record",
         "Equipment and processes: altered control settings damage machinery",
         "Contracts: penalties and lost customers",
-        "Reputation: trust in the organization's records falls"
+        "Reputation: trust in the organization's records falls",
+        "Next figure: three ways to divide duties: split tasks, exclusive roles and dual control"
       ],
       "visual_intent": "Four labelled rows; hypothetical examples.",
       "layout_hint": "title-bullets",
@@ -773,7 +777,8 @@
         "Separation of duties: a task is split so fraud would need collusion, meaning secret cooperation",
         "Mutually exclusive duties: conflicting roles, such as preparing and approving a payment, never go to one person",
         "Dual control: two authorized people act together, such as two keys for one vault",
-        "Purpose: prevent and detect fraud and errors"
+        "Purpose: prevent and detect fraud and errors",
+        "Next figure: the three steps integrity checks share: compute, attach, then recompute and compare"
       ],
       "visual_intent": "Three panels left to right: 'Separation of duties' (one task split across two named roles), 'Mutually exclusive duties' (Prepare / Approve boxes with a crossed connector meaning 'not the same person'), 'Dual control' (two person boxes both connected to one action box). Connector styles carry meaning, not colour.",
       "layout_hint": "three-panel-relationships",
@@ -794,7 +799,7 @@
         "p19"
       ],
       "intended_takeaway": "Dividing duties means fraud or error needs a second person.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "int-check-values",
@@ -804,12 +809,12 @@
       "visible_text": [
         "A value is computed from the data's contents",
         "The value is stored or sent together with the data",
-        "Verification recomputes the value and compares: a mismatch reveals a change",
+        "Verification recomputes the value and compares: a mismatch reveals a change; a match means this check detected no change",
         "Next table: four such checks and what each one catches"
       ],
       "visual_intent": "Three numbered steps in a row (Compute -> Attach -> Recompute and compare) with arrows. 24px caption introduces the table.",
       "layout_hint": "three-step-row",
-      "speaker_notes": "Many integrity controls share one pattern. A function computes a value that depends on the contents of the data. The value is stored or transmitted together with the data. Later the value is computed again and compared with the one kept; equal values indicate the data is unchanged, and a difference reveals that something changed [SP800-12R1 glossary, checksum; §7.3.3.2]. The checks differ in what they can detect and whether an attacker can defeat them. Transition: the next table compares four simple checks by how each works and where it is used.",
+      "speaker_notes": "Many integrity controls share one pattern. A function computes a value that depends on the contents of the data. The value is stored or transmitted together with the data. Later the value is computed again and compared with the one kept; a difference reveals that something changed, while equal values mean only that this check detected no change, not proof that the data is unchanged [SP800-12R1 glossary, checksum; §7.3.3.2]. The checks differ in what they can detect and whether an attacker can defeat them. Transition: the next table compares four simple checks by how each works and where it is used.",
       "source_ids": [
         "SP800-12R1"
       ],
@@ -826,7 +831,7 @@
         "p20"
       ],
       "intended_takeaway": "Compute, attach, recompute and compare is the shared pattern.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "int-error-checks-table",
@@ -843,7 +848,7 @@
       ],
       "visual_intent": "Native table, 28px: header row (Check | How it works | Typical use) in #FFFFFF on #0077A3; four rows. Below the table a 32px limit statement; 24px caption introduces the hash figure.",
       "layout_hint": "table",
-      "speaker_notes": "A parity bit is one extra bit chosen so that the number of 1-bits is even or odd; a single flipped bit then breaks the rule. A checksum is a value computed from the contents and kept with the data for detecting changes [SP800-12R1 glossary]. A check digit is a final digit calculated from the other digits of an identifier such as a barcode number; the standards body for barcodes describes it as helping to confirm the integrity of the number, so it helps detect typing errors [GS1-CHECK]. Header and trailer records mark the start and end of a batch file and carry counts and totals that must match the records in between; electronic tax-filing formats, for example, reject files whose summary totals disagree with the detail records [IRS-P1220 Part B §7]. All four detect unintentional change. NIST notes that anyone who modifies a message can also replace its error-detection code [SP800-12R1 §9.1.2]. Transition: the next figure shows a cryptographic hash function, a digest function designed for integrity checking.",
+      "speaker_notes": "A parity bit is one extra bit chosen so that the number of 1-bits is even or odd; a single flipped bit then breaks the rule. A checksum is a value computed from the contents and kept with the data for detecting changes [SP800-12R1 glossary]. A check digit is a final digit calculated from the other digits of an identifier such as a barcode number; the standards body for barcodes describes it as helping to confirm the integrity of the number, so it helps detect typing errors [GS1-CHECK]. Header and trailer records mark the start and end of a batch file and carry counts and totals that must match the records in between; electronic tax-filing formats, for example, reject files whose summary totals disagree with the detail records [IRS-P1220 Part B §7]. All four detect many unintentional changes; a matching value means only that the check found no change. NIST notes that anyone who modifies a message can also replace its error-detection code [SP800-12R1 §9.1.2]. Transition: the next figure shows a cryptographic hash function, a digest function designed for integrity checking.",
       "source_ids": [
         "SP800-12R1",
         "SP800-53R5",
@@ -881,7 +886,7 @@
       ],
       "visual_intent": "Two parallel illustrative flows: top 'Document' -> 'Cryptographic hash function' -> 'Digest A'; bottom 'Document with one character changed' -> same function box -> 'Digest B (different)'. Digests labelled, not shown as real values (illustrative). A third small element: 'Trusted reference digest' box joined to a 'Compare' box that also receives a recomputed digest. 24px source caption.",
       "layout_hint": "diagram-flow-two-row",
-      "speaker_notes": "A cryptographic hash function maps a message of any length to a fixed-length output called a message digest. Approved functions are designed so that finding an input for a given digest, or two inputs with the same digest, is computationally infeasible, and a changed input is expected to produce a different digest [FIPS-180-4 Explanation; NIST-GLOSSARY hash function]. The two illustrative flows show that expectation: one changed character gives a different digest. For an integrity check, a digest is recorded when the data is known to be good and kept as a trusted reference; later the digest is recomputed and compared with that reference. A match is evidence that the data is unchanged relative to the reference. Caveat: a digest stored beside the file can be replaced along with it, and a match alone does not show who produced the data; references are kept separately or signed, which comes shortly. Transition: hashes also protect stored passwords.",
+      "speaker_notes": "A cryptographic hash function maps a message of any length to a fixed-length output called a message digest. Approved functions are designed so that finding an input for a given digest, or two inputs with the same digest, is computationally infeasible, and a changed input is expected to produce a different digest [FIPS-180-4 Explanation; NIST-GLOSSARY hash function]. The two illustrative flows show that expectation: one changed character gives a different digest. For an integrity check, a digest is recorded when the data is known to be good and kept as a trusted reference; later the digest is recomputed and compared with that reference. A match is evidence that the data is unchanged relative to the reference. Caveat: a digest stored beside the file can be replaced along with it, and a match alone does not show who produced the data; references are kept separately or signed, which comes shortly. Transition: the next slide applies hashing for a different purpose, protecting stored passwords.",
       "source_ids": [
         "FIPS-180-4",
         "NIST-GLOSSARY"
@@ -909,17 +914,18 @@
       "id": "int-password-storage",
       "kind": "content",
       "kicker": "Integrity",
-      "title": "Salted password hashing protects stored password records.",
+      "title": "Salted password hashing protects stored passwords against disclosure.",
       "visible_text": [
+        "Purpose: password verification and protection against disclosure, not detecting changes to records",
         "Recommended practice: each password is stored as a salted hash, never as the password itself",
         "Salt: a random value stored with each password's hash",
         "Cost factor: a setting that makes each hash slower to compute, so guessing is slower",
-        "Equal passwords then produce different stored values",
+        "Independently generated salts are expected to give equal passwords different stored values",
         "Next figure: enrolling a password, then checking it at login"
       ],
-      "visual_intent": "Four statements, with 'salt' and 'cost factor' in bold. 24px caption introduces the password flow.",
+      "visual_intent": "A purpose statement first ('Purpose:' in bold), then four statements, with 'salt' and 'cost factor' in bold. 24px caption introduces the password flow.",
       "layout_hint": "title-bullets",
-      "speaker_notes": "A system that checks passwords does not need to keep the passwords. NIST requires verifiers, the systems that check a claimed password, to store passwords in a form resistant to offline attacks: salted and hashed with a password hashing scheme that takes the password, a salt and a cost factor [SP800-63B4 §3.1.1.2]. A salt is a non-secret random value, at least 32 bits, stored with each hash so that two accounts with the same password do not have the same stored value [SP800-63B4 §3.1.1.2; NIST-GLOSSARY salt]. The cost factor makes each computation deliberately slower, so someone who obtains the stored hashes must spend far more effort per guess; NIST says it should be as high as practical and increased over time. Caveat: this is the recommended practice, not a description of every system. Transition: the next figure shows the two moments when the scheme runs, enrolment and login.",
+      "speaker_notes": "This application of hashing has a different purpose from the integrity checks just shown. It supports password verification, checking a claimed password without keeping the password, and protection against disclosure, so that a stolen password file does not readily reveal the passwords. It is not used here to detect unauthorized changes to stored records. A system that checks passwords does not need to keep the passwords. NIST requires verifiers, the systems that check a claimed password, to store passwords in a form resistant to offline attacks: salted and hashed with a password hashing scheme that takes the password, a salt and a cost factor [SP800-63B4 §3.1.1.2]. A salt is a non-secret random value, at least 32 bits, generated independently and stored with each hash, so that two accounts with the same password are expected to have different stored values [SP800-63B4 §3.1.1.2; NIST-GLOSSARY salt]. The cost factor makes each computation deliberately slower, so someone who obtains the stored hashes must spend far more effort per guess; NIST says it should be as high as practical and increased over time. Caveat: this is the recommended practice, not a description of every system. Transition: the next figure shows the two moments when the scheme runs, enrolment and login, which is where verification happens.",
       "source_ids": [
         "SP800-63B4",
         "NIST-GLOSSARY"
@@ -936,7 +942,7 @@
       "units": [
         "p23"
       ],
-      "intended_takeaway": "Salt and cost factor make stored password records resistant to guessing.",
+      "intended_takeaway": "Salted, costly password hashing supports verification and resists disclosure of stored passwords; it is not a check for changed records.",
       "figure": false
     },
     {
@@ -947,12 +953,13 @@
       "visible_text": [
         "Enrolment: password + new random salt + cost factor -> password hashing scheme -> store salt, cost and hash",
         "Login: entered password + stored salt and cost -> same scheme -> compare with stored hash",
-        "Match: accept. No match: reject",
-        "NIST SP 800-63B-4 §3.1.1.2. Lab 02 (labs/lab02_hashes_and_passwords.md) covers salted password verification"
+        "Match: password verified, accept. No match: reject",
+        "NIST SP 800-63B-4 §3.1.1.2. Lab 02 (labs/lab02_hashes_and_passwords.md) covers salted password verification",
+        "Next figure: a key pair, a private key kept secret and a matching public key shared openly"
       ],
-      "visual_intent": "Two horizontal lanes labelled 'Enrolment' and 'Login'. Enrolment ends in a cylinder-like 'Stored record: salt, cost, hash' box; a dashed arrow from that record feeds the Login lane's inputs and its compare step. Compare box branches to 'Accept' (solid) and 'Reject' (dotted). 24px caption with lab reference.",
+      "visual_intent": "Two horizontal lanes labelled 'Enrolment' and 'Login'. Enrolment ends in a cylinder-like 'Stored record: salt, cost, hash' box; the Login input box names the entered password, stored salt and cost; a dashed arrow from the stored record supplies the stored hash to the compare step. Compare box branches to 'Accept' (solid) and 'Reject' (dotted). 24px caption with lab reference.",
       "layout_hint": "diagram-two-lane",
-      "speaker_notes": "At enrolment the system generates a new random salt, runs the password, salt and cost factor through the hashing scheme, and stores the salt, a reference to the scheme and cost, and the resulting hash [SP800-63B4 §3.1.1.2]. The password itself is discarded. At login the user enters a password; the system reads the stored salt and cost, runs the same scheme, and compares the result with the stored hash. Equal values mean the entered password is correct; otherwise the login is rejected. Because the salt differs per account, identical passwords have different stored hashes. Lab 02, in labs/lab02_hashes_and_passwords.md, covers this verification process with salted password entries. Transition: the next integrity control adds proof of who produced the data.",
+      "speaker_notes": "At enrolment the system generates a new random salt, runs the password, salt and cost factor through the hashing scheme, and stores the salt, a reference to the scheme and cost, and the resulting hash [SP800-63B4 §3.1.1.2]. The password itself is discarded. At login the input box holds the entered password with the stored salt and cost; the system runs the same scheme, and a dashed arrow from the stored record supplies the stored hash to the comparison. Equal values mean the entered password is verified as correct; otherwise the login is rejected. The purpose is verification without a stored password, not detecting changes to a record. Because each account's salt is generated independently, identical passwords are expected to have different stored hashes. Lab 02, in labs/lab02_hashes_and_passwords.md, covers this verification process with salted password entries. Transition: returning to protection against unauthorized change, the next integrity control adds evidence of who produced the data.",
       "source_ids": [
         "SP800-63B4"
       ],
@@ -1006,7 +1013,7 @@
         "p24"
       ],
       "intended_takeaway": "Signing uses the private key; verification uses the public key.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "int-signature-flow",
@@ -1018,11 +1025,12 @@
         "Document and signature travel to the recipient",
         "Recipient: verification algorithm with sender's public key, document and signature -> valid or invalid",
         "Valid: unchanged since signing and signed with the matching private key",
-        "Source: FIPS 186-5 (2023); NIST SP 800-12 Rev. 1 §9.1.3.2"
+        "Source: FIPS 186-5 (2023); NIST SP 800-12 Rev. 1 §9.1.3.2",
+        "Next figure: a vendor signs a patch and the system verifies it before installing"
       ],
       "visual_intent": "Two lanes separated by a vertical dashed line labelled 'transfer'. Sender lane: Document -> Hash function -> Digest -> 'Signing algorithm' (input arrow from 'Sender's private key') -> Signature. Arrow carries 'Document + signature' across. Recipient lane: 'Verification algorithm' with inputs Document, Signature and 'Sender's public key' -> outputs 'Valid' (solid border) or 'Invalid' (dashed border). Labels carry all meaning.",
       "layout_hint": "diagram-two-lane",
-      "speaker_notes": "On the sender's side the document is hashed and the signing algorithm combines the digest with the sender's private key to produce the signature, which travels with the document. On the recipient's side the verification algorithm uses the document, the signature and the sender's public key. If the signature verifies, the recipient has confidence that the data was not modified after signing and that the holder of the matching private key signed it [SP800-12R1 §9.1.3.2; FIPS-186-5 Abstract]. If anything changed, verification fails. A digital signature therefore provides origin authentication, data integrity and support for signer non-repudiation [NIST-GLOSSARY digital signature]. Caveat: it does not provide confidentiality; the document is still readable. Transition: the most common everyday use is signing software.",
+      "speaker_notes": "On the sender's side the document is hashed and the signing algorithm combines the digest with the sender's private key to produce the signature, which travels with the document. On the recipient's side the verification algorithm uses the document, the signature and the sender's public key. If the signature verifies, the recipient has confidence that the data was not modified after signing and that the holder of the matching private key signed it [SP800-12R1 §9.1.3.2; FIPS-186-5 Abstract]. If anything changed, verification fails. A digital signature therefore provides origin authentication, data integrity and support for signer non-repudiation, meaning evidence that makes it hard for the signer to falsely deny having signed; non-repudiation has its own section later in this lecture [NIST-GLOSSARY digital signature]. Caveat: it does not provide confidentiality; the document is still readable. Transition: one everyday use is signing software.",
       "source_ids": [
         "FIPS-186-5",
         "SP800-12R1",
@@ -1076,7 +1084,7 @@
         "p21"
       ],
       "intended_takeaway": "A signature plus a trusted certificate identifies the publisher and shows no change.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "int-ai-poisoning-intro",
@@ -1122,17 +1130,19 @@
         "Training",
         "Model (asset: behaviour can be altered)",
         "Wrong outputs for some inputs, passed to users and downstream systems",
-        "Controls: records of where data came from and how it changed; versioned datasets",
-        "Controls: validated data and outputs; restricted rights to change training data",
-        "Sources: NIST AI 100-2 E2025 §§2.1.1, 3.2.1; OWASP LLM04:2025"
+        "Training-data controls: origin and change records, versioning, validation, restricted write access",
+        "Model and output controls: outputs validated against trusted sources; behaviour monitored",
+        "Legend: dashed arrow = unauthorized change; dotted connector = control applied",
+        "Sources: NIST AI 100-2 E2025 §§2.1.1, 3.2.1; OWASP LLM04:2025; NIST SP 800-53 Rev. 5 AC-3"
       ],
-      "visual_intent": "Horizontal flow: Data sources -> Training data -> Training -> Model -> Outputs. A separate box 'Altered records' joins the Training data box by a dashed arrow (unauthorized change). The Training data and Model boxes carry an 'Integrity' label. Control bar beneath linked by dotted lines to Training data and Model. 24px caption.",
+      "visual_intent": "Horizontal flow: Data sources -> Training data -> Training -> Model -> Outputs. A separate box 'Altered records' joins the Training data box by a dashed arrow (unauthorized change). The Training data and Model boxes carry an 'Integrity' label. Two control boxes beneath the flow, each with exactly one dotted connector: the left box 'Training-data controls' (origin and change records, versioning, validation, restricted write access) connects only to Training data; the right box 'Model and output controls' (outputs validated against trusted sources; behaviour monitored) connects only to Model. No connector from the training-data controls box reaches Model, and none from the model/output box reaches Training data. Legend: dashed arrow = unauthorized change; dotted connector = control applied; control boxes are legitimate safeguards even if drawn with dashed borders. 24px caption.",
       "layout_hint": "diagram-flow-horizontal",
-      "speaker_notes": "The figure applies the integrity definition, unauthorized modification, to an AI pipeline. Data from many sources forms the training set; altered records enter it, shown by the dashed arrow. Training turns the data into model behaviour, so the model is the second asset that can be affected. If the altered records take effect, outputs are wrong for some inputs, and users or downstream systems that trust those outputs inherit the error [NIST-AML §§2.1.1, 3.2.1]. The controls echo familiar integrity controls: keep records of where each dataset came from and how it was changed, keep versions so manipulation can be detected, validate data and outputs against trusted sources, and limit who can change training data [OWASP-2025 LLM04]. Caveat: poisoning can also be used to degrade availability, but the example here is the integrity effect. Transition: integrity is enforced by several general controls.",
+      "speaker_notes": "The figure applies the integrity definition, unauthorized modification, to an AI pipeline. Data from many sources forms the training set; altered records enter it, shown by the dashed arrow, which the legend reserves for unauthorized change; dotted connectors show where a control is applied. Training turns the data into model behaviour, so the model is the second asset that can be affected. If the altered records take effect, outputs are wrong for some inputs, and users or downstream systems that trust those outputs inherit the error [NIST-AML §§2.1.1, 3.2.1]. The controls echo familiar integrity controls, and the figure attaches each group to the asset it protects. Training-data controls connect to the training data: keep records of where each dataset came from and how it was changed, keep versions so manipulation can be detected, verify data before it is used [OWASP-2025 LLM04], and restrict write access so only authorized changes occur, the access control introduced for records [SP800-53R5 AC-3]. Model and output controls connect to the model: validate model outputs against trusted sources and monitor model behaviour for signs of poisoning [OWASP-2025 LLM04]. Caveat: poisoning can also be used to degrade availability, but the example here is the integrity effect. Transition: integrity is enforced by several general controls.",
       "source_ids": [
         "NIST-AML",
         "OWASP-2025",
-        "FIPS-199"
+        "FIPS-199",
+        "SP800-53R5"
       ],
       "requirement_ids": [
         "D01-01",
@@ -1146,7 +1156,7 @@
         "D01-AI-integrity",
         "D01-rebuilt-cover-titles-figures-closing"
       ],
-      "intended_takeaway": "Poisoning can corrupt training data and model behaviour; records of data origin and validation protect them.",
+      "intended_takeaway": "Poisoning can corrupt training data and model behaviour; training-data controls protect the data, and model and output controls check the model.",
       "figure": true
     },
     {
@@ -1191,7 +1201,7 @@
         "Integrity covers information and the systems that process it",
         "Many controls combine: people, checks, hashes and signatures",
         "They protect data in storage, during processing and in transit",
-        "Next: availability"
+        "Next figure: five kinds of resource that availability covers: data, network, system, process and people"
       ],
       "visual_intent": "Summary statements.",
       "layout_hint": "title-bullets",
@@ -1246,7 +1256,7 @@
         "p28"
       ],
       "intended_takeaway": "Availability applies to data, networks, systems, processes and people.",
-      "figure": false
+      "figure": true
     },
     {
       "id": "avail-intentional-causes",
@@ -1325,7 +1335,7 @@
       ],
       "visual_intent": "Four labelled rows; hypothetical examples.",
       "layout_hint": "title-bullets",
-      "speaker_notes": "If a clinical or emergency system is down, people can be harmed, so life safety again comes first. More commonly, an outage interrupts the business: staff cannot work and customers cannot buy. Regulated organizations may violate requirements when mandated services or reports are unavailable. Providers of cloud or network services commit to availability levels in contracts, so an outage can be a breach of contract. FIPS 199 frames these as degradation or loss of mission capability, damage to assets, financial loss and harm to individuals [FIPS-199 p. 3]. Transition: AI services add two availability examples of their own.",
+      "speaker_notes": "If a clinical or emergency system is down, people can be harmed, so life safety again comes first. An outage can also interrupt the business: staff cannot work and customers cannot buy. Regulated organizations may violate requirements when mandated services or reports are unavailable. Providers of cloud or network services commit to availability levels in contracts, so an outage can be a breach of contract. FIPS 199 frames these as degradation or loss of mission capability, damage to assets, financial loss and harm to individuals [FIPS-199 p. 3]. Transition: AI services add two availability examples of their own.",
       "source_ids": [
         "FIPS-199"
       ],
@@ -1423,12 +1433,12 @@
         "Redundancy: spare components and alternate or diverse network paths",
         "Clustering: several servers share one service",
         "Scalability: capacity grows with demand",
-        "Resiliency: failover switches to a standby; fault tolerance keeps running through a component failure",
+        "Resiliency: fault tolerance is continued operation despite component failure; failover to a standby can contribute to it",
         "Next figure: replication compared with backups, two ways of keeping copies of data"
       ],
       "visual_intent": "Four term rows; 24px caption introduces the replication-backup figure.",
       "layout_hint": "title-definitions",
-      "speaker_notes": "Redundancy provides spare components and alternate or diverse network paths, so one failure does not stop the service; NIST recommends alternate telecommunications services that do not share a single point of failure with the primary [SP800-53R5 CP-8(2)]. Clustering runs one service on several servers. Scalability adds capacity as demand grows; NIST notes that more capacity combined with service redundancy reduces susceptibility to denial of service [SP800-53R5 SC-5]. Resiliency covers failover, automatically switching to a redundant or standby system when the active one fails [NIST-GLOSSARY failover], and fault tolerance, the ability of a system to continue running when components fail [NIST-GLOSSARY fault tolerance]. Transition: copies of data are another method, and two kinds behave very differently.",
+      "speaker_notes": "Redundancy provides spare components and alternate or diverse network paths, so one failure does not stop the service; NIST recommends alternate telecommunications services that do not share a single point of failure with the primary [SP800-53R5 CP-8(2)]. Clustering runs one service on several servers. Scalability adds capacity as demand grows; NIST notes that more capacity combined with service redundancy reduces susceptibility to denial of service [SP800-53R5 SC-5]. Resiliency includes fault tolerance, the ability of a system to continue running when one or more components fail [NIST-GLOSSARY fault tolerance], and failover, automatically switching to a redundant or standby system when the active one fails [NIST-GLOSSARY failover]. The two are not alternatives: fault tolerance is the capability, and failover is one mechanism that can contribute to it. Transition: copies of data are another method, and two kinds behave very differently.",
       "source_ids": [
         "SP800-53R5",
         "NIST-GLOSSARY"
@@ -1627,11 +1637,11 @@
         "Missing link: a shared ID hides which person or process acted",
         "Invalid link: a fake certificate ties a key to the wrong identity",
         "Effects: loss of trust, breach of contract, lack of evidence",
-        "Next figure: the chain of evidence that non-repudiation needs"
+        "Next figure: a certificate-based example of the evidence chain behind non-repudiation"
       ],
       "visual_intent": "Two failure rows (Missing link, Invalid link) above one effects row; 24px caption introduces the evidence-chain figure.",
       "layout_hint": "title-bullets",
-      "speaker_notes": "A breach of non-repudiation is an inability to link an activity to an identified entity, a person or a process. With a shared account, many people use one ID, so the log shows what happened but not who did it; NIST warns of the lack of accountability with shared and group accounts [SP800-53R5 AC-2(9)]. An invalid linkage is worse: a fake or wrongly issued certificate binds a public key to the wrong identity, so a valid signature points at the wrong party. The effects are a loss of trust between parties, contracts that cannot be enforced, and a lack of evidence when a dispute or investigation needs it. Transition: the next figure shows the full chain of links from identity to evidence and what breaks each one.",
+      "speaker_notes": "A breach of non-repudiation is an inability to link an activity to an identified entity, a person or a process. With a shared account, many people use one ID, so the log shows what happened but not who did it; NIST warns of the lack of accountability with shared and group accounts [SP800-53R5 AC-2(9)]. With an invalid linkage, a fake or wrongly issued certificate binds a public key to the wrong identity, so a valid signature attributes the action to the wrong party; the evidence can therefore be misleading rather than merely missing. The effects are a loss of trust between parties, agreements that can be harder to prove or enforce, depending on the applicable law and other evidence, and a lack of evidence when a dispute or investigation needs it. Transition: the next figure shows one certificate-based example of the chain of links from identity to evidence, and what breaks each one.",
       "source_ids": [
         "SP800-53R5"
       ],
@@ -1656,15 +1666,16 @@
       "id": "nr-evidence-chain",
       "kind": "content",
       "kicker": "Non-repudiation",
-      "title": "Non-repudiation needs an unbroken chain from identity to protected evidence.",
+      "title": "Certificate-based non-repudiation needs an unbroken evidence chain.",
       "visible_text": [
         "Unique identity -> key bound by certificate -> signed action -> protected record -> third-party verification",
         "Breaks: shared ID | fake certificate | stolen private key | altered or deleted log",
+        "Certificate-based example, one implementation; other approaches use different evidence",
         "Sources: NIST SP 800-53 Rev. 5 AU-10, AU-9, IA-2; FIPS 186-5"
       ],
       "visual_intent": "Five chain-link boxes left to right joined by solid connectors. Under each of the first four, a dashed 'break' box naming what breaks that link (shared ID; fake certificate; stolen private key; altered or deleted log). Link/break pairing is shown by vertical position and dashed versus solid borders.",
       "layout_hint": "diagram-chain",
-      "speaker_notes": "Each link must hold. Users are uniquely identified and authenticated [SP800-53R5 IA-2]; a shared ID breaks the first link. The user's public key is bound to that identity by a certificate from a trustworthy public key infrastructure, the framework that issues, maintains and revokes certificates [NIST-GLOSSARY public key infrastructure]; a fake certificate breaks the second. The action is signed with the private key; if the key is stolen, the signature no longer shows who acted. The record of the action is protected from unauthorized modification and deletion [SP800-53R5 AU-9]. Finally a third party can verify that the claimed signatory produced the signature, which is why the signatory cannot easily repudiate it [FIPS-186-5 Applications]. Transition: the controls that build this chain.",
+      "speaker_notes": "This figure shows one common implementation, a certificate-based approach in which certificates are issued through a public key infrastructure; certificates and signatures are not prerequisites for every form of non-repudiation. In this approach each link must hold. Users are uniquely identified and authenticated [SP800-53R5 IA-2]; a shared ID breaks the first link. The user's public key is bound to that identity by a certificate from a trustworthy public key infrastructure, the framework that issues, maintains and revokes certificates [NIST-GLOSSARY public key infrastructure]; a fake certificate breaks the second. The action is signed with the private key; if the key is stolen, the signature no longer shows who acted. The record of the action is protected from unauthorized modification and deletion [SP800-53R5 AU-9]. Finally a third party can verify that the claimed signatory produced the signature, which is why the signatory cannot easily repudiate it [FIPS-186-5 Applications]. Transition: the controls that build this chain.",
       "source_ids": [
         "SP800-53R5",
         "NIST-GLOSSARY",
@@ -1685,7 +1696,7 @@
         "p39",
         "D01-rebuilt-cover-titles-figures-closing"
       ],
-      "intended_takeaway": "Identity, key, signature and protected record must all hold.",
+      "intended_takeaway": "In a certificate-based approach, identity, key, signature and protected record must all hold.",
       "figure": true
     },
     {
@@ -1734,11 +1745,11 @@
         "A stolen key signs for whoever holds it",
         "Blockchain: a shared ledger of linked, signed records kept by many parties",
         "Blockchains are tamper-evident and tamper-resistant, not strictly immutable",
-        "Linking keys to people needs certificates and processes outside the ledger"
+        "Linking keys to people needs trustworthy identity processes; certificates are one method"
       ],
       "visual_intent": "Two signature statements, then a 'Blockchain' group: definition line followed by two limit statements.",
       "layout_hint": "title-bullets",
-      "speaker_notes": "A signature verifies against a public key, so it proves use of the matching private key. Binding that key to a person depends on the certificate and on how well the key is protected; if a private key is stolen, the thief has full use of it [NISTIR-8202 §3.4.1; FIPS-186-5 Applications]. A blockchain is a shared digital ledger of linked records, each transaction signed, kept by many participants rather than one central authority [NISTIR-8202 Executive Summary]. Blockchains are tamper-evident, meaning changes show, and tamper-resistant, meaning changes are hard to make; NIST notes they are often called immutable but that this is not strictly true, because there are situations in which a blockchain can be modified [NISTIR-8202 §7.1]. A blockchain's signature checks link transactions to owners of private keys but provide no facility for associating real-world identities with them; that needs processes outside the blockchain [NISTIR-8202 §7.10]. Transition: a summary of non-repudiation.",
+      "speaker_notes": "A signature verifies against a public key, so it proves use of the matching private key. Binding that key to a person depends on a trustworthy identity-binding process, of which a certificate is one method, and on how well the key is protected; if a private key is stolen, the thief has full use of it [NISTIR-8202 §3.4.1; FIPS-186-5 Applications]. A blockchain is a shared digital ledger of linked records, each transaction signed, kept by many participants, usually without a central authority [NISTIR-8202 Executive Summary]. Blockchains are tamper-evident, meaning changes show, and tamper-resistant, meaning changes are hard to make; NIST notes they are often called immutable but that this is not strictly true, because there are situations in which a blockchain can be modified [NISTIR-8202 §7.1]. A blockchain's signature checks link transactions to owners of private keys but provide no facility for associating real-world identities with them; that needs processes outside the blockchain [NISTIR-8202 §7.10]. Transition: a summary of non-repudiation.",
       "source_ids": [
         "NISTIR-8202",
         "FIPS-186-5"
@@ -1754,7 +1765,7 @@
       "units": [
         "p39"
       ],
-      "intended_takeaway": "Cryptographic evidence binds keys; identity binding needs certificates and key protection.",
+      "intended_takeaway": "Cryptographic evidence binds keys; identity binding needs trustworthy processes, such as certificates, and key protection.",
       "figure": false
     },
     {
@@ -1866,7 +1877,7 @@
         "A security failure is not automatically negligence",
         "Sources: Civil Code of the Philippines, Arts. 1173 and 2176; terminology: LII Wex"
       ],
-      "visual_intent": "Two boxes 'Due care' and 'Due diligence' joined by a two-way solid arrow ('diligence keeps care in force'). A dashed arrow from both labelled 'failure' leads to a box 'Possible negligence claim'. Beneath it, four small boxes in a row: Applicable law, Duty owed, Harm, Causation, grouped by a bracket labelled 'liability depends on'. 24px source caption.",
+      "visual_intent": "'Due care' box above 'Due diligence' box, joined by one solid upward arrow from Due diligence to Due care labelled 'diligence keeps care in force'. Two dashed arrows labelled 'failure', one from each box, lead to a box 'Possible negligence claim'. Beneath it, the liability line, then four small boxes (Applicable law, Duty owed, Harm, Causation) inside one dashed grouping outline. 24px source caption.",
       "layout_hint": "diagram-relationship",
       "speaker_notes": "Negligence names a failure of care; in this lecture's terms, a failure of due care or due diligence. The Civil Code of the Philippines defines it as the omission of the diligence required by the nature of the obligation and the circumstances of persons, time and place, and makes whoever causes damage to another through fault or negligence liable to pay for it [PH-CIVIL-CODE Arts. 1173, 2176]. The figure separates the failure from liability: whether liability follows depends on the applicable law, the duty owed, the harm and whether the failure caused it. Other legal systems use similar terms, which the Wex legal dictionary summarizes [LII-WEX negligence]; the tests are not universal. Caveat: a security failure is not automatically negligence; courts and regulators decide on the facts. Transition: who is accountable.",
       "source_ids": [
@@ -1934,7 +1945,7 @@
       ],
       "visual_intent": "Recap on discs-default: three numbered takeaways at 32px; 'Next:' and 'Revisited later:' lines at 24px below a rule. No figure.",
       "layout_hint": "recap",
-      "speaker_notes": "The concepts in this lecture run through the rest of the course, and each has a role in designing, implementing and managing an effective information security programme. First, the triad: each property prevents a distinct loss, and AI examples such as training-data leakage, data poisoning, resource exhaustion and runaway cost fit the same properties. Second, non-repudiation depends on every link from a unique identity to protected evidence. Third, due care and due diligence describe the accountability of senior management and the board. The next lecture, security governance principles, assigns responsibility for these goals. The AI examples are revisited in depth in 06 AI Security.",
+      "speaker_notes": "The concepts in this lecture run through the rest of the course, and each has a role in designing, implementing and managing an effective information security programme. First, the triad: each property prevents a distinct loss, and AI examples such as training-data leakage, data poisoning, resource exhaustion and runaway cost fit the same properties. Second, non-repudiation depends on every link from a unique identity to protected evidence; the certificate-based chain was one example of how those links can be built. Third, due care and due diligence describe the accountability of senior management and the board. The next lecture, security governance principles, assigns responsibility for these goals. The AI examples are revisited in depth in 06 AI Security.",
       "source_ids": [
         "FIPS-199",
         "SP800-12R1"

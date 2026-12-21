@@ -634,7 +634,7 @@
         }
       ],
       "disposition": "correct",
-      "reason": "Corrected to salted password hashing with salt and cost factor, presented as the recommended practice; enrolment and login lanes; Lab 02 named as coverage only.",
+      "reason": "Corrected to salted password hashing with salt and cost factor, presented as the recommended practice; its purpose stated as password verification and protection against disclosure, distinct from detecting changes to records; enrolment and login lanes; Lab 02 named as coverage only.",
       "source_evidence": "SP800-63B4 §3.1.1.2.",
       "destination_slide_ids": [
         "int-password-storage",
@@ -875,7 +875,7 @@
         }
       ],
       "disposition": "correct",
-      "reason": "All kept; replication and backups distinguished with a native two-lane figure: live replication copies updates, so deletions or corruption may propagate; backups keep separate recovery points; neither guarantees recovery without configuration and restore tests.",
+      "reason": "All kept; fault tolerance (continued operation despite component failure) and failover (one mechanism that can contribute to it) related rather than contrasted; replication and backups distinguished with a native two-lane figure: live replication copies updates, so deletions or corruption may propagate; backups keep separate recovery points; neither guarantees recovery without configuration and restore tests.",
       "source_evidence": "SP800-53R5 CP-6, CP-8(2), CP-9, CP-9(6), SC-5; NIST-GLOSSARY failover, fault tolerance; SP800-12R1 §8.4.",
       "destination_slide_ids": [
         "avail-resilience-methods",

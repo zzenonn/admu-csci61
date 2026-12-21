@@ -1,6 +1,6 @@
 # 01 Foundational Information Security Concepts: content plan
 
-Canonical plan: `01-foundational-infosec.plan.json` (56 slides). Preservation map: `01-foundational-infosec-preservation.json`. Run slide map and source register: `/home/hermes/work/csci61/d01/run-1/`. Authority: A03, R03, R12, R16. No section slides; topic kickers carry the sections. No hidden slides, demonstrations or interactions. No old-deck image or embedded asset is reused; all diagrams are native editable shapes.
+Canonical plan: `01-foundational-infosec.plan.json` (56 slides). Preservation map: `01-foundational-infosec-preservation.json`. Run slide map: `/home/hermes/work/csci61/d01/run-2/`; source register: `/home/hermes/work/csci61/d01/run-1/sources/`. Authority: A03, R03, R12, R16. No section slides; topic kickers carry the sections. No hidden slides, demonstrations or interactions. No old-deck image or embedded asset is reused; all diagrams are native editable shapes.
 
 ## Sequence
 
@@ -20,30 +20,30 @@ Course framing -> CIA triad -> confidentiality (with training-data leakage) -> i
 | 8 | `conf-covert-channels` | Confidentiality | Covert channels move information through features not meant for communication. | yes |
 | 9 | `conf-display-protection` | Confidentiality | Displayed and printed data needs protection too. |  |
 | 10 | `conf-breach-effects` | Confidentiality | Confidentiality breaches can cause legal, financial and reputational harm. |  |
-| 11 | `conf-policy-access` | Confidentiality | Confidentiality starts with policy and access control. |  |
+| 11 | `conf-policy-access` | Confidentiality | Confidentiality starts with policy and access control. | yes |
 | 12 | `conf-hiding-methods` | Confidentiality | Encryption, masking, obfuscation and tokenization hide data differently. |  |
 | 13 | `conf-tokenization-flow` | Confidentiality | Tokenization lets a merchant keep a token instead of the card number. | yes |
 | 14 | `conf-ai-leakage-intro` | Confidentiality: AI example | AI models can expose sensitive data from their training. |  |
 | 15 | `conf-ai-leakage-flow` | Confidentiality: AI example | Training-data leakage is a confidentiality loss through model output. | yes |
 | 16 | `conf-key-points` | Confidentiality | Confidentiality is one part of an interrelated triad and begins with policy. |  |
-| 17 | `int-definition` | Integrity | Integrity keeps information and its processing accurate and trustworthy. |  |
-| 18 | `int-authenticity-reliability` | Integrity | Integrity supports authentic and reliable records. |  |
+| 17 | `int-definition` | Integrity | Integrity keeps information and its processing accurate and trustworthy. | yes |
+| 18 | `int-authenticity-reliability` | Integrity | Integrity supports authentic and reliable records. | yes |
 | 19 | `int-breach-types` | Integrity | Unauthorized changes come from intent, accident or transmission errors. |  |
 | 20 | `int-breach-effects` | Integrity | Integrity breaches can endanger lives, equipment and contracts. |  |
-| 21 | `int-separation-of-duties` | Integrity | Separation of duties prevents one person completing a sensitive task alone. |  |
-| 22 | `int-check-values` | Integrity | Integrity checks add a computed value that reveals change. |  |
+| 21 | `int-separation-of-duties` | Integrity | Separation of duties prevents one person completing a sensitive task alone. | yes |
+| 22 | `int-check-values` | Integrity | Integrity checks add a computed value that reveals change. | yes |
 | 23 | `int-error-checks-table` | Integrity | Four simple checks detect accidental changes to data. | yes |
 | 24 | `int-hash-function` | Integrity | A cryptographic hash function turns any input into a fixed-length digest. | yes |
-| 25 | `int-password-storage` | Integrity | Salted password hashing protects stored password records. |  |
+| 25 | `int-password-storage` | Integrity | Salted password hashing protects stored passwords against disclosure. |  |
 | 26 | `int-password-flow` | Integrity | Login recomputes the salted hash and compares it with the stored value. | yes |
-| 27 | `int-signature-concept` | Integrity | A digital signature binds a document to the signer's private key. |  |
+| 27 | `int-signature-concept` | Integrity | A digital signature binds a document to the signer's private key. | yes |
 | 28 | `int-signature-flow` | Integrity | Verification checks a document against the signer's public key. | yes |
-| 29 | `int-code-signing` | Integrity | Code signing lets a system verify a patch before installing it. |  |
+| 29 | `int-code-signing` | Integrity | Code signing lets a system verify a patch before installing it. | yes |
 | 30 | `int-ai-poisoning-intro` | Integrity: AI example | Poisoned training data corrupts what a model learns. |  |
 | 31 | `int-ai-poisoning-flow` | Integrity: AI example | Data poisoning is an integrity loss in the training data and the model. | yes |
 | 32 | `int-enforcement-controls` | Integrity | Policy, access control, validation, audit and WORM storage enforce integrity. |  |
 | 33 | `int-key-points` | Integrity | Integrity protects information and processing in storage and in transit. |  |
-| 34 | `avail-definition` | Availability | Availability means resources are accessible when they are needed. |  |
+| 34 | `avail-definition` | Availability | Availability means resources are accessible when they are needed. | yes |
 | 35 | `avail-intentional-causes` | Availability | Deliberate attacks and sabotage interrupt availability. |  |
 | 36 | `avail-other-causes` | Availability | Mistakes, failures and natural events also interrupt availability. |  |
 | 37 | `avail-loss-effects` | Availability | Lost availability can threaten lives, operations and contracts. |  |
@@ -56,7 +56,7 @@ Course framing -> CIA triad -> confidentiality (with training-data leakage) -> i
 | 44 | `cia-ai-map` | CIA triad | Each AI example maps to the same property as a familiar one. | yes |
 | 45 | `nr-definition` | Non-repudiation | Non-repudiation links an action to a specific identity with proof. |  |
 | 46 | `nr-breaches-effects` | Non-repudiation | Non-repudiation fails when the identity link is missing or false. |  |
-| 47 | `nr-evidence-chain` | Non-repudiation | Non-repudiation needs an unbroken chain from identity to protected evidence. | yes |
+| 47 | `nr-evidence-chain` | Non-repudiation | Certificate-based non-repudiation needs an unbroken evidence chain. | yes |
 | 48 | `nr-ensuring-controls` | Non-repudiation | Unique IDs, signatures, protected logs and PKI provide the evidence. |  |
 | 49 | `nr-limits` | Non-repudiation | Signatures and blockchains prove which key acted, not who held it. |  |
 | 50 | `nr-key-points` | Non-repudiation | Non-repudiation protects every party to an electronic transaction. |  |
@@ -85,9 +85,9 @@ No operational attack steps are given. Sources: NIST AI 100-2 E2025; OWASP Top 1
 | p01 | Deck title 'Foundational Information Security Concepts' | Duplicate cover heading resolved: the cover keeps one unique title; the module name moves to the module-map slide as course framing (D01-03, CA-01). | Author decision recorded in D01 design (cover title). |
 | p05 | Confidentiality, Integrity, Availability | Triad and its interrelation redrawn natively. Inaccurate claim that the triad was 'formerly known as' destruction/modification/disclosure corrected: these are the losses each property prevents (disclosure; modification or destruction; disruption). | FIPS-199 p. 2 'A loss of confidentiality is the unauthorized disclosure...'; SP800-12R1 §1.4. |
 | p12 | Flow: Client -> Payment card -> Gasoline pump -> Bank -> Token -> Gasoline merchant | Payment/gasoline flow redrawn natively, labelled hypothetical; 'Bank' clarified as bank or payment processor running the tokenization system with a card data vault; arrows distinguish card number from token; caveat that the vault still needs protection. | PCI-TOKEN §§1.3, 2.2. |
-| p23 | User -> Password -> Hashing function -> Digest figure | Corrected to salted password hashing with salt and cost factor, presented as the recommended practice; enrolment and login lanes; Lab 02 named as coverage only. | SP800-63B4 §3.1.1.2. |
+| p23 | User -> Password -> Hashing function -> Digest figure | Corrected to salted password hashing with salt and cost factor, presented as the recommended practice; its purpose stated as password verification and protection against disclosure, distinct from detecting changes to records; enrolment and login lanes; Lab 02 named as coverage only. | SP800-63B4 §3.1.1.2. |
 | p24 | Document -> hashing function -> digest -> asymmetric encryption algorithm with sender's private key -> digital signature -> to recipient | 'Asymmetric encryption algorithm' corrected to signing algorithm (signing is not generally encryption); verification half with public key added so the function is complete. | FIPS-186-5 Abstract and DSS explanation; SP800-12R1 §9.1.3.2. |
-| p32 | Replication - backups | All kept; replication and backups distinguished with a native two-lane figure: live replication copies updates, so deletions or corruption may propagate; backups keep separate recovery points; neither guarantees recovery without configuration and restore tests. | SP800-53R5 CP-6, CP-8(2), CP-9, CP-9(6), SC-5; NIST-GLOSSARY failover, fault tolerance; SP800-12R1 §8.4. |
+| p32 | Replication - backups | All kept; fault tolerance and failover related (failover can contribute to fault tolerance); replication and backups distinguished with a native two-lane figure: live replication copies updates, so deletions or corruption may propagate; backups keep separate recovery points; neither guarantees recovery without configuration and restore tests. | SP800-53R5 CP-6, CP-8(2), CP-9, CP-9(6), SC-5; NIST-GLOSSARY failover, fault tolerance; SP800-12R1 §8.4. |
 | p39 | Access controls: no shared IDs | All kept; blockchain defined visibly on nr-limits as a shared ledger of linked records, then given accurate limits (tamper-evident/resistant, not strictly immutable; no real-world identity binding) and signature limit (stolen key). | SP800-53R5 IA-2, AU-9(1), SC-17; FIPS-186-5; NISTIR-8202 §§3.4.1, 7.1, 7.10. |
 | p41 | Non-repudiation essential in e-commerce to protect all parties | 'Cannot be modified' corrected to 'changes to signed transaction details can be detected' (signatures make change evident, not impossible). | FIPS-186-5 Applications; SP800-53R5 AU-10. |
 | p44 | Enforcement of the principles of due care | Meaning kept and made precise: due diligence keeps due care in force through ongoing verification (audits, control tests, backup restore tests). | SP800-12R1 §2.1 note 4, §§8.4, 10.3 (primary); LII-WEX due diligence (terminology). |
@@ -176,7 +176,7 @@ Verification details, exact passages and limits: `/home/hermes/work/csci61/d01/r
 |---|---|
 | D01-01 | Four AI units above, each in its CIA section with asset, property, effect and controls; consolidated in `cia-ai-map`. |
 | D01-02 | All 47 baseline identities mapped item by item in the preservation JSON; every pNN appears in a slide's `baseline_ids`. |
-| D01-03 | Unique cover title; assertion titles with kickers; 14 native figures and tables each introduced on the preceding slide; recap with three takeaways, exact `Next: security governance principles` and `Revisited later: AI security (06)`; End 'Thank you'. Companion drafted after construction from these notes. |
+| D01-03 | Unique cover title; assertion titles with kickers; 22 native figures and tables each introduced on the preceding slide; recap with three takeaways, exact `Next: security governance principles` and `Revisited later: AI security (06)`; End 'Thank you'. Companion drafted after construction from these notes. |
 | CA-01, CA-04 | Every claim cited in notes by source ID and section; no provenance wording in teaching text. |
 | CA-02 | Examples labelled hypothetical or illustrative; no measured results claimed. |
 | DD-01-DD-03, VE-01 | One message per slide; titles read as an argument; figure introductions; native editable diagrams with label/line-style encodings. |
@@ -194,6 +194,26 @@ Applied wording and sequence repairs: hedged leakage conditions and AI defined v
 - `int-error-checks-table` speaker notes: check-digit claim now 'helps detect typing errors' with GS1-CHECK; source_ids add GS1-CHECK. Visible text unchanged.
 - `avail-enforcement` speaker notes: cross-training supported by SP800-34R1 §3.4.6 (alternate trained teams); source_ids add SP800-34R1. Visible text unchanged.
 - SP800-63B4 edition date recorded as July 2025 (NIST CSRC publication record).
+
+## Candidate-1 repairs (2026-12-20)
+
+Figure previews added before conf-policy-access, int-definition, int-authenticity-reliability, int-separation-of-duties, int-check-values, int-signature-concept, int-code-signing and avail-definition; covert-channel label, tokenization legend, check-match meaning, salt expectation, password-flow arrows, poisoning legend, signature transition, repudiation effects, PKI-scoped evidence chain and identity-binding wording repaired. See run-1/content-repair-2.md.
+
+## Run-2 repairs (2026-12-21)
+
+Continuation from run-1 candidate-2. The eight figure previews and the other candidate-1 repairs are retained. Changes:
+- `int-breach-types`: example lead-in 'A small change can matter'.
+- `int-password-storage`, `int-password-flow`: purpose stated visibly as password verification and protection against disclosure, not detecting changes to records; `int-password-storage` title now 'Salted password hashing protects stored passwords against disclosure.'; `int-hash-function` and `int-password-flow` transitions mark the change of purpose and the return to change detection; `int-key-points` companion list matches.
+- `int-signature-flow` notes: non-repudiation glossed at first use and deferred to its section.
+- `int-ai-poisoning-flow`: training-data controls connect only to Training data; model and output controls connect only to Model; restricted write access cited to SP800-53R5 AC-3.
+- `avail-loss-effects`: 'An outage can also' replaces an unsupported frequency comparison.
+- `avail-resilience-methods`: fault tolerance is continued operation despite component failure; failover can contribute to it.
+- `nr-limits` notes: 'usually without a central authority'.
+- `care-negligence-relationship`: visual intent and companion describe the single upward diligence-to-care arrow.
+- `nr-breaches-effects`: figure preview and transition scoped to 'a certificate-based example of the evidence chain'.
+- `closing-recap` notes and companion: general identity-to-protected-evidence takeaway; the certificate chain is scoped as one example.
+
+See `/home/hermes/work/csci61/d01/run-2/content-repair-0.md`.
 
 ## Open source items
 
