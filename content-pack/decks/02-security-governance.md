@@ -1,6 +1,6 @@
 # Deck 02 — Security Governance Principles: content plan
 
-Canonical source: `02-security-governance.plan.json`. Status: content plan revision 6 (candidate-1 repair batch 2); not judge-accepted. 48 slides.
+Canonical source: `02-security-governance.plan.json`. Status: content plan revision 7 (candidate-2 repair batch 3); not judge-accepted. 48 slides.
 
 ## 1. `cover` (cover) — CSCI 61
 
@@ -84,13 +84,13 @@ Sources: NIST-CSF; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p04; uni
 - IT (information technology) strategy: aligns technology with business
 - Information security: oversees security risk
 - Change control board (CCB): approves system changes
-- Internal audit: checks controls independently
+- Audit committee: oversees independent review of controls
 
-Visual: Native tree: 'Leadership' box with four child boxes, each holding the committee name and its one-line function; 'Illustrative common pattern' label top-right. Layout: `diagram-tree`. Figure: True.
+Visual: Native tree: 'Leadership' box with four child committee boxes (IT strategy, Information security, Change control board (CCB), Audit committee), each holding the committee name and its one-line oversight function; 'Illustrative common pattern' label top-right. Internal auditors are not drawn as a committee. Layout: `diagram-tree`. Figure: True.
 
-Notes: Leadership rarely oversees everything directly; it delegates oversight to committees. An IT, or information technology, strategy committee aligns technology investment with business direction. An information security committee oversees the security programme and its risks. A change control board, abbreviated CCB, reviews and approves changes to systems before they are made, so changes do not introduce unplanned risk. Internal audit checks whether controls work as described and reports to leadership; NIST notes that auditors examine 'whether the system is meeting stated security requirements and organization policies' and 'whether security controls are appropriate' [SP800-12R1, Supporting Roles]. Committee names and membership differ between organizations; this set is a common pattern, not a required structure. Transition: these committees steer security in the direction the business is heading.
+Notes: Leadership rarely oversees everything directly; it delegates oversight to committees. An IT, or information technology, strategy committee aligns technology investment with business direction. An information security committee oversees the security programme and its risks. A change control board, abbreviated CCB, reviews and approves changes to systems before they are made, so changes do not introduce unplanned risk. An audit committee oversees independent review of controls. Independent review means checking by people who do not run the controls being checked. The committee does not do that checking itself: internal auditors, a separate audit function, test whether controls work as described and report their findings, and the committee receives those findings and follows up on them. NIST notes that auditors examine 'whether the system is meeting stated security requirements and organization policies' and 'whether security controls are appropriate' [SP800-12R1, Supporting Roles]. The auditors' own role returns with the other programme roles later. Committee names and membership differ between organizations; this set is a common pattern, not a required structure. Transition: these committees steer security in the direction the business is heading.
 
-Takeaway: Committees give oversight a home for each subject.
+Takeaway: Committees give oversight a home for each subject; an audit committee oversees the independent review that auditors perform.
 Sources: SP800-12R1; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p05; units: p05
 
 ## 7. `alignment` (content) — Alignment
