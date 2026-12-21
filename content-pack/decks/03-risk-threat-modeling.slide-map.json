@@ -1,0 +1,1011 @@
+{
+ "slides": [
+  {
+   "id": "d03-cover",
+   "kind": "cover",
+   "title": "Risk and Threat Modeling",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-08",
+    "D03-05",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-risk-goal",
+   "kind": "content",
+   "title": "Risk management keeps risk at a level the risk owner accepts; it does not eliminate risk.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-risk-cycle",
+   "kind": "content",
+   "title": "Context, assessment, treatment and monitoring inform one another continuously.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "VE-01"
+   ]
+  },
+  {
+   "id": "d03-risk-elements",
+   "kind": "content",
+   "title": "Determining risk requires identifying assets and acknowledging threats and vulnerabilities.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-assets",
+   "kind": "content",
+   "title": "An asset is anything with value to its owner, whether tangible or intangible.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-asset-management",
+   "kind": "content",
+   "title": "Asset management identifies each asset, its value and its owner.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-section-threat-modeling",
+   "kind": "section",
+   "title": "Threat Modeling",
+   "units": [],
+   "requirement_ids": [
+    "DD-08"
+   ]
+  },
+  {
+   "id": "d03-threat-modeling-overview",
+   "kind": "content",
+   "title": "Threat modeling identifies threat sources and the events they cause.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-actor-characteristics",
+   "kind": "content",
+   "title": "Threat actors differ in motivation, capabilities and persistence.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-actor-path",
+   "kind": "content",
+   "title": "A threat actor exploits a vulnerability to harm an asset; likelihood and impact describe that path.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "VE-01"
+   ]
+  },
+  {
+   "id": "d03-methodologies",
+   "kind": "content",
+   "title": "Established methodologies structure threat and risk assessment for different contexts.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-atlas",
+   "kind": "content",
+   "title": "MITRE ATLAS adds artificial intelligence (AI) adversary techniques to a threat model.",
+   "units": [
+    "D03-ATLAS"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-01",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-adversarial-agents",
+   "kind": "content",
+   "title": "Adversarial agents differ by motivation; capability varies within each group.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "D03-03",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-ai-techniques",
+   "kind": "content",
+   "title": "Generative AI is a tool that changes an agent’s technique, not its motive or category.",
+   "units": [
+    "D03-AI-agent-examples"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-03",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-non-adversarial-agents",
+   "kind": "content",
+   "title": "Accidental, structural and environmental sources cause harm without any intent to attack.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "D03-03",
+    "D03-04",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-stride",
+   "kind": "content",
+   "title": "STRIDE groups threats by the security property each one violates.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-dread",
+   "kind": "content",
+   "title": "DREAD ranks threats on five criteria, of which only two describe impact.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-section-attack-surface",
+   "kind": "section",
+   "title": "The Attack Surface",
+   "units": [],
+   "requirement_ids": [
+    "DD-08"
+   ]
+  },
+  {
+   "id": "d03-attack-surface-rasq",
+   "kind": "content",
+   "title": "The attack surface is every point an attacker can reach; RASQ compared it between versions.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-attack-vectors",
+   "kind": "content",
+   "title": "Attack vectors span networks, input, hardware, people and physical access.",
+   "units": [
+    "D03-AI-RASQ-vector"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-03",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-llm-terms",
+   "kind": "content",
+   "title": "A large language model (LLM) application adds inputs that cross trust boundaries.",
+   "units": [
+    "D03-LLM-surfaces"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-02"
+   ]
+  },
+  {
+   "id": "d03-llm-surfaces",
+   "kind": "content",
+   "title": "Prompts, retrieved documents, tools and model files each cross a trust boundary.",
+   "units": [
+    "D03-LLM-surfaces",
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-02",
+    "DD-03",
+    "VE-01"
+   ]
+  },
+  {
+   "id": "d03-llm-surface-stakes",
+   "kind": "content",
+   "title": "What crosses each surface can change what the application does.",
+   "units": [
+    "D03-LLM-surfaces"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-02",
+    "DD-03",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-defining-attack-surface",
+   "kind": "content",
+   "title": "Defining the attack surface takes an attacker’s mindset and technical tools.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-validating-attack-surface",
+   "kind": "content",
+   "title": "Penetration testing and SIEM check whether the defined attack surface matches reality.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-09"
+   ]
+  },
+  {
+   "id": "d03-vendor-threat-sources",
+   "kind": "content",
+   "title": "Vendors and dependencies are both threat sources and attack surface.",
+   "units": [
+    "D03-VENDOR-surface"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-09",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-supply-chain-flow",
+   "kind": "content",
+   "title": "Supply-chain attacks enter through trusted dependencies, builds and updates.",
+   "units": [
+    "D03-VENDOR-surface",
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-09",
+    "DD-03",
+    "VE-01"
+   ]
+  },
+  {
+   "id": "d03-section-risk-management",
+   "kind": "section",
+   "title": "Risk Management",
+   "units": [],
+   "requirement_ids": [
+    "DD-08"
+   ]
+  },
+  {
+   "id": "d03-risk-management-defined",
+   "kind": "content",
+   "title": "Risk management identifies and treats risk, then monitors it within acceptable limits.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-risk-management-qualities",
+   "kind": "content",
+   "title": "Risk management must be structured, thorough and timely.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-risk-inexact",
+   "kind": "content",
+   "title": "Risk is an inexact science because true likelihood and impact are hard to determine.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-risk-context",
+   "kind": "content",
+   "title": "The risk context sets the laws, appetite, market forces and scope an assessment must respect.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-section-risk-assessment",
+   "kind": "section",
+   "title": "Risk Assessment",
+   "units": [],
+   "requirement_ids": [
+    "DD-08"
+   ]
+  },
+  {
+   "id": "d03-assessment-scope",
+   "kind": "content",
+   "title": "Assessments start with high-risk areas, at the depth management prescribes.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-assessment-process",
+   "kind": "content",
+   "title": "A risk assessment identifies risk, analyzes it and reports the result.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-identification-sources",
+   "kind": "content",
+   "title": "Past incidents, reports, audits, tests and scenarios reveal an organization’s vulnerabilities.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-analysis-approaches",
+   "kind": "content",
+   "title": "Risk can be analyzed qualitatively, quantitatively or semi-quantitatively.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-qualitative-matrix",
+   "kind": "content",
+   "title": "A qualitative matrix combines likelihood and impact into a level of risk.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-matrix-combination",
+   "kind": "content",
+   "title": "“Likelihood × impact” names a combination; ordinal ratings are looked up, not multiplied.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-quantitative-terms",
+   "kind": "content",
+   "title": "One quantitative model expresses likelihood and impact as expected annual financial loss.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03"
+   ]
+  },
+  {
+   "id": "d03-laptop-example",
+   "kind": "content",
+   "title": "A fleet of ten laptops with three screen failures a year expects US$1,500 of loss annually.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-02",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-nist-template-source",
+   "kind": "content",
+   "title": "NIST’s adversarial risk template first describes the threat event, its source and its relevance.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-nist-template-risk",
+   "kind": "content",
+   "title": "Columns 7–13 build overall likelihood, then combine it with impact.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-assessment-report",
+   "kind": "content",
+   "title": "The assessment report ranks risks and separates implemented from planned controls.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-risk-register-sources",
+   "kind": "content",
+   "title": "The risk register is the central repository of all known risk, fed from four sources.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "VE-01"
+   ]
+  },
+  {
+   "id": "d03-risk-register-fields",
+   "kind": "content",
+   "title": "Each register entry tracks a risk from identification to resolution.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-risk-responses",
+   "kind": "content",
+   "title": "Four responses treat a risk: avoid, mitigate, transfer or accept.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-mitigation-controls",
+   "kind": "content",
+   "title": "Mitigation applies managerial, technical or physical controls.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-controls-before",
+   "kind": "content",
+   "title": "Directive, deterrent and preventive controls act before an incident.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-controls-after",
+   "kind": "content",
+   "title": "Detective, corrective and recovery controls act during and after an incident.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "DD-03",
+    "CA-01",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-inherent-residual-acceptable",
+   "kind": "content",
+   "title": "Effective controls lower inherent risk; residual risk should not exceed acceptable risk.",
+   "units": [],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-04"
+   ]
+  },
+  {
+   "id": "d03-visa-transit-context",
+   "kind": "content",
+   "title": "Express Transit traded a locked-phone check for speed at transport barriers.",
+   "units": [
+    "D03-VISA-context"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-06",
+    "CA-01",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-visa-context-end",
+   "kind": "content",
+   "title": "The paper rated technical severity High, and comparisons showed a fix was feasible.",
+   "units": [
+    "D03-VISA-context"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-06",
+    "CA-01",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-visa-positions-fix",
+   "kind": "content",
+   "title": "As the researchers report, each company placed the fix with the other.",
+   "units": [
+    "D03-VISA-positions"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-06",
+    "CA-01",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-visa-positions-fraud-checks",
+   "kind": "content",
+   "title": "Visa’s fraud-check claim was conditional; the tests were never flagged.",
+   "units": [
+    "D03-VISA-positions"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-06",
+    "CA-01",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-visa-risk-likelihood",
+   "kind": "content",
+   "title": "Visa called such fraud impractical at scale; Apple cited Visa’s zero-liability policy.",
+   "units": [
+    "D03-VISA-positions",
+    "D03-VISA-risk"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-06",
+    "CA-01",
+    "CA-02",
+    "D03-07"
+   ]
+  },
+  {
+   "id": "d03-visa-responses",
+   "kind": "content",
+   "title": "All four risk responses were available, but different parties controlled them.",
+   "units": [
+    "D03-VISA-risk",
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-07",
+    "DD-03",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-visa-controls",
+   "kind": "content",
+   "title": "Fraud detection, disputes and remote lock are candidate controls, not proven fixes.",
+   "units": [
+    "D03-VISA-risk"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-07",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-visa-stakeholders",
+   "kind": "content",
+   "title": "Whether residual risk is acceptable depends on whose costs are counted.",
+   "units": [
+    "D03-VISA-risk",
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-07",
+    "DD-03",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-visa-lessons",
+   "kind": "content",
+   "title": "Likelihood can change over time, and a risk split between two owners can stay unresolved.",
+   "units": [
+    "D03-VISA-risk"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-07",
+    "CA-02"
+   ]
+  },
+  {
+   "id": "d03-vendor-lifecycle",
+   "kind": "content",
+   "title": "Vendor risk is treated across the relationship, from assessment to offboarding.",
+   "units": [
+    "D03-VENDOR-treatment",
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-09",
+    "DD-03",
+    "VE-01"
+   ]
+  },
+  {
+   "id": "d03-vendor-transfer",
+   "kind": "content",
+   "title": "Contracts and insurance move cost to another party, not accountability.",
+   "units": [
+    "D03-VENDOR-treatment"
+   ],
+   "requirement_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04",
+    "D03-09",
+    "D03-07",
+    "CA-01"
+   ]
+  },
+  {
+   "id": "d03-recap",
+   "kind": "recap",
+   "title": "Managing risk means rating likelihood and impact and giving every response an owner.",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-07",
+    "DD-01",
+    "DD-09",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-end",
+   "kind": "end",
+   "title": "Thank you",
+   "units": [
+    "D03-rebuilt-cover-titles-figures-closing"
+   ],
+   "requirement_ids": [
+    "DD-07"
+   ]
+  }
+ ],
+ "units_elsewhere": {
+  "D03-source-disposition-map": "content-pack/decks/03-risk-threat-modeling.preservation.json",
+  "D03-complete-companion": "notes/03_risk_and_threat_modeling.md (drafted after construction; anchors #<slide-id>)"
+ },
+ "not_in_run": [
+  {
+   "unit": "D03-VISA-mechanics",
+   "requirement_id": "D03-10",
+   "scenarios": [
+    "D03-10/S01",
+    "D03-10/S02"
+   ],
+   "status": "NOT_IN_RUN: separate mechanics pass",
+   "slides": []
+  }
+ ]
+}

@@ -1,0 +1,1949 @@
+{
+ "deck": "03-risk-threat-modeling",
+ "baseline": "BASE-03 (47 slides, integrated baseline a747b8a2)",
+ "companion": "notes/03_risk_and_threat_modeling.md (anchors #<slide-id>)",
+ "image_note": "Each content slide’s export lists embedded images; at least one per slide is likely the footer logo, retained only through the native theme footer. Images other than the six figure slides in baseline-figures.jpg were not viewed; they are treated as decorative and not reused.",
+ "not_in_run": "D03-10 / D03-VISA-mechanics: NOT_IN_RUN: separate mechanics pass",
+ "items": [
+  {
+   "baseline_id": "p01",
+   "baseline_title": "Security and Risk Management: Concepts and Principles",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Module name, author, course, institution",
+     "destinations": [
+      "d03-cover"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-cover"
+     ],
+     "disposition": "correct",
+     "reason": "Cover now has a unique deck title “Risk and Threat Modeling” with module name as subtitle (D03-05).",
+     "source_support": "BASE-03",
+     "authority": "R03; D03-05"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p02",
+   "baseline_title": "Course Topic Areas",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Module parts: security concepts, security governance, risk management",
+     "destinations": [
+      "d03-cover"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-cover"
+     ],
+     "disposition": "move",
+     "reason": "Merged into cover speaker notes and companion; navigation content, not a separate teaching message; saves a slide within budget.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-cover"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-cover"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p03",
+   "baseline_title": "Risk Management",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Management, not elimination, of risk",
+     "destinations": [
+      "d03-risk-goal"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-goal"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "concept",
+     "item": "Risk at a level acceptable to the risk owner",
+     "destinations": [
+      "d03-risk-goal"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-goal"
+     ],
+     "disposition": "keep",
+     "reason": "Risk owner defined at use.",
+     "source_support": "NIST-800-39",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-goal"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-goal"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p04",
+   "baseline_title": "Risk Management (cycle)",
+   "items": [
+    {
+     "type": "visual",
+     "item": "Assess/Context/Monitor/Treatment cycle, context central, two-way arrows",
+     "destinations": [
+      "d03-risk-cycle"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-cycle"
+     ],
+     "disposition": "replace",
+     "reason": "Redrawn as native editable diagram with same nodes and two-way edges.",
+     "source_support": "NIST-800-39 §2.1",
+     "authority": "Q18/R16; VE-01"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-cycle"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-cycle"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p05",
+   "baseline_title": "Determination of Risk",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Identify assets; acknowledge threats and vulnerabilities",
+     "destinations": [
+      "d03-risk-elements"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-elements"
+     ],
+     "disposition": "keep",
+     "reason": "Definitions added from NIST; risk as likelihood and impact.",
+     "source_support": "NIST-800-30 R30-01, R30-03, R30-04",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-elements"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-elements"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p06",
+   "baseline_title": "Asset",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Asset has value to its owner; tangible and intangible",
+     "destinations": [
+      "d03-assets"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assets"
+     ],
+     "disposition": "keep",
+     "reason": "Examples added.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-assets"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assets"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p07",
+   "baseline_title": "Asset Management",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Identify assets, value and owner",
+     "destinations": [
+      "d03-asset-management"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-asset-management"
+     ],
+     "disposition": "keep",
+     "reason": "Reordered to assets → value → owner for logical sequence.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-asset-management"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-asset-management"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p08",
+   "baseline_title": "Threat Modeling (section)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Section divider",
+     "destinations": [
+      "d03-section-threat-modeling"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-section-threat-modeling"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p09",
+   "baseline_title": "Threat Modeling Overview",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Identify and analyze threats in the operational environment; threat actor/source/agent; threat event",
+     "destinations": [
+      "d03-threat-modeling-overview"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-threat-modeling-overview"
+     ],
+     "disposition": "keep",
+     "reason": "NIST four source categories added as framing.",
+     "source_support": "NIST-800-30 R30-02, R30-06",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-threat-modeling-overview"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-threat-modeling-overview"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p10",
+   "baseline_title": "Threat Modeling (actors)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Operational environment; threat actors’ motivation, capabilities, persistence",
+     "destinations": [
+      "d03-actor-characteristics"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-actor-characteristics"
+     ],
+     "disposition": "keep",
+     "reason": "Linked to NIST capability/intent/targeting.",
+     "source_support": "NIST-800-30 Table D-2",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-actor-characteristics"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-actor-characteristics"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p11",
+   "baseline_title": "Threat Actors (path)",
+   "items": [
+    {
+     "type": "visual",
+     "item": "Threat actor exploits vulnerability (likelihood), vulnerability impacts asset (impact)",
+     "destinations": [
+      "d03-actor-path"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-actor-path"
+     ],
+     "disposition": "replace",
+     "reason": "Native flow with same nodes and labels.",
+     "source_support": "BASE-03",
+     "authority": "Q18/R16; VE-01"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-actor-path"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-actor-path"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p12",
+   "baseline_title": "Threat Modeling Methodologies",
+   "items": [
+    {
+     "type": "concept",
+     "item": "HTRA",
+     "destinations": [
+      "d03-methodologies"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-methodologies"
+     ],
+     "disposition": "keep",
+     "reason": "Explained from CCCS page.",
+     "source_support": "CCCS-HTRA",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "concept",
+     "item": "NIST SP 800-30 r1",
+     "destinations": [
+      "d03-methodologies"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-methodologies"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "NIST-800-30",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "correction",
+     "item": "“ISO/IEC 31000”",
+     "destinations": [
+      "d03-methodologies"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-methodologies"
+     ],
+     "disposition": "correct",
+     "reason": "Corrected to ISO 31000 (an ISO, not ISO/IEC, standard); scope stated modestly, ISO page 403.",
+     "source_support": "ISO-31000 (limit)",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "concept",
+     "item": "ISO/IEC 27005",
+     "destinations": [
+      "d03-methodologies"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-methodologies"
+     ],
+     "disposition": "keep",
+     "reason": "Scope only.",
+     "source_support": "ISO-27005 (limit)",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "addition",
+     "item": "MITRE ATLAS beside methodologies",
+     "destinations": [
+      "d03-atlas"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-atlas"
+     ],
+     "disposition": "add",
+     "reason": "Supporting knowledge base, not a replacement process or OWASP list.",
+     "source_support": "ATLAS commit 1d789c0",
+     "authority": "A05; D03-01"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-methodologies"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-methodologies"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p13",
+   "baseline_title": "Common Categories of Threat Agents (motivation/sophistication)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Four motivation rows, agent types, sophistication axis",
+     "destinations": [
+      "d03-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-adversarial-agents"
+     ],
+     "disposition": "keep",
+     "reason": "Native table grouped by motivation; no ordering arrow.",
+     "source_support": "BASE-03; NIST-800-30 Table D-2",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "correction",
+     "item": "Sophistication axis implying a fixed ladder across motivation groups",
+     "destinations": [
+      "d03-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-adversarial-agents"
+     ],
+     "disposition": "correct",
+     "reason": "Removed the fixed ladder: capability varies within each group and is assessed separately from intent and targeting; the point that attackers improve their skills is kept.",
+     "source_support": "NIST-800-30 Table D-2 and Tables I-4/I-5 (capability, intent, targeting as separate characteristics)",
+     "authority": "R03 (2026-12-16) source-backed correction"
+    },
+    {
+     "type": "example",
+     "item": "Named examples: Nigerian 419 scams, Code Red, Zeus, ZeroAccess, Blackhole Exploit Pack, LulzSec, Anonymous, Stuxnet, Aurora, APT-1",
+     "destinations": [
+      "d03-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-adversarial-agents"
+     ],
+     "disposition": "replace",
+     "reason": "Rewritten as unnamed patterns (advance-fee scams, worms, banking trojans/botnets/exploit kits, hacktivist leaks and defacement, espionage and ICS sabotage) while keeping actor categories.",
+     "source_support": "BASE-03",
+     "authority": "Current run brief 2026-12-21: no named incidents beyond the Visa case; R13 (author shares incidents in class)"
+    },
+    {
+     "type": "caveat",
+     "item": "Attacks continue as perpetrators sharpen skills",
+     "destinations": [
+      "d03-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-adversarial-agents"
+     ],
+     "disposition": "keep",
+     "reason": "Caption.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "addition",
+     "item": "AI phishing, voice and video deepfakes, impersonation",
+     "destinations": [
+      "d03-ai-techniques"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-ai-techniques"
+     ],
+     "disposition": "add",
+     "reason": "Inside agent content; actor/tool/technique distinct.",
+     "source_support": "FBI-SOCIAL",
+     "authority": "A05; D03-03"
+    },
+    {
+     "type": "visual",
+     "item": "Motivation-versus-sophistication graphic",
+     "destinations": [
+      "d03-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-adversarial-agents"
+     ],
+     "disposition": "replace",
+     "reason": "Native table.",
+     "source_support": "BASE-03",
+     "authority": "Q18/R16"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p14",
+   "baseline_title": "Threat Agents: Accidental",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Accidental: user, privileged user/administrator (NIST extract)",
+     "destinations": [
+      "d03-non-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-non-adversarial-agents"
+     ],
+     "disposition": "move",
+     "reason": "Combined with p15–p16 into one NIST Table D-2 table; all items kept.",
+     "source_support": "NIST-800-30 Table D-2",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-non-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-non-adversarial-agents"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p15",
+   "baseline_title": "Threat Agents: Structural",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Structural: IT equipment, environmental controls, software",
+     "destinations": [
+      "d03-non-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-non-adversarial-agents"
+     ],
+     "disposition": "move",
+     "reason": "Combined table row; failure causes added.",
+     "source_support": "NIST-800-30 Table D-2",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-non-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-non-adversarial-agents"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p16",
+   "baseline_title": "Threat Agents: Environmental",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Environmental: natural or man-made disaster, unusual natural events (sunspots), infrastructure failure (telecommunications, power)",
+     "destinations": [
+      "d03-non-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-non-adversarial-agents"
+     ],
+     "disposition": "move",
+     "reason": "Combined table row.",
+     "source_support": "NIST-800-30 Table D-2",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-non-adversarial-agents"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-non-adversarial-agents"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p17",
+   "baseline_title": "Aggregating Threats (STRIDE)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Six STRIDE categories and properties",
+     "destinations": [
+      "d03-stride"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-stride"
+     ],
+     "disposition": "keep",
+     "reason": "Native table.",
+     "source_support": "MS-STRIDE",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "correction",
+     "item": "“Escalation of Privilege”",
+     "destinations": [
+      "d03-stride"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-stride"
+     ],
+     "disposition": "correct",
+     "reason": "Microsoft’s name is Elevation of Privilege.",
+     "source_support": "MS-STRIDE",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-stride"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-stride"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p18",
+   "baseline_title": "Rating Threat Impact (DREAD)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "All five DREAD criteria with their questions",
+     "destinations": [
+      "d03-dread"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-dread"
+     ],
+     "disposition": "keep",
+     "reason": "Questions restated as what each criterion rates.",
+     "source_support": "MS-DREAD",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "correction",
+     "item": "Title “Rating Threat Impact”",
+     "destinations": [
+      "d03-dread"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-dread"
+     ],
+     "disposition": "correct",
+     "reason": "DREAD rates likelihood and impact; labelled historical prioritization heuristic (retired 2003 guidance).",
+     "source_support": "MS-DREAD",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-dread"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-dread"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p19",
+   "baseline_title": "The Attack Surface (section)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Section divider",
+     "destinations": [
+      "d03-section-attack-surface"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-section-attack-surface"
+     ],
+     "disposition": "keep",
+     "reason": "Definitions of attack surface/vector added on next slide.",
+     "source_support": "NIST-GLOSSARY",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p20",
+   "baseline_title": "Relative Attack Surface Quotient (RASQ)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "RASQ: calculation of attack surface",
+     "destinations": [
+      "d03-attack-surface-rasq"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-attack-surface-rasq"
+     ],
+     "disposition": "correct",
+     "reason": "Presented as a historical relative measure; no formula claimed (paper text unavailable).",
+     "source_support": "RASQ (metadata)",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "concept",
+     "item": "Identification of all attack vectors: network, customer-supplied input, hardware, social engineering, physical access",
+     "destinations": [
+      "d03-attack-vectors"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-attack-vectors"
+     ],
+     "disposition": "keep",
+     "reason": "Labelled an illustrative checklist distinct from RASQ’s formula.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "example",
+     "item": "Hardware (Spectre)",
+     "destinations": [
+      "d03-attack-vectors"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-attack-vectors"
+     ],
+     "disposition": "replace",
+     "reason": "Unnamed: processor design flaws such as side channels.",
+     "source_support": "BASE-03",
+     "authority": "Current run brief: no named incidents"
+    },
+    {
+     "type": "addition",
+     "item": "AI social-engineering vector; LLM surfaces",
+     "destinations": [
+      "d03-attack-vectors",
+      "d03-llm-terms",
+      "d03-llm-surfaces",
+      "d03-llm-surface-stakes"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-attack-vectors",
+      "notes/03_risk_and_threat_modeling.md#d03-llm-terms",
+      "notes/03_risk_and_threat_modeling.md#d03-llm-surfaces",
+      "notes/03_risk_and_threat_modeling.md#d03-llm-surface-stakes"
+     ],
+     "disposition": "add",
+     "reason": "",
+     "source_support": "FBI-SOCIAL; OWASP-INJECTION; NIST-AML",
+     "authority": "A05; D03-02; D03-03"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-attack-surface-rasq"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-attack-surface-rasq"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p21",
+   "baseline_title": "Defining the Attack Surface",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Creative (think like a hacker), persistent, methodical, structured; vulnerability assessment tools, log analysis, honeypots/honeynets",
+     "destinations": [
+      "d03-defining-attack-surface"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-defining-attack-surface"
+     ],
+     "disposition": "keep",
+     "reason": "“Think like a hacker” kept as a description of mindset.",
+     "source_support": "NIST-GLOSSARY honeypot",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-defining-attack-surface"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-defining-attack-surface"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p22",
+   "baseline_title": "Validation of Attack Surface",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Penetration testing; SIEM",
+     "destinations": [
+      "d03-validating-attack-surface"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-validating-attack-surface"
+     ],
+     "disposition": "keep",
+     "reason": "Terms defined.",
+     "source_support": "NIST-GLOSSARY",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "practical",
+     "item": "Lab 07 connection",
+     "destinations": [
+      "d03-validating-attack-surface"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-validating-attack-surface"
+     ],
+     "disposition": "keep",
+     "reason": "Named with path as description; no student task (lab file contains only its title).",
+     "source_support": "LAB-07",
+     "authority": "R15; DD-09"
+    },
+    {
+     "type": "addition",
+     "item": "Third-party threat sources and supply-chain surface",
+     "destinations": [
+      "d03-vendor-threat-sources",
+      "d03-supply-chain-flow"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-vendor-threat-sources",
+      "notes/03_risk_and_threat_modeling.md#d03-supply-chain-flow"
+     ],
+     "disposition": "add",
+     "reason": "Placed after p22, before p23.",
+     "source_support": "NIST-CSCRM; NIST-SSC",
+     "authority": "R13; D03-09"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-validating-attack-surface"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-validating-attack-surface"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p23",
+   "baseline_title": "Risk Management (section)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Section divider",
+     "destinations": [
+      "d03-section-risk-management"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-section-risk-management"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p24",
+   "baseline_title": "Risk Management (definition)",
+   "items": [
+    {
+     "type": "correction",
+     "item": "Risk as “the probability of an adverse event affecting business goals”",
+     "destinations": [
+      "d03-risk-management-defined"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-management-defined"
+     ],
+     "disposition": "correct",
+     "reason": "Risk is likelihood combined with impact, not probability alone.",
+     "source_support": "NIST-800-30 R30-04",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "concept",
+     "item": "Identify and treat; monitor within acceptable limits",
+     "destinations": [
+      "d03-risk-management-defined"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-management-defined"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-management-defined"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-management-defined"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p25",
+   "baseline_title": "Risk Management Is…",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Structured, thorough, timely",
+     "destinations": [
+      "d03-risk-management-qualities"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-management-qualities"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-management-qualities"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-management-qualities"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p26",
+   "baseline_title": "Risk",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Inexact science; hard to determine true likelihood and impact",
+     "destinations": [
+      "d03-risk-inexact"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-inexact"
+     ],
+     "disposition": "keep",
+     "reason": "NIST uncertainty added.",
+     "source_support": "NIST-800-30",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-inexact"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-inexact"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p27",
+   "baseline_title": "Risk Management (cycle repeated)",
+   "items": [
+    {
+     "type": "visual",
+     "item": "Repeated cycle emphasizing context",
+     "destinations": [
+      "d03-risk-context"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-context"
+     ],
+     "disposition": "move",
+     "reason": "Duplicate of p04; its meaning (context central) stated in d03-risk-context text and notes.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge; Q18/R16"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-context"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-context"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p28",
+   "baseline_title": "Determination of Risk Context",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Laws; management’s risk appetite and acceptable levels; market forces; scope",
+     "destinations": [
+      "d03-risk-context"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-context"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-context"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-context"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p29",
+   "baseline_title": "Risk Assessment (section)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Section divider",
+     "destinations": [
+      "d03-section-risk-assessment"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-section-risk-assessment"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p30",
+   "baseline_title": "Performing Risk Assessment",
+   "items": [
+    {
+     "type": "concept",
+     "item": "High-risk areas, financial systems, new/changed systems, management-indicated areas",
+     "destinations": [
+      "d03-assessment-scope"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-scope"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "correction",
+     "item": "“Level of assessment proscribed by management”",
+     "destinations": [
+      "d03-assessment-scope"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-scope"
+     ],
+     "disposition": "correct",
+     "reason": "Wording corrected to “prescribed”.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-assessment-scope"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-scope"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p31",
+   "baseline_title": "Risk Assessment Overview",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Identification (threat modeling), assessment, report",
+     "destinations": [
+      "d03-assessment-process"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-process"
+     ],
+     "disposition": "move",
+     "reason": "Combined with p32.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-assessment-process"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-process"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p32",
+   "baseline_title": "Risk Identification",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Know the enemy: threats; know yourself: vulnerabilities",
+     "destinations": [
+      "d03-assessment-process"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-process"
+     ],
+     "disposition": "move",
+     "reason": "Combined with p31.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-assessment-process"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-process"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    },
+    {
+     "type": "wording",
+     "item": "“Know the enemy / know yourself” second-person phrasing",
+     "destinations": [
+      "d03-assessment-process"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-process"
+     ],
+     "disposition": "correct",
+     "reason": "Rewritten as presented material: threat identification examines threat sources (the enemy) and the organization’s vulnerabilities (itself); both concepts kept.",
+     "source_support": "BASE-03 p32",
+     "authority": "R12 (2026-12-20), DD-09"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p33",
+   "baseline_title": "Identification of Risk",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Historical incidents (sector, regional), trouble reports, audits, penetration tests and assessments, scenarios",
+     "destinations": [
+      "d03-identification-sources"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-identification-sources"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-identification-sources"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-identification-sources"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p34",
+   "baseline_title": "Analysis of Risk",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Qualitative, quantitative, semi-quantitative",
+     "destinations": [
+      "d03-analysis-approaches"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-analysis-approaches"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "NIST-800-30 R30-09",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-analysis-approaches"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-analysis-approaches"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    },
+    {
+     "type": "correction",
+     "item": "Quantitative analysis presented as financial impact only",
+     "destinations": [
+      "d03-analysis-approaches"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-analysis-approaches"
+     ],
+     "disposition": "correct",
+     "reason": "Quantitative analysis uses measured values generally; financial annual-loss (ALE) modeling is labelled the example used here. All ARO/EF/AV/SLE/ALE definitions and the laptop calculation unchanged.",
+     "source_support": "NIST-800-30 Ch. 2 (quantitative assessments use numbers)",
+     "authority": "R03 (2026-12-16)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p35",
+   "baseline_title": "Qualitative Risk Assessment",
+   "items": [
+    {
+     "type": "visual",
+     "item": "NIST 5×5 likelihood/impact matrix with footnote",
+     "destinations": [
+      "d03-qualitative-matrix"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-qualitative-matrix"
+     ],
+     "disposition": "replace",
+     "reason": "Native table; values verified against Table I-2.",
+     "source_support": "NIST-800-30 R30-07",
+     "authority": "Q18/R16"
+    },
+    {
+     "type": "caveat",
+     "item": "Ordinal combination is a lookup, not arithmetic",
+     "destinations": [
+      "d03-matrix-combination"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-matrix-combination"
+     ],
+     "disposition": "add",
+     "reason": "Readable split for correctness.",
+     "source_support": "NIST-800-30 R30-05",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-qualitative-matrix"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-qualitative-matrix"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p36",
+   "baseline_title": "Quantitative Risk Assessment",
+   "items": [
+    {
+     "type": "concept",
+     "item": "ARO, EF, SLE, ALE formulas",
+     "destinations": [
+      "d03-quantitative-terms"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-quantitative-terms"
+     ],
+     "disposition": "keep",
+     "reason": "Acronyms expanded; AV defined.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-quantitative-terms"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-quantitative-terms"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    },
+    {
+     "type": "correction",
+     "item": "Quantitative analysis presented as financial impact only",
+     "destinations": [
+      "d03-quantitative-terms"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-quantitative-terms"
+     ],
+     "disposition": "correct",
+     "reason": "Quantitative analysis uses measured values generally; financial annual-loss (ALE) modeling is labelled the example used here. All ARO/EF/AV/SLE/ALE definitions and the laptop calculation unchanged.",
+     "source_support": "NIST-800-30 Ch. 2 (quantitative assessments use numbers)",
+     "authority": "R03 (2026-12-16)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p37",
+   "baseline_title": "Quantitative example (laptops)",
+   "items": [
+    {
+     "type": "example",
+     "item": "10 laptops, 3 LCD failures, US$2,000 AV, US$500 replacement, EF 25%, SLE US$500, ALE US$1,500",
+     "destinations": [
+      "d03-laptop-example"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-laptop-example"
+     ],
+     "disposition": "correct",
+     "reason": "Reframed as a hypothetical fleet of ten with fleet-wide ARO 3/year (≈0.3 per laptop); numbers unchanged.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-laptop-example"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-laptop-example"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p38",
+   "baseline_title": "Risk Determination (NIST 13 fields)",
+   "items": [
+    {
+     "type": "visual",
+     "item": "13-column adversarial template with threat source characteristics grouping",
+     "destinations": [
+      "d03-nist-template-source",
+      "d03-nist-template-risk"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-nist-template-source",
+      "notes/03_risk_and_threat_modeling.md#d03-nist-template-risk"
+     ],
+     "disposition": "replace",
+     "reason": "Split into two readable native tables; column names verified.",
+     "source_support": "NIST-800-30 R30-08",
+     "authority": "Q18/R16; R03"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-nist-template-source"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-nist-template-source"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p39",
+   "baseline_title": "Risk Assessment Report",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Identified risks, severity, priorities, credit for controls in place or in development",
+     "destinations": [
+      "d03-assessment-report"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-report"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-assessment-report"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-report"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    },
+    {
+     "type": "correction",
+     "item": "Credit for controls “in place or in development” in the same breath",
+     "destinations": [
+      "d03-assessment-report"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-assessment-report"
+     ],
+     "disposition": "correct",
+     "reason": "Current residual risk credits only implemented, effective controls; planned controls are kept, labelled planned, with forecast risk.",
+     "source_support": "NIST-800-30 Task 2-5 (susceptibility reflects safeguards planned or implemented); lecture clarification",
+     "authority": "R03 (2026-12-16) source-backed correction"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p40",
+   "baseline_title": "Risk Register (sources)",
+   "items": [
+    {
+     "type": "visual",
+     "item": "Central repository fed by risk assessment, trouble tickets, audit reports, penetration tests",
+     "destinations": [
+      "d03-risk-register-sources"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-register-sources"
+     ],
+     "disposition": "replace",
+     "reason": "Native fan-in diagram.",
+     "source_support": "BASE-03",
+     "authority": "Q18/R16"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p41",
+   "baseline_title": "Risk Register (fields)",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Risk, identifier, source, resolution date, milestones, status",
+     "destinations": [
+      "d03-risk-register-fields"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-register-fields"
+     ],
+     "disposition": "keep",
+     "reason": "",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-register-fields"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-register-fields"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p42",
+   "baseline_title": "Risk Response",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Avoidance, mitigation (reduction), transference (sharing), acceptance",
+     "destinations": [
+      "d03-risk-responses"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-responses"
+     ],
+     "disposition": "keep",
+     "reason": "Transfer limits from SP 800-39 added; anchor extended by vendor treatment.",
+     "source_support": "NIST-RISK RISK-01",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; R13"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-risk-responses"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-risk-responses"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p43",
+   "baseline_title": "Risk Mitigation",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Selection and implementation of managerial, technical or physical controls",
+     "destinations": [
+      "d03-mitigation-controls"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-mitigation-controls"
+     ],
+     "disposition": "keep",
+     "reason": "Compensating control defined.",
+     "source_support": "NIST-GLOSSARY",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-mitigation-controls"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-mitigation-controls"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p44",
+   "baseline_title": "Controls",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Six functions × three types with all examples",
+     "destinations": [
+      "d03-controls-before",
+      "d03-controls-after"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-controls-before",
+      "notes/03_risk_and_threat_modeling.md#d03-controls-after"
+     ],
+     "disposition": "keep",
+     "reason": "Split into two native tables.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "correction",
+     "item": "Mantrap listed as corrective physical",
+     "destinations": [
+      "d03-controls-before"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-controls-before"
+     ],
+     "disposition": "correct",
+     "reason": "Moved to preventive physical: vestibules are designed to prevent tailgating.",
+     "source_support": "NIST-800-53 PE-3(8) R53-01",
+     "authority": "R03 (2026-12-16) source-backed correction"
+    },
+    {
+     "type": "correction",
+     "item": "Awareness sessions listed as managerial recovery",
+     "destinations": [
+      "d03-controls-before",
+      "d03-controls-after"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-controls-before",
+      "notes/03_risk_and_threat_modeling.md#d03-controls-after"
+     ],
+     "disposition": "correct",
+     "reason": "Awareness moved to directive (preventive in notes); corrective retraining qualification explained; managerial recovery example now contingency (disaster recovery) plan.",
+     "source_support": "NIST-800-53 AT-2, CP-2, CP-10; NIST-GLOSSARY awareness",
+     "authority": "R03 (2026-12-16) source-backed correction"
+    },
+    {
+     "type": "example",
+     "item": "Physical recovery “Rebuild”",
+     "destinations": [
+      "d03-controls-after"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-controls-after"
+     ],
+     "disposition": "correct",
+     "reason": "Clarified as rebuild or relocate the facility.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-controls-before"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-controls-before"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p45",
+   "baseline_title": "Inherent and Residual Risk",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Inherent risk before controls; residual risk after control benefit",
+     "destinations": [
+      "d03-inherent-residual-acceptable"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-inherent-residual-acceptable"
+     ],
+     "disposition": "move",
+     "reason": "Combined with p46.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; CP-01 merge"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-inherent-residual-acceptable"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-inherent-residual-acceptable"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p46",
+   "baseline_title": "Residual Versus Acceptable Risk",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Total risk − control effectiveness = residual; residual ≤ acceptable; may require multiple controls",
+     "destinations": [
+      "d03-inherent-residual-acceptable"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-inherent-residual-acceptable"
+     ],
+     "disposition": "keep",
+     "reason": "Formula labelled conceptual.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept"
+    },
+    {
+     "type": "caveat",
+     "item": "“Total risk − control effectiveness = residual risk”",
+     "destinations": [
+      "d03-inherent-residual-acceptable"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-inherent-residual-acceptable"
+     ],
+     "disposition": "correct",
+     "reason": "Kept as a conceptual direction; labels and effectiveness cannot be subtracted, and controls reduce risk only to the extent shown effective.",
+     "source_support": "NIST-800-30 Ch. 2 (risk as a combination, not arithmetic on labels)",
+     "authority": "R03 (2026-12-16)"
+    },
+    {
+     "type": "addition",
+     "item": "Apple Pay/Visa case and vendor treatment after this point",
+     "destinations": [
+      "d03-visa-transit-context",
+      "d03-visa-context-end",
+      "d03-visa-positions-fix",
+      "d03-visa-positions-fraud-checks",
+      "d03-visa-risk-likelihood",
+      "d03-visa-responses",
+      "d03-visa-controls",
+      "d03-visa-stakeholders",
+      "d03-visa-lessons",
+      "d03-vendor-lifecycle",
+      "d03-vendor-transfer"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-visa-transit-context",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-context-end",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-positions-fix",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-positions-fraud-checks",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-risk-likelihood",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-responses",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-controls",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-stakeholders",
+      "notes/03_risk_and_threat_modeling.md#d03-visa-lessons",
+      "notes/03_risk_and_threat_modeling.md#d03-vendor-lifecycle",
+      "notes/03_risk_and_threat_modeling.md#d03-vendor-transfer"
+     ],
+     "disposition": "add",
+     "reason": "D03-10 mechanics NOT_IN_RUN: separate mechanics pass.",
+     "source_support": "EMV-RP; VISA-BBC-2021; NIST-CSCRM; NIST-RISK",
+     "authority": "R06, R11, R12, R13; D03-06, D03-07, D03-09"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-inherent-residual-acceptable"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-inherent-residual-acceptable"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  },
+  {
+   "baseline_id": "p47",
+   "baseline_title": "Summary",
+   "items": [
+    {
+     "type": "concept",
+     "item": "Risk determination drives the security program; security addresses specific threats; risk assessment informs the response",
+     "destinations": [
+      "d03-recap"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-recap"
+     ],
+     "disposition": "correct",
+     "reason": "Rebuilt as Closing recap with three takeaways, Next and Revisited later; End slide added.",
+     "source_support": "BASE-03",
+     "authority": "R03 (2026-12-16): rebuild preserving every concept; DD-07"
+    },
+    {
+     "type": "visual",
+     "item": "Embedded images on this slide",
+     "destinations": [
+      "d03-recap"
+     ],
+     "companion_anchors": [
+      "notes/03_risk_and_threat_modeling.md#d03-recap"
+     ],
+     "disposition": "replace",
+     "reason": "Embedded old-deck images not reused (Q18/R16); teaching meaning carried by native text or diagram at the destination.",
+     "source_support": "n/a",
+     "authority": "Q18/R16 (2026-12-20)"
+    }
+   ]
+  }
+ ]
+}
