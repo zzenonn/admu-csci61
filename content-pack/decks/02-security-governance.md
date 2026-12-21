@@ -1,6 +1,6 @@
 # Deck 02 — Security Governance Principles: content plan
 
-Canonical source: `02-security-governance.plan.json`. Status: content plan revision 5 (candidate-0 repair batch 1); not judge-accepted. 48 slides.
+Canonical source: `02-security-governance.plan.json`. Status: content plan revision 6 (candidate-1 repair batch 2); not judge-accepted. 48 slides.
 
 ## 1. `cover` (cover) — CSCI 61
 
@@ -184,24 +184,25 @@ Sources: NIST-CSF; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p10; uni
 
 ## 13. `raci-defined` (content) — RACI model
 
-**The RACI model assigns four distinct roles to each task.**
+**RACI defines four role categories for each task.**
 
 - Responsible: does the work
-- Accountable: answers for the result (one per task in the model)
-- Consulted: gives input before the work is done
-- Informed: told of progress or outcome
+- Accountable: answers for the result (one per task)
+- Consulted: gives input, when needed
+- Informed: told of the outcome, when needed
+- One party can be both Responsible and Accountable
 - Next diagram: RACI applied to writing a policy
 
 Visual: Four term rows with the letter R, A, C, I in a native square; introduces the worked example. Layout: `title-term-rows`. Figure: False.
 
-Notes: RACI is a teaching and planning model whose name stands for Responsible, Accountable, Consulted and Informed. The responsible party does the work. The accountable party answers for the result; the model calls for exactly one accountable party per task, although real organizations do not always achieve that. Consulted parties give input before or during the work, in two-way communication. Informed parties are told about progress or outcomes, in one-way communication. RACI is a widely used convention rather than a formal standard. Transition: the next diagram applies these four roles to writing a policy.
+Notes: RACI is a teaching and planning model whose name stands for Responsible, Accountable, Consulted and Informed. It defines four role categories, not four people who must be present on every task. The responsible party does the work. The accountable party answers for the result; this model calls for exactly one accountable party per task, although real organizations do not always achieve that. The same party can be both responsible and accountable, for example a manager who writes a procedure and also answers for it. Consulted parties give input before or during the work, in two-way communication, and are named only when their input is needed. Informed parties are told about progress or outcomes, in one-way communication, again only when needed. RACI is a widely used convention rather than a formal standard. Transition: the next diagram applies all four categories to writing a policy, a task where each one is needed.
 
-Takeaway: RACI separates doing, answering for, advising on and being told about a task.
+Takeaway: RACI distinguishes doing, answering for, advising on and being told about a task; consulted and informed roles apply when needed.
 Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04; baseline: p11; units: p11
 
 ## 14. `raci-example` (content) — RACI model
 
-**Writing a security policy shows all four RACI roles.**
+**Writing a security policy can use all four RACI roles.**
 
 - Board of directors: Informed
 - Senior manager: Accountable — asks for the policy
@@ -210,9 +211,9 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04;
 
 Visual: Native diagram: four labelled role boxes with letter badges; solid arrow senior manager→manager 'asks to write'; dashed two-way arrow manager↔HR 'consults'; dotted arrow to board 'informs'. Line style carries meaning. Layout: `diagram-raci`. Figure: True.
 
-Notes: This illustrative assignment walks through one task: producing a policy. The senior manager asks a manager to write the policy and is accountable for it. The manager is responsible: they write the policy and consult Human Resources, because a policy that affects staff conduct must fit employment rules. Human Resources is consulted. The board of directors is informed of the result. The arrows use different line styles: solid for the assignment, dashed two-way for consultation, dotted one-way for informing. Another organization could assign the roles differently; the point is that each role is explicit . NIST notes that human resources offices often handle security-related matters such as background investigations and exit procedures, which is why consulting HR on a staff-facing policy is plausible [SP800-12R1, Supporting Roles].
+Notes: This illustrative assignment walks through one task, producing a policy, in which all four RACI categories happen to be needed. The senior manager asks a manager to write the policy and is accountable for it. The manager is responsible: they write the policy and consult Human Resources, because a policy that affects staff conduct must fit employment rules. Human Resources is consulted. The board of directors is informed of the result. The arrows use different line styles: solid for the assignment, dashed two-way for consultation, dotted one-way for informing. Another organization could assign the roles differently; and a simpler task might involve only a responsible and an accountable party, possibly the same person. The point is that each role used is explicit. NIST notes that human resources offices often handle security-related matters such as background investigations and exit procedures, which is why consulting HR on a staff-facing policy is plausible [SP800-12R1, Supporting Roles].
 
-Takeaway: Each RACI role in a real task is assigned to a named party.
+Takeaway: In the example, each RACI role used for the task is assigned to a named party.
 Sources: SP800-12R1; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p11; units: p11
 
 ## 15. `org-chart-intro` (content) — Organizational structure
@@ -563,14 +564,14 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04;
 **Documentation lets people work together toward organizational goals.**
 
 - Documents tell everyone what is expected
-- Without them, each person improvises
-- Improvised security leads to organizational chaos
+- Missing documents can encourage inconsistent decisions
+- Coordinated security becomes harder without them
 
 Visual: Three bullets. Layout: `title-bullets`. Figure: False.
 
-Notes: Documentation provides a framework for people to work together in achieving organizational goals. Written expectations mean each person does not have to invent their own rules. Lack of documentation creates organizational chaos: inconsistent decisions, disputes about who was supposed to do what, and controls that are harder to implement consistently and harder to audit.
+Notes: Documentation provides a framework for people to work together in achieving organizational goals. Written expectations mean people do not each have to invent their own rules. Lack of documentation can push an organization toward chaos: inconsistent decisions, disputes about who was supposed to do what, and controls that are harder to implement consistently and harder to audit.
 
-Takeaway: Documentation coordinates people; without it, consistent implementation and auditing become harder.
+Takeaway: Documentation coordinates people; without it, consistent decisions, implementation and auditing become harder.
 Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04; baseline: p28; units: p28
 
 ## 38. `doc-types` (content) — Document types

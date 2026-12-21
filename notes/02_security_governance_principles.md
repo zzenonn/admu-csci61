@@ -127,26 +127,26 @@ Two ideas separate cleanly. Ownership carries accountability: the owner answers 
 Sources: NIST-CSF.
 
 <a id="raci-defined"></a>
-## 13. The RACI model assigns four distinct roles to each task.
+## 13. RACI defines four role categories for each task.
 
 *RACI model*
 
-RACI is a teaching and planning model whose name stands for Responsible, Accountable, Consulted and Informed. The responsible party does the work. The accountable party answers for the result; the model calls for exactly one accountable party per task, although real organizations do not always achieve that. Consulted parties give input before or during the work, in two-way communication. Informed parties are told about progress or outcomes, in one-way communication. RACI is a widely used convention rather than a formal standard. The next diagram applies these four roles to writing a policy.
+RACI is a teaching and planning model whose name stands for Responsible, Accountable, Consulted and Informed. It defines four role categories, not four people who must be present on every task. The responsible party does the work. The accountable party answers for the result; this model calls for exactly one accountable party per task, although real organizations do not always achieve that. The same party can be both responsible and accountable, for example a manager who writes a procedure and also answers for it. Consulted parties give input before or during the work, in two-way communication, and are named only when their input is needed. Informed parties are told about progress or outcomes, in one-way communication, again only when needed. RACI is a widely used convention rather than a formal standard. The next diagram applies all four categories to writing a policy, a task where each one is needed.
 
-**Takeaway.** RACI separates doing, answering for, advising on and being told about a task.
+**Takeaway.** RACI distinguishes doing, answering for, advising on and being told about a task; consulted and informed roles apply when needed.
 
 Sources: course teaching model; no external source is cited for this slide.
 
 <a id="raci-example"></a>
-## 14. Writing a security policy shows all four RACI roles.
+## 14. Writing a security policy can use all four RACI roles.
 
 *RACI model*
 
-This illustrative assignment walks through one task: producing a policy. The senior manager asks a manager to write the policy and is accountable for it. The manager is responsible: they write the policy and consult Human Resources, because a policy that affects staff conduct must fit employment rules. Human Resources is consulted. The board of directors is informed of the result. The arrows use different line styles: solid for the assignment, dashed two-way for consultation, dotted one-way for informing. Another organization could assign the roles differently; the point is that each role is explicit . NIST notes that human resources offices often handle security-related matters such as background investigations and exit procedures, which is why consulting HR on a staff-facing policy is plausible [SP800-12R1, Supporting Roles].
+This illustrative assignment walks through one task, producing a policy, in which all four RACI categories happen to be needed. The senior manager asks a manager to write the policy and is accountable for it. The manager is responsible: they write the policy and consult Human Resources, because a policy that affects staff conduct must fit employment rules. Human Resources is consulted. The board of directors is informed of the result. The arrows use different line styles: solid for the assignment, dashed two-way for consultation, dotted one-way for informing. Another organization could assign the roles differently; and a simpler task might involve only a responsible and an accountable party, possibly the same person. The point is that each role used is explicit. NIST notes that human resources offices often handle security-related matters such as background investigations and exit procedures, which is why consulting HR on a staff-facing policy is plausible [SP800-12R1, Supporting Roles].
 
-**The figure.** The figure shows four role boxes, each with its RACI letter. Line style carries the relationship: a solid arrow from the senior manager to the manager is the assignment ('asks to write'), a dashed two-way arrow between the manager and Human Resources is consultation, and a dotted one-way arrow to the board of directors is informing. The assignment is labelled illustrative.
+**The figure.** The figure shows four role boxes, each with its RACI letter; all four categories are used in this task. Line style carries the relationship: a solid arrow from the senior manager to the manager is the assignment ('asks to write'), a dashed two-way arrow between the manager and Human Resources is consultation, and a dotted one-way arrow to the board of directors is informing. The assignment is labelled illustrative.
 
-**Takeaway.** Each RACI role in a real task is assigned to a named party.
+**Takeaway.** In the example, each RACI role used for the task is assigned to a named party.
 
 Sources: SP800-12R1.
 
@@ -401,9 +401,9 @@ Part four covers why documentation matters, the five document types, policy type
 
 *Documentation*
 
-Documentation provides a framework for people to work together in achieving organizational goals. Written expectations mean each person does not have to invent their own rules. Lack of documentation creates organizational chaos: inconsistent decisions, disputes about who was supposed to do what, and controls that are harder to implement consistently and harder to audit.
+Documentation provides a framework for people to work together in achieving organizational goals. Written expectations mean people do not each have to invent their own rules. Lack of documentation can push an organization toward chaos: inconsistent decisions, disputes about who was supposed to do what, and controls that are harder to implement consistently and harder to audit.
 
-**Takeaway.** Documentation coordinates people; without it, consistent implementation and auditing become harder.
+**Takeaway.** Documentation coordinates people; without it, consistent decisions, implementation and auditing become harder.
 
 Sources: course teaching model; no external source is cited for this slide.
 
