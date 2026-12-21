@@ -76,18 +76,20 @@ The deck SHALL place the Apple Pay Express Transit/Visa case after risk response
 
 ### Requirement: Apple Pay and Visa attack mechanics [D03-10]
 
-The deck SHALL explain the attack mechanics after the case context (D03-06/S01) and before the reported positions and the risk decision. Its content source SHALL be `content-pack/decks/03-visa-mechanics.md` and its authority EMV-RP. It SHALL cover the five units of that file in order: EMV contactless basics; unlocking and relaying; in-flight modifications; why Visa's checks missed the attack while Mastercard's did not; and the verified fixes, closing with the lesson that a MAC protects only the fields it covers, and only if the verifier checks them. It SHALL use two native editable diagrams: the relay chain (victim phone, reader emulator, relay server, card emulator, shop reader) and a field-and-check diagram showing which fields the cryptogram covers and which values each scheme checks. The field diagram SHALL mark Visa cryptogram coverage of the TTQ as unresolved (EMV-RP II-B text versus Fig. 2). The deck SHALL NOT state a bit position for the CTQ “CDCVM performed” flag, which the paper gives inconsistently (II-A versus IV-B). The transit magic-bytes value, which the paper withholds, SHALL NOT appear, and Tamarin rule and lemma code SHALL NOT be reproduced. The part SHALL add no student activity (DD-09). Authority: R19, 2026-12-20, course author.
+The deck SHALL explain the attack mechanics after the case context (D03-06/S01) and before the reported positions, covering in order the five units of `content-pack/decks/03-visa-mechanics.md`, with EMV-RP as authority and two native editable diagrams. It SHALL withhold the transit magic-bytes value and add no student activity (DD-09). Authority: R19, 2026-12-20, course author.
 
 #### Scenario: Trace the mechanics to the paper
 
 - **WHEN** the mechanics slides, speaker notes and companion entries are checked against EMV-RP
 - **THEN** every technical sentence matches its cited section (II-A, II-B, IV, IV-A, IV-B, IV-D, IV-E, IV-F or IV-G), the five units appear in order, and the Visa/Mastercard difference is attributed to which fields are authenticated and which values the issuer back end checks.
-- **AND** the magic-bytes value, any CTQ bit position and Tamarin code are absent, and TTQ coverage by the Visa cryptogram is marked unresolved.
+- **AND** the units are EMV contactless basics; unlocking and relaying; in-flight modifications; why Visa's checks missed the attack while Mastercard's did not; and the verified fixes, closing with “a MAC protects only the fields it covers, and only if the verifier checks them”.
+- **AND** the magic-bytes value, any CTQ “CDCVM performed” bit position (the paper is inconsistent, II-A versus IV-B) and Tamarin rule or lemma code are absent, and Visa cryptogram coverage of the TTQ is marked unresolved (II-B text versus Fig. 2).
 
 #### Scenario: Read the two mechanics diagrams
 
 - **WHEN** the relay-chain and field-and-check diagrams are reviewed in the rendered deck
-- **THEN** each is a native editable Bento diagram that reads in one pass, names every device, message and field in text, and carries meaning with labels, line styles and position rather than colour alone.
+- **THEN** the relay chain shows victim phone, reader emulator, relay server, card emulator and shop reader; the field-and-check diagram shows which fields the cryptogram covers and which values each scheme checks.
+- **AND** each is a native editable Bento diagram that reads in one pass, names every device, message and field in text, and carries meaning with labels, line styles and position rather than colour alone.
 - **AND** each diagram is introduced by its own slide's title or the slide before it, and no old-deck image is used.
 
 ### Requirement: Risk decision and stakeholder costs [D03-07]
