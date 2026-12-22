@@ -789,3 +789,17 @@ All following responses were HTTP 200 on 2026-12-20; only the selected claims ab
 | [CISCO-DHCP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_dhcp.html) | HTTP 404; Unavailable; SHA-256 `45772ef507df0f65c1a8bcca49862bb47a547fcb1304721b646c0950245997a1` | Not cited for a teaching claim |
 | [CISCO-BASELINE](https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Security/Baseline_Security/securebasebook/sec_chap2.html) | HTTP 404; Unavailable; SHA-256 `45772ef507df0f65c1a8bcca49862bb47a547fcb1304721b646c0950245997a1` | Not cited for a teaching claim |
 | [CISCO-SNOOP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_dhcp_snooping.html) | HTTP 404; Unavailable; SHA-256 `45772ef507df0f65c1a8bcca49862bb47a547fcb1304721b646c0950245997a1` | Not cited for a teaching claim |
+
+## RASQ-HPW03 — Howard, Pincus and Wing, Measuring Relative Attack Surfaces
+
+Source: M. Howard, J. Pincus and J. M. Wing, "Measuring Relative Attack Surfaces," CMU-CS-03-169, Carnegie Mellon University, August 2003, https://www.cs.cmu.edu/~wing/publications/Howard-Wing03.pdf (also Ch. 8 in *Computer Security in the 21st Century*, Springer, 2005).
+
+Verification: `verified_selected_claims`; retrieved by the supervisor 2026-12-22 (abstract and Sec. I read). Replaces the earlier Crossref metadata-only record. Used by D03 slide `d03-attack-surface-rasq`.
+
+Evidence excerpts:
+
+- Abstract: "We propose a metric for determining whether one version of a system is more secure than another with respect to a fixed set of dimensions."
+- Sec. I: "Based on these 17 attack vectors, he computes a 'measure' of the attack surface, which he calls the Relative Attack Surface Quotient (RASQ), for seven running versions of Windows."
+- Sec. I: "the attack surface of Windows Server 2003 increases only marginally when IIS is enabled" (a configuration comparison).
+
+Permitted interpretation: RASQ is a relative measure that compares attack surfaces across versions and configurations of a system over a set of attack vectors. No formula is taught.

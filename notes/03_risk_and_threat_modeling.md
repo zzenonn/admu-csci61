@@ -186,7 +186,7 @@ This part defines the attack surface and attack vectors. It extends them to appl
 
 NIST (SP 800-53 Rev. 5 glossary) defines the **attack surface** as the set of points on the boundary of a system where an attacker can try to enter, cause an effect on, or extract data. An **attack vector** is the path or means by which an attacker reaches one of those points. A smaller, better-understood surface gives fewer opportunities.
 
-The **Relative Attack Surface Quotient (RASQ)** comes from Michael Howard, Jon Pincus and Jeannette Wing, "Measuring Relative Attack Surfaces," in *Computer Security in the 21st Century* (Springer), pp. 109–137. Its central idea is *relative*: it compares the attack surface of versions or configurations of the same system, so a team can show whether a release exposes more or less than the one before. It is presented here as a historical idea, and its formula is not taught. The vector list on the next slide is a broader illustrative checklist, not RASQ's formal method.
+The **Relative Attack Surface Quotient (RASQ)** comes from Michael Howard, Jon Pincus and Jeannette Wing, "Measuring Relative Attack Surfaces," Carnegie Mellon University technical report CMU-CS-03-169 (August 2003). The report proposes "a metric for determining whether one version of a system is more secure than another with respect to a fixed set of dimensions." It builds on Howard's measure over 17 attack vectors, applied to seven running versions of Windows, and notes that the attack surface of Windows Server 2003 "increases only marginally when IIS is enabled," a comparison of configurations. Its central idea is *relative*: it compares the attack surface of versions or configurations of the same system, so a team can show whether a release exposes more or less than the one before. It is presented here as a historical idea, and its formula is not taught. The vector list on the next slide is a broader illustrative checklist, not RASQ's formal method.
 
 <a id="d03-attack-vectors"></a>
 ## 20. Attack vectors span networks, input, hardware, people and physical access. (`d03-attack-vectors`)
@@ -409,12 +409,12 @@ Quantitative assessment can use many numerical estimates. The model used here, a
 | Impact | SLE, single loss expectancy | EF × AV |
 | Risk | ALE, annualized loss expectancy | ARO × SLE |
 
-The model has a long history: FIPS PUB 65, *Guideline for Automatic Data Processing Risk Analysis* (1 August 1979), computed ALE as "the product of estimated impact in dollars (I) and estimated frequency of occurrence per year (F)" and selected safeguards by comparing ALE reduction with cost. The ARO, EF, AV and SLE breakdown used here is a common teaching decomposition of that product. Multiplication is valid here because each term is a numerical estimate. Within this limited monetary model, a control's annual cost can be compared with the expected annual loss it would avoid. That avoided loss depends on the control's effectiveness, so it can be less than the full ALE. ALE is not a universal spending ceiling: wider consequences such as safety, reputation or service disruption, and mandatory legal or contractual obligations, can justify a control regardless of this comparison.
+The model has a long history: FIPS PUB 65, *Guideline for Automatic Data Processing Risk Analysis* (1 August 1979), computed ALE as "the product of estimated impact in dollars (I) and estimated frequency of occurrence per year (F)" and selected safeguards by comparing ALE reduction with cost. FIPS PUB 65 supports only that annual loss is impact times annual frequency. AV, EF, SLE and ARO are lecture notation, defined explicitly here and used as "a common notation" for this model; they are not terms taken from FIPS PUB 65. Multiplication is valid here because each term is a numerical estimate. Within this limited monetary model, a control's annual cost can be compared with the expected annual loss it would avoid. That avoided loss depends on the control's effectiveness, so it can be less than the full ALE. ALE is not a universal spending ceiling: wider consequences such as safety, reputation or service disruption, and mandatory legal or contractual obligations, can justify a control regardless of this comparison.
 
 <a id="d03-laptop-example"></a>
 ## 41. A fleet of ten laptops with three screen failures a year expects US$1,500 of loss annually. (`d03-laptop-example`)
 
-This is a **hypothetical** example. An organization has a fleet of ten laptops, and the fleet as a whole has three screen failures a year.
+This is a **hypothetical** example, using the lecture notation AV, EF, SLE and ARO defined on the previous slide ("a common notation" for this model). An organization has a fleet of ten laptops, and the fleet as a whole has three screen failures a year.
 
 - **Likelihood**: fleet ARO = 3 per year. This counts failures across the whole fleet; per laptop it would be about 0.3 per year. It does **not** mean that each laptop fails three times.
 - **Exposure**: each laptop's AV is US$2,000, and a screen replacement costs US$500, so EF = 500 ÷ 2,000 = 25%.
@@ -719,7 +719,7 @@ End of the lecture.
 - FBI IC3, PSA I-120324-PSA, 3 December 2024, https://www.ic3.gov/PSA/2024/PSA241203.
 - Microsoft, Threat Modeling Tool threats (STRIDE), updated 25 Aug 2022, https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats.
 - J.D. Meier et al., *Improving Web Application Security: Threats and Countermeasures*, Ch. 3, Microsoft, June 2003 (retired content), https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648644(v=pandp.10).
-- M. Howard, J. Pincus and J. M. Wing, “Measuring Relative Attack Surfaces,” in *Computer Security in the 21st Century*, Springer, pp. 109–137, https://doi.org/10.1007/0-387-24006-3_8.
+- M. Howard, J. Pincus and J. M. Wing, “Measuring Relative Attack Surfaces,” CMU-CS-03-169, Carnegie Mellon University, August 2003, https://www.cs.cmu.edu/~wing/publications/Howard-Wing03.pdf (abstract and Sec. I; also Ch. 8 in *Computer Security in the 21st Century*, Springer, 2005; checked 22 Dec 2026).
 - A.-I. Radu, T. Chothia, C. J. P. Newton, I. Boureanu and L. Chen, “Practical EMV Relay Protection,” IEEE S&P 2022, pp. 1737–1756, https://doi.org/10.1109/SP46214.2022.9833642 (Sections I, IV-B, IV-C, IV-E, IV-G, IX).
 - BBC News, “Researchers find Apple Pay, Visa contactless hack,” 30 September 2021, https://www.bbc.com/news/technology-58719891 (secondary; public statements only).
 - [Lab 07: Penetration Testing](../labs/lab07_penetration_testing.md).

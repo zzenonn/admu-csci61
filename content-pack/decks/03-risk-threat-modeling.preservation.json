@@ -791,8 +791,8 @@
       "notes/03_risk_and_threat_modeling.md#d03-attack-surface-rasq"
      ],
      "disposition": "correct",
-     "reason": "Presented as a historical relative measure; no formula claimed (paper text unavailable).",
-     "source_support": "RASQ (metadata)",
+     "reason": "Presented as a historical relative measure; no formula claimed (abstract and Sec. I of CMU-CS-03-169 read).",
+     "source_support": "RASQ-HPW03 (abstract; Sec. I)",
      "authority": "R03 (2026-12-16): rebuild preserving every concept"
     },
     {

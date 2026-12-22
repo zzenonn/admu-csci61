@@ -138,13 +138,13 @@
    "limits": "Likelihood/impact grouping is lecture analysis."
   },
   {
-   "id": "RASQ",
-   "title": "Howard, Pincus and Wing, Measuring Relative Attack Surfaces",
-   "url": "https://doi.org/10.1007/0-387-24006-3_8",
-   "edition_date": "Computer Security in the 21st Century, pp.109–137",
-   "checked_date": "2026-12-21",
-   "evidence": "primary/RASQ-CROSSREF.json",
-   "limits": "Metadata only; paper text unavailable; no formula taught."
+   "id": "RASQ-HPW03",
+   "title": "Howard, Pincus and Wing, Measuring Relative Attack Surfaces, CMU-CS-03-169",
+   "url": "https://www.cs.cmu.edu/~wing/publications/Howard-Wing03.pdf",
+   "edition_date": "Carnegie Mellon University technical report CMU-CS-03-169, August 2003; also Ch. 8 in Computer Security in the 21st Century, 2005",
+   "checked_date": "2026-12-22",
+   "evidence": "content-pack/source-verification.md#rasq-hpw03",
+   "limits": "Abstract and Sec. I read; supports RASQ as a relative metric over attack vectors compared across versions and configurations. No formula taught."
   },
   {
    "id": "EMV-RP",
@@ -1031,10 +1031,10 @@
    ],
    "visual_intent": "Prose lines; caption at 24px: “Howard, Pincus and Wing, ‘Measuring Relative Attack Surfaces’.”",
    "diagram": null,
-   "speaker_notes": "NIST defines the attack surface as the set of points on the boundary of a system where an attacker can try to enter, cause an effect on, or extract data. An attack vector is the path or means used to reach one of those points. A smaller, better-understood surface gives an attacker fewer opportunities. The Relative Attack Surface Quotient, RASQ, came from work by Michael Howard, Jon Pincus and Jeannette Wing at Microsoft and Carnegie Mellon. Its key idea is relative: it compares the attack surface of two versions or configurations of the same system, so a team can show whether a release exposes more or less than the previous one. RASQ is presented as a historical idea; its formula is not taught here. Transition: the next slide lists vectors to examine, as an illustrative checklist rather than RASQ’s formal method.",
+   "speaker_notes": "NIST defines the attack surface as the set of points on the boundary of a system where an attacker can try to enter, cause an effect on, or extract data. An attack vector is the path or means used to reach one of those points. A smaller, better-understood surface gives an attacker fewer opportunities. The Relative Attack Surface Quotient, RASQ, came from work by Michael Howard, Jon Pincus and Jeannette Wing at Microsoft and Carnegie Mellon. Its key idea is relative: it compares the attack surface of two versions or configurations of the same system, so a team can show whether a release exposes more or less than the previous one. The 2003 Carnegie Mellon report proposes it as a metric for judging whether one version of a system is more secure than another with respect to a fixed set of dimensions; it was applied to seven running versions of Windows using 17 attack vectors, and enabling IIS on Windows Server 2003 raised the surface only marginally. RASQ is presented as a historical idea; its formula is not taught here. Transition: the next slide lists vectors to examine, as an illustrative checklist rather than RASQ’s formal method.",
    "sources": [
     "NIST-GLOSSARY attack surface",
-    "RASQ (metadata only)"
+    "RASQ-HPW03 (abstract; Sec. I)"
    ],
    "requirement_ids": [
     "DD-01",
@@ -1913,7 +1913,7 @@
    ],
    "visual_intent": "Native table, 28px, four rows; introduction line as caption at 24px.",
    "diagram": null,
-   "speaker_notes": "Quantitative assessment can use many measured quantities; the model used here, annualized loss expectancy, is a common financial example with four linked terms. Likelihood is the annualized rate of occurrence, ARO: how many times the event is expected per year, estimated from the number of events over a number of years. Exposure is the exposure factor, EF: the fraction of the asset value, AV, lost in one event. Impact is the single loss expectancy, SLE: the money lost in one event, EF times AV. Risk is the annualized loss expectancy, ALE: expected loss per year, ARO times SLE. Here multiplication is valid because each term is a measured or estimated quantity. Within this limited monetary model, a control’s annual cost can be compared with the expected annual loss it would avoid; that avoided loss depends on how effective the control is, so it can be smaller than the full ALE. ALE is not a universal spending ceiling: wider consequences such as safety, reputation or service disruption, and mandatory legal or contractual obligations, can justify a control regardless of this comparison. Transition: a worked example follows.",
+   "speaker_notes": "Quantitative assessment can use many measured quantities; the model used here, annualized loss expectancy, is a common financial example with four linked terms. AV, EF, SLE and ARO are lecture notation defined here, a common notation for this model, not terms taken from a standard. FIPS PUB 65 supports only the idea that annual loss is impact times annual frequency. Likelihood is the annualized rate of occurrence, ARO: how many times the event is expected per year, estimated from the number of events over a number of years. Exposure is the exposure factor, EF: the fraction of the asset value, AV, lost in one event. Impact is the single loss expectancy, SLE: the money lost in one event, EF times AV. Risk is the annualized loss expectancy, ALE: expected loss per year, ARO times SLE. Here multiplication is valid because each term is a measured or estimated quantity. Within this limited monetary model, a control’s annual cost can be compared with the expected annual loss it would avoid; that avoided loss depends on how effective the control is, so it can be smaller than the full ALE. ALE is not a universal spending ceiling: wider consequences such as safety, reputation or service disruption, and mandatory legal or contractual obligations, can justify a control regardless of this comparison. Transition: a worked example follows.",
    "sources": [
     "BASE-03 p36",
     "FIPS-65 (abstract; ALE = I × F; §6.2)"
@@ -1979,7 +1979,7 @@
    ],
    "visual_intent": "Native table, 28px, four rows; two caption lines at 24px.",
    "diagram": null,
-   "speaker_notes": "This is a hypothetical example. An organization has a fleet of ten laptops and experiences three screen failures a year across the fleet. Fleet ARO is therefore 3 per year; per laptop it would be 0.3, so the 3 must not be read as each laptop failing three times. Each laptop’s asset value is US$2,000, and replacing a screen costs US$500, so the exposure factor is 500 divided by 2,000, or 25 percent. SLE is 25 percent of US$2,000, which is US$500 per failure. ALE is 3 times US$500, US$1,500 per year for the fleet. Considering only these assumed screen-replacement losses, a protection plan’s annual cost would be compared with the share of that US$1,500 it actually avoids, which depends on its effectiveness; a plan that prevented every failure would avoid at most US$1,500 a year. Transition: NIST’s template records a qualitative assessment in similar steps.",
+   "speaker_notes": "This is a hypothetical example. The terms AV, EF, SLE and ARO are the lecture notation defined on the previous slide, a common notation for this model. An organization has a fleet of ten laptops and experiences three screen failures a year across the fleet. Fleet ARO is therefore 3 per year; per laptop it would be 0.3, so the 3 must not be read as each laptop failing three times. Each laptop’s asset value is US$2,000, and replacing a screen costs US$500, so the exposure factor is 500 divided by 2,000, or 25 percent. SLE is 25 percent of US$2,000, which is US$500 per failure. ALE is 3 times US$500, US$1,500 per year for the fleet. Considering only these assumed screen-replacement losses, a protection plan’s annual cost would be compared with the share of that US$1,500 it actually avoids, which depends on its effectiveness; a plan that prevented every failure would avoid at most US$1,500 a year. Transition: NIST’s template records a qualitative assessment in similar steps.",
    "sources": [
     "BASE-03 p37 (corrected framing)"
    ],
