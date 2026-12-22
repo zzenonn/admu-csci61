@@ -38,7 +38,7 @@ Risk is therefore not probability alone. A frequent event with trivial impact an
 <a id="d03-assets"></a>
 ## 5. An asset is anything with value to its owner, whether tangible or intangible. (`d03-assets`)
 
-An asset has value to its owner. **Tangible** assets, such as laptops, servers, network equipment and buildings, have physical form and usually a known price. **Intangible** assets, such as customer data, intellectual property, reputation and customer trust, are often worth more but are harder to value, because their worth lies in what would be lost if they were disclosed, altered or unavailable.
+An asset has value to its owner. **Tangible** assets, such as laptops, servers, network equipment and buildings, have physical form and usually a known price, which makes their replacement cost easier to estimate; their total value to the business also depends on the harm their loss would cause, such as downtime or exposed data. **Intangible** assets, such as customer data, intellectual property, reputation and customer trust, are often worth more but are harder to value, because their worth lies in what would be lost if they were disclosed, altered or unavailable.
 
 Value depends on the owner: the same dataset can be routine for one organization and critical for another. The examples are illustrative, not a complete inventory.
 
@@ -52,14 +52,14 @@ When accountability for an asset is unclear, risk decisions can stall. The payme
 <a id="d03-section-threat-modeling"></a>
 ## 7. Threat Modeling (`d03-section-threat-modeling`)
 
-This part covers who or what can harm the assets: threat sources and events, actor characteristics, assessment methodologies including MITRE ATLAS, the categories of threat agents, and two classic schemes for grouping and ranking threats, STRIDE and DREAD.
+This part covers who or what can harm the assets: threat sources and events, actor characteristics, assessment methodologies including MITRE ATLAS, the categories of threat sources, and two classic schemes for grouping and ranking threats, STRIDE and DREAD.
 
 <a id="d03-threat-modeling-overview"></a>
 ## 8. Threat modeling identifies threat sources and the events they cause. (`d03-threat-modeling-overview`)
 
-Threat modeling analyzes the threats in the organization's actual operating environment. Two terms are central. A **threat source** is the actor or circumstance that causes harm; for people it is also called a threat actor or threat agent. A **threat event** is the event or situation the source initiates or causes. NIST SP 800-30 Rev. 1 states that threat events are caused by threat sources.
+Threat modeling analyzes the threats in the organization's actual operating environment. Two terms are central. A **threat source** is the actor or circumstance that causes harm; a human or organizational source, such as an attacker or an erring user, is also called a threat actor or threat agent. A flood or a hardware fault is a threat source, not an actor. A **threat event** is the event or situation the source initiates or causes. NIST SP 800-30 Rev. 1 states that threat events are caused by threat sources.
 
-NIST's taxonomy (Table D-2) has four types of source: **adversarial**, **accidental**, **structural** and **environmental**. These organize the agent slides that follow. One event can have several sources: NIST's example is a server taken offline by a denial-of-service attack, a malicious administrator, an administrative error, a hardware fault or a power failure. The analysis starts from the operating environment because a bank, a hospital and a school face different sources.
+NIST's taxonomy (Table D-2) has four types of source: **adversarial**, **accidental**, **structural** and **environmental**. These organize the threat-source slides that follow. One event can have several sources: NIST's example is a server taken offline by a denial-of-service attack, a malicious administrator, an administrative error, a hardware fault or a power failure. The analysis starts from the operating environment because a bank, a hospital and a school face different sources.
 
 <a id="d03-actor-characteristics"></a>
 ## 9. Threat actors differ in motivation, capabilities and persistence. (`d03-actor-characteristics`)
@@ -232,12 +232,12 @@ Each surface links attacker-controlled input to something at risk:
 
 | Surface | Attacker-controlled input | At risk |
 |---|---|---|
-| Prompt | Instructions typed to override the application | System instructions; other users' data |
+| Prompt | Instructions typed to override the application | System instructions; other users' data, if the application can reach it |
 | Retrieved documents | Hidden instructions in a web page, email or file | The model's answers and actions |
 | Tools | Injected request to call a tool | Systems and data the tool can change |
 | Model file | Tampered or malicious model artifact | Model behavior; loader host with unsafe loading |
 
-OWASP LLM01:2025 calls the first *direct* and the second *indirect* prompt injection. OWASP's mitigations include least privilege and human approval for high-risk actions, and separating and marking untrusted content. The host risk at the model file is conditional: PyTorch's security policy (SECURITY.md, checked 21 Dec 2026) states that "PyTorch models are programs" and warns that running untrusted models can run untrusted code. Loading an inert weight file through a safe path does not carry that host risk. NIST AI 100-2 E2025 (24 March 2025) provides the wider taxonomy of adversarial machine learning, including attacks on models across the life cycle. The examples are illustrative; secure design (04) places controls on these boundaries, and AI Security (06) revisits them.
+OWASP LLM01:2025 calls the first *direct* and the second *indirect* prompt injection. Other users' data is at risk at the prompt only if the model or application can reach that data; prompt injection alone does not create cross-user access. OWASP's mitigations include least privilege and human approval for high-risk actions, and separating and marking untrusted content. The host risk at the model file is conditional: PyTorch's security policy (SECURITY.md, checked 21 Dec 2026) states that "PyTorch models are programs" and warns that running untrusted models can run untrusted code. Loading an inert weight file through a safe path does not carry that host risk. NIST AI 100-2 E2025 (24 March 2025) provides the wider taxonomy of adversarial machine learning, including attacks on models across the life cycle. The examples are illustrative; secure design (04) places controls on these boundaries, and AI Security (06) revisits them.
 
 <a id="d03-defining-attack-surface"></a>
 ## 24. Defining the attack surface takes an attacker’s mindset and technical tools. (`d03-defining-attack-surface`)
@@ -506,11 +506,11 @@ A **compensating control** is used in place of a recommended control and provide
 | Function | Managerial | Technical | Physical |
 |---|---|---|---|
 | Directive | Policy; awareness sessions | Warning banner | "Do not enter" sign |
-| Deterrent | Disciplinary action | Notification of monitoring | "Beware of dog" sign |
+| Deterrent | Threat of disciplinary action | Notification of monitoring | "Beware of dog" sign |
 | Preventive | Separation of duties | Password | Fence; mantrap |
 
 - **Directive** controls state expected behavior. **Security awareness** belongs here, and it also serves a preventive purpose: NIST SP 800-50, as cited in the NIST glossary, describes awareness as focusing attention on security so people recognize and respond to concerns.
-- **Deterrent** controls raise an attacker's expected cost.
+- **Deterrent** controls raise an attacker's expected cost. The *threat* of disciplinary action works through consequences anticipated before any misconduct; discipline actually imposed afterwards responds to an incident, like the employee suspension listed with corrective controls.
 - **Preventive** controls are intended to prevent an event or reduce its likelihood. Separation of duties splits a sensitive task so that one person should not be able to complete it alone. A preventive control reduces risk only to the extent it works as implemented; a weak password or a propped-open door achieves little.
 - A **mantrap**, which NIST SP 800-53 Rev. 5 now calls an *access control vestibule* (PE-3(8)), is two interlocking doors. It is designed to *prevent* an unauthorized person from following an authorized one inside, so it is a preventive physical control, not a corrective one.
 

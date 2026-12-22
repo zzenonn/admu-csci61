@@ -399,7 +399,7 @@
    ],
    "visual_intent": "Two labelled groups of examples plus one qualifying line.",
    "diagram": null,
-   "speaker_notes": "Tangible assets have a physical form and usually a purchase price, so their value is easy to estimate. Intangible assets, such as customer records, source code, trade secrets or reputation, are often worth more but are harder to value, because their worth lies in what would be lost if they were disclosed, altered or unavailable. Value is also owner-specific: a dataset that is routine for one organization can be critical for another. These examples are illustrative, not a complete inventory. Transition: knowing that assets exist is not enough; asset management records what they are, what they are worth and who owns them.",
+   "speaker_notes": "Tangible assets have a physical form and usually a purchase price, which makes their replacement cost easier to estimate; their total value to the business also depends on the harm their loss would cause, such as downtime or exposed data. Intangible assets, such as customer records, source code, trade secrets or reputation, are often worth more but are harder to value, because their worth lies in what would be lost if they were disclosed, altered or unavailable. Value is also owner-specific: a dataset that is routine for one organization can be critical for another. These examples are illustrative, not a complete inventory. Transition: knowing that assets exist is not enough; asset management records what they are, what they are worth and who owns them.",
    "sources": [
     "BASE-03 p06"
    ],
@@ -462,7 +462,7 @@
    ],
    "visual_intent": "Theme section divider.",
    "diagram": null,
-   "speaker_notes": "This part covers threat modeling: identifying who or what can harm the assets, what they are capable of, the methodologies that structure the analysis, and the categories of threat agents.",
+   "speaker_notes": "This part covers threat modeling: identifying who or what can harm the assets, what they are capable of, the methodologies that structure the analysis, and the categories of threat sources.",
    "sources": [],
    "requirement_ids": [
     "DD-08"
@@ -481,14 +481,14 @@
    "kicker": "Threat modeling",
    "title": "Threat modeling identifies threat sources and the events they cause.",
    "visible_text": [
-    "Threat source: the actor or circumstance that causes harm (also threat actor or agent)",
+    "Threat source: the actor or circumstance that causes harm; a human or organizational source is also a threat actor or agent",
     "Threat event: the event or situation a source initiates or causes",
     "Sources are adversarial, accidental, structural or environmental",
     "Analysis starts from the organization’s operating environment"
    ],
    "visual_intent": "Prose lines.",
    "diagram": null,
-   "speaker_notes": "NIST SP 800-30 Rev. 1 says threat events are caused by threat sources. A source can be hostile, as with an attacker, or non-adversarial, as with a mistake (accidental), an equipment failure (structural) or a flood (environmental). The terms threat actor and threat agent are used for the same idea, especially for human sources. The four categories are NIST’s taxonomy and organize the agent slides that follow. One event can have several sources: a server can be taken offline by a denial-of-service attack, a malicious administrator, an administrative error, a hardware fault or a power failure. Threat modeling begins from the actual operating environment, because the relevant sources differ between, for example, a bank and a hospital. Transition: for adversarial sources, three characteristics matter most.",
+   "speaker_notes": "NIST SP 800-30 Rev. 1 says threat events are caused by threat sources. A source can be hostile, as with an attacker, or non-adversarial, as with a mistake (accidental), an equipment failure (structural) or a flood (environmental). The terms threat actor and threat agent apply only to human or organizational sources, such as an attacker or an erring user; a flood or a hardware fault is a threat source, not an actor. The four categories are NIST’s taxonomy and organize the threat-source slides that follow. One event can have several sources: a server can be taken offline by a denial-of-service attack, a malicious administrator, an administrative error, a hardware fault or a power failure. Threat modeling begins from the actual operating environment, because the relevant sources differ between, for example, a bank and a hospital. Transition: for adversarial sources, three characteristics matter most.",
    "sources": [
     "NIST-800-30 Ch. 2 (R30-02), Table D-2 (R30-06)"
    ],
@@ -778,7 +778,7 @@
    "id": "d03-non-adversarial-agents",
    "kind": "content",
    "beat": "Non-adversarial threat sources",
-   "kicker": "Threat agents",
+   "kicker": "Threat sources",
    "title": "Accidental, structural and environmental sources cause harm without any intent to attack.",
    "visible_text": [
     "Category",
@@ -1221,7 +1221,7 @@
    ],
    "visual_intent": "Native table, 28px, four rows.",
    "diagram": null,
-   "speaker_notes": "At the prompt, an attacker types instructions meant to override the application’s own; OWASP calls this direct prompt injection, and it puts the system instructions and other users’ data at risk. In retrieved documents, the attacker plants instructions in a web page, email or file that the application later fetches; this is indirect prompt injection, and the user may never see the content. At tools, injected instructions can cause the model to call a function with real effects, so the systems and data the tool can change are at risk; OWASP recommends least privilege and human approval for high-risk actions. At the model file, a tampered or malicious artifact can change the model’s behavior. It can also threaten the host that loads it when the loading path is unsafe or the artifact can carry code: PyTorch’s own security policy warns that “PyTorch models are programs” and that running untrusted models can run untrusted code. That host risk does not apply to every inert weight file loaded safely; NIST’s adversarial machine learning taxonomy covers such poisoning and supply-chain attacks. The examples are illustrative and connect each surface to attacker access and an asset. Transition: finding such surfaces needs both a mindset and tools.",
+   "speaker_notes": "At the prompt, an attacker types instructions meant to override the application’s own; OWASP calls this direct prompt injection, and it puts the system instructions at risk, and other users’ data too if the model or application can reach that data; prompt injection alone does not create cross-user access. In retrieved documents, the attacker plants instructions in a web page, email or file that the application later fetches; this is indirect prompt injection, and the user may never see the content. At tools, injected instructions can cause the model to call a function with real effects, so the systems and data the tool can change are at risk; OWASP recommends least privilege and human approval for high-risk actions. At the model file, a tampered or malicious artifact can change the model’s behavior. It can also threaten the host that loads it when the loading path is unsafe or the artifact can carry code: PyTorch’s own security policy warns that “PyTorch models are programs” and that running untrusted models can run untrusted code. That host risk does not apply to every inert weight file loaded safely; NIST’s adversarial machine learning taxonomy covers such poisoning and supply-chain attacks. The examples are illustrative and connect each surface to attacker access and an asset. Transition: finding such surfaces needs both a mindset and tools.",
    "sources": [
     "OWASP-INJECTION (LLM01:2025)",
     "NIST-AML (AI 100-2 E2025)",
@@ -1253,7 +1253,7 @@
      [
       "Prompt",
       "Instructions typed to override the application",
-      "System instructions; other users’ data"
+      "System instructions; other users’ data, if the application can reach it"
      ],
      [
       "Retrieved documents",
@@ -2404,7 +2404,7 @@
    ],
    "visual_intent": "Native table, 28px, three rows by three types; caption at 24px.",
    "diagram": null,
-   "speaker_notes": "Directive controls state what should or should not happen: a policy, a login warning banner, a “Do not enter” sign. Security awareness sessions are also directive and preventive: NIST describes awareness as focusing attention on security so people recognize and respond to concerns. Deterrent controls discourage an attacker by raising the expected cost: disciplinary action, notification that activity is monitored, a “Beware of dog” sign. Preventive controls are intended to prevent an event or reduce its likelihood: separation of duties, which splits a sensitive task so one person should not be able to complete it alone; a password; a fence; and a mantrap, or access control vestibule, two interlocking doors meant to stop someone following an authorized person inside. NIST describes vestibules as designed to prevent such tailgating, which is why a mantrap belongs here as a preventive physical control. A preventive control reduces risk only to the extent it works as implemented; a weak password or a propped-open door achieves little. Transition: the remaining functions act during and after an incident.",
+   "speaker_notes": "Directive controls state what should or should not happen: a policy, a login warning banner, a “Do not enter” sign. Security awareness sessions are also directive and preventive: NIST describes awareness as focusing attention on security so people recognize and respond to concerns. Deterrent controls discourage an attacker by raising the expected cost: the threat of disciplinary action, which works through consequences anticipated before any misconduct, notification that activity is monitored, a “Beware of dog” sign. Preventive controls are intended to prevent an event or reduce its likelihood: separation of duties, which splits a sensitive task so one person should not be able to complete it alone; a password; a fence; and a mantrap, or access control vestibule, two interlocking doors meant to stop someone following an authorized person inside. NIST describes vestibules as designed to prevent such tailgating, which is why a mantrap belongs here as a preventive physical control. A preventive control reduces risk only to the extent it works as implemented; a weak password or a propped-open door achieves little. Transition: the remaining functions act during and after an incident.",
    "sources": [
     "NIST-800-53 PE-3(8) (R53-01), AT-2 (R53-02)",
     "NIST-GLOSSARY awareness"
@@ -2443,7 +2443,7 @@
      ],
      [
       "Deterrent",
-      "Disciplinary action",
+      "Threat of disciplinary action",
       "Notification of monitoring",
       "“Beware of dog” sign"
      ],
