@@ -26,7 +26,7 @@ Each content slide SHALL use a full-sentence takeaway title with the outline's t
 
 ### Requirement: Introduce figures before showing them [DD-03]
 
-A preceding slide or earlier progressive state SHALL state what a figure shows, its data and comparison before revealing it. Figures SHALL retain only detail needed for the message, use readable labels, and sit beside their explanation. Emphasis SHALL remain understandable without colour.
+The spoken transition on the preceding slide, or an earlier progressive state, SHALL state what a figure shows before revealing it; diagrams SHALL build piece by piece in reading order unless the series decisions exempt them (R20), and no visible “Next figure” caption SHALL be used. Figures SHALL retain only detail needed for the message, use readable labels, and sit beside their explanation. Emphasis SHALL remain understandable without colour.
 
 #### Scenario: Inspect a figure reveal
 
