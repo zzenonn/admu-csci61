@@ -542,28 +542,67 @@ The goal is **residual risk ≤ acceptable risk**, where the acceptable level co
 <a id="d03-visa-transit-context"></a>
 ## 52. Express Transit traded a locked-phone check for speed at transport barriers. (`d03-visa-transit-context`)
 
-**Case: Apple Pay Express Transit and Visa.** This is a historical, nontechnical risk-management case. Its source is A.-I. Radu, T. Chothia, C. J. P. Newton, I. Boureanu and L. Chen, "Practical EMV Relay Protection," *2022 IEEE Symposium on Security and Privacy*, pp. 1737–1756, DOI 10.1109/SP46214.2022.9833642.
+**Case: Apple Pay Express Transit and Visa.** This documented case applies risk-management and cryptographic-verification ideas. Its source is A.-I. Radu, T. Chothia, C. J. P. Newton, I. Boureanu and L. Chen, “Practical EMV Relay Protection,” *2022 IEEE Symposium on Security and Privacy*, pp. 1737–1756, DOI 10.1109/SP46214.2022.9833642.
 
-**Express Transit** is an Apple Pay setting that lets an iPhone pay at transport barriers without the owner unlocking it. That convenience removes a user-authentication step for transit. The researchers report that, with a Visa card set up for Express Transit, they made large *ordinary* contactless payments, not only transit fares, from a locked iPhone (Sections I and IV-B). They used their own personal cards (IV-B).
+**Express Transit** is an Apple Pay setting that lets an iPhone pay at transport barriers without the owner unlocking it. With a Visa card set up for Express Transit, the researchers made large *ordinary* contactless payments, not only transit fares, from a locked iPhone; they tested amounts up to £1,000 and used their own personal cards (I, IV-B).
 
-These are published research observations. They are not a measurement of real-world fraud. How the payments were made is outside this lecture.
+These are published research observations, not a measurement of real-world fraud. The mechanics slides distinguish transport activation, relaying, in-flight field modifications and missing back-end checks (IV-A–IV-G).
 
 <a id="d03-visa-context-end"></a>
 ## 53. The paper rated technical severity High, and comparisons showed a fix was feasible. (`d03-visa-context-end`)
 
-The paper scores the issue with the **Common Vulnerability Scoring System (CVSS) v3.1** at 7.1, rated **High** (IV-B). CVSS rates the *technical severity* of a vulnerability from its characteristics. It is not an estimate of how often fraud would happen, and it does not by itself measure harm to a particular person. NIST likewise treats vulnerability severity as context-dependent. High technical severity and a low likelihood estimate can both be true at once.
+The paper scores the issue with the **Common Vulnerability Scoring System (CVSS) v3.1** at 7.1, rated **High** (IV-B). CVSS rates the *technical severity* of a vulnerability from its characteristics. It is not an estimate of how often fraud would happen, and it does not by itself measure harm to a particular person. High technical severity and a low likelihood estimate can both be true at once.
 
-The researchers also report that Mastercard on iPhone and Visa on Samsung Pay were not affected by the same ordinary-payment issue (I, IV-B, IV-C, IX). These comparisons show that a mitigation was technically feasible for this issue. They do not show that those combinations are immune to every attack. This slide ends the case context.
+The researchers also report that Mastercard on iPhone and Visa on Samsung Pay were not affected by the same ordinary-payment issue (I, IV-B, IV-C, IX). These comparisons show that a mitigation was technically feasible for this issue, not that those combinations are immune to every attack. The next five slides explain the attack mechanics, before the deck returns to the companies’ reported positions.
+
+<a id="d03-visa-mech-emv-basics"></a>
+## 54. The Application Cryptogram authenticates transaction data for the bank, and the reader cannot verify it. (`d03-visa-mech-emv-basics`)
+
+In Europay, Mastercard and Visa (**EMV**) contactless payments, the **Application Cryptogram (AC)** is a **Message Authentication Code (MAC)** over transaction data. The card generates it with a session key derived from the card–bank key. The reader lacks that key; the bank verifies the AC (II-A).
+
+Contactless payments have per-transaction and/or cumulative limits. Exceeding them normally requires cardholder verification, but **Consumer Device Cardholder Verification Method (CDCVM)**, such as a fingerprint check on the phone, lets a reader accept an amount above the normal contactless limit (II-A).
+
+Visa’s **Terminal Transaction Qualifiers (TTQ)** describe terminal online and verification capabilities. **Card Transaction Qualifiers (CTQ)** include a ‘CDCVM performed’ signal. **Issuer Application Data (IAD)** carries antifraud data, and its **Card Verification Results (CVR)** can show whether CDCVM occurred (II-A, IV-D).
+
+<a id="d03-visa-mech-relay"></a>
+## 55. Replayed transport activation lets a locked iPhone join a relayed shop transaction. (`d03-visa-mech-relay`)
+
+Transport for London readers emitted a static fifteen-byte sequence before the ISO 14443 Wake-Up Type A command. Replaying it let a locked iPhone begin Visa or Mastercard transactions without a PIN, Face ID or Touch ID, although this activation alone did not complete a payment. The authors withhold the sequence’s value (IV, IV-A, IV-B).
+
+Beside the iPhone, a modified Proxmark emulated a reader and sent the activation sequence. At the genuine shop reader, an Android phone running CardEmulator emulated the card. A laptop relay server forwarded messages between the two sides and could modify them in flight. The initial activation involved only the iPhone and Proxmark; relaying followed (IV-B).
+
+<a id="d03-visa-mech-modifications"></a>
+## 56. Relayed qualifier edits enable transport mode and falsely claim on-device verification. (`d03-visa-mech-modifications`)
+
+In the reader’s Get Processing Options message, the relay set **Terminal Transaction Qualifiers (TTQ)** byte 1 bit 1, ‘Offline Data Authentication (ODA) for Online Authorizations supported’, and byte 1 bit 6, ‘EMV mode supported’. These flags satisfied the iPhone’s transport-mode conditions. The phone consequently used Dynamic Data Authentication while the online shop reader used EMV mode and ignored the unexpected Signed Dynamic Application Data (IV-B).
+
+That sufficed below the contactless limit. Above it, the relay set ‘CDCVM performed’ in both **Card Transaction Qualifiers (CTQ)** copies: tag 9F6C in the processing-options response and tag 9F69 in the Card Authentication Related Data (CARD) record. Both had to be changed, and tests reached £1,000 without user authorisation (IV-B, IV-F). No CTQ bit position is given here because the paper’s descriptions differ (II-A, IV-B).
+
+<a id="d03-visa-mech-checks"></a>
+## 57. Visa did not cross-check merchant or verification evidence, while Mastercard authenticated it. (`d03-visa-mech-checks`)
+
+For Visa, the **Merchant Category Code (MCC)** travels securely from reader to bank and is not sent to the card. The back end did not cross-check it against the transport or non-transport **Issuer Application Data (IAD)** format, and Visa did not authenticate the **Terminal Transaction Qualifiers (TTQ)** against this modification (II-A, IV-B, IV-G).
+
+The **Card Verification Results (CVR)** bytes can reveal whether CDCVM occurred. Visa confirmed that these bytes were covered by the **Application Cryptogram (AC)** but were not checked (IV-D). AC coverage of the TTQ is marked **unresolved in the paper (II-B text vs Fig. 2)**; the deck does not choose between those readings.
+
+Mastercard authenticates the MCC in Signed Dynamic Application Data and checks CDCVM evidence through the IAD in the AC. A shop-to-transit MCC change is detected, high-value payments without CDCVM fail, and locked-phone relays remain possible only to other transit readers (IV-B, IV-D, IV-G).
+
+<a id="d03-visa-mech-fixes"></a>
+## 58. A Message Authentication Code (MAC) protects only fields that the verifier actually checks. (`d03-visa-mech-fixes`)
+
+Tamarin verification shows that either bank-side CVR checking or cross-checking the MCC against the IAD’s transport/non-transport format stops the Apple attack. It also shows that Samsung-style transport behaviour avoids the mode-abusing payment attack by allowing only zero-value payments without authentication in transport mode (IV-C, IV-G).
+
+These results do not eliminate every relay: relaying between transport terminals that share an MCC remains possible (IV-G). The cryptographic lesson is that **a MAC protects only the fields it covers, and only if the verifier checks them** (II-B, IV-D).
 
 <a id="d03-visa-positions-fix"></a>
-## 54. As the researchers report, each company placed the fix with the other. (`d03-visa-positions-fix`)
+## 59. As the researchers report, each company placed the fix with the other. (`d03-visa-positions-fix`)
 
 Section IV-E of the paper reports the disclosure. **As the researchers report it**, Apple regarded the matter as a "serious security issue" and believed Visa "would be responsible" for the fix, while Visa "suggested Apple were best placed to fix the issues." These words are the paper's reported speech, quoted exactly from the paper; they are not a company transcript.
 
 The paper proposes countermeasures that either side could deploy and evaluates them formally within its scope (I, IV-G), so the fix was not technically impossible. At the time of writing, the paper states, "neither side has implemented a fix" (I). Whether a fix was deployed later is **not verified** by the sources used here.
 
 <a id="d03-visa-positions-fraud-checks"></a>
-## 55. Visa’s fraud-check claim was conditional; the tests were never flagged. (`d03-visa-positions-fraud-checks`)
+## 60. Visa’s fraud-check claim was conditional; the tests were never flagged. (`d03-visa-positions-fraud-checks`)
 
 **Reported position (IV-E).** As the paper reports, Visa stated that back-end anti-fraud checks were generally applied when needed, so if such payments raised fraud alerts they would eventually be stopped. The claim is *conditional*: it depends on alerts being raised.
 
@@ -572,14 +611,14 @@ The paper proposes countermeasures that either side could deploy and evaluates t
 **Advice (IV-E).** Until either company implemented a fix, the paper recommended that iPhone owners disable transit mode for Visa cards. This was the paper's advice at the time; its current relevance is not verified.
 
 <a id="d03-visa-risk-likelihood"></a>
-## 56. Visa called such fraud impractical at scale; Apple cited Visa’s zero-liability policy. (`d03-visa-risk-likelihood`)
+## 61. Visa called such fraud impractical at scale; Apple cited Visa’s zero-liability policy. (`d03-visa-risk-likelihood`)
 
 **Dated secondary quotes.** BBC News reported on 30 September 2021 that Visa said contactless fraud schemes "have proven to be impractical to execute at scale in the real world." In the same article, **Apple**, not Visa, is quoted describing Visa's policy: cardholders "are protected by Visa's zero liability policy." BBC is secondary reporting.
 
 **Lecture interpretation.** In risk vocabulary, the first statement resembles a *low likelihood estimate*, and the second points to *financial transfer* away from the cardholder. Together they read as an argument for acceptance. This is our interpretation of public statements. It is not a disclosed internal assessment, threshold or decision, and it establishes nothing about who bears any loss or about either company's motives. Severity, from the previous slides, is separate from this likelihood argument.
 
 <a id="d03-visa-responses"></a>
-## 57. All four risk responses were available, but different parties controlled them. (`d03-visa-responses`)
+## 62. All four risk responses were available, but different parties controlled them. (`d03-visa-responses`)
 
 | Response | In this case | Evidence status |
 |---|---|---|
@@ -591,7 +630,7 @@ The paper proposes countermeasures that either side could deploy and evaluates t
 A **chargeback** is a card payment reversed after a dispute. **Acceptance** here would mean retaining the residual risk judged tolerable after considering the claimed fraud checks; reading Visa's public statements this way is lecture interpretation, not a stated decision. Neither a likelihood estimate nor a claimed check is itself acceptance, and the sources do not show that the checks work. A likelihood estimate is not a control. The four options sit with different parties: the companies for mitigation, cardholders for avoidance, and the card scheme and issuers for transfer. That division helps explain why no single decision resolved the risk.
 
 <a id="d03-visa-controls"></a>
-## 58. Fraud detection, disputes and remote lock are candidate controls, not proven fixes. (`d03-visa-controls`)
+## 63. Fraud detection, disputes and remote lock are candidate controls, not proven fixes. (`d03-visa-controls`)
 
 While the weakness remained unfixed, any protection would have to come from compensating controls.
 
@@ -601,7 +640,7 @@ While the weakness remained unfixed, any protection would have to come from comp
 The general point is that an asserted or proposed control is not evidence of its effect. The slide ends by introducing the stakeholder comparison.
 
 <a id="d03-visa-stakeholders"></a>
-## 59. Whether residual risk is acceptable depends on whose costs are counted. (`d03-visa-stakeholders`)
+## 64. Whether residual risk is acceptable depends on whose costs are counted. (`d03-visa-stakeholders`)
 
 This is an **illustrative lecture analysis** for both columns. Neither column is a party's documented assessment.
 
@@ -615,7 +654,7 @@ This is an **illustrative lecture analysis** for both columns. Neither column is
 The weakness itself is not the risk; the inherent risk is the possible adverse outcome. The sources quantify neither its likelihood nor how any loss would be allocated, and no payout is established. The two stakeholders' costs differ in kind. A cardholder's time, stress and dispute effort are possible costs identified by analysis, not outcomes the paper measured. Whether a given residual risk is acceptable depends on whose costs are counted.
 
 <a id="d03-visa-lessons"></a>
-## 60. Likelihood can change over time, and a risk split between two owners can stay unresolved. (`d03-visa-lessons`)
+## 65. Likelihood can change over time, and a risk split between two owners can stay unresolved. (`d03-visa-lessons`)
 
 - **Likelihood can change.** As tools become cheaper and techniques better known, a risk accepted as unlikely needs periodic reassessment. The lead researcher told BBC (30 September 2021) that complex lab attacks can end up being used by criminals; that is a view, not a measurement.
 - **Mitigation was feasible**, as the Mastercard and Samsung Pay comparisons show.
@@ -625,7 +664,7 @@ The weakness itself is not the risk; the inherent risk is the possible adverse o
 The slide ends by introducing the vendor lifecycle.
 
 <a id="d03-vendor-lifecycle"></a>
-## 61. Vendor risk is treated across the relationship, from assessment to offboarding. (`d03-vendor-lifecycle`)
+## 66. Vendor risk is treated across the relationship, from assessment to offboarding. (`d03-vendor-lifecycle`)
 
 NIST SP 800-161r1-upd1 treats vendor risk across the whole relationship, shown as a loop:
 
@@ -637,7 +676,7 @@ NIST SP 800-161r1-upd1 treats vendor risk across the whole relationship, shown a
 Terms vary between organizations, and no clause, SLA value or audit frequency is a universal standard. NIST's federal acquisition duties are not general law.
 
 <a id="d03-vendor-transfer"></a>
-## 62. Contracts and insurance move cost to another party, not accountability. (`d03-vendor-transfer`)
+## 67. Contracts and insurance move cost to another party, not accountability. (`d03-vendor-transfer`)
 
 NIST SP 800-161r1-upd1 (Appendix A.1.1.1, p. 66) states that, regardless of who performs an outsourced service, "the acquirer is ultimately responsible and accountable for the risk to the enterprise's systems and data that result from the use of these services." NIST SP 800-39 (§3.3, p. 43) says that risk transfer, such as insurance, "reduces neither the likelihood of harmful events occurring nor the consequences in terms of harm," although it can shift responsibility or liability.
 
@@ -646,7 +685,7 @@ A contract can make a vendor pay for a failure, and insurance can cover some los
 **Lecture interpretation:** combining the outsourced-service statement with the transfer limit gives the rule that *transfer moves cost, not accountability*.
 
 <a id="d03-recap"></a>
-## 63. Managing risk means rating likelihood and impact and giving every response an owner. (`d03-recap`)
+## 68. Managing risk means rating likelihood and impact and giving every response an owner. (`d03-recap`)
 
 Three takeaways:
 
@@ -657,7 +696,7 @@ Three takeaways:
 **Next: secure system design**, which places controls on the boundaries identified here. **Revisited later: AI security**, which returns to the LLM application surfaces and the model supply chain.
 
 <a id="d03-end"></a>
-## 64. Thank you (`d03-end`)
+## 69. Thank you (`d03-end`)
 
 End of the lecture.
 

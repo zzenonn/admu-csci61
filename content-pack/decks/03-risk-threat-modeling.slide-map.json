@@ -802,6 +802,86 @@
    ]
   },
   {
+   "id": "d03-visa-mech-emv-basics",
+   "kind": "content",
+   "title": "The Application Cryptogram authenticates transaction data for the bank, and the reader cannot verify it.",
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-visa-mech-relay",
+   "kind": "content",
+   "title": "Replayed transport activation lets a locked iPhone join a relayed shop transaction.",
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-visa-mech-modifications",
+   "kind": "content",
+   "title": "Relayed qualifier edits enable transport mode and falsely claim on-device verification.",
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-visa-mech-checks",
+   "kind": "content",
+   "title": "Visa did not cross-check merchant or verification evidence, while Mastercard authenticated it.",
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
+   "id": "d03-visa-mech-fixes",
+   "kind": "content",
+   "title": "A Message Authentication Code (MAC) protects only fields that the verifier actually checks.",
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ]
+  },
+  {
    "id": "d03-visa-positions-fix",
    "kind": "content",
    "title": "As the researchers report, each company placed the fix with the other.",
@@ -996,18 +1076,7 @@
   "D03-source-disposition-map": "content-pack/decks/03-risk-threat-modeling.preservation.json",
   "D03-complete-companion": "notes/03_risk_and_threat_modeling.md (drafted after construction; anchors #<slide-id>)"
  },
- "not_in_run": [
-  {
-   "unit": "D03-VISA-mechanics",
-   "requirement_id": "D03-10",
-   "scenarios": [
-    "D03-10/S01",
-    "D03-10/S02"
-   ],
-   "status": "NOT_IN_RUN: separate mechanics pass",
-   "slides": []
-  }
- ],
+ "not_in_run": [],
  "figure_introductions": {
   "d03-risk-cycle": "d03-risk-goal",
   "d03-actor-path": "d03-actor-characteristics",
@@ -1029,6 +1098,8 @@
   "d03-controls-after": "d03-controls-before",
   "d03-visa-responses": "d03-visa-risk-likelihood",
   "d03-visa-stakeholders": "d03-visa-controls",
-  "d03-vendor-lifecycle": "d03-visa-lessons"
+  "d03-vendor-lifecycle": "d03-visa-lessons",
+  "d03-visa-mech-relay": "d03-visa-mech-emv-basics",
+  "d03-visa-mech-checks": "d03-visa-mech-modifications"
  }
 }

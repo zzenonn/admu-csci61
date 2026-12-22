@@ -1,6 +1,6 @@
 {
  "deck_title": "Risk and Threat Modeling",
- "scope_note": "D03-10: NOT_IN_RUN: separate mechanics pass",
+ "scope_note": "D03-10 mechanics inserted (R19): five slides between d03-visa-context-end and d03-visa-positions-fix.",
  "sources": [
   {
    "id": "BASE-03",
@@ -153,7 +153,7 @@
    "edition_date": "2022-05",
    "checked_date": "2026-12-21",
    "evidence": "source-verification-scoped.md EMV-01–EMV-11; primary/emv-disclosure-excerpt.txt (IV-E)",
-   "limits": "Nontechnical sections only; mechanics out of run (D03-10); post-paper status unverified."
+   "limits": "Case context from Sections I, IV-B, IV-C, IX; mechanics from II-A, II-B and IV (withholds the transit activation value); post-paper status unverified."
   },
   {
    "id": "VISA-BBC-2021",
@@ -2573,7 +2573,7 @@
    ],
    "visual_intent": "Prose lines; caption at 24px: “A.-I. Radu et al., ‘Practical EMV Relay Protection,’ IEEE S&P 2022, Sections I, IV-B.”",
    "diagram": null,
-   "speaker_notes": "The case applies the lecture’s vocabulary to a documented case. Express Transit is an Apple Pay feature that lets an iPhone pay at transport barriers without the owner unlocking it, so commuters pass quickly. That convenience removes a user-authentication step for transit. Researchers from the Universities of Birmingham and Surrey, publishing at the 2022 IEEE Symposium on Security and Privacy, reported that with a Visa card set up for Express Transit they could make large ordinary contactless payments, not only transit fares, from a locked iPhone. They report tests up to a large value and state that they used their own personal cards. These are published research observations, not a measurement of real-world fraud. How the payments were achieved is outside this lecture. Transition: the paper also rated severity and compared other combinations.",
+   "speaker_notes": "The case applies the lecture’s vocabulary to a documented case. Express Transit is an Apple Pay feature that lets an iPhone pay at transport barriers without the owner unlocking it, so commuters pass quickly. That convenience removes a user-authentication step for transit. Researchers from the Universities of Birmingham and Surrey, publishing at the 2022 IEEE Symposium on Security and Privacy, reported that with a Visa card set up for Express Transit they could make large ordinary contactless payments, not only transit fares, from a locked iPhone. They report tests up to £1,000 and state that they used their own personal cards (I, IV-B). These are published research observations, not a measurement of real-world fraud. The mechanics slides will distinguish phone-side activation, the relay, in-flight field changes and missing back-end checks rather than treating the result as a single lock-screen failure (IV-B, IV-D). Transition: the paper also rated severity and compared other combinations.",
    "sources": [
     "EMV-RP I, IV-B (EMV-01–EMV-03)"
    ],
@@ -2608,7 +2608,7 @@
    ],
    "visual_intent": "Prose lines; caption at 24px: “Radu et al., Sections I, IV-B, IV-C, IX.” Context section ends here.",
    "diagram": null,
-   "speaker_notes": "The paper scores the issue with the Common Vulnerability Scoring System, CVSS, version 3.1: a score of 7.1, rated High. CVSS rates the technical severity of a vulnerability from its characteristics. It is not an estimate of how often fraud would happen in the real world and is not by itself a measure of harm to any particular person; NIST likewise treats vulnerability severity as context-dependent. High technical severity and a low estimated likelihood can therefore both be true. The researchers also found that Mastercard cards on iPhone and Visa cards on Samsung Pay were not affected by the same ordinary-payment issue. Those comparisons establish that a mitigation was technically feasible for this issue; they do not show that those combinations are immune to every attack. Transition: the next slides record what each company said.",
+   "speaker_notes": "The paper scores the issue with the Common Vulnerability Scoring System, CVSS, version 3.1: a score of 7.1, rated High (IV-B). CVSS rates the technical severity of a vulnerability from its characteristics. It is not an estimate of how often fraud would happen in the real world and is not by itself a measure of harm to any particular person; NIST likewise treats vulnerability severity as context-dependent. High technical severity and a low estimated likelihood can therefore both be true. The researchers also found that Mastercard cards on iPhone and Visa cards on Samsung Pay were not affected by the same ordinary-payment issue (I, IV-B, IV-C, IX). Those comparisons establish that a mitigation was technically feasible for this issue; they do not show that those combinations are immune to every attack. Transition: the next five slides show how the attack worked.",
    "sources": [
     "EMV-RP I, IV-B, IV-C, IX (EMV-04, EMV-05)",
     "NIST-800-30 (R30-10)"
@@ -2628,6 +2628,307 @@
    ],
    "baseline_ids": [],
    "takeaway": "High technical severity is not a likelihood estimate, and a fix was feasible.",
+   "figure_introduced_by": null
+  },
+  {
+   "id": "d03-visa-mech-emv-basics",
+   "kind": "content",
+   "beat": "Case: mechanics",
+   "kicker": "Case: Apple Pay and Visa",
+   "title": "The Application Cryptogram authenticates transaction data for the bank, and the reader cannot verify it.",
+   "visible_text": [
+    "Application Cryptogram (AC): a Message Authentication Code (MAC) over transaction data",
+    "The card generates it under a session key derived from the card–bank key; the reader lacks that key, so the bank verifies it",
+    "Consumer Device Cardholder Verification Method (CDCVM): on-device checks above limits",
+    "Terminal Transaction Qualifiers (TTQ); Card Transaction Qualifiers (CTQ)",
+    "Issuer Application Data (IAD); Card Verification Results (CVR) within it"
+   ],
+   "visual_intent": "Prose lines with the cryptogram, verification and qualifier definitions grouped in three labelled bands. Caption at 24px: “Radu et al., Sections II-A and IV-D.”",
+   "diagram": null,
+   "speaker_notes": "Contactless Europay, Mastercard and Visa (EMV) protocols use an Application Cryptogram (AC). This is a Message Authentication Code (MAC) over transaction data. The card generates it under a session key derived from the key shared by card and bank. The reader lacks that key, so the bank, rather than the reader, verifies the AC (II-A). Contactless payments have per-transaction and/or cumulative limits. Exceeding a limit normally requires cardholder verification. On mobile devices, Consumer Device Cardholder Verification Method (CDCVM) can perform that verification on the device, for example with a fingerprint, allowing the reader to accept an amount above the normal contactless limit (II-A). Visa’s Terminal Transaction Qualifiers (TTQ) describe terminal online and cardholder-verification capabilities. Card Transaction Qualifiers (CTQ) include a signal that CDCVM was performed. Issuer Application Data (IAD) supports antifraud checks; its Card Verification Results (CVR) can show whether CDCVM occurred (II-A, IV-D). Transition: replayed transport activation and a relay put these fields under attacker control.",
+   "sources": [
+    "EMV-RP §II-A, §IV-D"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ],
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "baseline_ids": [],
+   "takeaway": "The Application Cryptogram is bank-verified; Visa’s qualifiers and issuer data carry mode and verification evidence.",
+   "figure_introduced_by": null
+  },
+  {
+   "id": "d03-visa-mech-relay",
+   "kind": "content",
+   "beat": "Case: mechanics",
+   "kicker": "Case: Apple Pay and Visa",
+   "title": "Replayed transport activation lets a locked iPhone join a relayed shop transaction.",
+   "visible_text": [
+    "Chain: locked iPhone → Proxmark → laptop relay → Android card emulator → shop reader",
+    "Solid = genuine message path; dashed = replayed, relayed or modified path"
+   ],
+   "visual_intent": "Horizontal five-node relay chain in the labelled left-to-right positions. Solid arrows are genuine local message paths; dashed arrows are replayed, relayed or modified paths. Every arrow carries a text label, with no colour-only encoding. Caption at 24px: “Radu et al., Sections IV-A–IV-B, Fig. 4; activation-byte value withheld.”",
+   "diagram": {
+    "type": "relay-chain",
+    "nodes": [
+     {
+      "id": "iphone",
+      "label": "Locked iPhone — Apple Pay with Visa",
+      "position": "far left"
+     },
+     {
+      "id": "proxmark",
+      "label": "Modified Proxmark — reader emulator",
+      "position": "left, beside the iPhone"
+     },
+     {
+      "id": "relay",
+      "label": "Laptop relay server — forwards and modifies payment messages",
+      "position": "centre"
+     },
+     {
+      "id": "android",
+      "label": "Android phone with CardEmulator — card emulator",
+      "position": "right, beside the shop reader"
+     },
+     {
+      "id": "reader",
+      "label": "Genuine shop reader",
+      "position": "far right"
+     }
+    ],
+    "edges": [
+     [
+      "proxmark",
+      "iphone",
+      "dashed — replayed static 15-byte activation bytes, then Wake-Up Type A; value withheld"
+     ],
+     [
+      "iphone",
+      "proxmark",
+      "solid — genuine phone-side message path after activation"
+     ],
+     [
+      "proxmark",
+      "relay",
+      "dashed — relayed or modified payment messages over USB"
+     ],
+     [
+      "relay",
+      "android",
+      "dashed — relayed or modified payment messages over cellular or WiFi"
+     ],
+     [
+      "android",
+      "reader",
+      "solid — genuine reader-side message path with the emulated card"
+     ]
+    ]
+   },
+   "speaker_notes": "Express Transit lets Apple Pay operate at transport gates without the phone being unlocked. The researchers observed Transport for London readers sending a static fifteen-byte sequence before the ISO 14443 Wake-Up Type A command. Replaying that sequence let a locked iPhone begin Visa or Mastercard transactions without a PIN, Face ID or Touch ID, although activation alone did not complete a payment. The paper deliberately withholds the sequence’s value (IV, IV-A, IV-B). Beside the victim’s phone, a modified Proxmark emulates a reader and sends the activation sequence. At the genuine shop reader, an Android phone running CardEmulator emulates the card. A laptop relay server forwards payment messages between the two sides and can alter them in flight. The initial activation involves only the iPhone and Proxmark; relaying begins afterwards (IV-B). On the diagram, solid lines mark genuine local message paths, while dashed lines mark the replay and the relayed or modified exchange. Transition: the relay then changes terminal qualifiers and cardholder-verification signals in flight.",
+   "sources": [
+    "EMV-RP §IV, §IV-A, §IV-B"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ],
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "baseline_ids": [],
+   "takeaway": "Replay activates the phone locally; two emulators and a laptop then relay and modify the payment.",
+   "figure_introduced_by": null
+  },
+  {
+   "id": "d03-visa-mech-modifications",
+   "kind": "content",
+   "beat": "Case: mechanics",
+   "kicker": "Case: Apple Pay and Visa",
+   "title": "Relayed qualifier edits enable transport mode and falsely claim on-device verification.",
+   "visible_text": [
+    "Terminal Transaction Qualifiers (TTQ): set byte 1 bit 1 and byte 1 bit 6",
+    "These flags satisfy the iPhone’s transport-mode conditions",
+    "iPhone uses Dynamic Data Authentication; the shop reader ignores unexpected signed data",
+    "Consumer Device Cardholder Verification Method (CDCVM): falsely marked “performed”",
+    "Card Transaction Qualifiers (CTQ): change both 9F6C and 9F69 copies; £1,000 tested"
+   ],
+   "visual_intent": "Two labelled modification panels: terminal qualifiers first, then the two card-qualifier copies used above the limit. The bit positions appear only for the two TTQ flags. Caption at 24px: “Radu et al., Sections IV-B and IV-F.”",
+   "diagram": null,
+   "speaker_notes": "The first modification is in the reader’s Get Processing Options message. In the Terminal Transaction Qualifiers, the relay sets byte 1 bit 1, supporting offline data authentication for online authorizations, and byte 1 bit 6, supporting Europay, Mastercard and Visa (EMV) mode. These settings satisfy the iPhone’s conditions for continuing in transport mode. The phone consequently uses Dynamic Data Authentication while the online shop reader uses EMV mode. The reader does not expect the phone’s Signed Dynamic Application Data and, if it receives that value, simply ignores it (IV-B). This suffices below the contactless limit. Above the limit, the relay also sets the ‘CDCVM performed’ signal in both copies of the Card Transaction Qualifiers: the processing-options response under tag 9F6C and the Card Authentication Related Data record under tag 9F69. Both copies must be changed. The reader therefore believes on-device verification occurred; successful tests reached £1,000 without user authorisation (IV-B, IV-F). No bit position for that signal is stated here because the paper is inconsistent. Transition: Visa’s remaining checks did not connect these changes to merchant or verification evidence.",
+   "sources": [
+    "EMV-RP §IV-B, §IV-F"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ],
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "baseline_ids": [],
+   "takeaway": "Two TTQ flags continue transport mode; two CTQ copies falsely assert CDCVM for over-limit payments.",
+   "figure_introduced_by": null
+  },
+  {
+   "id": "d03-visa-mech-checks",
+   "kind": "content",
+   "beat": "Case: mechanics",
+   "kicker": "Case: Apple Pay and Visa",
+   "title": "Visa did not cross-check merchant or verification evidence, while Mastercard authenticated it.",
+   "visible_text": [
+    "Left: Visa fields and missing checks; right: Mastercard fields, checks and outcomes",
+    "Solid = genuine message path; dashed = relayed/modified path; all check labels are textual"
+   ],
+   "visual_intent": "Two-column field-and-check diagram with Visa on the left and Mastercard on the right. Rows explicitly say missing check, detected, fails or residual relay. Solid arrows are genuine message paths and dashed arrows are relayed or modified paths; no colour-only meaning. Caption at 24px: “Radu et al., Sections II-A–II-B, IV-B, IV-D and IV-G.”",
+   "diagram": {
+    "type": "field-and-check",
+    "nodes": [
+     {
+      "id": "visa-mcc-path",
+      "label": "Visa — Merchant Category Code (MCC): reader → bank securely; not sent to card",
+      "position": "left column, row 1"
+     },
+     {
+      "id": "visa-ttq",
+      "label": "Terminal Transaction Qualifiers (TTQ): Visa did not authenticate this relay modification",
+      "position": "left column, row 2"
+     },
+     {
+      "id": "visa-ac-ttq",
+      "label": "Application Cryptogram (AC) coverage of TTQ: unresolved in the paper (II-B text vs Fig. 2)",
+      "position": "left column, row 2 annotation"
+     },
+     {
+      "id": "visa-iad",
+      "label": "Issuer Application Data (IAD) transport/non-transport format: no back-end MCC cross-check",
+      "position": "left column, row 3"
+     },
+     {
+      "id": "visa-cvr",
+      "label": "Card Verification Results (CVR) bytes in IAD: covered by AC, but not checked by Visa",
+      "position": "left column, row 4"
+     },
+     {
+      "id": "mc-mcc",
+      "label": "Mastercard — MCC in Signed Dynamic Application Data (SDAD): shop-to-transit change detected",
+      "position": "right column, row 1"
+     },
+     {
+      "id": "mc-cdcvm",
+      "label": "Consumer Device Cardholder Verification Method (CDCVM): IAD within the AC is checked",
+      "position": "right column, row 2"
+     },
+     {
+      "id": "mc-high",
+      "label": "High-value payment without CDCVM: fails",
+      "position": "right column, row 3"
+     },
+     {
+      "id": "mc-residual",
+      "label": "Locked-phone relay: possible only to another reader with a transit MCC",
+      "position": "right column, row 4"
+     }
+    ],
+    "edges": [
+     [
+      "visa-mcc-path",
+      "visa-iad",
+      "solid — genuine reader-to-bank MCC path; target labels the missing IAD-format cross-check"
+     ],
+     [
+      "visa-ttq",
+      "visa-ac-ttq",
+      "dashed — relayed/modified TTQ; annotation records unresolved AC coverage"
+     ],
+     [
+      "visa-iad",
+      "visa-cvr",
+      "solid — genuine IAD-to-bank path; CVR is AC-covered but unchecked"
+     ],
+     [
+      "mc-mcc",
+      "mc-high",
+      "dashed — attempted relayed/modified shop-to-transit MCC; detected and rejected"
+     ],
+     [
+      "mc-cdcvm",
+      "mc-high",
+      "solid — genuine IAD/AC verification path; non-CDCVM high-value payment fails"
+     ],
+     [
+      "mc-high",
+      "mc-residual",
+      "text annotation — remaining locked-phone relay outcome"
+     ]
+    ]
+   },
+   "speaker_notes": "For Visa, the Merchant Category Code, or MCC, is not sent to the card. The reader sends it securely to the bank and payment network. Visa’s back end did not cross-check that code against the transport or non-transport format in the Issuer Application Data, and Visa did not authenticate the Terminal Transaction Qualifiers against this modification (II-A, IV-B, IV-G). The Card Verification Results bytes in that issuer data can reveal whether Consumer Device Cardholder Verification Method occurred. Visa confirmed that these bytes are covered by the Application Cryptogram, but stated that it did not check them (IV-D). Whether the Visa cryptogram covers the TTQ is unresolved in the paper: the prose and Figure 2 support different readings, so the diagram does not settle it (II-A, II-B). Mastercard includes the MCC in Signed Dynamic Application Data and checks the IAD within the Application Cryptogram. A shop-to-transit MCC change is detected, high-value payments without device verification fail, and locked-phone relays remain possible only to other transit readers (IV-B, IV-D, IV-G). Transition: formal verification identifies fixes that stop the Apple attack and the relay that remains.",
+   "sources": [
+    "EMV-RP §II-A Fig. 2, §II-B, §IV-B, §IV-D, §IV-G"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ],
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "baseline_ids": [],
+   "takeaway": "Visa had usable evidence but omitted back-end checks; Mastercard authenticated the merchant code and checked CDCVM evidence.",
+   "figure_introduced_by": null
+  },
+  {
+   "id": "d03-visa-mech-fixes",
+   "kind": "content",
+   "beat": "Case: mechanics",
+   "kicker": "Case: Apple Pay and Visa",
+   "title": "A Message Authentication Code (MAC) protects only fields that the verifier actually checks.",
+   "visible_text": [
+    "Tamarin: bank Card Verification Results (CVR) checking stops the Apple attack",
+    "Also verified: Merchant Category Code (MCC) / Issuer Application Data (IAD) format checks",
+    "Samsung-style transport allows only zero-value payments without authentication",
+    "Relaying between transport terminals sharing an MCC remains possible",
+    "A MAC protects only the fields it covers, and only if the verifier checks them."
+   ],
+   "visual_intent": "Three labelled verified-result rows for CVR checking, MCC/IAD-format cross-checking and Samsung’s zero-value restriction, followed by a separate residual-relay row and a plain-text lesson footer. Caption at 24px: “Radu et al., Sections II-B, IV-C, IV-D and IV-G.”",
+   "diagram": null,
+   "speaker_notes": "The authors modelled mobile Visa payments in the Tamarin prover and checked the countermeasures discussed with the companies. Their verification shows that either of two bank-side changes stops the Apple attack: checking the Card Verification Results, or cross-checking the Merchant Category Code against the transport or non-transport format in the Issuer Application Data. These are alternatives, not a requirement to deploy both (IV-G). The same analysis shows that Samsung-style transport behaviour avoids the mode-abusing payment attack: without authentication in transport mode, only zero-value payments are allowed. This does not make relaying impossible. A transaction can still be relayed between transport terminals that share the same Merchant Category Code (IV-C, IV-G). The lesson follows from the protocol and the missing checks. A Message Authentication Code protects only the fields it covers, and only if the verifier checks them. Coverage without verification leaves a usable gap (II-B, IV-D). Transition: the researchers report that Apple and Visa each placed responsibility for a fix with the other (IV-E).",
+   "sources": [
+    "EMV-RP §II-B, §IV-C, §IV-D, §IV-E, §IV-G"
+   ],
+   "requirement_ids": [
+    "D03-10",
+    "DD-01",
+    "DD-02",
+    "DD-09",
+    "CA-03",
+    "CA-04"
+   ],
+   "units": [
+    "D03-VISA-mechanics"
+   ],
+   "baseline_ids": [],
+   "takeaway": "A MAC protects only the fields it covers, and only if the verifier checks them.",
    "figure_introduced_by": null
   },
   {
@@ -3102,5 +3403,5 @@
    "figure_introduced_by": null
   }
  ],
- "slide_count_reason": "64 slides, the top of the 58–64 scoped range (estimate 61). The extra three come from readable splits: the NIST 13-field template in two tables, the control table in two halves, the LLM surface terms/figure/table as three slides, and a separate slide on reading ordinal matrices. Merges offset them: p02 into the cover, p14–p16 into one table, p27 into p28, p31 with p32, p45 with p46."
+ "slide_count_reason": "69 slides: the earlier 64 plus five Apple Pay/Visa attack-mechanics slides (D03-10, R19), outside the earlier 58–64 range by the course author's decision. The extra three come from readable splits: the NIST 13-field template in two tables, the control table in two halves, the LLM surface terms/figure/table as three slides, and a separate slide on reading ordinal matrices. Merges offset them: p02 into the cover, p14–p16 into one table, p27 into p28, p31 with p32, p45 with p46."
 }

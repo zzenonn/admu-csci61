@@ -3,7 +3,7 @@
  "baseline": "BASE-03 (47 slides, integrated baseline a747b8a2)",
  "companion": "notes/03_risk_and_threat_modeling.md (anchors #<slide-id>)",
  "image_note": "Each content slide’s export lists embedded images; at least one per slide is likely the footer logo, retained only through the native theme footer. Images other than the six figure slides in baseline-figures.jpg were not viewed; they are treated as decorative and not reused.",
- "not_in_run": "D03-10 / D03-VISA-mechanics: NOT_IN_RUN: separate mechanics pass",
+ "not_in_run": "none: D03-10 / D03-VISA-mechanics is in the deck (R19)",
  "items": [
   {
    "baseline_id": "p01",
@@ -1947,7 +1947,7 @@
       "notes/03_risk_and_threat_modeling.md#d03-vendor-transfer"
      ],
      "disposition": "add",
-     "reason": "D03-10 mechanics NOT_IN_RUN: separate mechanics pass.",
+     "reason": "D03-10 mechanics added after the case context (R19): d03-visa-mech-emv-basics to d03-visa-mech-fixes.",
      "source_support": "EMV-RP; VISA-BBC-2021; NIST-CSCRM; NIST-RISK",
      "authority": "R06, R11, R12, R13; D03-06, D03-07, D03-09"
     },
