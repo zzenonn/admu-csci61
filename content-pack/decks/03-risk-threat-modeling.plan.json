@@ -2793,7 +2793,7 @@
    "title": "Visa did not cross-check merchant or verification evidence, while Mastercard authenticated it.",
    "visible_text": [
     "Left: Visa fields and missing checks; right: Mastercard fields, checks and outcomes",
-    "Solid = genuine message path; dashed = relayed/modified path; all check labels are textual"
+    "Each box: the field and whether the scheme checks it."
    ],
    "visual_intent": "Two-column field-and-check diagram with Visa on the left and Mastercard on the right. Rows explicitly say missing check, detected, fails or residual relay. Solid arrows are genuine message paths and dashed arrows are relayed or modified paths; no colour-only meaning. Caption at 24px: “Radu et al., Sections II-A–II-B, IV-B, IV-D and IV-G.”",
    "diagram": {
