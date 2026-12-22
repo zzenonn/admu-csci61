@@ -116,7 +116,6 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04;
 - Divestitures: part of the organization leaves
 - Reorganizations: structure and reporting lines change
 - Labor disruptions: staffing is interrupted
-- Next diagram: each change paired with its security work
 
 Visual: Four term rows; introduces the next slide's change-to-effect diagram. Layout: `title-term-rows`. Figure: False.
 
@@ -191,7 +190,6 @@ Sources: NIST-CSF; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p10; uni
 - Consulted: gives input, when needed
 - Informed: told of the outcome, when needed
 - One party can be both Responsible and Accountable
-- Next diagram: RACI applied to writing a policy
 
 Visual: Four term rows with the letter R, A, C, I in a native square; introduces the worked example. Layout: `title-term-rows`. Figure: False.
 
@@ -224,7 +222,6 @@ Sources: SP800-12R1; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p11; u
 - CFO: Chief Financial Officer
 - HR: Human Resources · Ops: Operations
 - IT: Information Technology
-- Next diagram: example chart with four business units, shared IT and Information Security reporting to the CEO
 
 Visual: Text slide. Layout: `title-term-rows`. Figure: False.
 
@@ -257,7 +254,6 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04;
 - Information owner: accountable for a set of information
 - System owner: accountable for a system that holds it
 - Data processor: handles data on an owner's behalf
-- Next diagram: owner tags added to the same example chart
 
 Visual: Four term rows. Layout: `title-term-rows`. Figure: False.
 
@@ -273,7 +269,6 @@ Sources: SP800-12R1; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p13, p
 - Illustrative example on the same chart
 - CFO: information owner for Finance information
 - Head of Sales: information owner for Sales information
-- Next: a system owner for the shared IT systems
 
 Visual: Same native org chart (four units, shared IT beneath, Information Security side box reporting to CEO); 'Info owner (CFO)' tag on Finance and 'Info owner' tag on Sales; text labels, not colour, mark owners. Layout: `diagram-org-chart`. Figure: True.
 
@@ -363,7 +358,6 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04;
 - Gap analysis: compare current practice with the framework
 - Security roadmap: plan work to close the gaps
 - Marketing: show customers a recognized basis
-- Next diagram: the gap analysis flow
 
 Visual: Three term rows; introduces gap-analysis flow. Layout: `title-term-rows`. Figure: False.
 
@@ -411,7 +405,6 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04;
 - ISO: International Organization for Standardization
 - IEC: International Electrotechnical Commission
 - ISMS: information security management system
-- Next: five framework families, starting with ISO/IEC
 
 Visual: Text slide. Layout: `title-term-rows`. Figure: False.
 
@@ -429,7 +422,6 @@ Sources: ISO-27001, ISO-27002, ISO-AIMS; requirements: DD-01, DD-02, DD-03, D02-
 - NIST: National Institute of Standards and Technology (US)
 - COBIT: a framework for governing enterprise IT
 - OWASP: Open Worldwide Application Security Project
-- Next table: five ISO/IEC 27000 standards
 
 Visual: Five labelled native tiles; each detailed on the following slides. Layout: `title-tiles`. Figure: False.
 
@@ -508,7 +500,6 @@ Sources: OWASP-ASVS, OWASP-MASVS, OWASP-MOBILE; requirements: DD-01, DD-02, DD-0
 - Voluntary framework: guidance an organization may adopt
 - Management-system standard: requirements for running a programme
 - Law: binding rules within a defined jurisdiction and scope
-- Next table: one AI example of each type
 
 Visual: Three term rows; introduces the comparison table on the next slide. Layout: `title-term-rows`. Figure: False.
 
@@ -658,7 +649,6 @@ Sources: SP800-12R1; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p33; u
 - Acceptable-use policy: which uses of a resource are allowed
 - AI tools can receive data typed into them
 - Boundaries may sit in a dedicated policy or an existing one
-- Next card: an illustrative AI acceptable-use policy
 
 Visual: Text slide. Layout: `title-term-rows`. Figure: False.
 
@@ -676,7 +666,6 @@ Sources: SP800-12R1; requirements: DD-01, DD-03, D02-02, D02-04; baseline: —; 
 - Scope: all staff and contractors using AI tools
 - Permitted: approved tools; public data or approved non-sensitive internal data
 - Escalation owner: information security manager approves data, receives reports
-- Next: this policy carried into a standard and a procedure
 
 Visual: Native policy card with four labelled fields; header 'Illustrative policy'. Layout: `policy-card`. Figure: True.
 
@@ -693,7 +682,6 @@ Sources: — (course teaching model); requirements: DD-01, DD-02, DD-03, D02-04,
 - Policy: only public or approved non-sensitive data enters approved AI tools
 - Standard: only tools on the approved AI list may be used
 - Procedure: the steps for requesting approval of a new tool
-- Next: all document types in one illustrative model
 
 Visual: Native three-level stack: Policy → Standard → Procedure, solid arrows labelled 'implemented by'. Layout: `diagram-stack`. Figure: True.
 
@@ -725,10 +713,9 @@ Sources: NIST-CSF; requirements: DD-01, DD-02, DD-03, D02-04; baseline: p34; uni
 - Governance aligns security with business strategy through oversight
 - Roles and RACI make every security task someone's job
 - Frameworks, standards, laws and policies serve different purposes
-- Next: risk and threat modeling
 - Revisited later: AI policy in 06
 
-Visual: Three takeaways, then the Next line and the revisit line in separate rows. Layout: `recap`. Figure: False.
+Visual: Three takeaways, then the revisit line in a separate row. Layout: `recap`. Figure: False.
 
 Notes: This module covered governance, accountability, security frameworks and the alignment of the information security programme with business goals, mission, strategy and objectives. Three takeaways: governance aligns security with business strategy through oversight and accountability; roles and RACI make every security task someone's job; and frameworks, management-system standards, laws and internal policies serve different governance roles. Next: risk and threat modeling turns these organizational priorities into risk questions. AI policy is revisited in deck 06.
 

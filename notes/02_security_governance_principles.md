@@ -525,8 +525,6 @@ The three takeaways on the slide:
 2. Roles and RACI make every security task someone's job.
 3. Frameworks, standards, laws and policies serve different purposes.
 
-Next: risk and threat modeling
-
 Revisited later: AI policy in 06
 
 **Takeaway.** Governance, roles, frameworks and documents together align security with the business.

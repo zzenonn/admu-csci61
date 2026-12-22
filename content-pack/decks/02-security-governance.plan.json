@@ -419,8 +419,7 @@
     "Acquisitions: another organization joins",
     "Divestitures: part of the organization leaves",
     "Reorganizations: structure and reporting lines change",
-    "Labor disruptions: staffing is interrupted",
-    "Next diagram: each change paired with its security work"
+    "Labor disruptions: staffing is interrupted"
    ],
    "visual_intent": "Four term rows; introduces the next slide's change-to-effect diagram.",
    "layout_hint": "title-term-rows",
@@ -594,8 +593,7 @@
     "Accountable: answers for the result (one per task)",
     "Consulted: gives input, when needed",
     "Informed: told of the outcome, when needed",
-    "One party can be both Responsible and Accountable",
-    "Next diagram: RACI applied to writing a policy"
+    "One party can be both Responsible and Accountable"
    ],
    "visual_intent": "Four term rows with the letter R, A, C, I in a native square; introduces the worked example.",
    "layout_hint": "title-term-rows",
@@ -710,8 +708,7 @@
     "CEO: Chief Executive Officer",
     "CFO: Chief Financial Officer",
     "HR: Human Resources · Ops: Operations",
-    "IT: Information Technology",
-    "Next diagram: example chart with four business units, shared IT and Information Security reporting to the CEO"
+    "IT: Information Technology"
    ],
    "speaker_notes": "An organizational chart shows who reports to whom. The next diagrams use a few common abbreviations. The chief executive officer, or CEO, is the highest-level executive; NIST describes the CEO as 'the highest-level senior official or executive in an organization with the overall responsibility to provide information security protections commensurate with the risk' [SP800-12R1 §3.2]. The chief financial officer, or CFO, leads finance. HR is human resources, Ops is operations, and IT is information technology. Transition: the next diagram is an illustrative chart: four business units under the CEO, a shared IT platform beneath them, and Information Security as a separate unit reporting to the CEO and coordinating with IT.",
    "order": 15
@@ -796,8 +793,7 @@
     "Senior management: overall accountability",
     "Information owner: accountable for a set of information",
     "System owner: accountable for a system that holds it",
-    "Data processor: handles data on an owner's behalf",
-    "Next diagram: owner tags added to the same example chart"
+    "Data processor: handles data on an owner's behalf"
    ],
    "visual_intent": "Four term rows.",
    "layout_hint": "title-term-rows",
@@ -831,8 +827,7 @@
    "visible_text": [
     "Illustrative example on the same chart",
     "CFO: information owner for Finance information",
-    "Head of Sales: information owner for Sales information",
-    "Next: a system owner for the shared IT systems"
+    "Head of Sales: information owner for Sales information"
    ],
    "visual_intent": "Same native org chart (four units, shared IT beneath, Information Security side box reporting to CEO); 'Info owner (CFO)' tag on Finance and 'Info owner' tag on Sales; text labels, not colour, mark owners.",
    "layout_hint": "diagram-org-chart",
@@ -1064,8 +1059,7 @@
    "visible_text": [
     "Gap analysis: compare current practice with the framework",
     "Security roadmap: plan work to close the gaps",
-    "Marketing: show customers a recognized basis",
-    "Next diagram: the gap analysis flow"
+    "Marketing: show customers a recognized basis"
    ],
    "visual_intent": "Three term rows; introduces gap-analysis flow.",
    "layout_hint": "title-term-rows",
@@ -1214,8 +1208,7 @@
    "visible_text": [
     "ISO: International Organization for Standardization",
     "IEC: International Electrotechnical Commission",
-    "ISMS: information security management system",
-    "Next: five framework families, starting with ISO/IEC"
+    "ISMS: information security management system"
    ],
    "speaker_notes": "ISO is the International Organization for Standardization and IEC is the International Electrotechnical Commission; they publish joint standards under the ISO/IEC label. An information security management system, or ISMS, is the set of policies, roles and processes an organization uses to manage security on an ongoing basis. ISO/IEC 27001:2022 'specifies the requirements for establishing, implementing, maintaining and continually improving an information security management system' [ISO-27001], and ISO/IEC 27002:2022 provides controls 'designed to be used by organizations … within the context of an information security management system (ISMS) based on ISO/IEC 27001' [ISO-27002]. The 27000 family therefore centres on the ISMS idea. By analogy, ISO/IEC 42001:2023 later in this part specifies requirements for an AI management system [ISO-AIMS]. Transition: the next slide lists five framework families, beginning with the ISO/IEC 27000 family.",
    "order": 27
@@ -1230,8 +1223,7 @@
     "PCI DSS: Payment Card Industry Data Security Standard",
     "NIST: National Institute of Standards and Technology (US)",
     "COBIT: a framework for governing enterprise IT",
-    "OWASP: Open Worldwide Application Security Project",
-    "Next table: five ISO/IEC 27000 standards"
+    "OWASP: Open Worldwide Application Security Project"
    ],
    "visual_intent": "Five labelled native tiles; each detailed on the following slides.",
    "layout_hint": "title-tiles",
@@ -1444,8 +1436,7 @@
     "AI: artificial intelligence",
     "Voluntary framework: guidance an organization may adopt",
     "Management-system standard: requirements for running a programme",
-    "Law: binding rules within a defined jurisdiction and scope",
-    "Next table: one AI example of each type"
+    "Law: binding rules within a defined jurisdiction and scope"
    ],
    "visual_intent": "Three term rows; introduces the comparison table on the next slide.",
    "layout_hint": "title-term-rows",
@@ -1813,8 +1804,7 @@
    "visible_text": [
     "Acceptable-use policy: which uses of a resource are allowed",
     "AI tools can receive data typed into them",
-    "Boundaries may sit in a dedicated policy or an existing one",
-    "Next card: an illustrative AI acceptable-use policy"
+    "Boundaries may sit in a dedicated policy or an existing one"
    ],
    "speaker_notes": "An acceptable-use policy states which uses of an organizational resource are allowed. AI tools, such as chat assistants that generate text or code, are a new technology of the kind the alignment principle covered: security supports their use rather than resisting it. Data typed into such a tool may leave the organization's control, so the policy's central question is which data may be used. NIST notes that 'new technologies and the discovery of new threats often require the creation of an issue-specific policy' [SP800-12R1 §5.3.1]. An organization may set these boundaries in a dedicated policy or within an existing acceptable-use policy. Transition: the next card shows an illustrative AI acceptable-use policy with four fields.",
    "order": 43
@@ -1829,8 +1819,7 @@
     "Purpose: use AI tools without exposing protected data",
     "Scope: all staff and contractors using AI tools",
     "Permitted: approved tools; public data or approved non-sensitive internal data",
-    "Escalation owner: information security manager approves data, receives reports",
-    "Next: this policy carried into a standard and a procedure"
+    "Escalation owner: information security manager approves data, receives reports"
    ],
    "visual_intent": "Native policy card with four labelled fields; header 'Illustrative policy'.",
    "layout_hint": "policy-card",
@@ -1891,8 +1880,7 @@
     "Illustrative",
     "Policy: only public or approved non-sensitive data enters approved AI tools",
     "Standard: only tools on the approved AI list may be used",
-    "Procedure: the steps for requesting approval of a new tool",
-    "Next: all document types in one illustrative model"
+    "Procedure: the steps for requesting approval of a new tool"
    ],
    "visual_intent": "Native three-level stack: Policy → Standard → Procedure, solid arrows labelled 'implemented by'.",
    "layout_hint": "diagram-stack",
@@ -2027,10 +2015,9 @@
     "Governance aligns security with business strategy through oversight",
     "Roles and RACI make every security task someone's job",
     "Frameworks, standards, laws and policies serve different purposes",
-    "Next: risk and threat modeling",
     "Revisited later: AI policy in 06"
    ],
-   "visual_intent": "Three takeaways, then the Next line and the revisit line in separate rows.",
+   "visual_intent": "Three takeaways, then the revisit line in a separate row.",
    "layout_hint": "recap",
    "speaker_notes": "This module covered governance, accountability, security frameworks and the alignment of the information security programme with business goals, mission, strategy and objectives. Three takeaways: governance aligns security with business strategy through oversight and accountability; roles and RACI make every security task someone's job; and frameworks, management-system standards, laws and internal policies serve different governance roles. Next: risk and threat modeling turns these organizational priorities into risk questions. AI policy is revisited in deck 06.",
    "source_ids": [],
