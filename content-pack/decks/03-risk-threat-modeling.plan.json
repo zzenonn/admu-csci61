@@ -2756,7 +2756,7 @@
    "kind": "content",
    "beat": "Case: mechanics",
    "kicker": "Case: Apple Pay and Visa",
-   "title": "Relayed qualifier edits enable transport mode and falsely claim on-device verification.",
+   "title": "Relayed qualifier edits let the iPhone continue its transport-mode transaction and falsely claim on-device verification.",
    "visible_text": [
     "Terminal Transaction Qualifiers (TTQ): set byte 1 bit 1 and byte 1 bit 6",
     "These flags satisfy the iPhone’s transport-mode conditions",
@@ -2764,11 +2764,11 @@
     "Consumer Device Cardholder Verification Method (CDCVM): falsely marked “performed”",
     "Card Transaction Qualifiers (CTQ): change both 9F6C and 9F69 copies; £1,000 tested"
    ],
-   "visual_intent": "Two labelled modification panels: terminal qualifiers first, then the two card-qualifier copies used above the limit. The bit positions appear only for the two TTQ flags. Caption at 24px: “Radu et al., Sections IV-B and IV-F.”",
+   "visual_intent": "Two labelled modification panels: terminal qualifiers first, then the two card-qualifier copies used above the limit. The bit positions appear only for the two TTQ flags. Caption at 24px: “Radu et al., Sections II-A, IV-B and IV-F.”",
    "diagram": null,
    "speaker_notes": "The first modification is in the reader’s Get Processing Options message. In the Terminal Transaction Qualifiers, the relay sets byte 1 bit 1, supporting offline data authentication for online authorizations, and byte 1 bit 6, supporting Europay, Mastercard and Visa (EMV) mode. These settings satisfy the iPhone’s conditions for continuing in transport mode. The phone consequently uses Dynamic Data Authentication while the online shop reader uses EMV mode. The reader does not expect the phone’s Signed Dynamic Application Data and, if it receives that value, simply ignores it (IV-B). This suffices below the contactless limit. Above the limit, the relay also sets the ‘CDCVM performed’ signal in both copies of the Card Transaction Qualifiers: the processing-options response under tag 9F6C and the Card Authentication Related Data record under tag 9F69. Both copies must be changed. The reader therefore believes on-device verification occurred; successful tests reached £1,000 without user authorisation (IV-B, IV-F). No bit position for that signal is stated here because the paper is inconsistent. Transition: Visa’s remaining checks did not connect these changes to merchant or verification evidence.",
    "sources": [
-    "EMV-RP §IV-B, §IV-F"
+    "EMV-RP §II-A, §IV-B, §IV-F"
    ],
    "requirement_ids": [
     "D03-10",

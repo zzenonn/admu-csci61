@@ -836,7 +836,7 @@
   {
    "id": "d03-visa-mech-modifications",
    "kind": "content",
-   "title": "Relayed qualifier edits enable transport mode and falsely claim on-device verification.",
+   "title": "Relayed qualifier edits let the iPhone continue its transport-mode transaction and falsely claim on-device verification.",
    "units": [
     "D03-VISA-mechanics"
    ],
