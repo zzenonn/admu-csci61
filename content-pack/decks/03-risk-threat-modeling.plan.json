@@ -2756,7 +2756,7 @@
    "kind": "content",
    "beat": "Case: mechanics",
    "kicker": "Case: Apple Pay and Visa",
-   "title": "Relayed qualifier edits let the iPhone continue its transport-mode transaction and falsely claim on-device verification.",
+   "title": "Relayed qualifier edits keep transport mode on and falsely claim on-device verification.",
    "visible_text": [
     "Terminal Transaction Qualifiers (TTQ): set byte 1 bit 1 and byte 1 bit 6",
     "These flags satisfy the iPhone’s transport-mode conditions",

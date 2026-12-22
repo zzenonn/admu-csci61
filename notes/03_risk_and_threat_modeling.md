@@ -572,7 +572,7 @@ Transport for London readers emitted a static fifteen-byte sequence before the I
 Beside the iPhone, a modified Proxmark emulated a reader and sent the activation sequence. At the genuine shop reader, an Android phone running CardEmulator emulated the card. A laptop relay server forwarded messages between the two sides and could modify them in flight. The initial activation involved only the iPhone and Proxmark; relaying followed (IV-B).
 
 <a id="d03-visa-mech-modifications"></a>
-## 56. Relayed qualifier edits let the iPhone continue its transport-mode transaction and falsely claim on-device verification. (`d03-visa-mech-modifications`)
+## 56. Relayed qualifier edits keep transport mode on and falsely claim on-device verification. (`d03-visa-mech-modifications`)
 
 In the reader’s Get Processing Options message, the relay set **Terminal Transaction Qualifiers (TTQ)** byte 1 bit 1, ‘Offline Data Authentication (ODA) for Online Authorizations supported’, and byte 1 bit 6, ‘EMV mode supported’. These flags satisfied the iPhone’s transport-mode conditions. The phone consequently used Dynamic Data Authentication while the online shop reader used EMV mode and ignored the unexpected Signed Dynamic Application Data (IV-B).
 
