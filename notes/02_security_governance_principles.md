@@ -245,7 +245,7 @@ Part three explains what frameworks offer, how they drive gap analysis and roadm
 
 *Framework value*
 
-A security control framework is a structured set of controls or practices for running a security programme. A suitable framework offers three potential benefits. It is authoritative because recognized bodies write it, so leadership and outside parties accept it. It is auditable because practice can be checked against a written reference. A broad framework is holistic because it covers the whole programme, which makes gaps harder to miss. These benefits depend on scope: narrow guidance, such as a list of web application risks, covers only its own topic and is not a whole-programme framework. Those benefits explain why organizations use frameworks.
+A security control framework is a structured set of controls or practices for running a security programme. A suitable framework offers three potential benefits. Recognized authorship can support acceptance by leadership and outside parties. It is auditable because practice can be checked against a written reference. A broad framework is holistic because it covers the whole programme, which makes gaps harder to miss. These benefits depend on scope: narrow guidance, such as a list of web application risks, covers only its own topic and is not a whole-programme framework. Those benefits explain why organizations use frameworks.
 
 **Takeaway.** Suitable frameworks give a recognized, checkable reference whose coverage depends on scope.
 
