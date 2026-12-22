@@ -33,7 +33,7 @@ NIST SP 800-39 (March 2011, §2.1) describes the same four components as frame, 
 
 Four definitions carry the rest of the lecture. NIST SP 800-30 Rev. 1 (September 2012) defines a **threat** as any circumstance or event with the potential to adversely affect operations, assets or individuals, and a **vulnerability** as a weakness in a system, procedure, internal control or implementation that a threat source could exploit. An **asset** is something of value to its owner. **Risk** is the combination of how likely an adverse event is and how severe its impact would be; NIST describes it as typically a function of the degree of harm and the likelihood of harm.
 
-Risk is therefore not probability alone. A frequent event with trivial impact and a rare event with severe impact can both deserve attention. All three inputs are needed: without an asset nothing is harmed, without a threat nothing acts, and without a vulnerability the threat has no way in.
+Risk is therefore not probability alone. A frequent event with trivial impact and a rare event with severe impact can both deserve attention. For adversarial exploitation all three are needed: without an asset nothing is harmed, without a threat source nothing acts, and without a vulnerability there is no weakness to exploit. Non-adversarial hazards, such as a flood or a power failure, can cause harm without anyone exploiting a weakness.
 
 <a id="d03-assets"></a>
 ## 5. An asset is anything with value to its owner, whether tangible or intangible. (`d03-assets`)
@@ -308,7 +308,7 @@ Probability alone is not risk. A probability says nothing about consequence, and
 Risk management needs three qualities.
 
 - **Structured**: it uses the same steps and scales each time, so assessments can be compared and trends tracked.
-- **Thorough**: it covers everything in scope, because an omitted asset or vector is an unmanaged risk.
+- **Thorough**: it covers everything in scope, because an omitted asset, threat or vector can leave risks unidentified or inadequately assessed, even where general controls already apply to it.
 - **Timely**: it delivers results while they can still inform the decision they support. An assessment meant to decide whether a system should go live is of little use for that decision once the system is live; assessments after deployment remain valuable for ongoing operational decisions such as changes, monitoring priorities and renewals.
 
 The three qualities pull against each other, which is why management sets the scope and depth of an assessment.
@@ -472,7 +472,7 @@ Each register entry records five things:
 - the **risk**, described;
 - a unique **identifier**, used in tickets and reports;
 - its **source**, where it was found;
-- a **resolution date with milestones**, which turns treatment into a schedule;
+- its **resolution date and milestones**, a tracked schedule for treatment;
 - its **status**, for example open, in treatment or closed.
 
 Many registers also name the **risk owner**, which links each entry to accountability. The status values given here are examples.
@@ -511,7 +511,7 @@ A **compensating control** is used in place of a recommended control and provide
 
 - **Directive** controls state expected behavior. **Security awareness** belongs here, and it also serves a preventive purpose: NIST SP 800-50, as cited in the NIST glossary, describes awareness as focusing attention on security so people recognize and respond to concerns.
 - **Deterrent** controls raise an attacker's expected cost.
-- **Preventive** controls stop the event. Separation of duties means no single person can complete a sensitive task alone.
+- **Preventive** controls are intended to prevent an event or reduce its likelihood. Separation of duties splits a sensitive task so that one person should not be able to complete it alone. A preventive control reduces risk only to the extent it works as implemented; a weak password or a propped-open door achieves little.
 - A **mantrap**, which NIST SP 800-53 Rev. 5 now calls an *access control vestibule* (PE-3(8)), is two interlocking doors. It is designed to *prevent* an unauthorized person from following an authorized one inside, so it is a preventive physical control, not a corrective one.
 
 <a id="d03-controls-after"></a>
@@ -586,9 +586,9 @@ The paper proposes countermeasures that either side could deploy and evaluates t
 | Mitigate | Visa or Apple deploys a fix | Feasible: comparisons and evaluated fixes |
 | Avoid | Disable Express Transit for Visa cards | The paper's advice to iPhone owners |
 | Transfer | Zero liability and chargebacks as financial transfer | Conditions, payouts and payer not established |
-| Accept | Rely on a low likelihood estimate and fraud checks | Lecture interpretation; tests not flagged |
+| Accept | Retain residual risk judged tolerable after considering claimed fraud checks | Lecture interpretation of public statements; tests were not flagged |
 
-A **chargeback** is a card payment reversed after a dispute. A likelihood estimate is not a control. The four options sit with different parties: the companies for mitigation, cardholders for avoidance, and the card scheme and issuers for transfer. That division helps explain why no single decision resolved the risk.
+A **chargeback** is a card payment reversed after a dispute. **Acceptance** here would mean retaining the residual risk judged tolerable after considering the claimed fraud checks; reading Visa's public statements this way is lecture interpretation, not a stated decision. Neither a likelihood estimate nor a claimed check is itself acceptance, and the sources do not show that the checks work. A likelihood estimate is not a control. The four options sit with different parties: the companies for mitigation, cardholders for avoidance, and the card scheme and issuers for transfer. That division helps explain why no single decision resolved the risk.
 
 <a id="d03-visa-controls"></a>
 ## 58. Fraud detection, disputes and remote lock are candidate controls, not proven fixes. (`d03-visa-controls`)

@@ -367,7 +367,7 @@
    ],
    "visual_intent": "Four definition lines; no figure.",
    "diagram": null,
-   "speaker_notes": "These four terms carry the rest of the lecture. NIST SP 800-30 Rev. 1 defines a threat as any circumstance or event with the potential to adversely affect operations, assets or individuals, and a vulnerability as a weakness in a system, procedure, internal control or implementation that a threat source could exploit. Risk is typically a function of the degree of harm and the likelihood that harm occurs. Risk is therefore not probability alone: a likely event with trivial impact and a rare event with severe impact can both matter, for different reasons. Without an asset there is nothing to harm; without a threat nothing acts on the weakness; without a vulnerability the threat has no way in. Transition: the analysis starts with assets.",
+   "speaker_notes": "These four terms carry the rest of the lecture. NIST SP 800-30 Rev. 1 defines a threat as any circumstance or event with the potential to adversely affect operations, assets or individuals, and a vulnerability as a weakness in a system, procedure, internal control or implementation that a threat source could exploit. Risk is typically a function of the degree of harm and the likelihood that harm occurs. Risk is therefore not probability alone: a likely event with trivial impact and a rare event with severe impact can both matter, for different reasons. For adversarial exploitation all three are needed: without an asset there is nothing to harm, without a threat source nothing acts on the weakness, and without a vulnerability there is no weakness to exploit. Non-adversarial hazards, such as a flood or a power failure, can cause harm without anyone exploiting a weakness. Transition: the analysis starts with assets.",
    "sources": [
     "NIST-800-30 Ch. 2 (R30-01, R30-03, R30-04)"
    ],
@@ -1534,7 +1534,7 @@
    ],
    "visual_intent": "Three labelled lines.",
    "diagram": null,
-   "speaker_notes": "A structured process uses the same steps and scales each time, so two assessments can be compared and trends tracked. A thorough process covers everything in scope; an omitted asset or vector is an unmanaged risk. A timely process delivers results while they can still inform the decision they support: an assessment meant to decide whether a system should go live is of little use for that decision once the system is live. Assessments after deployment remain valuable for ongoing operational decisions, such as changes, monitoring priorities and renewals. The three qualities trade off against each other, which is why scope and depth are set by management. Transition: even a good process works with imprecise information.",
+   "speaker_notes": "A structured process uses the same steps and scales each time, so two assessments can be compared and trends tracked. A thorough process covers everything in scope; an omitted asset, threat or vector can leave risks unidentified or inadequately assessed, even where general controls already apply to it. A timely process delivers results while they can still inform the decision they support: an assessment meant to decide whether a system should go live is of little use for that decision once the system is live. Assessments after deployment remain valuable for ongoing operational decisions, such as changes, monitoring priorities and renewals. The three qualities trade off against each other, which is why scope and depth are set by management. Transition: even a good process works with imprecise information.",
    "sources": [
     "BASE-03 p25"
    ],
@@ -2298,7 +2298,7 @@
     "Risk: a description of the risk",
     "Identifier: a unique reference",
     "Source: where the risk was found",
-    "Resolution date and milestones",
+    "Resolution date and milestones: a tracked schedule for treatment",
     "Status: open, in treatment or closed"
    ],
    "visual_intent": "Five labelled field lines.",
@@ -2404,7 +2404,7 @@
    ],
    "visual_intent": "Native table, 28px, three rows by three types; caption at 24px.",
    "diagram": null,
-   "speaker_notes": "Directive controls state what should or should not happen: a policy, a login warning banner, a “Do not enter” sign. Security awareness sessions are also directive and preventive: NIST describes awareness as focusing attention on security so people recognize and respond to concerns. Deterrent controls discourage an attacker by raising the expected cost: disciplinary action, notification that activity is monitored, a “Beware of dog” sign. Preventive controls stop the event: separation of duties, so no one person can complete a sensitive task alone; a password; a fence; and a mantrap, or access control vestibule, two interlocking doors that stop someone following an authorized person inside. NIST describes vestibules as designed to prevent such tailgating, which is why a mantrap belongs here as a preventive physical control. Transition: the remaining functions act during and after an incident.",
+   "speaker_notes": "Directive controls state what should or should not happen: a policy, a login warning banner, a “Do not enter” sign. Security awareness sessions are also directive and preventive: NIST describes awareness as focusing attention on security so people recognize and respond to concerns. Deterrent controls discourage an attacker by raising the expected cost: disciplinary action, notification that activity is monitored, a “Beware of dog” sign. Preventive controls are intended to prevent an event or reduce its likelihood: separation of duties, which splits a sensitive task so one person should not be able to complete it alone; a password; a fence; and a mantrap, or access control vestibule, two interlocking doors meant to stop someone following an authorized person inside. NIST describes vestibules as designed to prevent such tailgating, which is why a mantrap belongs here as a preventive physical control. A preventive control reduces risk only to the extent it works as implemented; a weak password or a propped-open door achieves little. Transition: the remaining functions act during and after an incident.",
    "sources": [
     "NIST-800-53 PE-3(8) (R53-01), AT-2 (R53-02)",
     "NIST-GLOSSARY awareness"
@@ -2750,7 +2750,7 @@
    ],
    "visual_intent": "Native table, 28px, four rows; caption at 24px.",
    "diagram": null,
-   "speaker_notes": "Mitigation meant a fix by Visa or Apple; the comparisons and the paper’s evaluated countermeasures show it was feasible. Avoidance meant not using the risky feature: the paper advised iPhone owners to disable Express Transit for Visa cards, a choice each cardholder controlled. Transfer is the option that zero-liability protection and chargebacks represent: they are designed to move financial loss away from the cardholder, but the sources do not establish their conditions in this case, whether any payment was made or who would finally pay. Acceptance means relying on the low likelihood estimate and on fraud checks; the lecture reads Visa’s public statements as consistent with that response, which is interpretation, not a stated decision, and the researchers’ unflagged tests question the checks. A likelihood estimate is not a control. Each response sits with a different party, which helps explain why no single decision resolved the risk. Transition: the case’s possible compensating controls come next.",
+   "speaker_notes": "Mitigation meant a fix by Visa or Apple; the comparisons and the paper’s evaluated countermeasures show it was feasible. Avoidance meant not using the risky feature: the paper advised iPhone owners to disable Express Transit for Visa cards, a choice each cardholder controlled. Transfer is the option that zero-liability protection and chargebacks represent: they are designed to move financial loss away from the cardholder, but the sources do not establish their conditions in this case, whether any payment was made or who would finally pay. Acceptance would mean retaining the residual risk judged tolerable after considering the claimed fraud checks. The lecture reads Visa’s public statements as consistent with that response; this is our interpretation of public statements, not a stated decision. Neither the likelihood estimate nor the claimed checks is itself acceptance, and the sources do not show that the checks work: the researchers’ tests were not flagged. A likelihood estimate is not a control. Each response sits with a different party, which helps explain why no single decision resolved the risk. Transition: the case’s possible compensating controls come next.",
    "sources": [
     "EMV-RP I, IV-E, IV-G",
     "VISA-BBC-2021"
@@ -2796,7 +2796,7 @@
      ],
      [
       "Accept",
-      "Rely on a low likelihood estimate and fraud checks",
+      "Retain residual risk judged tolerable after considering claimed fraud checks",
       "Lecture interpretation of public statements; tests were not flagged"
      ]
     ]
