@@ -116,7 +116,7 @@ The table groups adversarial agents by **motivation**, with typical agents and u
 | Notoriety, activism, defamation | Hacktivists | Data leaks and defacement for a cause |
 | National security, economic espionage | Nation-state actors, APTs | Long-running espionage; sabotage of industrial control systems |
 
-An **APT** (advanced persistent threat) is a group that stays hidden inside a network for a long time.
+An **APT** (advanced persistent threat), as NIST SP 800-30 Rev. 1 (Appendix B, citing SP 800-39) defines it, is an adversary with sophisticated expertise and significant resources that uses multiple attack vectors and pursues its objectives repeatedly over an extended period, adapting to defenders' efforts to resist it. Remaining hidden inside a network for a long time is one possible pattern, not the definition.
 
 Advance-fee scams, which promise a reward in exchange for an up-front payment, belong under monetary gain. An actor type can have more than one motive: an insider might act from curiosity or for money. The rows are not a sophistication ladder. NIST SP 800-30 treats capability, intent and targeting as separate characteristics. A criminal group can be more capable than a state-linked one, and an insider can be highly skilled. One point holds across all groups: attacks continue as perpetrators sharpen their skills, so an actor's capability is not fixed. Specific named incidents are discussed in class rather than in these notes.
 
